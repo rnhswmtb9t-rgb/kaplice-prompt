@@ -56,8 +56,8 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [ ] Zbytek příběhu, vrtulník, vyladění
 
 ## K ověření
-- `[OVĚŘIT]` Poloha Blančáku (Suchého vrchu)
-- `[OVĚŘIT]` Kruhový objezd na Šumavské, kde se hraje florbal
+- `[OVĚŘIT]` Blančák: v OpenStreetMap je Suchý vrch (591 m) asi 710 m vzdušnou čarou od kašny, viz `podklady/mapy/mesto.png`
+- `[OVĚŘIT]` Kruhový objezd na Šumavské, kde se hraje florbal: v datech není označený, kandidát je smyčka „A?“ v `podklady/mapy/sumavska.png`
 - `[OVĚŘIT]` Historické údaje ze zadání, než se objeví ve hře (datace kašny, radnice, města)
 
 ## Známá omezení
