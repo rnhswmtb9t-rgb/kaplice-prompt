@@ -1,0 +1,73 @@
+// Ovládání: joystick pod levým palcem, otáčení kamery vpravo, klávesnice a myš.
+export class Ovladani {
+  smer = { x: 0, y: 0 };                  // y = dopředu; délka 0 až 1
+  pohled = { x: 0, y: 0 }; priblizeni = 0; // kolik se má kamera otočit / přiblížit od minulého snímku
+  skok = false; posledniPohled = -10;
+  private klavesy = new Set<string>();
+  private palec: { id: number; x: number; y: number } | null = null;
+  private prsty = new Map<number, { x: number; y: number }>();
+  private packa = { x: 0, y: 0 };
+
+  constructor(platno: HTMLElement, private zaklad: HTMLElement, private knoflik: HTMLElement, tlacitkoSkok: HTMLElement) {
+    platno.addEventListener('pointerdown', (e) => {
+      platno.setPointerCapture(e.pointerId);
+      if (e.pointerType !== 'mouse' && e.clientX < innerWidth / 2 && !this.palec) {
+        this.palec = { id: e.pointerId, x: e.clientX, y: e.clientY };
+        zaklad.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`; zaklad.classList.add('je');
+        this.posunPacku(0, 0);
+      } else this.prsty.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    });
+    platno.addEventListener('pointermove', (e) => {
+      if (this.palec?.id === e.pointerId) return this.posunPacku(e.clientX - this.palec.x, e.clientY - this.palec.y);
+      const p = this.prsty.get(e.pointerId);
+      if (!p) return;
+      const druhy = [...this.prsty].find(([id]) => id !== e.pointerId)?.[1];
+      if (druhy) {                          // dva prsty = přiblížení
+        this.priblizeni += Math.hypot(p.x - druhy.x, p.y - druhy.y) - Math.hypot(e.clientX - druhy.x, e.clientY - druhy.y);
+      } else {
+        this.pohled.x += e.clientX - p.x; this.pohled.y += e.clientY - p.y;
+        this.posledniPohled = performance.now() / 1000;
+      }
+      p.x = e.clientX; p.y = e.clientY;
+    });
+    const konec = (e: PointerEvent) => {
+      this.prsty.delete(e.pointerId);
+      if (this.palec?.id === e.pointerId) this.pustPalec();
+    };
+    for (const u of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) platno.addEventListener(u, konec);
+    platno.addEventListener('wheel', (e) => { this.priblizeni += e.deltaY * 0.3; e.preventDefault(); }, { passive: false });
+    tlacitkoSkok.addEventListener('pointerdown', (e) => { this.skok = true; e.preventDefault(); });
+
+    addEventListener('keydown', (e) => {
+      if (e.code === 'Space') { if (!e.repeat) this.skok = true; e.preventDefault(); }
+      if (e.code.startsWith('Arrow')) e.preventDefault();
+      this.klavesy.add(e.code);
+    });
+    addEventListener('keyup', (e) => this.klavesy.delete(e.code));
+    // Když hráč přepne aplikaci, nesmí postava běžet dál sama.
+    addEventListener('blur', () => this.pust());
+    document.addEventListener('visibilitychange', () => this.pust());
+    // Žádné posouvání ani zoomování stránky.
+    for (const u of ['gesturestart', 'contextmenu', 'dblclick']) document.addEventListener(u, (e) => e.preventDefault());
+  }
+
+  private posunPacku(x: number, y: number) {
+    const max = 56, d = Math.hypot(x, y), k = d > max ? max / d : 1;
+    this.knoflik.style.transform = `translate(${x * k}px, ${y * k}px)`;
+    const mrtva = 6;                        // malinké chvění palce ignorujeme
+    const sila = Math.max(0, Math.min(1, (d - mrtva) / (max - mrtva)));
+    this.packa = d ? { x: x / d * sila, y: -y / d * sila } : { x: 0, y: 0 };
+  }
+  private pustPalec() { this.palec = null; this.packa = { x: 0, y: 0 }; this.zaklad.classList.remove('je'); }
+  pust() { this.pustPalec(); this.prsty.clear(); this.klavesy.clear(); this.skok = false; }
+
+  // Zavolá se jednou za snímek a spočítá výsledný směr.
+  obnov() {
+    const k = (...c: string[]) => (c.some((x) => this.klavesy.has(x)) ? 1 : 0);
+    const x = k('KeyD', 'ArrowRight') - k('KeyA', 'ArrowLeft'), y = k('KeyW', 'ArrowUp') - k('KeyS', 'ArrowDown');
+    if (x || y) {
+      const d = Math.hypot(x, y), sila = k('ShiftLeft', 'ShiftRight') ? 1 : 0.45;
+      this.smer = { x: x / d * sila, y: y / d * sila };
+    } else this.smer = this.packa;
+  }
+}

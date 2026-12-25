@@ -1,0 +1,68 @@
+// Fyzika (knihovna Rapier): hlídá, aby postava stála na zemi a neprošla domem.
+import RAPIER from '@dimforge/rapier3d-compat';
+import type { Mapa } from './mapa';
+
+export const POLOMER = 0.35, PUL_VYSKY = 0.55;      // postava je pro fyziku kapsle vysoká 1,8 m
+export const STRED_NAD_ZEMI = POLOMER + PUL_VYSKY;
+
+export class Fyzika {
+  private svet!: RAPIER.World; private ovladac!: RAPIER.KinematicCharacterController;
+  private kapsle!: RAPIER.Collider; private nactene = new Map<number, RAPIER.Collider>();
+  private zmena = false;
+
+  constructor(private mapa: Mapa, private tvary: { body: Float32Array; indexy: Uint32Array }[]) {}
+
+  async spust() {
+    await RAPIER.init();
+    this.svet = new RAPIER.World({ x: 0, y: 0, z: 0 });
+    this.ovladac = this.svet.createCharacterController(0.03);
+    this.ovladac.enableAutostep(0.5, 0.15, false);     // sám vykročí na obrubník a schod
+    this.ovladac.enableSnapToGround(0.5);              // z kopce neposkakuje
+    this.ovladac.setMaxSlopeClimbAngle(52 * Math.PI / 180);
+    this.ovladac.setMinSlopeSlideAngle(60 * Math.PI / 180);
+    this.kapsle = this.svet.createCollider(RAPIER.ColliderDesc.capsule(PUL_VYSKY, POLOMER));
+  }
+
+  // Pevné tvary držíme jen kolem hráče. Naráz přidá všechny, jinak po jedné za snímek, aby hra neškubla.
+  nactiOkoli(x: number, z: number, naraz = false) {
+    const { x0, y0, dilek, sloupcu, radku } = this.mapa.h;
+    const s = Math.floor((x - x0) / dilek), r = Math.floor((-z - y0) / dilek), chci: number[] = [];
+    // Nejdřív dlaždice pod hráčem, potom sousedi.
+    for (const [dr, ds] of [[0, 0], [0, 1], [0, -1], [1, 0], [-1, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      if (r + dr >= 0 && r + dr < radku && s + ds >= 0 && s + ds < sloupcu) chci.push((r + dr) * sloupcu + s + ds);
+    }
+    for (const [k, c] of this.nactene) {
+      if (chci.includes(k)) continue;
+      this.svet.removeCollider(c, false); this.nactene.delete(k); this.zmena = true;
+    }
+    for (const k of chci) {
+      if (this.nactene.has(k)) continue;
+      const t = this.tvary[k];
+      this.nactene.set(k, this.svet.createCollider(RAPIER.ColliderDesc.trimesh(t.body, t.indexy)));
+      this.zmena = true;
+      if (!naraz) break;
+    }
+    if (this.zmena) { this.svet.step(); this.zmena = false; }
+  }
+
+  // Zkusí posunout postavu. Vrátí, kam se opravdu dostala a jestli stojí na zemi.
+  posun(p: { x: number; y: number; z: number }, d: { x: number; y: number; z: number }) {
+    this.kapsle.setTranslation({ x: p.x, y: p.y + STRED_NAD_ZEMI, z: p.z });
+    this.ovladac.computeColliderMovement(this.kapsle, d);
+    const m = this.ovladac.computedMovement();
+    return { x: p.x + m.x, y: p.y + m.y, z: p.z + m.z, naZemi: this.ovladac.computedGrounded(), dy: m.y };
+  }
+
+  // Jak daleko je volno daným směrem (pro kameru).
+  volno(o: { x: number; y: number; z: number }, smer: { x: number; y: number; z: number }, max: number) {
+    const z = this.svet.castRay(new RAPIER.Ray(o, smer), max, true, undefined, undefined, this.kapsle);
+    return z ? z.timeOfImpact : max;
+  }
+
+  // Je na tomhle místě dost prostoru pro postavu?
+  jeVolno(x: number, y: number, z: number) {
+    const k = this.svet.intersectionWithShape({ x, y: y + STRED_NAD_ZEMI + 0.25, z }, { x: 0, y: 0, z: 0, w: 1 },
+      new RAPIER.Capsule(PUL_VYSKY - 0.1, POLOMER), undefined, undefined, this.kapsle);
+    return k === null;
+  }
+}

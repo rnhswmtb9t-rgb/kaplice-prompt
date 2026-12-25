@@ -1,0 +1,27 @@
+{
+  "nazev": "KAPLICE",
+  "podnazev": "můj hood",
+  "hrat": "Jdu ven",
+  "nacitam": "Skládám Kaplici…",
+  "cedule": [
+    "Dál už je jen pole.",
+    "Vrať se, večeře stydne.",
+    "Konec signálu i hry."
+  ],
+  "okraj": ["Dál už je jen pole. A krtci.", "Tady hra končí. Otoč to zpátky do města.", "Tam nechoď, tam nejsou žádní lidi."],
+  "zasekl": "Hop, a jsi zpátky na ulici.",
+  "napovedaZasek": "Nejde to? V menu je tlačítko „Zasekl jsem se“.",
+  "voda": "Brr, Malše studí!",
+  "oHre": {
+    "nadpis": "O hře",
+    "odstavce": [
+      "Hra pro kamarády z Kaplice. Město vzniklo z veřejných mapových dat, takže ulice i vzdálenosti odpovídají skutečnosti.",
+      "Tohle je první hrubá verze: zatím bez oken, stromů a lidí."
+    ],
+    "zdroje": [
+      { "text": "Domy, ulice, voda a zeleň: © přispěvatelé OpenStreetMap, licence ODbL", "odkaz": "https://www.openstreetmap.org/copyright" },
+      { "text": "Výšky terénu a budov: ČÚZK, 2026, licence CC BY 4.0, upraveno (zjednodušeno pro hru)", "odkaz": "https://creativecommons.org/licenses/by/4.0/deed.cs" },
+      { "text": "Knihovny: Three.js (MIT), Rapier (Apache 2.0)", "odkaz": "https://threejs.org" }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#a8231f">
+  <meta name="description" content="Projdi se po Kaplici ve 3D.">
+  <title>KAPLICE: můj hood</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23a8231f'/><path d='M9 6v20M23 6 11 16l12 10' stroke='white' stroke-width='5' fill='none'/></svg>">
+</head>
+<body>
+  <canvas id="platno"></canvas>
+  <div id="hud" hidden>
+    <div id="packa"><div id="knoflik"></div></div>
+    <div id="ulice" role="status"></div>
+    <div id="hlaska" role="status"></div>
+    <button id="pauza" aria-label="Menu"><i></i></button>
+    <button id="skok">Skok</button>
+  </div>
+  <div id="uvod" class="vrstva">
+    <div class="tabule"><h1 id="nazev"></h1><p id="podnazev"></p></div>
+    <div id="nacitani"><span id="stav"></span><div class="lista"><div id="pruh"></div></div></div>
+    <button id="hrat" hidden></button>
+    <button id="uvod-ohre">O hře a zdroje dat</button>
+  </div>
+  <div id="menu" class="vrstva" hidden><div class="panel">
+    <h2>Pauza</h2>
+    <button id="pokracovat" class="hlavni">Pokračovat</button>
+    <button id="zasekl">Zasekl jsem se</button>
+    <button id="ohre-tl">O hře</button>
+  </div></div>
+  <div id="ohre" class="vrstva" hidden><div class="panel">
+    <h2 id="ohre-nadpis"></h2><div id="ohre-text" style="display:grid;gap:8px"></div><ul id="ohre-zdroje"></ul>
+    <button id="ohre-zpet" class="hlavni">Zpět</button>
+  </div></div>
+  <pre id="ladeni" hidden></pre>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

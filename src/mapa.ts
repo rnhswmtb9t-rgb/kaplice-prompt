@@ -1,0 +1,85 @@
+// Načte soubor mesto.mapa a umí odpovědět na otázky: jak vysoko je zem, kde je ulice, kde končí svět.
+type Kus = [zacatek: number, pocet: number];
+interface SitZapis { b: Kus; c: Kus; i: Kus }
+export interface Cedule { x: number; y: number; smer: number; bok: number }
+interface Hlava {
+  x0: number; y0: number; krok: number; nx: number; ny: number; dilek: number; sloupcu: number; radku: number;
+  hranice: [number, number][]; jmena: string[]; cedule: Cedule[]; barvyZeme: [number, number, number][]; dno: number;
+  teren: Kus; druh: Kus; ulice: Kus; dily: { domy: SitZapis; povrch: SitZapis; detail: number }[];
+}
+export interface Sit { body: Int16Array; barvy: Uint8Array; indexy: Uint16Array }
+
+// Osy hry: x = východ, y = nahoru, z = jih. V mapě je y = sever, proto se na pár místech mění znaménko.
+export class Mapa {
+  readonly teren: Int16Array; readonly druh: Uint8Array; private ulice: Int16Array;
+  private constructor(readonly h: Hlava, private data: ArrayBuffer, private od: number) {
+    this.teren = new Int16Array(data, od + h.teren[0], h.teren[1]);
+    this.druh = new Uint8Array(data, od + h.druh[0], h.druh[1]);
+    this.ulice = new Int16Array(data, od + h.ulice[0], h.ulice[1]);
+  }
+
+  static async nacti(postup: (cast: number) => void): Promise<Mapa> {
+    const odpoved = await fetch(`${import.meta.env.BASE_URL}mesto.mapa`);
+    if (!odpoved.ok || !odpoved.body) throw new Error('Mapa se nestáhla');
+    const celkem = Number(odpoved.headers.get('content-length')) || 6e6;
+    let mame = 0;
+    const pocitadlo = new TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>({
+      transform(kus, dal) { mame += kus.length; postup(Math.min(1, mame / celkem)); dal.enqueue(kus); },
+    });
+    const rozbaleno = odpoved.body.pipeThrough(pocitadlo).pipeThrough(new DecompressionStream('gzip'));
+    const data = await new Response(rozbaleno).arrayBuffer();
+    const delka = new DataView(data).getUint32(0, true);
+    return new Mapa(JSON.parse(new TextDecoder().decode(new Uint8Array(data, 4, delka))), data, 4 + delka);
+  }
+
+  sit(s: SitZapis): Sit {
+    return {
+      body: new Int16Array(this.data, this.od + s.b[0], s.b[1]),
+      barvy: new Uint8Array(this.data, this.od + s.c[0], s.c[1]),
+      indexy: new Uint16Array(this.data, this.od + s.i[0], s.i[1]),
+    };
+  }
+
+  private bunka(x: number, z: number) {
+    const { x0, y0, krok, nx, ny } = this.h;
+    const fx = Math.max(0, Math.min(nx - 1.001, (x - x0) / krok)), fy = Math.max(0, Math.min(ny - 1.001, (-z - y0) / krok));
+    const i = Math.floor(fx), j = Math.floor(fy);
+    return { k: j * nx + i, a: fx - i, b: fy - j };
+  }
+  vyska(x: number, z: number): number {
+    const { k, a, b } = this.bunka(x, z), t = this.teren, nx = this.h.nx;
+    const v = a >= b
+      ? t[k] + (t[k + 1] - t[k]) * a + (t[k + nx + 1] - t[k + 1]) * b
+      : t[k] + (t[k + nx + 1] - t[k + nx]) * a + (t[k + nx] - t[k]) * b;
+    return v / 100;
+  }
+  jeVoda(x: number, z: number): boolean {
+    const { k, a, b } = this.bunka(x, z);
+    return this.druh[k + (a > 0.5 ? 1 : 0) + (b > 0.5 ? this.h.nx : 0)] === this.h.dno;
+  }
+
+  // Nejbližší bod na ulici. Se jmennou = true hledá jen pojmenované ulice.
+  ulicePobliz(x: number, z: number, jmenna = false) {
+    let nej = Infinity, kde = 0;
+    for (let i = 0; i < this.ulice.length; i += 3) {
+      if (jmenna && !this.ulice[i + 2]) continue;
+      const dx = this.ulice[i] / 10 - x, dz = -this.ulice[i + 1] / 10 - z, d = dx * dx + dz * dz;
+      if (d < nej) { nej = d; kde = i; }
+    }
+    return { x: this.ulice[kde] / 10, z: -this.ulice[kde + 1] / 10, jmeno: this.h.jmena[this.ulice[kde + 2]], vzdalenost: Math.sqrt(nej) };
+  }
+
+  // Jak daleko za okrajem světa jsme (0 = uvnitř) a kterým směrem je to zpátky.
+  zaOkrajem(x: number, z: number) {
+    const y = -z, b = this.h.hranice;
+    let uvnitr = false, nej = Infinity, zx = 0, zy = 0;
+    for (let i = 0, j = b.length - 1; i < b.length; j = i++) {
+      const [ax, ay] = b[i], [bx, by] = b[j];
+      if (ay > y !== by > y && x < (bx - ax) * (y - ay) / (by - ay) + ax) uvnitr = !uvnitr;
+      const t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)));
+      const px = ax + (bx - ax) * t - x, py = ay + (by - ay) * t - y, d = Math.hypot(px, py);
+      if (d < nej) { nej = d; zx = px; zy = py; }
+    }
+    return uvnitr || nej < 0.01 ? { kolik: 0, x: 0, z: 0 } : { kolik: nej, x: zx / nej, z: -zy / nej };
+  }
+}

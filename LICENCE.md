@@ -8,7 +8,7 @@
 
 ČÚZK požaduje uvedení zdroje ve tvaru „ČÚZK, rok“ a popis úprav.
 
-## Knihovny (ověřené verze, zatím nenainstalované)
+## Knihovny (použité verze)
 
 | Knihovna | Verze | Licence |
 |---|---|---|
@@ -16,3 +16,7 @@
 | Rapier (`@dimforge/rapier3d-compat`) | 0.21.0 | Apache-2.0 |
 | Vite | 8.4.6 | MIT |
 | TypeScript | 7.1.2 | Apache-2.0 |
+| earcut (příprava mapy) | 3.3.0 | ISC |
+| geotiff (příprava mapy) | 3.0.5 | MIT |
+
+Herní soubor `public/mesto.mapa` je databáze odvozená z OpenStreetMap, platí pro něj licence ODbL.

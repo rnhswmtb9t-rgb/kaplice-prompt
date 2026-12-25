@@ -1,0 +1,291 @@
+// Převede stažená data na jeden malý soubor public/mesto.mapa, který hra umí rychle načíst.
+// Spuštění: node nastroje/priprav-mapu.mjs
+import { readFile, writeFile } from 'node:fs/promises';
+import { gzipSync } from 'node:zlib';
+import * as B from './mapa/barvy.mjs';
+import { hranol, postavDum } from './mapa/budovy.mjs';
+import { nactiOsm, nactiVysky } from './mapa/nacti.mjs';
+import { bezPosledniho, obal, orizni, pas, plochaSeZnamenkem, trojuhelniky, uvnitr } from './mapa/tvary.mjs';
+
+const KROK = 5, DILEK = 250, X0 = -1750, Y0 = -1750, SLOUPCU = 14, RADKU = 13;
+const NX = SLOUPCU * DILEK / KROK + 1, NY = RADKU * DILEK / KROK + 1;
+const ZAKLAD = 540;            // výška kašny zhruba 541 m; ve hře odečítáme 540
+const HLOUBKA_VODY = 1.2;
+
+const hranice = JSON.parse(await readFile(new URL('../data/hranice-sveta.json', import.meta.url))).body;
+const { tvary, podleId, relace } = await nactiOsm();
+const [dmr, dmp] = await Promise.all([nactiVysky('dmr5g'), nactiVysky('dmp1g')]);
+const zem = (x, y) => dmr(x, y) - ZAKLAD, povrch = (x, y) => dmp(x, y) - ZAKLAD;
+const vMape = (b) => b.some(([x, y]) => x > X0 && x < X0 + SLOUPCU * DILEK && y > Y0 && y < Y0 + RADKU * DILEK);
+const col = (h) => B.odstin(h, 0);
+
+// ---------- Plochy (i složené z více čar) ----------
+function slozPrstence(clenove) {
+  const kusy = clenove.map((c) => podleId.get(c.ref)).filter(Boolean).map((t) => ({ u: [...t.uzly], b: [...t.body] }));
+  const hotove = [];
+  while (kusy.length) {
+    const k = kusy.pop();
+    for (let zmena = true; zmena && k.u[0] !== k.u.at(-1);) {
+      zmena = false;
+      for (let i = 0; i < kusy.length; i++) {
+        const j = kusy[i];
+        if (j.u[0] !== k.u.at(-1) && j.u.at(-1) !== k.u.at(-1)) continue;
+        if (j.u[0] !== k.u.at(-1)) { j.u.reverse(); j.b.reverse(); }
+        k.u.push(...j.u.slice(1)); k.b.push(...j.b.slice(1)); kusy.splice(i, 1); zmena = true; break;
+      }
+    }
+    if (k.b.length > 3) hotove.push(bezPosledniho(k.b));
+  }
+  return hotove;
+}
+const plochy = tvary.filter((t) => t.uzavrena).map((t) => ({ id: t.id, znacky: t.znacky, obrys: bezPosledniho(t.body), diry: [] }));
+for (const r of relace) {
+  if (r.tags?.type !== 'multipolygon') continue;
+  const vnejsi = slozPrstence(r.members.filter((m) => m.type === 'way' && m.role !== 'inner'));
+  const vnitrni = slozPrstence(r.members.filter((m) => m.type === 'way' && m.role === 'inner'));
+  for (const obrys of vnejsi) plochy.push({ id: r.id, znacky: r.tags, obrys, diry: vnitrni.filter((d) => uvnitr(d[0], obrys)) });
+}
+const vPlose = (p, pl) => uvnitr(p, pl.obrys) && !pl.diry.some((d) => uvnitr(p, d));
+
+// ---------- Výškopis a barva země ----------
+const teren = new Float32Array(NX * NY), puvodni = new Float32Array(NX * NY), druh = new Uint8Array(NX * NY);
+const DRUHY = ['louka', 'mesto', 'trava', 'pole', 'les', 'lom', 'dno'];
+for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+  const x = X0 + i * KROK, y = Y0 + j * KROK;
+  puvodni[j * NX + i] = teren[j * NX + i] = zem(x, y);
+}
+function vybarvi(pl, co) {
+  const [x0, y0, x1, y1] = obal(pl.obrys);
+  for (let j = Math.max(0, Math.ceil((y0 - Y0) / KROK)); j <= Math.min(NY - 1, (y1 - Y0) / KROK); j++)
+    for (let i = Math.max(0, Math.ceil((x0 - X0) / KROK)); i <= Math.min(NX - 1, (x1 - X0) / KROK); i++)
+      if (vPlose([X0 + i * KROK, Y0 + j * KROK], pl)) co(j * NX + i);
+}
+const budovy = plochy.filter((p) => p.znacky.building && p.znacky.building !== 'no' && vMape(p.obrys));
+for (const b of budovy) {
+  const [x0, y0, x1, y1] = obal(b.obrys), o = 22;
+  vybarvi({ obrys: [[x0 - o, y0 - o], [x1 + o, y0 - o], [x1 + o, y1 + o], [x0 - o, y1 + o]], diry: [] }, (k) => { druh[k] = 1; });
+}
+for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {     // stromy podle výškového modelu
+  const k = j * NX + i, x = X0 + i * KROK, y = Y0 + j * KROK;
+  if (druh[k] === 0 && dmp(x, y) - dmr(x, y) > 5) druh[k] = 4;
+}
+const druhPlochy = ({ landuse: l, natural: n, leisure: r }) =>
+  l === 'farmland' ? 3 : l === 'meadow' ? 0 : l === 'forest' || n === 'wood' || n === 'scrub' ? 4 : l === 'quarry' ? 5
+    : ['grass', 'cemetery', 'allotments', 'flowerbed', 'village_green'].includes(l) || n === 'grassland' || ['park', 'garden', 'dog_park'].includes(r) ? 2 : -1;
+for (const poradi of [3, 0, 2, 4, 5]) for (const p of plochy) {
+  if (druhPlochy(p.znacky) === poradi && vMape(p.obrys)) vybarvi(p, (k) => { druh[k] = poradi; });
+}
+
+// ---------- Voda: vyhloubíme koryto a hladinu položíme do původní výšky ----------
+const vodniPlochy = plochy.filter((p) => (p.znacky.natural === 'water' || p.znacky.leisure === 'swimming_pool') && vMape(p.obrys));
+const reky = tvary.filter((t) => t.znacky.waterway === 'river' && vMape(t.body));
+const vodaDily = [...vodniPlochy.flatMap((p) => trojuhelniky(p.obrys, p.diry)), ...reky.flatMap((t) => pas(t.body, 12))];
+for (const d of vodaDily) vybarvi({ obrys: d, diry: [] }, (k) => { teren[k] = puvodni[k] - HLOUBKA_VODY; druh[k] = 6; });
+
+// Přesná výška na trojúhelníku terénu (stejné dělení buněk používá i hra).
+function naMrizce(pole, x, y) {
+  const fx = Math.max(0, Math.min(NX - 1.001, (x - X0) / KROK)), fy = Math.max(0, Math.min(NY - 1.001, (y - Y0) / KROK));
+  const i = Math.floor(fx), j = Math.floor(fy), a = fx - i, b = fy - j, k = j * NX + i;
+  const v00 = pole[k], v10 = pole[k + 1], v01 = pole[k + NX], v11 = pole[k + NX + 1];
+  return a >= b ? v00 + (v10 - v00) * a + (v11 - v10) * b : v00 + (v11 - v01) * a + (v01 - v00) * b;
+}
+
+// ---------- Sběr trojúhelníků po dlaždicích ----------
+class Sit {
+  constructor() { this.body = []; this.barvy = []; this.indexy = []; this.mapa = new Map(); }
+  bod(x, y, z, c) {               // osy hry: x = východ, y = nahoru, z = jih; jednotka 1 cm
+    const q = [Math.round(x * 100), Math.round(z * 100), Math.round(-y * 100)], klic = `${q}|${c}`;
+    let i = this.mapa.get(klic);
+    if (i === undefined) { i = this.body.length / 3; this.body.push(...q); this.barvy.push(...c, 255); this.mapa.set(klic, i); }
+    return i;
+  }
+  troj(t, c) { const k = t.map((p) => this.bod(...p, c)); if (new Set(k).size === 3) this.indexy.push(...k); }
+}
+const dily = Array.from({ length: SLOUPCU * RADKU }, () => ({ domy: new Sit(), povrch: new Sit() }));
+const dilek = (x, y) => {
+  const s = Math.max(0, Math.min(SLOUPCU - 1, Math.floor((x - X0) / DILEK))), r = Math.max(0, Math.min(RADKU - 1, Math.floor((y - Y0) / DILEK)));
+  return { d: dily[r * SLOUPCU + s], sx: X0 + (s + 0.5) * DILEK, sy: Y0 + (r + 0.5) * DILEK };
+};
+const doDomu = (x, y) => { const { d, sx, sy } = dilek(x, y); return (t, c) => d.domy.troj(t.map((p) => [p[0] - sx, p[1] - sy, p[2]]), c); };
+
+// Položí vypuklý kus plochy na terén: rozřeže ho podle trojúhelníků terénu.
+function poloz(kus, barva, pole, posun) {
+  const [x0, y0, x1, y1] = obal(kus), c = col(barva);
+  for (let i = Math.max(0, Math.floor((x0 - X0) / KROK)); i <= Math.min(NX - 2, (x1 - X0) / KROK); i++) {
+    const x = X0 + i * KROK;
+    const sloupec = orizni(orizni(kus, 1, 0, -x), -1, 0, x + KROK);
+    if (sloupec.length < 3) continue;
+    for (let j = Math.max(0, Math.floor((y0 - Y0) / KROK)); j <= Math.min(NY - 2, (y1 - Y0) / KROK); j++) {
+      const y = Y0 + j * KROK, bunka = orizni(orizni(sloupec, 0, 1, -y), 0, -1, y + KROK);
+      if (bunka.length < 3) continue;
+      const { d, sx, sy } = dilek(x + 1, y + 1);
+      for (const z of [1, -1]) {
+        const p = orizni(bunka, z, -z, -z * (x - y));
+        if (p.length < 3 || plochaSeZnamenkem(p) < 0.003) continue;
+        const v = p.map(([a, b]) => [a - sx, b - sy, naMrizce(pole, a, b) + posun]);
+        for (let k = 1; k + 1 < v.length; k++) d.povrch.troj([v[0], v[k], v[k + 1]], c);
+      }
+    }
+  }
+}
+
+// ---------- Ulice ----------
+const SIRKY = { motorway: 11, trunk: 10, primary: 9, secondary: 8, tertiary: 7, unclassified: 5.5, residential: 5.5, living_street: 5, motorway_link: 6, secondary_link: 6, service: 3.6, track: 2.8, raceway: 5, pedestrian: 5, footway: 2, path: 1.4, cycleway: 2.2, steps: 2, construction: 5 };
+const PESI = new Set(['footway', 'path', 'cycleway', 'steps', 'pedestrian']);
+const jeMost = (t) => t.znacky.bridge && t.znacky.bridge !== 'no';
+const cesty = tvary.filter((t) => SIRKY[t.znacky.highway] && t.znacky.area !== 'yes' && vMape(t.body));
+const pozemni = cesty.filter((t) => !jeMost(t) && !(t.znacky.tunnel && t.znacky.tunnel !== 'building_passage'));
+const barvaCesty = ({ highway: h }) => h === 'path' || h === 'track' ? B.CESTY.pesina : PESI.has(h) ? B.CESTY.chodnik
+  : ['service', 'raceway', 'construction'].includes(h) ? B.CESTY.sluzebni : ['residential', 'living_street'].includes(h) ? B.CESTY.obytna : B.CESTY.silnice;
+// Zjednodušení: ulice se jménem ve městě mají po stranách úzký chodník, i když ho OSM neuvádí.
+const maChodnik = (t) => t.znacky.name && ['residential', 'tertiary', 'living_street'].includes(t.znacky.highway) && t.znacky.sidewalk !== 'no'
+  && t.body.some(([x, y]) => druh[Math.round((y - Y0) / KROK) * NX + Math.round((x - X0) / KROK)] === 1);
+
+const VRSTVY = [
+  ...plochy.filter((p) => p.znacky.leisure === 'pitch' || p.znacky.leisure === 'track').map((p) => [p, B.CESTY.hriste]),
+  ...plochy.filter((p) => p.znacky.leisure === 'playground' || p.znacky.natural === 'sand').map((p) => [p, B.CESTY.piskoviste]),
+  ...plochy.filter((p) => p.znacky.amenity === 'parking' && !p.znacky.building).map((p) => [p, B.CESTY.parkoviste]),
+  ...plochy.filter((p) => p.znacky.highway === 'pedestrian' || (p.znacky.highway === 'footway' && p.znacky.area === 'yes')).map((p) => [p, B.CESTY.dlazba]),
+];
+const blizko = (t) => t.body.some(([x, y]) => x > -1350 && x < 1450 && y > -1450 && y < 1300);
+const dulezitost = (t) => SIRKY[t.znacky.highway];
+const jeDetail = (t) => PESI.has(t.znacky.highway) || t.znacky.highway === 'track';
+const ulozCesty = (seznam) => { for (const t of [...seznam].sort((a, b) => dulezitost(a) - dulezitost(b))) for (const k of pas(t.body, SIRKY[t.znacky.highway])) poloz(k, barvaCesty(t.znacky), teren, 0.03); };
+// 1) detaily, které hra v dálce nekreslí
+for (const t of pozemni.filter(maChodnik)) for (const k of pas(t.body, SIRKY[t.znacky.highway] + 3.2)) poloz(k, B.CESTY.chodnik, teren, 0.03);
+ulozCesty(pozemni.filter((t) => jeDetail(t) && blizko(t)));
+for (const d of dily) d.detail = d.povrch.indexy.length;
+// 2) plochy, silnice a voda. Pozdější překrývá dřívější.
+for (const [p, b] of VRSTVY) if (vMape(p.obrys)) for (const t of trojuhelniky(p.obrys, p.diry)) poloz(t, b, teren, 0.03);
+for (const t of tvary) if (['stream', 'ditch'].includes(t.znacky.waterway) && !t.znacky.tunnel && vMape(t.body)) for (const k of pas(t.body, 1.3)) poloz(k, B.CESTY.voda, teren, 0.03);
+ulozCesty(pozemni.filter((t) => !jeDetail(t)));
+for (const k of vodaDily) poloz(k, B.CESTY.voda, puvodni, -0.25);
+
+// ---------- Mosty: rovná deska mezi břehy ----------
+const mosty = cesty.filter(jeMost);
+const konce = new Map();
+for (const m of mosty) for (const u of [m.uzly[0], m.uzly.at(-1)]) konce.set(u, [...(konce.get(u) ?? []), m]);
+const odCary = (p, b) => Math.min(...b.slice(1).map((q, i) => {
+  const o = b[i], dx = q[0] - o[0], dy = q[1] - o[1], t = Math.max(0, Math.min(1, ((p[0] - o[0]) * dx + (p[1] - o[1]) * dy) / (dx * dx + dy * dy || 1)));
+  return Math.hypot(o[0] + dx * t - p[0], o[1] + dy * t - p[1]);
+}));
+const videno = new Set(), zpravaMosty = [];
+for (const m of mosty) {
+  if (videno.has(m)) continue;
+  // Navazující díly téhož mostu spojíme, aby se uprostřed nepropadl.
+  let uzly = [...m.uzly], body = [...m.body]; videno.add(m); const soucast = new Set([m]);
+  for (const naKonci of [true, false]) for (;;) {
+    const u = naKonci ? uzly.at(-1) : uzly[0], dalsi = konce.get(u).find((q) => !videno.has(q));
+    if (!dalsi || konce.get(u).length !== 2) break;
+    videno.add(dalsi); soucast.add(dalsi);
+    let du = [...dalsi.uzly], db = [...dalsi.body];
+    if ((naKonci ? du[0] : du.at(-1)) !== u) { du.reverse(); db.reverse(); }
+    if (naKonci) { uzly.push(...du.slice(1)); body.push(...db.slice(1)); } else { uzly.unshift(...du.slice(0, -1)); body.unshift(...db.slice(0, -1)); }
+  }
+  const natahni = (p, q, o) => { const d = Math.hypot(p[0] - q[0], p[1] - q[1]) || 1; return [p[0] + (p[0] - q[0]) / d * o, p[1] + (p[1] - q[1]) / d * o]; };
+  body = [natahni(body[0], body[1], 1.5), ...body.slice(1, -1), natahni(body.at(-1), body.at(-2), 1.5)];
+  const s = [0]; for (let i = 1; i < body.length; i++) s.push(s[i - 1] + Math.hypot(body[i][0] - body[i - 1][0], body[i][1] - body[i - 1][1]));
+  const pesi = PESI.has(m.znacky.highway), z0 = naMrizce(puvodni, ...body[0]), z1 = naMrizce(puvodni, ...body.at(-1));
+  const vyska = (i) => z0 + (z1 - z0) * s[i] / s.at(-1) + (pesi ? 0.14 : 0.05), sirka = (SIRKY[m.znacky.highway] + (pesi ? 0.4 : 1.2)) / 2;
+  const ven = doDomu(...body[0]), silnice = col(barvaCesty(m.znacky)), beton = col(B.CESTY.most);
+  const roh = (i, strana) => {
+    const p = body[Math.max(0, i - 1)], q = body[Math.min(body.length - 1, i + 1)], d = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    return [body[i][0] - (q[1] - p[1]) / d * strana, body[i][1] + (q[0] - p[0]) / d * strana];
+  };
+  const ctverec = (a, b, c, d, barva) => { ven([a, b, c], barva); ven([a, c, d], barva); };
+  for (let i = 0; i + 1 < body.length; i++) {
+    const a = vyska(i), b = vyska(i + 1), h = 0.6;
+    const P0 = roh(i, -sirka), P1 = roh(i + 1, -sirka), L0 = roh(i, sirka), L1 = roh(i + 1, sirka);
+    ctverec([...P0, a], [...P1, b], [...L1, b], [...L0, a], silnice);
+    ctverec([...L0, a - h], [...L1, b - h], [...P1, b - h], [...P0, a - h], beton);
+    for (const [A, C, w] of [[P0, P1, 0.25], [L1, L0, 0.25]]) {     // zábradlí na obou stranách
+      // Kde vedle leží další most (třeba chodník u silnice), zábradlí mezi nimi vynecháme.
+      const str = [(A[0] + C[0]) / 2, (A[1] + C[1]) / 2];
+      if (mosty.some((o) => !soucast.has(o) && odCary(str, o.body) < SIRKY[o.znacky.highway] / 2 + 0.8)) continue;
+      const zA = A === P0 ? a : b, zC = A === P0 ? b : a, k = A === P0 ? 1 : -1;
+      const A2 = roh(A === P0 ? i : i + 1, -k * (sirka - w)), C2 = roh(A === P0 ? i + 1 : i, -k * (sirka - w)), v = 0.95;
+      ctverec([...A, zA - h], [...C, zC - h], [...C, zC + v], [...A, zA + v], beton);
+      ctverec([...C2, zC], [...A2, zA], [...A2, zA + v], [...C2, zC + v], beton);
+      ctverec([...A, zA + v], [...C, zC + v], [...C2, zC + v], [...A2, zA + v], beton);
+    }
+  }
+  zpravaMosty.push({ od: body[0].map((v) => +v.toFixed(1)), do: body.at(-1).map((v) => +v.toFixed(1)), jmeno: m.znacky.name ?? m.znacky.highway, stred: body[Math.floor(body.length / 2)].map(Math.round), delka: Math.round(s.at(-1)) });
+}
+
+// ---------- Domy ----------
+const souhrn = { patra: 0, model: 0, odhad: 0 };
+const zemHry = (x, y) => naMrizce(puvodni, x, y);
+for (const b of budovy) {
+  const [x0, y0, x1, y1] = obal(b.obrys), x = (x0 + x1) / 2, y = (y0 + y1) / 2;
+  if (x < X0 || y < Y0 || x > X0 + SLOUPCU * DILEK || y > Y0 + RADKU * DILEK) continue;
+  const veza = ['townhall', 'place_of_worship'].includes(b.znacky.amenity) || b.znacky.building === 'church';
+  const v = postavDum({ ...b, veza }, zemHry, povrch, doDomu(x, y));
+  if (v) souhrn[v.zdroj]++;
+  if (v && veza) console.log('  věž:', b.znacky.name ?? b.znacky.building, 'nejvyšší bod', v.vrchol.toFixed(1), 'm, hřeben', v.hreben.toFixed(1), 'm');
+}
+// Kašna zatím jen jako hrubý tvar, ručně ji uděláme v etapě 3.
+for (const k of plochy.filter((p) => p.znacky.amenity === 'fountain')) {
+  const [x0, y0, x1, y1] = obal(k.obrys), x = (x0 + x1) / 2, y = (y0 + y1) / 2, z = zemHry(x, y), ven = doDomu(x, y);
+  hranol(k.obrys, z - 0.6, z + 0.9, col(B.KAMEN), ven);
+  hranol([[-.35, -.35], [.35, -.35], [.35, .35], [-.35, .35]].map(([a, b]) => [x + a, y + b]), z, z + 3.4, col('#a49c8c'), ven);
+}
+
+// ---------- Body ulic: jména na displeji a návrat ze zaseknutí ----------
+const jmena = [''], uliceBody = [];
+const mrizDomu = new Map();
+for (const b of budovy) { const [x0, y0, x1, y1] = obal(b.obrys); for (let i = Math.floor(x0 / 25); i <= x1 / 25; i++) for (let j = Math.floor(y0 / 25); j <= y1 / 25; j++) mrizDomu.set(`${i},${j}`, [...(mrizDomu.get(`${i},${j}`) ?? []), b]); }
+const vDome = (p) => (mrizDomu.get(`${Math.floor(p[0] / 25)},${Math.floor(p[1] / 25)}`) ?? []).some((b) => uvnitr(p, b.obrys));
+for (const t of pozemni) {
+  if (['motorway', 'motorway_link', 'track', 'construction', 'raceway', 'steps'].includes(t.znacky.highway)) continue;
+  const n = t.znacky.name ?? ''; let k = jmena.indexOf(n); if (k < 0) k = jmena.push(n) - 1;
+  for (let i = 0; i + 1 < t.body.length; i++) {
+    const [p, q] = [t.body[i], t.body[i + 1]], d = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    for (let s = 0; s < d; s += 8) {
+      const b = [p[0] + (q[0] - p[0]) * s / d, p[1] + (q[1] - p[1]) * s / d];
+      if (uvnitr(b, hranice) && !vDome(b)) uliceBody.push(Math.round(b[0] * 10), Math.round(b[1] * 10), k);
+    }
+  }
+}
+// Kde ulice opouštějí svět, tam bude stát cedule.
+const cedule = [];
+for (const t of pozemni) {
+  if (PESI.has(t.znacky.highway) || ['track', 'service'].includes(t.znacky.highway)) continue;
+  for (let i = 0; i + 1 < t.body.length; i++) {
+    const [p, q] = [t.body[i], t.body[i + 1]], pi = uvnitr(p, hranice);
+    if (pi === uvnitr(q, hranice)) continue;
+    let a = pi ? p : q, b = pi ? q : p;
+    for (let k = 0; k < 20; k++) { const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if (uvnitr(m, hranice)) a = m; else b = m; }
+    if (cedule.some((c) => Math.hypot(c.x - a[0], c.y - a[1]) < 40)) continue;
+    const s = pi ? 1 : -1, d = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    cedule.push({ x: +a[0].toFixed(1), y: +a[1].toFixed(1), smer: +Math.atan2(s * (q[1] - p[1]) / d, s * (q[0] - p[0]) / d).toFixed(3), bok: SIRKY[t.znacky.highway] / 2 + 2 });
+  }
+}
+
+// ---------- Uložení ----------
+const kusy = []; let delka = 0;
+const uloz = (pole) => {
+  const b = Buffer.from(pole.buffer, pole.byteOffset, pole.byteLength), od = delka;
+  const vypln = Buffer.alloc((4 - b.length % 4) % 4); kusy.push(b, vypln); delka += b.length + vypln.length;
+  return [od, pole.length];
+};
+const ulozSit = (s) => {
+  if (s.body.length / 3 > 65535) throw new Error('Dlaždice má moc bodů');
+  return { b: uloz(Int16Array.from(s.body)), c: uloz(Uint8Array.from(s.barvy)), i: uloz(Uint16Array.from(s.indexy)) };
+};
+const hlava = {
+  x0: X0, y0: Y0, krok: KROK, nx: NX, ny: NY, dilek: DILEK, sloupcu: SLOUPCU, radku: RADKU, hranice, jmena, cedule, mosty: zpravaMosty.filter((m) => uvnitr(m.stred, hranice)),
+  barvyZeme: DRUHY.map((d) => col(B.POVRCHY[d])), dno: DRUHY.indexOf('dno'),
+  teren: uloz(Int16Array.from(teren, (v) => Math.round(v * 100))), druh: uloz(druh), ulice: uloz(Int16Array.from(uliceBody)),
+};
+hlava.dily = dily.map((d) => ({ domy: ulozSit(d.domy), povrch: ulozSit(d.povrch), detail: d.detail }));
+let text = Buffer.from(JSON.stringify(hlava)); text = Buffer.concat([text, Buffer.alloc((4 - text.length % 4) % 4, 32)]);
+const zac = Buffer.alloc(4); zac.writeUInt32LE(text.length);
+const vse = gzipSync(Buffer.concat([zac, text, ...kusy]), { level: 9 });
+await writeFile(new URL('../public/mesto.mapa', import.meta.url), vse);
+
+const pocet = (k) => dily.reduce((a, d) => a + d[k].indexy.length / 3, 0);
+console.log('Domy podle zdroje výšky:', souhrn);
+console.log('Trojúhelníky: domy', pocet('domy'), 'povrch', pocet('povrch'), '| nejvíc bodů v dílku', Math.max(...dily.map((d) => d.povrch.body.length / 3)));
+console.log('Mosty:', zpravaMosty.length, '| cedule:', cedule.length, '| body ulic:', uliceBody.length / 3, '| jména:', jmena.length - 1);
+console.log('Soubor:', (vse.length / 1e6).toFixed(2), 'MB');
+if (process.argv.includes('--mosty')) console.log(zpravaMosty);

@@ -1,0 +1,111 @@
+// Vykreslení města po čtvercových dlaždicích. Vzdálené dlaždice mají hrubší terén a méně detailů.
+import * as THREE from 'three';
+import type { Mapa } from './mapa';
+
+const DOHLED = 1500, DETAIL = 330, JEMNY_TEREN = 480;
+
+interface Dlazdice { x: number; z: number; zaklad: THREE.Mesh; povrch: THREE.Mesh; jemne: [number, number]; hrube: [number, number]; detail: number; celkem: number }
+
+// Barvy máme uložené jako na obrazovce, grafická karta ale počítá s „lineárními“. Tady se převedou.
+function upravBarvy(s: { vertexShader: string }) {
+  s.vertexShader = s.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\nvColor.rgb = pow(vColor.rgb, vec3(2.2));');
+}
+
+export class Mesto {
+  readonly skupina = new THREE.Group();
+  readonly tvary: { body: Float32Array; indexy: Uint32Array }[] = [];   // pro fyziku, v metrech
+  private dlazdice: Dlazdice[] = [];
+
+  constructor(private mapa: Mapa) {
+    const pevny = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
+    pevny.onBeforeCompile = upravBarvy;
+    const naZemi = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, depthWrite: false });
+    naZemi.onBeforeCompile = (s) => {
+      upravBarvy(s);
+      // Ulice leží těsně na zemi. Posuneme je o chlup blíž ke kameře, aby v dálce neproblikávaly.
+      s.vertexShader = s.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+        vec4 blize = projectionMatrix * vec4(mvPosition.xyz * 0.994, 1.0);
+        gl_Position.z = blize.z / blize.w * gl_Position.w;`);
+    };
+    const { sloupcu, radku } = mapa.h;
+    for (let r = 0; r < radku; r++) for (let s = 0; s < sloupcu; s++) this.pridej(r, s, pevny, naZemi);
+  }
+
+  private pridej(r: number, s: number, pevny: THREE.Material, naZemi: THREE.Material) {
+    const { h, teren, druh } = this.mapa, N = h.dilek / h.krok, zapis = h.dily[r * h.sloupcu + s];
+    const cx = h.x0 + (s + 0.5) * h.dilek, cz = -(h.y0 + (r + 0.5) * h.dilek);
+    const domy = this.mapa.sit(zapis.domy), povrch = this.mapa.sit(zapis.povrch);
+
+    // --- terén: mřížka bodů + „sukně“ na okraji, která zakryje škvíry mezi jemnou a hrubou dlaždicí ---
+    const body: number[] = [], barvy: number[] = [];
+    const bod = (i: number, j: number, dolu = 0) => {
+      const k = (r * N + j) * h.nx + s * N + i;
+      body.push((i / N - 0.5) * h.dilek * 100, teren[k] - dolu, -(j / N - 0.5) * h.dilek * 100);
+      barvy.push(...h.barvyZeme[druh[k]], 255);
+      return body.length / 3 - 1;
+    };
+    for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) bod(i, j);
+    const mriz = (krok: number, ven: number[]) => {
+      const M = N + 1;
+      for (let j = 0; j < N; j += krok) for (let i = 0; i < N; i += krok) {
+        const a = j * M + i, b = a + krok, d = a + krok * M, c = d + krok;
+        ven.push(a, b, c, a, c, d);
+      }
+    };
+    const jemny: number[] = [], hruby: number[] = [];
+    mriz(1, jemny); mriz(5, hruby);
+    const obvod: [number, number][] = [];
+    for (let i = 0; i < N; i += 5) obvod.push([i, 0]);
+    for (let j = 0; j < N; j += 5) obvod.push([N, j]);
+    for (let i = N; i > 0; i -= 5) obvod.push([i, N]);
+    for (let j = N; j > 0; j -= 5) obvod.push([0, j]);
+    const spodni = obvod.map(([i, j]) => bod(i, j, 400));
+    obvod.forEach(([i, j], n) => {
+      const m = (n + 1) % obvod.length, a = j * (N + 1) + i, b = obvod[m][1] * (N + 1) + obvod[m][0];
+      hruby.push(spodni[n], spodni[m], b, spodni[n], b, a);
+    });
+
+    const posun = body.length / 3, celkemBodu = posun + domy.body.length / 3;
+    const P = new Int16Array(celkemBodu * 3), C = new Uint8Array(celkemBodu * 4);
+    P.set(body); P.set(domy.body, posun * 3); C.set(barvy); C.set(domy.barvy, posun * 4);
+    const I = new Uint32Array(jemny.length + domy.indexy.length + hruby.length);
+    I.set(jemny); for (let i = 0; i < domy.indexy.length; i++) I[jemny.length + i] = domy.indexy[i] + posun; I.set(hruby, jemny.length + domy.indexy.length);
+
+    const sit = (poloha: Int16Array, barva: Uint8Array, index: Uint16Array | Uint32Array, m: THREE.Material) => {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(poloha, 3));
+      g.setAttribute('color', new THREE.BufferAttribute(barva, 4, true));
+      g.setIndex(new THREE.BufferAttribute(index, 1));
+      if (poloha.length) g.computeBoundingSphere();
+      const o = new THREE.Mesh(g, m);
+      o.position.set(cx, 0, cz); o.scale.setScalar(0.01);           // uloženo v centimetrech
+      o.updateMatrixWorld(); o.matrixAutoUpdate = false;
+      this.skupina.add(o);
+      return o;
+    };
+    const zaklad = sit(P, C, I, pevny), pov = sit(povrch.body, povrch.barvy, povrch.indexy, naZemi);
+    pov.renderOrder = 1;
+    this.dlazdice.push({
+      x: cx, z: cz, zaklad, povrch: pov, detail: zapis.detail, celkem: povrch.indexy.length,
+      jemne: [0, jemny.length + domy.indexy.length], hrube: [jemny.length, domy.indexy.length + hruby.length],
+    });
+
+    const metry = new Float32Array(P.length);
+    for (let i = 0; i < P.length; i += 3) { metry[i] = P[i] / 100 + cx; metry[i + 1] = P[i + 1] / 100; metry[i + 2] = P[i + 2] / 100 + cz; }
+    this.tvary.push({ body: metry, indexy: I.subarray(0, jemny.length + domy.indexy.length) });
+  }
+
+  // Podle vzdálenosti od kamery vybere, co a jak podrobně kreslit.
+  obnov(kam: THREE.Vector3) {
+    const pul = this.mapa.h.dilek / 2;
+    for (const d of this.dlazdice) {
+      const v = Math.hypot(Math.max(0, Math.abs(kam.x - d.x) - pul), Math.max(0, Math.abs(kam.z - d.z) - pul));
+      d.zaklad.visible = v < DOHLED;
+      d.povrch.visible = v < DOHLED * 0.8 && d.celkem > 0;
+      const [od, pocet] = v < JEMNY_TEREN ? d.jemne : d.hrube;
+      d.zaklad.geometry.setDrawRange(od, pocet);
+      const bez = v < DETAIL ? 0 : d.detail;
+      d.povrch.geometry.setDrawRange(bez, d.celkem - bez);
+    }
+  }
+}

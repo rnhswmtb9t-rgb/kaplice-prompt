@@ -1,6 +1,6 @@
 # Plán
 
-**Stav:** otázky zodpovězené, projekt je uložený na GitHubu. Běží etapa 1, čeká se na schválení hranic herního světa.
+**Stav:** etapa 1 je naprogramovaná a vyzkoušená v prohlížeči. Čeká na zkoušku na telefonu a schválení autora.
 
 Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo schválení autora.
 
@@ -16,13 +16,13 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Účet na GitHubu a veřejný repozitář
 - [x] Ověřit verze knihoven a licence datových sad, založit `LICENCE.md`
 - [x] Skript na stažení dat (`nastroje/stahni-data.mjs`)
-- [ ] Převod dat na malé soubory pro hru
-- [ ] 🛑 Potvrdit hranice světa podle `podklady/mapy/hranice-sveta.jpg` (Blančák a florbal už potvrzené)
-- [ ] Kostra projektu, ladicí okno (FPS, volání, souřadnice)
-- [ ] Terén, ulice, chodníky, Malše
-- [ ] Domy z půdorysů s hrubými střechami, rozdělení na dlaždice
-- [ ] Postava, joystick, klávesnice, kamera zezadu, kolize, tlačítko „Zasekl jsem se“
-- [ ] Obrazovka „O hře“ se zdroji (licence ji vyžaduje už při prvním zveřejnění)
+- [x] Převod dat na malé soubory pro hru
+- [x] Potvrdit hranice světa podle `podklady/mapy/hranice-sveta.jpg` (Blančák a florbal už potvrzené)
+- [x] Kostra projektu, ladicí okno (FPS, volání, souřadnice)
+- [x] Terén, ulice, chodníky, Malše
+- [x] Domy z půdorysů s hrubými střechami, rozdělení na dlaždice
+- [x] Postava, joystick, klávesnice, kamera zezadu, kolize, tlačítko „Zasekl jsem se“
+- [x] Obrazovka „O hře“ se zdroji (licence ji vyžaduje už při prvním zveřejnění)
 - [ ] Nasazení na web a zkouška na telefonu autora
 
 ## Etapa 2: První wow
@@ -68,5 +68,9 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - `[OVĚŘIT]` Historické údaje ze zadání, než se objeví ve hře (datace kašny, radnice, města)
 
 ## Známá omezení
+- Chodníky podél pojmenovaných ulic jsou zjednodušené (stejně široké po obou stranách), OSM je většinou neuvádí.
+- Výškový model je z let 2009–2013; výška novějších domů je odhad podle typu.
+- Šířka Malše je všude 12 m (odhad), střechy na náměstí nemusí mít správný směr. Opraví se v etapě 3 podle fotek.
+- Věž radnice zatím chybí, ve výškovém modelu není vidět.
 - iPhone obvykle neumí vibrace z webové stránky; tam budou vibrace vypnuté.
 - Kaplice-nádraží je zatím mimo hru, data půjdou později rozšířit.

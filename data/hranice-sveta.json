@@ -1,6 +1,6 @@
 {
   "popis": "Obrys herního světa v metrech od kašny: [na východ, na sever]. Záporná čísla = na západ, na jih.",
-  "schvaleno": false,
+  "schvaleno": true,
   "body": [
     [-690, 1090], [-250, 1070], [90, 1090], [330, 1000], [800, 880], [1180, 760],
     [1270, 250], [1170, -250], [1260, -800], [1010, -1080], [450, -1190],
