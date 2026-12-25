@@ -1,0 +1,65 @@
+# Plán
+
+**Stav:** příprava. Čeká se na odpovědi autora, programování ještě nezačalo.
+
+Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo schválení autora.
+
+## Etapa 1: Procházka hrubým městem
+- [ ] 🛑 Odpovědi na úvodní otázky
+- [ ] Ověřit verze knihoven a licence datových sad, založit `LICENCE.md`
+- [ ] Skript na stažení a převod dat (OpenStreetMap, výšky z ČÚZK)
+- [ ] 🛑 Snímek mapy: potvrdit hranice světa, Blančák a florbalový kruháč na Šumavské
+- [ ] Kostra projektu, ladicí okno (FPS, volání, souřadnice)
+- [ ] Terén, ulice, chodníky, Malše
+- [ ] Domy z půdorysů s hrubými střechami, rozdělení na dlaždice
+- [ ] Postava, joystick, klávesnice, kamera zezadu, kolize, tlačítko „Zasekl jsem se“
+- [ ] Obrazovka „O hře“ se zdroji (licence ji vyžaduje už při prvním zveřejnění)
+- [ ] Nasazení na web a zkouška na telefonu autora
+
+## Etapa 2: První wow
+- [ ] Vzhled domů (okna, dveře, omítky, typy staveb), stromy, lampy, mlha, stíny
+- [ ] Úvodní prolet 12–15 s, přeskočitelný
+- [ ] Tři kamery s plynulým přechodem, neprocházejí domy
+- [ ] Den a noc (20 minut)
+- [ ] Kvalita Nízká / Střední / Vysoká s automatickou volbou
+- [ ] Nastavení ovládání, gamepad, přidání na plochu telefonu (PWA)
+
+## Etapa 3: Náměstí
+- [ ] 🛑 Fotky: kašna, radnice, dům č. p. 215, obvod náměstí (zepředu, z obou stran, detail)
+- [ ] Ruční modely těchto míst a přilehlých ulic
+
+## Etapa 4: Kolo a auto
+- [ ] Kolo, auto, uskakující chodci (jednoduchá verze), odlétající lavičky
+- [ ] Průšvihoměr a strážník na kole
+
+## Etapa 5: Živé město
+- [ ] 🛑 Před začátkem: rozepsat příběhy A–D (3 dějství, asi 10 úkolů), autor vybere
+- [ ] 15–30 chodců podle výkonu, 10–15 hlavních postav s režimem dne a pamětí
+- [ ] Dialogy s volbou a žvatláním, deník, první dějství
+- [ ] Průběžné ukládání příběhu
+
+## Etapa 6: Zábava
+- [ ] 🛑 Trasa Večerního běhu ke schválení na mapě
+- [ ] Večerní běh, ovál, kolo na čas, honička a schovávaná, rybaření, florbal
+- [ ] Mince a obchod, 30 skrytých předmětů, 20 razítek s ověřenými zajímavostmi
+- [ ] Editor postavy, uložení celé hry
+
+## Etapa 7: Atmosféra a kamarádi
+- [ ] 🛑 Seznam 30 místních vtípků, autor vybere aspoň 15
+- [ ] 🛑 Kamarádi: přezdívky, vzhled, schválené hlášky a souhlas
+- [ ] Počasí, roční období, hudba a zvuky
+- [ ] Sdílený žebříček; při výpadku hra běží dál
+
+## Etapa 8: Velké finále
+- [ ] 🛑 Fotky míst druhé priority
+- [ ] Ruční modely: kulturní dům, kostely, školy, obchody, park, Blančák, Malše s mostkem
+- [ ] Zbytek příběhu, vrtulník, vyladění
+
+## K ověření
+- `[OVĚŘIT]` Poloha Blančáku (Suchého vrchu)
+- `[OVĚŘIT]` Kruhový objezd na Šumavské, kde se hraje florbal
+- `[OVĚŘIT]` Historické údaje ze zadání, než se objeví ve hře (datace kašny, radnice, města)
+
+## Známá omezení
+- iPhone obvykle neumí vibrace z webové stránky; tam budou vibrace vypnuté.
+- Kaplice-nádraží je zatím mimo hru, data půjdou později rozšířit.
