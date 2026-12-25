@@ -3,7 +3,8 @@ export class Ovladani {
   smer = { x: 0, y: 0 };                  // y = dopředu; délka 0 až 1
   pohled = { x: 0, y: 0 }; priblizeni = 0; // kolik se má kamera otočit / přiblížit od minulého snímku
   skok = false; posledniPohled = -10; levak = false;
-  akce: { kamera?: () => void; pauza?: () => void } = {}; private stisk: boolean[] = []; private pad = { x: 0, y: 0 };
+  plyn = 0; zatacka = 0; drzi = false;      // pro kolo a auto; drzi = držené tlačítko Skok / Smyk
+  akce: { kamera?: () => void; pauza?: () => void; nasednout?: () => void } = {}; private stisk: boolean[] = []; private pad = { x: 0, y: 0, plyn: 0, drzi: false }; private prstSkok = false;
   private klavesy = new Set<string>();
   private palec: { id: number; x: number; y: number } | null = null;
   private prsty = new Map<number, { x: number; y: number }>();
@@ -37,11 +38,13 @@ export class Ovladani {
     };
     for (const u of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) platno.addEventListener(u, konec);
     platno.addEventListener('wheel', (e) => { this.priblizeni += e.deltaY * 0.3; e.preventDefault(); }, { passive: false });
-    tlacitkoSkok.addEventListener('pointerdown', (e) => { this.skok = true; e.preventDefault(); });
+    tlacitkoSkok.addEventListener('pointerdown', (e) => { this.skok = this.prstSkok = true; e.preventDefault(); });
+    for (const u of ['pointerup', 'pointercancel', 'pointerleave'] as const) tlacitkoSkok.addEventListener(u, () => { this.prstSkok = false; });
 
     addEventListener('keydown', (e) => {
       if (e.code === 'Space') { if (!e.repeat) this.skok = true; e.preventDefault(); }
       if (e.code === 'KeyC' && !e.repeat) this.akce.kamera?.();
+      if (e.code === 'KeyE' && !e.repeat) this.akce.nasednout?.();
       if (e.code.startsWith('Arrow')) e.preventDefault();
       this.klavesy.add(e.code);
     });
@@ -61,23 +64,31 @@ export class Ovladani {
     this.packa = d ? { x: x / d * sila, y: -y / d * sila } : { x: 0, y: 0 };
   }
   private pustPalec() { this.palec = null; this.packa = { x: 0, y: 0 }; this.zaklad.classList.remove('je'); }
-  pust() { this.pustPalec(); this.prsty.clear(); this.klavesy.clear(); this.skok = false; }
+  pust() { this.pustPalec(); this.prsty.clear(); this.klavesy.clear(); this.skok = this.prstSkok = false; }
 
-  // Gamepad: levá páčka chůze, pravá kamera, A skok, Y kamera, Start pauza.
+  // Gamepad: levá páčka chůze, pravá kamera, A skok, X nasednout, spouště plyn a brzda, Y kamera, Start pauza.
   gamepad(dt: number) {
     const g = navigator.getGamepads?.().find((q) => q?.connected);
-    if (!g) { this.pad.x = this.pad.y = 0; return; }
+    if (!g) { this.pad = { x: 0, y: 0, plyn: 0, drzi: false }; return; }
     const osa = (i: number) => { const v = g.axes[i] ?? 0; return Math.abs(v) < 0.16 ? 0 : v; };
-    this.pad.x = osa(0); this.pad.y = -osa(1);
+    this.pad.x = osa(0); this.pad.y = -osa(1); this.pad.plyn = (g.buttons[7]?.value ?? 0) - (g.buttons[6]?.value ?? 0); this.pad.drzi = !!g.buttons[0]?.pressed;
     if (osa(2) || osa(3)) { this.pohled.x += osa(2) * dt * 520; this.pohled.y += osa(3) * dt * 360; this.posledniPohled = performance.now() / 1000; }
     const ted = (i: number) => { const s = !!g.buttons[i]?.pressed, novy = s && !this.stisk[i]; this.stisk[i] = s; return novy; };
-    if (ted(0)) this.skok = true; if (ted(3)) this.akce.kamera?.(); if (ted(9)) this.akce.pauza?.();
+    if (ted(0)) this.skok = true; if (ted(2)) this.akce.nasednout?.(); if (ted(3)) this.akce.kamera?.(); if (ted(9)) this.akce.pauza?.();
   }
 
   // Zavolá se jednou za snímek a spočítá výsledný směr.
   obnov() {
     const k = (...c: string[]) => (c.some((x) => this.klavesy.has(x)) ? 1 : 0);
     const x = k('KeyD', 'ArrowRight') - k('KeyA', 'ArrowLeft'), y = k('KeyW', 'ArrowUp') - k('KeyS', 'ArrowDown');
+    this.drzi = this.prstSkok || this.pad.drzi || this.klavesy.has('Space');
+    // Řízení: páčka kamkoli nahoru nebo do strany = plyn a zatáčení, dolů = brzda a zpátečka.
+    const p = this.pad.x || this.pad.y ? this.pad : this.packa, sila2 = Math.min(1, Math.hypot(p.x, p.y));
+    if (x || y) { this.plyn = y; this.zatacka = x; }
+    else {
+      this.plyn = this.pad.plyn || (sila2 < 0.05 ? 0 : p.y < -0.5 * sila2 ? -sila2 : sila2);
+      const s = sila2 ? p.x / Math.max(sila2, 0.35) : 0; this.zatacka = Math.sign(s) * Math.min(1, Math.abs(s) ** 1.35 * 1.1);
+    }
     if (x || y) {
       const d = Math.hypot(x, y), sila = k('ShiftLeft', 'ShiftRight') ? 1 : 0.45;
       this.smer = { x: x / d * sila, y: y / d * sila };

@@ -11,13 +11,15 @@ export const spolecne = {
   uLampy: { value: null as THREE.Texture | null }, // mapa světla od lamp
   uMapa: { value: new THREE.Vector4() },
   uHrac: { value: new THREE.Vector3() },
+  uReflektor: { value: new THREE.Vector4() },      // kde je auto (x, y, z) a jak moc svítí
+  uReflSmer: { value: new THREE.Vector2(0, -1) },  // kam svítí
   uVyrez: { value: 0 },                            // 1 = zprůhledni domy mezi kamerou a hráčem
 };
 
 const HLAVICKA_V = 'varying vec3 vSvet;\n';
 const HLAVICKA_F = /* glsl */`
 varying vec3 vSvet;
-uniform float uCas, uNoc, uOkna, uVyrez; uniform vec3 uObloha, uHrac; uniform sampler2D uLampy; uniform vec4 uMapa;
+uniform float uCas, uNoc, uOkna, uVyrez; uniform vec3 uObloha, uHrac; uniform sampler2D uLampy; uniform vec4 uMapa, uReflektor; uniform vec2 uReflSmer;
 float sviti = 0.0; float vyskaNad = 0.0;
 float nah(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 void vyrez(float nejmin) {
@@ -33,10 +35,14 @@ void vyrez(float nejmin) {
 const KONEC_F = /* glsl */`
   float lampa = texture2D(uLampy, (vSvet.xz - uMapa.xy) / uMapa.zw).r * exp(-max(0.0, vyskaNad - 2.5) * 0.35);
   outgoingLight += diffuseColor.rgb * vec3(1.0, 0.74, 0.42) * lampa * uNoc * 1.5;
+  if (uReflektor.w * uNoc > 0.01) {                          // kužel světlometů
+    vec3 k = vSvet - uReflektor.xyz; float a = dot(k.xz, uReflSmer), b = abs(k.x * uReflSmer.y - k.z * uReflSmer.x);
+    outgoingLight += diffuseColor.rgb * vec3(1.0, 0.92, 0.72) * smoothstep(1.5, 4.0, a) * exp(-a * 0.06) * smoothstep(a * 0.5 + 1.4, a * 0.2, b) * smoothstep(6.0, 1.5, abs(k.y)) * uNoc * uReflektor.w * 1.7;
+  }
   outgoingLight = mix(outgoingLight, vec3(1.0, 0.72, 0.34), sviti);
   #include <opaque_fragment>`;
 
-type Druh = 'mesto' | 'naZemi' | 'rozsev' | 'bezne';
+type Druh = 'mesto' | 'naZemi' | 'rozsev' | 'bezne' | 'dil' | 'lide';      // dil = obarvený předmět, lide = chodci
 
 // Kreslení na stěny. vOkna = (kde na stěně, výška, šířka stěny, výška po okap), vDruh = (druh, náhoda, štít, dveře).
 const STENY = /* glsl */`
@@ -150,6 +156,8 @@ export function ocaruj(m: THREE.Material, druh: Druh) {
       v = v.replace('vColor.rgb = pow(', 'vColor.rgb *= 1.0 - uVitr * 0.24 * fract(misto.x * 7.31 + misto.z * 3.17);\nvColor.rgb = pow(');
       f = 'uniform float uKoruna;\n' + f.replace('#include <color_fragment>', '#include <color_fragment>\nif (uKoruna > 0.5) vyrez(1.7);        // koruna stromu nesmí zakrýt hráče\nif (vColor.a < 0.5) sviti = uNoc;');
     }
+    if (druh === 'dil') f = f.replace('#include <color_fragment>', '#include <color_fragment>\nif (vColor.a < 0.5) sviti = uNoc;');
+    if (druh === 'lide') v = LIDE_V + v.replace('#include <begin_vertex>', LIDE_BOD).replace('vColor.rgb = pow(', 'vColor.rgb = udel.y < 0.5 ? bKuze : udel.y < 1.5 ? bVrch : udel.y < 2.5 ? bSpodek : bVlasy;\nvColor.rgb = pow(');
     s.vertexShader = v; s.fragmentShader = f.replace('#include <opaque_fragment>', KONEC_F);
   };
   m.customProgramCacheKey = () => druh;
@@ -162,6 +170,19 @@ export const ROZSEV_BOD = /* glsl */`
   vec3 transformed = vec3(q.x * uc + q.z * us, q.y, q.z * uc - q.x * us);
   transformed.x += uVitr * sin(uCasV * 1.4 + misto.x * 0.3 + misto.z * 0.2) * 0.012 * q.y * position.y;
   transformed += misto.xyz;`;
+
+// Chodci: jeden panáček nakreslený najednou na mnoha místech. Ruce a nohy ohýbá grafická karta.
+// udel = (která končetina, která barva), stav = (fáze kroku, rozkyv, ruce nahoru, přemet)
+export const LIDE_V = `attribute vec4 misto; attribute float uhel; attribute vec2 udel; attribute vec4 stav;
+attribute vec3 bKuze, bVrch, bSpodek, bVlasy;
+vec3 ohni(vec3 p, float u, float y) { p.y -= y; float s = sin(u), c = cos(u); return vec3(p.x, p.y * c - p.z * s + y, p.y * s + p.z * c); }\n`;
+export const LIDE_BOD = /* glsl */`
+  vec3 q = position; float kyv = sin(stav.x) * stav.y;
+  if (udel.x > 2.5) q = ohni(q, (udel.x < 3.5 ? -kyv : kyv) * 0.9 + stav.z * 2.5, 1.42);
+  else if (udel.x > 0.5) q = ohni(q, (udel.x < 1.5 ? kyv : -kyv) + stav.z * (udel.x < 1.5 ? 0.6 : -0.5), 0.84);
+  q.y += abs(cos(stav.x)) * 0.05 * min(1.0, stav.y * 2.0);
+  q = ohni(q, stav.w, 0.9) * misto.w; float us = sin(uhel), uc = cos(uhel);
+  vec3 transformed = vec3(q.x * uc + q.z * us, q.y, q.z * uc - q.x * us) + misto.xyz;`;
 
 // Upeče mapu světla: kolem každé lampy měkký světlý kruh.
 export function upecSvetloLamp(mapa: Mapa) {

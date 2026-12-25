@@ -17,6 +17,13 @@ export class Hrac {
     this.poloha.set(x, this.mapa.vyska(x, z) + 0.1, z); this.minula.copy(this.poloha); this.v.set(0, 0, 0); this.marne = 0;
   }
 
+  // Postaví hráče na přesné místo (třeba vedle auta).
+  postav(x: number, y: number, z: number) { this.poloha.set(x, y, z); this.minula.copy(this.poloha); this.v.set(0, 0, 0); this.marne = this.rychlost = 0; this.naZemi = true; }
+  // Když hráč jede, jeho poloha je poloha vozidla.
+  nasleduj(a: { poloha: THREE.Vector3; uhel: number; v: number; zaOkrajem: number; veVode: boolean }) {
+    this.minula.copy(this.poloha); this.poloha.copy(a.poloha); this.natoceni = a.uhel; this.rychlost = Math.abs(a.v); this.zaOkrajem = a.zaOkrajem; this.veVode = a.veVode; this.v.set(0, 0, 0); this.marne = 0;
+  }
+
   // Vrátí hráče na nejbližší volné místo na ulici.
   naUlici() {
     for (let r = 0; r < 60; r += 6) for (let u = 0; u < 6; u++) {

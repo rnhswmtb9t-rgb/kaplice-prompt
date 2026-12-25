@@ -233,7 +233,7 @@ for (const m of mosty) {
 }
 
 // ---------- Body ulic: jména na displeji a návrat ze zaseknutí ----------
-const jmena = [''], uliceBody = [];
+const jmena = [''], uliceBody = [], uliceStrany = [];   // strana = kolik decimetrů od středu se chodí (0 = pěší cesta)
 const vDome = mrizkaDomu(budovy);
 for (const t of pozemni) {
   if (['motorway', 'motorway_link', 'track', 'construction', 'raceway', 'steps'].includes(t.znacky.highway)) continue;
@@ -242,7 +242,10 @@ for (const t of pozemni) {
     const [p, q] = [t.body[i], t.body[i + 1]], d = Math.hypot(q[0] - p[0], q[1] - p[1]);
     for (let s = 0; s < d; s += 8) {
       const b = [p[0] + (q[0] - p[0]) * s / d, p[1] + (q[1] - p[1]) * s / d];
-      if (uvnitr(b, hranice) && !vDome(b)) uliceBody.push(Math.round(b[0] * 10), Math.round(b[1] * 10), k);
+      if (uvnitr(b, hranice) && !vDome(b)) {
+        uliceBody.push(Math.round(b[0] * 10), Math.round(b[1] * 10), k);
+        uliceStrany.push(PESI.has(t.znacky.highway) ? 0 : Math.round(SIRKY[t.znacky.highway] * 5 + 8));
+      }
     }
   }
 }
@@ -326,7 +329,7 @@ const ulozSit = (s, okna) => {
 const hlava = {
   x0: X0, y0: Y0, krok: KROK, nx: NX, ny: NY, dilek: DILEK, sloupcu: SLOUPCU, radku: RADKU, hranice, jmena, cedule, mosty: zpravaMosty.filter((m) => uvnitr(m.stred, hranice)),
   barvyZeme: DRUHY.map((d) => col(B.POVRCHY[d])), dno: DRUHY.indexOf('dno'),
-  teren: uloz(Int16Array.from(teren, (v) => Math.round(v * 100))), druh: uloz(druh), ulice: uloz(Int16Array.from(uliceBody)),
+  teren: uloz(Int16Array.from(teren, (v) => Math.round(v * 100))), druh: uloz(druh), ulice: uloz(Int16Array.from(uliceBody)), strany: uloz(Uint8Array.from(uliceStrany)),
   // stromy: x, y, země (všechno v dm), výška v dm × 2 + 1 pro jehličnan
   stromy: uloz(Int16Array.from(stromy.flatMap((t) => [t.x * 10, t.y * 10, vyskaTeren(t.x, t.y) * 10, Math.round(t.h * 10) * 2 + (t.jehlicnan ? 1 : 0)].map(Math.round)))),
   // lampy a lavičky: x, y, země (dm), natočení v setinách radiánu

@@ -1,6 +1,6 @@
 # Plán
 
-**Stav:** etapa 2 je schválená autorem. Etapa 3 čeká na fotky náměstí.
+**Stav:** etapa 2 je schválená autorem. Etapa 4 je na přání autora udělaná dřív, vyzkoušená v prohlížeči a čeká na zkoušku na telefonu a schválení. Etapa 3 čeká na fotky náměstí.
 
 Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo schválení autora.
 
@@ -40,8 +40,11 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [ ] Opravit výšky domů: některé jsou ve hře přízemní, ale ve skutečnosti mají víc pater (postřeh autora). Příčina: mapa u nich uvádí 1 patro a hra jí dává přednost před změřenou výškou; ze 403 takových domů je jich 145 změřeno aspoň o 1,5 m vyšších
 
 ## Etapa 4: Kolo a auto
-- [ ] Kolo, auto, uskakující chodci (jednoduchá verze), odlétající lavičky
-- [ ] Průšvihoměr a strážník na kole
+- [x] Kolo a auto: smyk, skoky, nasedání, přivolání z menu, světlomety, kamera za vozidlem
+- [x] Uskakující chodci (jednoduchá verze), odlétající lavičky a popelnice
+- [x] Průšvihoměr a strážník na kole, kázání a pokuta v mincích
+- [x] Dřevěné skokánky (9 ks, místa v `data/skokanky.json`)
+- [ ] 🛑 Schválení autora a zkouška na telefonu
 
 ## Etapa 5: Živé město
 - [ ] 🛑 Před začátkem: rozepsat příběhy A–D (3 dějství, asi 10 úkolů), autor vybere
@@ -78,4 +81,7 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - Okna, dveře, barvy omítek a typy střech jsou vymyšlené podle druhu a velikosti domu, nejsou podle skutečnosti.
 - Stromy jsou z výškového modelu (2009–2013), druh a tvar je náhodný. Lampy jsou až na 16 odhadnuté podél ulic, lavičky a přechody z OSM.
 - Na Vysokou kvalitu může být na náměstí a v proletu víc než 300 tisíc trojúhelníků (až asi 400 tisíc); automatika na ni přejde jen na rychlém telefonu.
+- Popelnice a skokánky jsou vymyšlené, stojí na volných místech. Tři skokánky jsou v motokrosovém areálu podle OSM.
+- Mince zatím nejde vydělat (přijde v etapě 6), hráč začíná se stem a pokuta nikdy nejde do mínusu.
+- Zvuky motoru, zvonku a klaksonu přijdou v etapě 7.
 - Kaplice-nádraží je zatím mimo hru, data půjdou později rozšířit.

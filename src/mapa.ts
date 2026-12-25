@@ -7,18 +7,19 @@ export interface Cedule { x: number; y: number; smer: number; bok: number }
 interface Hlava {
   x0: number; y0: number; krok: number; nx: number; ny: number; dilek: number; sloupcu: number; radku: number;
   hranice: [number, number][]; jmena: string[]; cedule: Cedule[]; barvyZeme: [number, number, number][]; dno: number;
-  teren: Kus; druh: Kus; ulice: Kus; stromy: Kus; lampy: Kus; lavicky: Kus;
+  teren: Kus; druh: Kus; ulice: Kus; strany: Kus; mosty: { od: [number, number]; do: [number, number]; jmeno: string; stred: [number, number] }[]; stromy: Kus; lampy: Kus; lavicky: Kus;
   dily: { domy: SitZapis; povrch: SitZapis; detail: number; konec: number }[];
 }
 export interface Sit { body: Int16Array; barvy: Uint8Array; indexy: Uint16Array; okna: Int16Array; druhy: Uint8Array }
 
 // Osy hry: x = východ, y = nahoru, z = jih. V mapě je y = sever, proto se na pár místech mění znaménko.
 export class Mapa {
-  readonly teren: Int16Array; readonly druh: Uint8Array; private ulice: Int16Array;
+  readonly teren: Int16Array; readonly druh: Uint8Array; readonly ulice: Int16Array; readonly strany: Uint8Array;
   readonly stromy: Int16Array; readonly lampy: Int16Array; readonly lavicky: Int16Array;
   private constructor(readonly h: Hlava, private data: ArrayBuffer, private od: number) {
     this.teren = new Int16Array(data, od + h.teren[0], h.teren[1]);
     this.druh = new Uint8Array(data, od + h.druh[0], h.druh[1]);
+    this.strany = new Uint8Array(data, od + h.strany[0], h.strany[1]);
     const cisla = (k: Kus) => new Int16Array(data, od + k[0], k[1]);
     this.ulice = cisla(h.ulice); this.stromy = cisla(h.stromy); this.lampy = cisla(h.lampy); this.lavicky = cisla(h.lavicky);
   }

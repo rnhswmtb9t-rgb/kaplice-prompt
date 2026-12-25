@@ -1,6 +1,8 @@
 # KAPLICE: můj hood
 
-Webová low-poly 3D hra z města Kaplice, hlavně pro mobil. Etapa 2: domy s okny, stromy, den a noc, úvodní prolet.
+Webová low-poly 3D hra z města Kaplice, hlavně pro mobil. Hotovo: celé město s domy a stromy, den a noc, úvodní prolet, kolo, auto, chodci a strážník.
+
+Na počítači: šipky nebo WASD, Shift běh, mezerník skok/smyk, E nasednout, C kamera, Esc menu.
 
 **Hrát:** https://rnhswmtb9t-rgb.github.io/kaplice-prompt/
 

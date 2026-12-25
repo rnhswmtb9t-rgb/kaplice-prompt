@@ -2,9 +2,14 @@
 import * as THREE from 'three';
 import './styl.css';
 import texty from '../data/texty.json';
+import textyJizda from '../data/prusvih.json';
+import { postavSkokanky } from './skokanky';
 import { postavCedule } from './cedule';
+import { Chodci } from './chodci';
 import { Fyzika } from './fyzika';
+import { Graf } from './graf';
 import { Hrac } from './hrac';
+import { Jizda } from './jizda';
 import { Kamera } from './kamera';
 import { Ladeni } from './ladeni';
 import { Mapa } from './mapa';
@@ -13,7 +18,9 @@ import { HODINY, KVALITA, nactiVolby, type Uroven } from './nastaveni';
 import { Obloha } from './obloha';
 import { Ovladani } from './ovladani';
 import { Postava } from './postava';
+import { Predmety } from './predmety';
 import { Prolet } from './prolet';
+import { Prusvih } from './prusvih';
 import { Rozhrani } from './rozhrani';
 import { Rozsev } from './rozsev';
 import { spolecne, upecSvetloLamp } from './svetlo';
@@ -27,8 +34,8 @@ async function spust() {
   const platno = $('platno') as HTMLCanvasElement, ladeni = new Ladeni();
   const ovladani = new Ovladani(platno, $('packa'), $('knoflik'), $('skok'));
   // Tlačítka fungují, až když je všechno načtené; do té doby nedělají nic.
-  const akce = { zaseknuti() {}, start() {}, kamera() {}, preskocit() {}, namesti() {}, zmena() {} };
-  const ui = new Rozhrani({ zaseknuti: () => akce.zaseknuti(), start: () => akce.start(), kamera: () => akce.kamera(), preskocit: () => akce.preskocit(), namesti: () => akce.namesti(), zmena: () => akce.zmena() }, volby);
+  const akce = { zaseknuti() {}, start() {}, kamera() {}, preskocit() {}, namesti() {}, zmena() {}, nasednout() {}, privolej(_: 'kolo' | 'auto') {} };
+  const ui = new Rozhrani({ zaseknuti: () => akce.zaseknuti(), start: () => akce.start(), kamera: () => akce.kamera(), preskocit: () => akce.preskocit(), namesti: () => akce.namesti(), zmena: () => akce.zmena(), nasednout: () => akce.nasednout(), privolej: (t) => akce.privolej(t) }, volby);
 
   const kreslic = new THREE.WebGLRenderer({ canvas: platno, antialias: true, powerPreference: 'high-performance' });
   kreslic.shadowMap.enabled = true; kreslic.shadowMap.type = THREE.PCFShadowMap;
@@ -40,6 +47,8 @@ async function spust() {
   const mesto = new Mesto(mapa), rozsev = new Rozsev(mapa); scena.add(mesto.skupina, rozsev.skupina, postavCedule(mapa)); ui.nacteno(0.85);
   const fyzika = new Fyzika(mapa, mesto.tvary); await fyzika.spust();
   const h = new Hrac(mapa, fyzika), kamera = new Kamera(fyzika, mapa), postava = new Postava(), prolet = new Prolet(); postava.pridejDo(scena);
+  const graf = new Graf(mapa), chodci = new Chodci(mapa, fyzika, graf), predmety = new Predmety(mapa, rozsev), prusvih = new Prusvih(mapa, fyzika, graf, scena);
+  scena.add(chodci.sit, predmety.skupina, postavSkokanky(mapa, fyzika));
 
   let hraje = false;                       // false = běží úvod nebo prolet
   // --- uložená pozice: pokračujeme tam, kde hráč minule skončil ---
@@ -53,7 +62,9 @@ async function spust() {
       if (!fyzika.jeVolno(u.x, h.poloha.y, u.z)) h.naUlici();
     }
   } catch { /* nevadí, začneme na náměstí */ }
-  const uloz = () => { try { localStorage.setItem(ULOZENI, JSON.stringify({ x: h.poloha.x, z: h.poloha.z, uhel: kamera.uhel, hodina: obloha.hodina })); } catch { /* soukromý režim */ } };
+  const jizda = new Jizda(mapa, fyzika, h, scena);
+  if (!fyzika.jeVolno(h.poloha.x, h.poloha.y + 0.1, h.poloha.z)) h.naUlici();      // třeba uprostřed zaparkovaného auta
+  const uloz = () => { try { localStorage.setItem(ULOZENI, JSON.stringify({ x: h.poloha.x, z: h.poloha.z, uhel: kamera.uhel, hodina: obloha.hodina })); jizda.uloz(); } catch { /* soukromý režim */ } };
   setInterval(() => { if (!ui.otevreno) uloz(); }, 4000); addEventListener('pagehide', () => { if (hraje) uloz(); });
 
   // --- kvalita: automatika začne na střední a podle plynulosti ji upraví ---
@@ -67,7 +78,7 @@ async function spust() {
   };
   const pouzijKvalitu = () => {
     const k = uroven();
-    nastavDohled(); mesto.jemnyTeren = k.teren; rozsev.blizko = k.stromyBlizko; rozsev.daleko = k.stromyDaleko;
+    nastavDohled(); mesto.jemnyTeren = k.teren; rozsev.blizko = k.stromyBlizko; rozsev.daleko = k.stromyDaleko; chodci.pocet = k.chodci;
     obloha.nastavStiny(k.stin, k.dosahStinu);
     velikost(); rozsev.obnov(kamera.oko, true);
   };
@@ -88,16 +99,19 @@ async function spust() {
   const zacniProlet = (cely: boolean) => { hraje = false; prolet.priprav(cely, h.poloha); prolet.bezi = true; nastavDohled(); ui.prolet(true); kamera.rezim = 0; kamera.sklon = 0.24; kamera.skoc(h.poloha); };
   const konecProletu = () => { prolet.bezi = false; ui.prolet(false); ovladani.pust(); hraje = true; nastavDohled(); };
   let zbytek = 0;
-  prolet.priprav(poprve, h.poloha); kamera.skoc(h.poloha);
+  chodci.obnov(0, h.poloha.x, h.poloha.z, null); prolet.priprav(poprve, h.poloha); kamera.skoc(h.poloha);
   let minulaKvalita = JSON.stringify(volby.kvalita);
   Object.assign(akce, {
-    zaseknuti: () => h.naUlici(), kamera: () => { if (!ui.otevreno) kamera.prepni(); }, preskocit: konecProletu, start: () => zacniProlet(poprve),
-    namesti: () => { h.presun(START.x, START.z); h.natoceni = kamera.uhel = 0; zbytek = 0; zacniProlet(true); },
+    zaseknuti: () => { if (jizda.aktivni) jizda.zaseknuti(); else h.naUlici(); },
+    nasednout: () => { if (ui.otevreno) return; if (jizda.aktivni) jizda.vystupuje = true; else { const v = jizda.pobliz(); if (v) jizda.nasedni(v); } },
+    privolej: (t: 'kolo' | 'auto') => jizda.privolej(t), kamera: () => { if (!ui.otevreno) kamera.prepni(); }, preskocit: konecProletu, start: () => zacniProlet(poprve),
+    namesti: () => { if (jizda.aktivni) jizda.vystup(); prusvih.konec(); h.presun(START.x, START.z); h.natoceni = kamera.uhel = 0; zbytek = 0; zacniProlet(true); },
     zmena: () => { pouzijVolby(); const k = JSON.stringify(volby.kvalita); if (k !== minulaKvalita) { minulaKvalita = k; auto = 'stredni'; smiZvysit = true; pouzijKvalitu(); } },
   });
-  ovladani.akce = { kamera: () => akce.kamera(), pauza: () => ui.prepniPauzu() };
+  prusvih.onHlaska = (t, kde) => ui.bublina(t, kde); prusvih.onChycen = (kazani, pokuta) => { ovladani.pust(); ui.kazani(kazani, pokuta); vibruj(40); };
+  ovladani.akce = { nasednout: () => akce.nasednout(), kamera: () => akce.kamera(), pauza: () => ui.prepniPauzu() };
 
-  let minule = performance.now(), ulicePo = 0, okrajPo = 0, vodaPo = 0;
+  let minule = performance.now(), ulicePo = 0, okrajPo = 0, vodaPo = 0, skokKola = false, zdi = 0;
   const smer = { x: 0, z: 0 };
   kreslic.setAnimationLoop((ted) => {
     const dt = Math.min(0.1, Math.max(0, (ted - minule) / 1000)); minule = ted;
@@ -105,12 +119,30 @@ async function spust() {
     ovladani.gamepad(dt);
     if (!ui.otevreno) {
       ovladani.obnov();
-      if (ovladani.skok) { h.skoc(); ovladani.skok = false; }
+      if (ovladani.skok) { if (jizda.aktivni) skokKola = true; else h.skoc(); ovladani.skok = false; }
       // Směr joysticku přepočítáme podle toho, kam se dívá kamera.
       const s = Math.sin(kamera.uhel), c = Math.cos(kamera.uhel), o = ovladani.smer;
       smer.x = o.x * c - o.y * s; smer.z = -o.x * s - o.y * c;
       fyzika.nactiOkoli(h.poloha.x, h.poloha.z);
-      for (zbytek += dt; zbytek >= KROK; zbytek -= KROK) h.krok(KROK, smer);
+      for (zbytek += dt; zbytek >= KROK; zbytek -= KROK) {
+        if (!jizda.aktivni) h.krok(KROK, smer);
+        else {
+          jizda.krok(KROK, { plyn: ovladani.plyn, zatacka: ovladani.zatacka, smyk: jizda.aktivni.typ === 'auto' && ovladani.drzi, skok: skokKola }); skokKola = false;
+          const a = jizda.aktivni?.v; if (!a) continue;
+          const odletelo = predmety.narazy(a); if (odletelo) { prusvih.pridej(odletelo * 11); vibruj(30); }
+          if (a.naraz > 5 && zdi < 0) { zdi = 0.6; prusvih.pridej(Math.min(14, a.naraz * 0.8)); vibruj(Math.min(70, a.naraz * 5)); }
+          zdi -= KROK; if (a.dopad > 6) vibruj(35); a.dopad = 0;
+          if (Math.abs(a.v) > 17) prusvih.pridej(KROK * 3.5);
+        }
+        prusvih.krok(KROK, { x: h.poloha.x, y: h.poloha.y, z: h.poloha.z, rychlost: h.rychlost });
+      }
+      const a = jizda.aktivni?.v ?? null;
+      for (const c of chodci.obnov(dt, h.poloha.x, h.poloha.z, a)) { prusvih.pridej(12); ui.bublina(textyJizda.uskok[Math.floor(Math.random() * textyJizda.uskok.length)], c); }
+      predmety.obnov(dt); prusvih.obnov(dt, { x: h.poloha.x, y: h.poloha.y, z: h.poloha.z, rychlost: h.rychlost }, Math.min(1, zbytek / KROK), kamera.oko);
+      if (jizda.nejdelsiSkok > 5) ui.hlaska(textyJizda.skok.replace('{kolik}', jizda.nejdelsiSkok.toFixed(0)), 2); jizda.nejdelsiSkok = 0;
+      if (a && a.marne > 2.5) { a.marne = -9; ui.hlaska(a.veVode ? textyJizda.vodaVuz : textyJizda.zaseknuteVuz, 4); }
+      const u = jizda.aktivni ? null : jizda.pobliz();
+      ui.jizda(jizda.aktivni ? 'Vystoupit' : u ? (u.typ === 'kolo' ? 'Nasednout na kolo' : 'Nasednout do auta') : '', jizda.aktivni?.typ ?? null, Math.abs(jizda.aktivni?.v.v ?? 0) * 3.6, prusvih.kolik, prusvih.stav === 'honi');
       if (h.dopad) { if (h.dopad > 5) vibruj(Math.min(60, h.dopad * 4)); h.dopad = 0; }
 
       if ((ulicePo -= dt) < 0) {
@@ -121,18 +153,20 @@ async function spust() {
       if (h.veVode && vodaPo < 0) { vodaPo = 40; ui.hlaska(texty.voda); vibruj(25); }
       if (h.marne > 3) { h.marne = -8; ui.hlaska(texty.napovedaZasek, 4); }
     } else ovladani.skok = false;
-    const kde = h.dopocti(zbytek / KROK);
-    postava.obnov(dt, kde, h.natoceni, ui.otevreno ? 0 : h.rychlost, h.naZemi, Math.min(kde.y, h.naZemi ? kde.y : mapa.vyska(kde.x, kde.z)));
+    const cast = Math.min(1, zbytek / KROK), vKde = jizda.obnov(ui.otevreno ? 0 : dt, cast, ovladani.zatacka), kde = vKde ?? h.dopocti(cast), vuz = jizda.aktivni;
+    postava.ukaz(vuz?.typ !== 'auto');
+    if (vuz) { if (vuz.typ === 'kolo') postava.naKole(vuz.model.skupina, vuz.v.draha, ovladani.plyn > 0 && vuz.v.naZemi, Math.min(kde.y, mapa.vyska(kde.x, kde.z) + 0.05)); }
+    else postava.obnov(dt, kde, h.natoceni, ui.otevreno ? 0 : h.rychlost, h.naZemi, Math.min(kde.y, h.naZemi ? kde.y : mapa.vyska(kde.x, kde.z)));
     if (ui.otevreno) ovladani.smer = { x: 0, y: 0 };
-    kamera.obnov(dt, kde, ovladani);
+    kamera.obnov(dt, kde, ovladani, vuz && { uhel: vuz.v.uhel, v: vuz.v.v, auto: vuz.typ === 'auto' });
     if (!hraje) { nastavDohled(); if (prolet.obnov(dt, kamera.oko)) konecProletu(); }
     kamera.oko.updateMatrixWorld();
     obloha.obnov(hraje && ui.otevreno && volby.doba === 'plyne' ? 0 : dt, kamera.oko.position, kde);
-    mesto.obnov(kamera.oko.position); rozsev.obnov(kamera.oko); ui.obnov(dt);
+    mesto.obnov(kamera.oko.position); rozsev.obnov(kamera.oko); ui.obnov(dt); ui.obnovBublinu(dt, kamera.oko);
     kreslic.info.reset(); kreslic.render(scena, kamera.oko);
     if (ladeni.obnov(kreslic, h.poloha) && !ui.otevreno && !document.hidden) hlidejPlynulost();
   });
-  if (ladeni.zapnuto) Object.assign(window, { hra: { h, kamera, mapa, fyzika, kreslic, ovladani, obloha, prolet, volby, akce, konecProletu, rozsev } });   // pro automatickou zkoušku
+  if (ladeni.zapnuto) Object.assign(window, { hra: { h, kamera, mapa, fyzika, kreslic, ovladani, obloha, prolet, volby, akce, konecProletu, rozsev, jizda, chodci, predmety, prusvih, graf, ui } });   // pro automatickou zkoušku
   ui.nacteno(1); ui.pripraveno();
   // Uloží hru do telefonu, aby šla otevřít i bez internetu. Až teď, ať se to nepere s načítáním.
   if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => { /* hra funguje i bez toho */ });

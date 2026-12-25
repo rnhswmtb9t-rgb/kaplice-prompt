@@ -9,7 +9,7 @@ button:active { transform: translateY(2px); } button:focus-visible { outline: 3p
 .hlavni { background: var(--cedule); color: #fff; }
 
 .vrstva { position: fixed; inset: 0; display: grid; place-items: center; padding: calc(16px + var(--t)) calc(16px + var(--r)) calc(16px + var(--b)) calc(16px + var(--l)); overflow: auto; }
-#menu, #ohre, #nastaveni { background: rgb(30 40 55 / .55); z-index: 5; } #ohre, #nastaveni { z-index: 6; }
+#menu, #ohre, #nastaveni, #straznik { background: rgb(30 40 55 / .55); z-index: 5; } #ohre, #nastaveni { z-index: 6; }
 #uvod { z-index: 4; align-content: end; gap: 14px; background: linear-gradient(transparent 35%, rgb(30 40 55 / .6)); }
 .tabule { background: var(--cedule); color: #fff; border: 4px solid #fff; outline: 4px solid var(--cedule); border-radius: 8px; padding: 10px 28px 12px; text-align: center; }
 .tabule h1 { margin: 0; font-size: clamp(40px, 13vmin, 76px); line-height: 1; letter-spacing: .04em; font-weight: 800; } .tabule p { margin: 4px 0 0; font-size: 22px; }
@@ -40,3 +40,12 @@ button:active { transform: translateY(2px); } button:focus-visible { outline: 3p
 .panel input[type=checkbox] { width: 28px; height: 28px; accent-color: var(--cedule); } .panel input[type=range] { width: 46%; height: 44px; accent-color: var(--cedule); }
 .vetsi .panel, .vetsi #ulice, .vetsi #hlaska, .vetsi #preskocit { zoom: 1.22; }
 .levak #skok { right: auto; left: calc(22px + var(--l)); }
+
+#nasednout { right: calc(16px + var(--r)); bottom: calc(118px + var(--b)); background: var(--cedule); color: #fff; } .levak #nasednout { right: auto; left: calc(16px + var(--l)); }
+#prusvih { top: calc(14px + var(--t)); left: calc(14px + var(--l)); width: 132px; padding: 7px 12px 10px; border-radius: 12px; background: var(--papir); font-weight: 700; font-size: 15px; pointer-events: none; }
+#prusvih .lista { margin-top: 3px; background: #dccfae; } #prusvih-pruh { height: 100%; background: #d98a1f; transform: scaleX(0); transform-origin: left; } #prusvih.honi #prusvih-pruh { background: var(--cedule); } #prusvih.honi { outline: 3px solid var(--cedule); }
+#tachometr { left: 50%; translate: -50% 0; bottom: calc(18px + var(--b)); padding: 4px 14px; border-radius: 10px; background: rgb(246 238 219 / .88); font-weight: 700; font-variant-numeric: tabular-nums; pointer-events: none; }
+#bublina { left: 0; top: 0; max-width: 220px; width: max-content; padding: 7px 13px; border-radius: 14px; background: #fff; font-weight: 600; font-size: 16px; opacity: 0; transition: opacity .15s; pointer-events: none; text-align: center; } #bublina.je { opacity: 1; }
+#straznik-pokuta { font-weight: 700; }
+.vetsi #bublina, .vetsi #prusvih, .vetsi #nasednout { font-size: 19px; }
+@media (orientation: landscape) and (max-height: 560px) { #menu .panel { grid-template-columns: 1fr 1fr; width: min(560px, 100%); } #menu h2, #menu .hlavni { grid-column: 1 / -1; } }

@@ -22,6 +22,10 @@
     <button id="pauza" aria-label="Menu"><i></i></button>
     <button id="kamera" aria-label="Přepnout kameru"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 7h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
     <button id="skok">Skok</button>
+    <button id="nasednout" hidden></button>
+    <div id="prusvih" hidden><span>Průšvih</span><div class="lista"><div id="prusvih-pruh"></div></div></div>
+    <div id="tachometr" hidden></div>
+    <div id="bublina" role="status"></div>
   </div>
   <button id="preskocit" hidden>Přeskočit</button>
   <div id="uvod" class="vrstva">
@@ -34,9 +38,15 @@
     <h2>Pauza</h2>
     <button id="pokracovat" class="hlavni">Pokračovat</button>
     <button id="zasekl">Zasekl jsem se</button>
+    <button id="privolej-kolo">Přivolat kolo</button>
+    <button id="privolej-auto">Přivolat auto</button>
     <button id="namesti">Proletět se na náměstí</button>
     <button id="nastaveni-tl">Nastavení</button>
     <button id="ohre-tl">O hře</button>
+  </div></div>
+  <div id="straznik" class="vrstva" hidden><div class="panel">
+    <h2 id="straznik-jmeno"></h2><p id="straznik-text"></p><p id="straznik-pokuta"></p>
+    <button id="straznik-slib" class="hlavni"></button>
   </div></div>
   <div id="nastaveni" class="vrstva" hidden><div class="panel">
     <h2>Nastavení</h2>

@@ -1,20 +1,11 @@
 // Stromy, lampy a lavičky. Stejný tvar se nakreslí najednou na mnoha místech (instancing), proto to telefon zvládne.
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Mapa } from './mapa';
+import { barva, popelnice, slep } from './tvary';
 import { ocaruj, ROZSEV_BOD, ROZSEV_V, spolecne } from './svetlo';
 
 const KUS = 60;      // místa jsou roztříděná do čtverců, aby se rychle vybraly jen ty viditelné
 
-// Obarví tvar jednou barvou. sviti = v noci září (hlava lampy).
-function barva(g: THREE.BufferGeometry, hex: string, sviti = false) {
-  const o = g.index ? g.toNonIndexed() : g, n = o.getAttribute('position').count, c = new Uint8Array(n * 4);
-  const h = parseInt(hex.slice(1), 16);
-  for (let i = 0; i < n; i++) c.set([h >> 16, (h >> 8) & 255, h & 255, sviti ? 0 : 255], i * 4);
-  o.setAttribute('color', new THREE.BufferAttribute(c, 4, true)); o.deleteAttribute('uv'); o.deleteAttribute('normal');
-  return o;
-}
-const slep = (...g: THREE.BufferGeometry[]) => mergeGeometries(g);
 const kuzel = (r: number, v: number, y: number, n: number, dno = false) => new THREE.ConeGeometry(r, v, n, 1, !dno).translate(0, y + v / 2, 0);
 
 // Stromy mají výšku 1, zvětší se podle skutečné výšky.
@@ -30,6 +21,7 @@ const TVARY = {
     barva(new THREE.BoxGeometry(1.1, 0.07, 0.07).translate(0.5, 5, 0), '#5b6266'), barva(new THREE.BoxGeometry(0.55, 0.1, 0.2).translate(1, 4.94, 0), '#efe7cf', true)),
   lavicka: () => slep(barva(new THREE.BoxGeometry(0.45, 0.06, 1.7).translate(0, 0.45, 0), '#a9713f'), barva(new THREE.BoxGeometry(0.06, 0.4, 1.7).translate(-0.24, 0.75, 0), '#a9713f'),
     barva(new THREE.BoxGeometry(0.4, 0.44, 0.08).translate(0, 0.22, 0.65), '#565b5e'), barva(new THREE.BoxGeometry(0.4, 0.44, 0.08).translate(0, 0.22, -0.65), '#565b5e')),
+  popelnice: () => popelnice(),
 };
 
 interface Misto { x: number; y: number; z: number; w: number; u: number }
@@ -38,7 +30,7 @@ interface Ctverec { x: number; z: number; od: number; pocet: number }
 class Druh {
   readonly sit: THREE.Mesh<THREE.InstancedBufferGeometry>;
   private misto: Float32Array; private uhel: Float32Array; private aM: THREE.InstancedBufferAttribute; private aU: THREE.InstancedBufferAttribute;
-  constructor(tvar: THREE.BufferGeometry, private zdroj: { misto: Float32Array; uhel: Float32Array; ctverce: Ctverec[] }, vitr: boolean, stin: boolean) {
+  constructor(tvar: THREE.BufferGeometry, readonly zdroj: { misto: Float32Array; uhel: Float32Array; ctverce: Ctverec[] }, vitr: boolean, stin: boolean) {
     const n = zdroj.uhel.length;
     this.misto = new Float32Array(n * 4); this.uhel = new Float32Array(n);
     const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', tvar.getAttribute('position')); g.setAttribute('color', tvar.getAttribute('color'));
@@ -82,8 +74,11 @@ function roztrid(mista: Misto[]) {
   return { misto, uhel, ctverce };
 }
 
+export type Zdroj = ReturnType<typeof roztrid>;
+
 export class Rozsev {
-  readonly skupina = new THREE.Group(); blizko = 130; daleko = 650;
+  readonly tvary = { lavicka: TVARY.lavicka(), popelnice: TVARY.popelnice() }; readonly predmety: Record<'lavicka' | 'popelnice', Zdroj>;
+  readonly skupina = new THREE.Group(); blizko = 130; daleko = 650; prepocitej = false;
   private druhy: { d: Druh; jak: 'blizko' | 'daleko' | 'drobnost' }[] = []; private minule = new THREE.Vector3(1e9); private smer = new THREE.Vector3(); private staryX = 0; private staryZ = 0;
 
   constructor(mapa: Mapa) {
@@ -95,15 +90,18 @@ export class Rozsev {
       const d = new Druh(tvar, z, jak !== 'drobnost', jak !== 'daleko'); this.druhy.push({ d, jak }); this.skupina.add(d.sit);
     };
     pridej(TVARY.listnaty(), L, 'blizko'); pridej(TVARY.listnatyDal(), L, 'daleko'); pridej(TVARY.jehlicnan(), J, 'blizko'); pridej(TVARY.jehlicnanDal(), J, 'daleko');
-    pridej(TVARY.lampa(), roztrid(cti(mapa.lampy)), 'drobnost'); pridej(TVARY.lavicka(), roztrid(cti(mapa.lavicky)), 'drobnost');
+    pridej(TVARY.lampa(), roztrid(cti(mapa.lampy)), 'drobnost'); this.predmety = { lavicka: roztrid(cti(mapa.lavicky)), popelnice: roztrid(cti(mapa.lampy).filter((_, i) => i % 4 === 1).map((l) => {
+      const x = l.x + Math.sin(l.u) * 1.1, z = l.z + Math.cos(l.u) * 1.1; return { ...l, x, z, y: mapa.vyska(x, z) };       // popelnice stojí vedle každé čtvrté lampy
+    })) };
+    for (const d of ['lavicka', 'popelnice'] as const) pridej(this.tvary[d], this.predmety[d], 'drobnost');
   }
 
   obnov(oko: THREE.PerspectiveCamera, vzdy = false) {
     oko.getWorldDirection(this.smer);
     const d = Math.hypot(this.smer.x, this.smer.z), svisle = d < 0.45;      // při pohledu shora bereme vše kolem
     const sx = this.smer.x / (d || 1), sz = this.smer.z / (d || 1);
-    if (!vzdy && oko.position.distanceToSquared(this.minule) < 16 && sx * this.staryX + sz * this.staryZ > 0.992) return;
-    this.minule.copy(oko.position); this.staryX = sx; this.staryZ = sz;
+    if (!vzdy && !this.prepocitej && oko.position.distanceToSquared(this.minule) < 16 && sx * this.staryX + sz * this.staryZ > 0.992) return;
+    this.prepocitej = false; this.minule.copy(oko.position); this.staryX = sx; this.staryZ = sz;
     const pulUhlu = Math.atan(Math.tan(oko.fov * Math.PI / 360) * Math.max(1, oko.aspect)) + 0.16, kuzelu = svisle ? -2 : Math.cos(Math.min(3, pulUhlu / Math.max(0.5, d)));
     for (const { d: druh, jak } of this.druhy) {
       if (jak === 'blizko') druh.vyber(oko.position, sx, sz, kuzelu, 0, this.blizko);

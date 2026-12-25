@@ -1,11 +1,11 @@
 // Automatická zkouška hry v prohlížeči (potřebuje Playwright).
 // Nejdřív: npm run build && npm run preview -- --port 4173, potom: npm test
-// Běží ve třech částech najednou, aby netrvala dlouho.
+// Běží ve čtyřech částech najednou, aby netrvala dlouho.
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 const cast = process.argv[2];
 if (!cast) {
-  const kody = await Promise.all(['ovladani', 'robot-7', 'robot-99'].map((c) => new Promise((hotovo) => spawn(process.execPath, [process.argv[1], c], { stdio: 'inherit' }).on('exit', hotovo))));
+  const kody = await Promise.all(['ovladani', 'jizda', 'robot-7', 'robot-99'].map((c) => new Promise((hotovo) => spawn(process.execPath, [process.argv[1], c], { stdio: 'inherit' }).on('exit', hotovo))));
   process.exit(kody.some(Boolean) ? 1 : 0);
 }
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -83,6 +83,72 @@ if (cast === 'ovladani') {
   await p.waitForFunction(async () => (await caches.keys()).some((k) => k.startsWith('kaplice-')) && !!navigator.serviceWorker.controller, null, { timeout: 20_000 }).catch(() => {});
   await p.context().setOffline(true);
   over(await p.reload().then(() => p.waitForSelector('#hrat:not([hidden])', { timeout: 30_000 })).then(() => true, () => false), 'hra se otevře i bez internetu');
+} else if (cast === 'jizda') {
+  await p.tap('#preskocit');
+  // --- nasednout, jet, vystoupit: opravdovými doteky ---
+  const cdp = await p.context().newCDPSession(p), dotyk = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
+  await p.evaluate(() => { const { h, jizda, kamera } = hra, k = jizda.vozy[0].v.poloha; h.presun(k.x + 1.2, k.z + 0.6); kamera.uhel = jizda.vozy[0].v.uhel; });
+  await p.waitForFunction(() => !document.getElementById('nasednout').hidden); await p.tap('#nasednout');
+  over(await p.evaluate(() => hra.jizda.aktivni?.typ === 'kolo'), 'na kolo se dá nasednout');
+  const od = await p.evaluate(() => hra.h.poloha.toArray());
+  await dotyk('touchStart', [{ x: 100, y: 650, id: 1 }]); for (let i = 1; i <= 7; i++) await dotyk('touchMove', [{ x: 100, y: 650 - i * 8, id: 1 }]); await p.waitForTimeout(2500);
+  const jede = await p.evaluate((o) => [Math.hypot(hra.h.poloha.x - o[0], hra.h.poloha.z - o[2]), document.getElementById('tachometr').textContent], od); await dotyk('touchEnd', []);
+  over(jede[0] > 6 && parseInt(jede[1]) > 8, `kolo jede (${jede[0].toFixed(0)} m, ${jede[1]})`);
+  await p.tap('#nasednout'); over(await p.waitForFunction(() => !hra.jizda.aktivni, null, { timeout: 6000 }).then(() => true, () => false), 'z kola se dá vystoupit');
+  await p.tap('#pauza'); await p.tap('#privolej-auto');
+  over(await p.evaluate(() => { const a = hra.jizda.vozy[1].v.poloha; return Math.hypot(a.x - hra.h.poloha.x, a.z - hra.h.poloha.z) < 40; }), 'auto jde přivolat k sobě');
+  await p.evaluate(() => { hra.kreslic.setAnimationLoop(null); });
+
+  // --- divoká jízda autem a na kole ---
+  const jizdy = await p.evaluate(async () => {
+    const { fyzika, mapa, graf: G, jizda: J, h } = hra, v = []; let sem = 11; const nah = () => (sem = (sem * 16807) % 2147483647) / 2147483647;
+    for (const a of J.vozy.toReversed()) {
+      const r = { typ: a.typ, km: 0, propad: 0, vDome: 0, zasek: 0, max: 0 }; J.nasedni(a);
+      for (let kolo = 0; kolo < 18; kolo++) {
+        let i; do i = Math.floor(nah() * G.n); while (!G.strana[i] || !G.dal[i].length);
+        const j = G.dal[i][0]; fyzika.nactiOkoli(G.x[i], G.z[i], true); a.v.presun(G.x[i], G.z[i], Math.atan2(G.x[i] - G.x[j], G.z[i] - G.z[j])); h.nasleduj(a.v); let zat = 0, couva = 0, stoji = 0, lx = 0, lz = 0;
+        for (let k = 0; k < 60 * 20; k++) {
+          if (k % 45 === 0) zat = (nah() - 0.5) * 2 * nah(); if (a.v.marne > 0.5 && couva <= 0) couva = 70;
+          if (k % 20 === 0) fyzika.nactiOkoli(h.poloha.x, h.poloha.z);
+          J.krok(1 / 60, { plyn: couva-- > 0 ? -1 : 1, zatacka: couva > 0 ? -zat : zat, smyk: nah() < 0.02, skok: k % 200 === 0 });
+          const q = a.v.poloha; r.km += Math.abs(a.v.v) / 60000; r.max = Math.max(r.max, Math.abs(a.v.v) * 3.6); if (!(q.y > mapa.vyska(q.x, q.z) - 0.45)) r.propad++;
+          if (k % 300 === 299) { stoji = Math.hypot(q.x - lx, q.z - lz) < 2 ? stoji + 1 : 0; lx = q.x; lz = q.z; }
+        }
+        const o = { x: a.v.poloha.x, y: a.v.poloha.y + 1, z: a.v.poloha.z }; if (stoji > 1) r.zasek++;
+        if (!Array.from({ length: 24 }, (_, i) => { const u = i * 0.785, y = [0.2, 0.7, 2][i >> 3], d = Math.hypot(1, y); return fyzika.volno(o, { x: Math.cos(u) / d, y: y / d, z: Math.sin(u) / d }, 80); }).some((d) => d >= 79)) r.vDome++;
+        await new Promise((d) => setTimeout(d));
+      }
+      J.vystup(); v.push(r);
+    }
+    return v;
+  });
+  for (const r of jizdy) over(!r.propad && !r.vDome && !r.zasek, `${r.typ}: ${r.km.toFixed(1)} km divoké jízdy, nejvíc ${r.max.toFixed(0)} km/h, propadnutí ${r.propad}, v domě ${r.vDome}, zaseknutí ${r.zasek}`);
+
+  // --- chodci uskočí, lavičky odletí a vrátí se, strážník chytí toho, kdo stojí ---
+  const lide = await p.evaluate(async () => {
+    const { fyzika, mapa, jizda: J, h, chodci: C, predmety: P, prusvih: S, kamera } = hra, V = J.vozy[1], v = { uskoku: 0, prekryti: 0 }; h.presun(0, 18); C.pocet = 20; J.nasedni(V);
+    for (let kolo = 0; kolo < 40; kolo++) {
+      for (let i = 0; i < 70; i++) C.obnov(1 / 30, h.poloha.x, h.poloha.z, null);
+      const zivi = C.lide.filter((c) => c.zije), c = zivi[kolo % zivi.length]; if (!c) { fyzika.nactiOkoli(0, 18, true); V.v.presun(0, 18, 0); h.nasleduj(V.v); continue; }
+      const a = kolo * 2.1, x = c.x + Math.sin(a) * 22, z = c.z + Math.cos(a) * 22;
+      fyzika.nactiOkoli(x, z, true); if (!fyzika.jeVolno(x, mapa.vyska(x, z) + 0.1, z)) continue; V.v.presun(x, z, a); V.v.v = 14 + kolo % 9;
+      for (let k = 0; k < 90; k++) {
+        const q = V.v.poloha, r = Math.atan2(q.x - c.x, q.z - c.z) - V.v.uhel, o = Math.atan2(Math.sin(r), Math.cos(r));
+        J.krok(1 / 60, { plyn: 1, zatacka: c.let || k > 70 ? 0 : Math.max(-1, Math.min(1, -o * 3)), smyk: false, skok: false }); v.uskoku += C.obnov(1 / 60, h.poloha.x, h.poloha.z, V.v).length;
+        for (const d of C.lide) { const s = Math.sin(V.v.uhel), t = Math.cos(V.v.uhel), dx = d.x - q.x, dz = d.z - q.z, dy = d.y - q.y; if (d.zije && Math.abs(dx * s + dz * t) < 2 && Math.abs(dx * t - dz * s) < 0.8 && dy < 1.4 && dy > -1.8) v.prekryti++; }
+      }
+      await new Promise((r) => setTimeout(r));
+    }
+    const l = P.veci[3]; fyzika.nactiOkoli(l.x, l.z, true); V.v.presun(l.x + Math.sin(1) * 9, l.z + Math.cos(1) * 9, 1); V.v.v = 12;
+    for (let k = 0; k < 90; k++) { J.krok(1 / 60, { plyn: 1, zatacka: 0, smyk: false, skok: false }); P.narazy(V.v); P.obnov(1 / 60); } v.odletela = l.pryc; for (let k = 0; k < 800; k++) P.obnov(1 / 60); v.vratila = !l.pryc;
+    J.vystup(); h.presun(-3, 19); S.konec(); S.imunita = 0; S.pridej(70); v.mince = S.mince;
+    for (let k = 0; k < 3600 && S.stav !== 'odjizdi'; k++) { const c = { x: h.poloha.x, y: h.poloha.y, z: h.poloha.z, rychlost: 0 }; S.krok(1 / 60, c); S.obnov(1 / 60, c, 1, kamera.oko); v.cas = k / 60; } v.chycen = S.stav === 'odjizdi'; v.pokuta = v.mince - S.mince;
+    return v;
+  });
+  over(lide.uskoku > 20 && lide.prekryti === 0, `chodci vždy uskočí (${lide.uskoku}×, auto se nikoho nedotklo)`);
+  over(lide.odletela && lide.vratila, 'lavička odletí a zase se vrátí');
+  over(lide.chycen && lide.pokuta > 0 && await p.isVisible('#straznik'), `strážník chytí stojícího hráče za ${lide.cas.toFixed(0)} s a vezme ${lide.pokuta} mincí`);
+  await p.tap('#straznik-slib'); over(await p.isHidden('#straznik'), 'po kázání se hraje dál');
 } else {
   await p.tap('#preskocit');
   over(await p.isVisible('#skok'), 'po přeskočení se hned hraje');
