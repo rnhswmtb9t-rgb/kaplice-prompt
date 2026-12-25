@@ -1,6 +1,6 @@
 # Plán
 
-**Stav:** otázky zodpovězené. Před etapou 1 zbývá založit účet na GitHubu, programování ještě nezačalo.
+**Stav:** otázky zodpovězené, projekt je uložený na GitHubu. Další na řadě je etapa 1, programování ještě nezačalo.
 
 Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo schválení autora.
 
@@ -13,7 +13,7 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 
 ## Etapa 1: Procházka hrubým městem
 - [x] Odpovědi na úvodní otázky
-- [ ] 🛑 Účet na GitHubu a veřejný repozitář
+- [x] Účet na GitHubu a veřejný repozitář
 - [ ] Ověřit verze knihoven a licence datových sad, založit `LICENCE.md`
 - [ ] Skript na stažení a převod dat (OpenStreetMap, výšky z ČÚZK)
 - [ ] 🛑 Snímek mapy: potvrdit hranice světa (Blančák a florbal už potvrzené)
