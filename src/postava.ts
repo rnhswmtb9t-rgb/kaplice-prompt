@@ -1,5 +1,6 @@
 // Panáček složený z jednoduchých tvarů. Chůze a běh se počítají, nejsou to hotové animace.
 import * as THREE from 'three';
+import { ocaruj } from './svetlo';
 
 export class Postava {
   readonly telo = new THREE.Group();
@@ -7,10 +8,10 @@ export class Postava {
   private stin: THREE.Mesh; private faze = 0;
 
   constructor() {
-    const latka = (c: string) => new THREE.MeshLambertMaterial({ color: c, flatShading: true });
+    const latka = (c: string) => { const m = new THREE.MeshLambertMaterial({ color: c, flatShading: true }); ocaruj(m, 'bezne'); return m; };
     const kuze = latka('#e8b48f'), mikina = latka('#c8402f'), kalhoty = latka('#33475f'), boty = latka('#f2efe6'), vlasy = latka('#5a3a26');
     const dil = (g: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number, kam: THREE.Object3D) => {
-      const o = new THREE.Mesh(g, m); o.position.set(x, y, z); kam.add(o); return o;
+      const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; o.position.set(x, y, z); kam.add(o); return o;
     };
     dil(new THREE.CylinderGeometry(0.2, 0.25, 0.62, 7).scale(1, 1, 0.75), mikina, 0, 0.36, 0, this.trup);
     dil(new THREE.IcosahedronGeometry(0.2, 1), kuze, 0, 0.88, 0, this.trup);
@@ -27,7 +28,7 @@ export class Postava {
     }
     this.trup.position.y = 0.82; this.telo.add(this.trup);
     this.stin = new THREE.Mesh(new THREE.CircleGeometry(0.42, 16).rotateX(-Math.PI / 2),
-      new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: 0.28, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
+      new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: 0.15, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
     this.stin.renderOrder = 2;
   }
   pridejDo(scena: THREE.Scene) { scena.add(this.telo, this.stin); }

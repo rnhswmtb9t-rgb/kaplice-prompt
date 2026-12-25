@@ -2,31 +2,21 @@
 import * as THREE from 'three';
 import type { Mapa } from './mapa';
 
-const DOHLED = 1500, DETAIL = 330, JEMNY_TEREN = 480;
+import { ocaruj } from './svetlo';
 
-interface Dlazdice { x: number; z: number; zaklad: THREE.Mesh; povrch: THREE.Mesh; jemne: [number, number]; hrube: [number, number]; detail: number; celkem: number }
+const DETAIL = 300;
 
-// Barvy máme uložené jako na obrazovce, grafická karta ale počítá s „lineárními“. Tady se převedou.
-function upravBarvy(s: { vertexShader: string }) {
-  s.vertexShader = s.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\nvColor.rgb = pow(vColor.rgb, vec3(2.2));');
-}
+interface Dlazdice { x: number; z: number; zaklad: THREE.Mesh; povrch: THREE.Mesh; jemne: [number, number]; hrube: [number, number]; detail: number; konec: number; celkem: number }
 
 export class Mesto {
+  dohled = 1500; jemnyTeren = 330;                      // mění se podle kvality
   readonly skupina = new THREE.Group();
   readonly tvary: { body: Float32Array; indexy: Uint32Array }[] = [];   // pro fyziku, v metrech
   private dlazdice: Dlazdice[] = [];
 
   constructor(private mapa: Mapa) {
-    const pevny = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
-    pevny.onBeforeCompile = upravBarvy;
-    const naZemi = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, depthWrite: false });
-    naZemi.onBeforeCompile = (s) => {
-      upravBarvy(s);
-      // Ulice leží těsně na zemi. Posuneme je o chlup blíž ke kameře, aby v dálce neproblikávaly.
-      s.vertexShader = s.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
-        vec4 blize = projectionMatrix * vec4(mvPosition.xyz * 0.994, 1.0);
-        gl_Position.z = blize.z / blize.w * gl_Position.w;`);
-    };
+    const pevny = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }); ocaruj(pevny, 'mesto');
+    const naZemi = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, depthWrite: false }); ocaruj(naZemi, 'naZemi');
     const { sloupcu, radku } = mapa.h;
     for (let r = 0; r < radku; r++) for (let s = 0; s < sloupcu; s++) this.pridej(r, s, pevny, naZemi);
   }
@@ -83,10 +73,14 @@ export class Mesto {
       this.skupina.add(o);
       return o;
     };
-    const zaklad = sit(P, C, I, pevny), pov = sit(povrch.body, povrch.barvy, povrch.indexy, naZemi);
-    pov.renderOrder = 1;
+    const zaklad = sit(P, C, I, pevny), okna = new Int16Array(celkemBodu * 4), druhy = new Uint8Array(celkemBodu * 4);
+    okna.set(domy.okna, posun * 4); druhy.set(domy.druhy, posun * 4);
+    zaklad.geometry.setAttribute('okna', new THREE.BufferAttribute(okna, 4)); zaklad.geometry.setAttribute('druhy', new THREE.BufferAttribute(druhy, 4));
+    zaklad.castShadow = zaklad.receiveShadow = true;
+    const pov = sit(povrch.body, povrch.barvy, povrch.indexy, naZemi);
+    pov.renderOrder = 1; pov.receiveShadow = true;
     this.dlazdice.push({
-      x: cx, z: cz, zaklad, povrch: pov, detail: zapis.detail, celkem: povrch.indexy.length,
+      x: cx, z: cz, zaklad, povrch: pov, detail: zapis.detail, konec: zapis.konec, celkem: povrch.indexy.length,
       jemne: [0, jemny.length + domy.indexy.length], hrube: [jemny.length, domy.indexy.length + hruby.length],
     });
 
@@ -100,12 +94,11 @@ export class Mesto {
     const pul = this.mapa.h.dilek / 2;
     for (const d of this.dlazdice) {
       const v = Math.hypot(Math.max(0, Math.abs(kam.x - d.x) - pul), Math.max(0, Math.abs(kam.z - d.z) - pul));
-      d.zaklad.visible = v < DOHLED;
-      d.povrch.visible = v < DOHLED * 0.8 && d.celkem > 0;
-      const [od, pocet] = v < JEMNY_TEREN ? d.jemne : d.hrube;
+      d.zaklad.visible = v < this.dohled;
+      d.povrch.visible = v < this.dohled * 0.8 && d.celkem > 0;
+      const [od, pocet] = v < this.jemnyTeren ? d.jemne : d.hrube;
       d.zaklad.geometry.setDrawRange(od, pocet);
-      const bez = v < DETAIL ? 0 : d.detail;
-      d.povrch.geometry.setDrawRange(bez, d.celkem - bez);
+      if (v < DETAIL) d.povrch.geometry.setDrawRange(0, d.celkem); else d.povrch.geometry.setDrawRange(d.detail, d.konec - d.detail);
     }
   }
 }

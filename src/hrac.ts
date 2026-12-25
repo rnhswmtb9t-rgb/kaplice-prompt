@@ -6,7 +6,7 @@ import type { Mapa } from './mapa';
 const BEH = 7.2, SKOK = 6.4, TIZE = 19;
 
 export class Hrac {
-  readonly poloha = new THREE.Vector3(); natoceni = 0; rychlost = 0; naZemi = true; veVode = false; zaOkrajem = 0; marne = 0;
+  readonly poloha = new THREE.Vector3(); natoceni = 0; rychlost = 0; naZemi = true; veVode = false; zaOkrajem = 0; marne = 0; dopad = 0;
   private v = new THREE.Vector3(); private minula = new THREE.Vector3(); readonly kresleni = new THREE.Vector3();
   private odZeme = 0; private chceSkok = 0;
 
@@ -53,7 +53,9 @@ export class Hrac {
     const p = this.fyzika.posun(this.poloha, { x: this.v.x * dt, y: this.v.y * dt, z: this.v.z * dt });
     if (this.v.y > 0 && p.dy < this.v.y * dt * 0.5) this.v.y = 0;       // hlavou do stropu
     this.poloha.set(p.x, p.y, p.z);
+    const letel = !this.naZemi, pad = -this.v.y;
     this.naZemi = p.naZemi && this.v.y <= 0;
+    if (letel && this.naZemi && pad > 4) this.dopad = pad;      // hra na to odpoví zavibrováním
     if (this.naZemi) this.v.y = -1;
 
     // Pojistka: kdyby se cokoliv pokazilo a hráč byl pod zemí, vrátíme ho nahoru.

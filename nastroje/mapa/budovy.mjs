@@ -8,21 +8,34 @@ const ODHAD = { garage: 2.7, garages: 2.7, roof: 3.2, service: 3, house: 7.5, re
 
 const kvantil = (serazene, k) => serazene[Math.min(serazene.length - 1, Math.floor(serazene.length * k))];
 
-// Změří budovu ve výškovém modelu. Vrací i místo nejvyššího bodu (věž).
+// Změří budovu ve výškovém modelu.
 function zmer(obrys, zem, povrch) {
   const [x0, y0, x1, y1] = obal(obrys), h = [];
-  let vrchol = { v: 0 };
   for (let x = x0 + 0.75; x < x1; x += 1.5) for (let y = y0 + 0.75; y < y1; y += 1.5) {
     if (!uvnitr([x, y], obrys)) continue;
-    const v = povrch(x, y) - zem(x, y);
-    h.push(v);
-    if (v > vrchol.v) vrchol = { v, x, y };
+    h.push(povrch(x, y) - zem(x, y));
   }
   h.sort((a, b) => a - b);
-  return h.length < 3 ? null : { hreben: kvantil(h, 0.9), rozptyl: kvantil(h, 0.85) - kvantil(h, 0.3), vrchol };
+  return h.length < 3 ? null : { hreben: kvantil(h, 0.9), rozptyl: kvantil(h, 0.85) - kvantil(h, 0.3) };
 }
 
-export function postavDum({ id, obrys, diry = [], znacky: z, veza = false }, zem, povrch, ven) {
+// Druhy stěn. Podle čísla hra na stěnu nakreslí okna, dveře nebo vrata.
+export const STENA = { hladka: 0, dum: 1, panelak: 2, hala: 3, garaz: 4, kostel: 5, strecha: 9, plocha: 10 };
+
+// Zvětší obrys do všech stran, aby střecha přesahovala stěny.
+function rozsir(b, o) {
+  return b.map((p, i) => {
+    const a = b[(i + b.length - 1) % b.length], c = b[(i + 1) % b.length];
+    const d1 = Math.hypot(p[0] - a[0], p[1] - a[1]) || 1, d2 = Math.hypot(c[0] - p[0], c[1] - p[1]) || 1;
+    const n1 = [(p[1] - a[1]) / d1, -(p[0] - a[0]) / d1], n2 = [(c[1] - p[1]) / d2, -(c[0] - p[0]) / d2];
+    let nx = n1[0] + n2[0], ny = n1[1] + n2[1]; const d = Math.hypot(nx, ny) || 1; nx /= d; ny /= d;
+    const k = o / Math.max(0.6, nx * n1[0] + ny * n1[1]);
+    return [p[0] + nx * k, p[1] + ny * k];
+  });
+}
+
+// jeDum(bod) = je na tom místě jiný dům? kUlici(bod) = vzdálenost k nejbližší ulici.
+export function postavDum({ id, obrys, diry = [], znacky: z }, zem, povrch, ven, jeDum, kUlici) {
   if (plochaSeZnamenkem(obrys) < 0) obrys = [...obrys].reverse();
   diry = diry.map((d) => (plochaSeZnamenkem(d) > 0 ? [...d].reverse() : d));
   const plocha = plochaSeZnamenkem(obrys), typ = z.building, o = obdelnik(obrys);
@@ -31,13 +44,17 @@ export function postavDum({ id, obrys, diry = [], znacky: z, veza = false }, zem
   const vyber = (pole, n) => B.odstin(pole[Math.floor(nahoda(n) * pole.length)], nahoda(n + 9) * 0.1 - 0.05);
 
   const mereni = zmer(obrys, zem, povrch);
-  const zmereno = mereni && mereni.hreben > 2.2;
+  // Věž kostela má v mapě vlastní malý půdorys (budova občanské vybavenosti vysoká přes 20 m).
+  const vez = z['building:ruian:type'] === '15' && plocha < 110 && mereni?.hreben > 20;
+  // Příliš vysoká garáž nebo domek = nad střechou je koruna stromu. Takové měření nepoužijeme.
+  const strop = vez ? 60 : typ === 'garage' || typ === 'garages' ? 4.2 : plocha < 90 ? 8.5 : typ === 'barn' ? 10 : plocha < 350 ? 15 : 30;
+  const zmereno = mereni && mereni.hreben > 2.2 && mereni.hreben < strop;
   const pater = parseFloat(z['building:levels']);
-  const kostel = z.amenity === 'place_of_worship' || typ === 'church' || typ === 'chapel';
+  const kostel = vez || z.amenity === 'place_of_worship' || typ === 'church' || typ === 'chapel';
 
   const plocha_strecha = !kostel && (z['roof:shape'] === 'flat' || PLOCHE_TYPY.has(typ) || pater >= 4 || o.sirka > 22
     || diry.length > 0 || (zmereno && plocha > 60 && mereni.rozptyl < 0.8));
-  let zdvih = plocha_strecha ? 0 : Math.min(kostel ? 9 : 5, o.sirka / 2 * (kostel ? 1.3 : 0.75));
+  let zdvih = plocha_strecha ? 0 : vez ? 10 : Math.min(kostel ? 9 : 5, o.sirka / 2 * (kostel ? 1.3 : 0.75));
   // Pořadí podle zadání: patra z OSM, potom změřená výška, nakonec odhad podle typu.
   let okap;
   if (pater > 0) okap = pater * 2.95 + 0.4;
@@ -56,7 +73,7 @@ export function postavDum({ id, obrys, diry = [], znacky: z, veza = false }, zem
   const rovina = (ku, kv, k) => (p) => spodek + sklon * (ku * pod(p) + kv * pric(p) + k);
   const polo = (ku, kv, k) => [ku * ux - kv * uy, ku * uy + kv * ux, k - (ku * (cx * ux + cy * uy) + kv * (-cx * uy + cy * ux))];
   let oblasti;
-  const valbova = !kostel && o.delka / o.sirka < 1.45 && plocha > 70 && nahoda(3) < 0.45;
+  const valbova = vez || !kostel && o.delka / o.sirka < 1.45 && plocha > 70 && nahoda(3) < 0.45;
   if (plocha_strecha) oblasti = [{ meze: [], vyska: () => spodek }];
   else if (valbova) {
     oblasti = [
@@ -78,11 +95,23 @@ export function postavDum({ id, obrys, diry = [], znacky: z, veza = false }, zem
 
   const hala = HALY.has(typ), panelak = pater >= 4;
   const stena = kostel ? B.odstin('#efe6cf', 0) : vyber(hala ? B.HALY : panelak ? B.PANELAKY : B.OMITKY, 1);
-  const strecha = vyber(plocha_strecha ? B.PLOCHE : B.STRECHY, 2);
+  const strecha = vez ? B.odstin('#5f6b62', 0) : vyber(plocha_strecha ? B.PLOCHE : B.STRECHY, 2);
 
+  const zrno = Math.floor(nahoda(5) * 255), garaz = (typ === 'garage' || typ === 'garages' || (plocha < 42 && okap < 3.4));
+  const druh = kostel ? STENA.kostel : garaz ? STENA.garaz : hala ? STENA.hala : typ === 'barn' ? STENA.hladka : panelak ? STENA.panelak : STENA.dum;
+  const stenaPlochy = (W, typStena, dvere) => ({ W, H: spodek - nula, d: [typStena, zrno, 0, dvere ? 1 : 0] });
+  // Stěny přilepené k sousedovi nemají okna. Dveře dostane stěna nejblíž ulici.
+  const strany = obrys.map((p, i) => {
+    const q = obrys[(i + 1) % obrys.length], W = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+    const n = [(q[1] - p[1]) / W, -(q[0] - p[0]) / W];
+    return { W, u_souseda: jeDum([m[0] + n[0] * 0.5, m[1] + n[1] * 0.5]), ulice: kUlici([m[0] + n[0] * 2, m[1] + n[1] * 2]) };
+  });
+  const vhodne = strany.filter((q) => !q.u_souseda && q.W > 2.4);
+  const predni = vhodne.sort((q, r) => q.ulice - r.ulice)[0];
   if (typ !== 'roof') {
     for (const prstenec of [obrys, ...diry]) for (let i = 0; i < prstenec.length; i++) {
-      const p = prstenec[i], q = prstenec[(i + 1) % prstenec.length];
+      const p = prstenec[i], q = prstenec[(i + 1) % prstenec.length], str = prstenec === obrys ? strany[i] : null;
+      const W = Math.hypot(q[0] - p[0], q[1] - p[1]), ok = stenaPlochy(W, str?.u_souseda ? 0 : druh, str && str === predni);
       // Stěnu rozdělíme tam, kde se nad ní láme střecha.
       const rezy = [0, 1];
       for (const ob of oblasti) for (const m of ob.meze) {
@@ -90,31 +119,34 @@ export function postavDum({ id, obrys, diry = [], znacky: z, veza = false }, zem
         if (hp * hq < 0) rezy.push(hp / (hp - hq));
       }
       rezy.sort((x, y) => x - y);
+      // Třetí číslo: jak vysoký je štít nad okapem (v dm), aby se do něj vešlo půdní okno.
+      if (rezy.length > 2) ok.d[2] = Math.min(255, Math.max(0, Math.round((Math.max(...rezy.map((t) => vyska([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]))) - spodek) * 10)));
       for (let k = 0; k + 1 < rezy.length; k++) {
         if (rezy[k + 1] - rezy[k] < 1e-4) continue;
         const [m, n] = [rezy[k], rezy[k + 1]].map((t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]);
-        const m0 = [...m, pata], n0 = [...n, pata], m1 = [...m, vyska(m)], n1 = [...n, vyska(n)];
-        ven([m0, n0, n1], stena); ven([m0, n1, m1], stena);
+        const um = W * rezy[k], un = W * rezy[k + 1], hm = vyska(m), hn = vyska(n);
+        const m0 = [...m, pata, um, pata - nula], n0 = [...n, pata, un, pata - nula], m1 = [...m, hm, um, hm - nula], n1 = [...n, hn, un, hn - nula];
+        ven([m0, n0, n1], stena, ok); ven([m0, n1, m1], stena, ok);
       }
     }
   }
+  const presah = !plocha_strecha && plocha > 35 && !strany.some((q) => q.u_souseda) ? 0.4 : 0;
+  const strechaObrys = presah ? rozsir(obrys, presah) : obrys, tasky = { W: 0, H: 0, d: [plocha_strecha ? STENA.plocha : STENA.strecha, zrno, 0, 0] };
   for (const ob of oblasti) {
-    let b = obrys;
+    let b = strechaObrys;
     for (const m of ob.meze) b = orizni(b, ...m);
-    if (b.length > 2) for (const t of trojuhelniky(b, diry)) ven(t.map((p) => [...p, ob.vyska(p)]), strecha);
-  }
-
-  // Věž tam, kde ji výškový model opravdu ukazuje.
-  if (veza && mereni && mereni.vrchol.v - mereni.hreben > 4) {
-    const { x, y, v } = mereni.vrchol, w = 2.8, vrch = zem(x, y) + v, telo = vrch - Math.min(6, v * 0.28);
-    const roh = [[-w, -w], [w, -w], [w, w], [-w, w]].map(([i, j]) => [x + i * ux - j * uy, y + i * uy + j * ux]);
-    for (let i = 0; i < 4; i++) {
-      const p = roh[i], q = roh[(i + 1) % 4];
-      ven([[...p, pata], [...q, pata], [...q, telo]], stena); ven([[...p, pata], [...q, telo], [...p, telo]], stena);
-      ven([[...p, telo], [...q, telo], [x, y, vrch]], B.odstin('#5f6b62', 0));
+    if (b.length > 2) for (const t of trojuhelniky(b, diry)) {
+      ven(t.map((p) => [...p, ob.vyska(p), 0, ob.vyska(p) - spodek]), strecha, tasky);
+      if (presah) ven([...t].reverse().map((p) => [...p, ob.vyska(p) - 0.03]), B.odstin('#8a7763', 0));
     }
   }
-  return { zdroj: pater > 0 ? 'patra' : zmereno ? 'model' : 'odhad', vyska: spodek - nula + zdvih, vrchol: mereni?.vrchol.v ?? 0, hreben: mereni?.hreben ?? 0, pata };
+  // Komín u hřebene.
+  if (!plocha_strecha && !kostel && !garaz && typ !== 'barn' && plocha > 60) {
+    const k = (nahoda(6) - 0.5) * o.delka * 0.5, x = cx + ux * k - uy * 0.9, y = cy + uy * k + ux * 0.9;
+    if (uvnitr([x, y], obrys)) hranol([[-.3, -.3], [.3, -.3], [.3, .3], [-.3, .3]].map(([i, j]) => [x + i * ux - j * uy, y + i * uy + j * ux]), spodek, spodek + zdvih + 0.8, B.odstin('#a8705a', 0), (t, b) => ven(t, b, { W: 1, H: 0, d: [STENA.plocha, zrno, 0, 0] }));
+  }
+
+  return { zdroj: pater > 0 ? 'patra' : zmereno ? 'model' : 'odhad', vyska: spodek - nula + zdvih };
 }
 
 // Jednoduchý hranol: kašna, cedule, sloupky.

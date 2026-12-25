@@ -3,16 +3,29 @@ import RAPIER from '@dimforge/rapier3d-compat';
 import type { Mapa } from './mapa';
 
 export const POLOMER = 0.35, PUL_VYSKY = 0.55;      // postava je pro fyziku kapsle vysoká 1,8 m
+// Kmeny mají vlastní skupinu, aby kamera kolem stromů neposkakovala.
+const JEN_KMEN = 0x0002ffff, BEZ_KMENU = 0xffff0001;
 export const STRED_NAD_ZEMI = POLOMER + PUL_VYSKY;
 
 export class Fyzika {
   private svet!: RAPIER.World; private ovladac!: RAPIER.KinematicCharacterController;
-  private kapsle!: RAPIER.Collider; private nactene = new Map<number, RAPIER.Collider>();
+  private kapsle!: RAPIER.Collider; private nactene = new Map<number, RAPIER.Collider[]>();
+  private kmeny = new Map<number, number[]>();    // stromy a lampy v každé dlaždici
   private zmena = false;
 
   constructor(private mapa: Mapa, private tvary: { body: Float32Array; indexy: Uint32Array }[]) {}
 
+  private pripravKmeny() {
+    const { x0, y0, dilek, sloupcu } = this.mapa.h;
+    for (const [pole, r] of [[this.mapa.stromy, 0.24], [this.mapa.lampy, 0.12]] as const) for (let i = 0; i < pole.length; i += 4) {
+      const x = pole[i] / 10, y = pole[i + 1] / 10, k = Math.floor((y - y0) / dilek) * sloupcu + Math.floor((x - x0) / dilek);
+      let s = this.kmeny.get(k); if (!s) this.kmeny.set(k, s = []);
+      s.push(x, pole[i + 2] / 10, -y, r);
+    }
+  }
+
   async spust() {
+    this.pripravKmeny();
     await RAPIER.init();
     this.svet = new RAPIER.World({ x: 0, y: 0, z: 0 });
     this.ovladac = this.svet.createCharacterController(0.03);
@@ -33,12 +46,15 @@ export class Fyzika {
     }
     for (const [k, c] of this.nactene) {
       if (chci.includes(k)) continue;
-      this.svet.removeCollider(c, false); this.nactene.delete(k); this.zmena = true;
+      for (const q of c) this.svet.removeCollider(q, false);
+      this.nactene.delete(k); this.zmena = true;
     }
     for (const k of chci) {
       if (this.nactene.has(k)) continue;
       const t = this.tvary[k];
-      this.nactene.set(k, this.svet.createCollider(RAPIER.ColliderDesc.trimesh(t.body, t.indexy)));
+      const tvary = [this.svet.createCollider(RAPIER.ColliderDesc.trimesh(t.body, t.indexy))], m = this.kmeny.get(k) ?? [];
+      for (let i = 0; i < m.length; i += 4) tvary.push(this.svet.createCollider(RAPIER.ColliderDesc.capsule(1.5, m[i + 3]).setTranslation(m[i], m[i + 1] + 1.2, m[i + 2]).setCollisionGroups(JEN_KMEN)));
+      this.nactene.set(k, tvary);
       this.zmena = true;
       if (!naraz) break;
     }
@@ -55,7 +71,7 @@ export class Fyzika {
 
   // Jak daleko je volno daným směrem (pro kameru).
   volno(o: { x: number; y: number; z: number }, smer: { x: number; y: number; z: number }, max: number) {
-    const z = this.svet.castRay(new RAPIER.Ray(o, smer), max, true, undefined, undefined, this.kapsle);
+    const z = this.svet.castRay(new RAPIER.Ray(o, smer), max, true, undefined, BEZ_KMENU, this.kapsle);
     return z ? z.timeOfImpact : max;
   }
 

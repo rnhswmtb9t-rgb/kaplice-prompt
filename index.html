@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#a8231f">
   <meta name="description" content="Projdi se po Kaplici ve 3D.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./ikona-180.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Kaplice">
   <title>KAPLICE: můj hood</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23a8231f'/><path d='M9 6v20M23 6 11 16l12 10' stroke='white' stroke-width='5' fill='none'/></svg>">
 </head>
@@ -15,8 +20,10 @@
     <div id="ulice" role="status"></div>
     <div id="hlaska" role="status"></div>
     <button id="pauza" aria-label="Menu"><i></i></button>
+    <button id="kamera" aria-label="Přepnout kameru"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 7h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
     <button id="skok">Skok</button>
   </div>
+  <button id="preskocit" hidden>Přeskočit</button>
   <div id="uvod" class="vrstva">
     <div class="tabule"><h1 id="nazev"></h1><p id="podnazev"></p></div>
     <div id="nacitani"><span id="stav"></span><div class="lista"><div id="pruh"></div></div></div>
@@ -27,7 +34,19 @@
     <h2>Pauza</h2>
     <button id="pokracovat" class="hlavni">Pokračovat</button>
     <button id="zasekl">Zasekl jsem se</button>
+    <button id="namesti">Proletět se na náměstí</button>
+    <button id="nastaveni-tl">Nastavení</button>
     <button id="ohre-tl">O hře</button>
+  </div></div>
+  <div id="nastaveni" class="vrstva" hidden><div class="panel">
+    <h2>Nastavení</h2>
+    <label>Denní doba <select id="v-doba"><option value="plyne">Plyne sama</option><option value="rano">Ráno</option><option value="den">Poledne</option><option value="vecer">Večer</option><option value="noc">Noc</option></select></label>
+    <label>Kvalita obrazu <select id="v-kvalita"><option value="auto">Automaticky</option><option value="nizka">Nízká</option><option value="stredni">Střední</option><option value="vysoka">Vysoká</option></select></label>
+    <label>Citlivost kamery <input id="v-citlivost" type="range" min="0.4" max="2" step="0.1"></label>
+    <label>Ovládání pro leváky <input id="v-levak" type="checkbox"></label>
+    <label>Vibrace <input id="v-vibrace" type="checkbox"></label>
+    <label>Větší písmo <input id="v-vetsi" type="checkbox"></label>
+    <button id="nastaveni-zpet" class="hlavni">Hotovo</button>
   </div></div>
   <div id="ohre" class="vrstva" hidden><div class="panel">
     <h2 id="ohre-nadpis"></h2><div id="ohre-text" style="display:grid;gap:8px"></div><ul id="ohre-zdroje"></ul>

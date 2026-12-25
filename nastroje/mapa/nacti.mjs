@@ -15,7 +15,16 @@ export async function nactiOsm() {
     id: c.id, znacky: c.tags ?? {}, uzly: c.nodes.filter((n) => uzly.has(n)),
     body: c.nodes.map(bod).filter(Boolean), uzavrena: c.nodes[0] === c.nodes.at(-1) && c.nodes.length > 3,
   })).filter((t) => t.body.length > 1);
-  return { tvary, podleId: new Map(tvary.map((t) => [t.id, t])), relace: [...relace.values()] };
+  // Samostatné body v mapě
+  const zUzlu = (podm) => [...uzly.values()].filter((u) => u.tags && podm(u.tags));
+  const { Okoli } = await import('./doplnky.mjs'), sloupy = new Okoli(12);
+  for (const u of zUzlu((t) => t.power)) sloupy.pridej(...naMetry(u.lat, u.lon));
+  const misto = (u) => naMetry(u.lat, u.lon);
+  const body = {
+    prechody: new Set(zUzlu((t) => t.highway === 'crossing' && ['uncontrolled', 'marked', 'zebra', 'traffic_signals'].includes(t.crossing)).map((u) => u.id)),
+    lavicky: zUzlu((t) => t.amenity === 'bench').map(misto), lampy: zUzlu((t) => t.highway === 'street_lamp').map(misto), sloupy,
+  };
+  return { body, tvary, podleId: new Map(tvary.map((t) => [t.id, t])), relace: [...relace.values()] };
 }
 
 // Vrátí funkci vyska(x, y) v metrech nad mořem, s plynulým přechodem mezi body.

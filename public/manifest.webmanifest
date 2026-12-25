@@ -1,0 +1,9 @@
+{
+  "name": "KAPLICE: můj hood", "short_name": "Kaplice", "description": "Projdi se po Kaplici ve 3D.", "lang": "cs",
+  "start_url": "./", "scope": "./", "display": "fullscreen", "background_color": "#bcdcec", "theme_color": "#a8231f",
+  "icons": [
+    { "src": "ikona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

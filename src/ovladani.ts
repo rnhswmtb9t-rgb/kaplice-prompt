@@ -1,8 +1,9 @@
-// Ovládání: joystick pod levým palcem, otáčení kamery vpravo, klávesnice a myš.
+// Ovládání: joystick pod palcem, otáčení kamery na druhé půlce, klávesnice, myš a gamepad.
 export class Ovladani {
   smer = { x: 0, y: 0 };                  // y = dopředu; délka 0 až 1
   pohled = { x: 0, y: 0 }; priblizeni = 0; // kolik se má kamera otočit / přiblížit od minulého snímku
-  skok = false; posledniPohled = -10;
+  skok = false; posledniPohled = -10; levak = false;
+  akce: { kamera?: () => void; pauza?: () => void } = {}; private stisk: boolean[] = []; private pad = { x: 0, y: 0 };
   private klavesy = new Set<string>();
   private palec: { id: number; x: number; y: number } | null = null;
   private prsty = new Map<number, { x: number; y: number }>();
@@ -11,7 +12,7 @@ export class Ovladani {
   constructor(platno: HTMLElement, private zaklad: HTMLElement, private knoflik: HTMLElement, tlacitkoSkok: HTMLElement) {
     platno.addEventListener('pointerdown', (e) => {
       platno.setPointerCapture(e.pointerId);
-      if (e.pointerType !== 'mouse' && e.clientX < innerWidth / 2 && !this.palec) {
+      if (e.pointerType !== 'mouse' && (e.clientX < innerWidth / 2) !== this.levak && !this.palec) {
         this.palec = { id: e.pointerId, x: e.clientX, y: e.clientY };
         zaklad.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`; zaklad.classList.add('je');
         this.posunPacku(0, 0);
@@ -40,6 +41,7 @@ export class Ovladani {
 
     addEventListener('keydown', (e) => {
       if (e.code === 'Space') { if (!e.repeat) this.skok = true; e.preventDefault(); }
+      if (e.code === 'KeyC' && !e.repeat) this.akce.kamera?.();
       if (e.code.startsWith('Arrow')) e.preventDefault();
       this.klavesy.add(e.code);
     });
@@ -61,6 +63,17 @@ export class Ovladani {
   private pustPalec() { this.palec = null; this.packa = { x: 0, y: 0 }; this.zaklad.classList.remove('je'); }
   pust() { this.pustPalec(); this.prsty.clear(); this.klavesy.clear(); this.skok = false; }
 
+  // Gamepad: levá páčka chůze, pravá kamera, A skok, Y kamera, Start pauza.
+  gamepad(dt: number) {
+    const g = navigator.getGamepads?.().find((q) => q?.connected);
+    if (!g) { this.pad.x = this.pad.y = 0; return; }
+    const osa = (i: number) => { const v = g.axes[i] ?? 0; return Math.abs(v) < 0.16 ? 0 : v; };
+    this.pad.x = osa(0); this.pad.y = -osa(1);
+    if (osa(2) || osa(3)) { this.pohled.x += osa(2) * dt * 520; this.pohled.y += osa(3) * dt * 360; this.posledniPohled = performance.now() / 1000; }
+    const ted = (i: number) => { const s = !!g.buttons[i]?.pressed, novy = s && !this.stisk[i]; this.stisk[i] = s; return novy; };
+    if (ted(0)) this.skok = true; if (ted(3)) this.akce.kamera?.(); if (ted(9)) this.akce.pauza?.();
+  }
+
   // Zavolá se jednou za snímek a spočítá výsledný směr.
   obnov() {
     const k = (...c: string[]) => (c.some((x) => this.klavesy.has(x)) ? 1 : 0);
@@ -68,6 +81,8 @@ export class Ovladani {
     if (x || y) {
       const d = Math.hypot(x, y), sila = k('ShiftLeft', 'ShiftRight') ? 1 : 0.45;
       this.smer = { x: x / d * sila, y: y / d * sila };
+    } else if (this.pad.x || this.pad.y) {
+      const d = Math.hypot(this.pad.x, this.pad.y); this.smer = { x: this.pad.x / Math.max(1, d), y: this.pad.y / Math.max(1, d) };
     } else this.smer = this.packa;
   }
 }

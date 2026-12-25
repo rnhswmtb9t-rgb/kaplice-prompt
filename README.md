@@ -1,6 +1,8 @@
 # KAPLICE: můj hood
 
-Webová low-poly 3D hra z města Kaplice, hlavně pro mobil. Etapa 1: procházka hrubým městem.
+Webová low-poly 3D hra z města Kaplice, hlavně pro mobil. Etapa 2: domy s okny, stromy, den a noc, úvodní prolet.
+
+**Hrát:** https://rnhswmtb9t-rgb.github.io/kaplice-prompt/
 
 - `ZADANI.md` – celé zadání hry
 - `PLAN.md` – etapy a aktuální stav
@@ -12,4 +14,4 @@ Webová low-poly 3D hra z města Kaplice, hlavně pro mobil. Etapa 1: procházka
 1. Nainstaluj [Node.js](https://nodejs.org) 22 nebo novější.
 2. `npm install` a potom `npm run dev`.
 
-`npm run mapa` znovu stáhne data a připraví mapu, `npm test` spustí automatickou zkoušku.
+`npm run mapa` znovu stáhne data a připraví mapu, `npm test` spustí automatickou zkoušku (nejdřív `npm run build` a `npm run preview -- --port 4173`).

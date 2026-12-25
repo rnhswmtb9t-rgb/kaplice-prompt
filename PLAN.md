@@ -1,6 +1,6 @@
 # Plán
 
-**Stav:** etapa 1 je naprogramovaná a vyzkoušená v prohlížeči. Čeká na zkoušku na telefonu a schválení autora.
+**Stav:** etapa 2 je hotová a vyzkoušená v prohlížeči. Čeká na zkoušku na telefonu a schválení autora.
 
 Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo schválení autora.
 
@@ -23,15 +23,16 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Domy z půdorysů s hrubými střechami, rozdělení na dlaždice
 - [x] Postava, joystick, klávesnice, kamera zezadu, kolize, tlačítko „Zasekl jsem se“
 - [x] Obrazovka „O hře“ se zdroji (licence ji vyžaduje už při prvním zveřejnění)
-- [ ] Nasazení na web a zkouška na telefonu autora
+- [x] Nasazení na web a zkouška na telefonu autora
 
 ## Etapa 2: První wow
-- [ ] Vzhled domů (okna, dveře, omítky, typy staveb), stromy, lampy, mlha, stíny
-- [ ] Úvodní prolet 12–15 s, přeskočitelný
-- [ ] Tři kamery s plynulým přechodem, neprocházejí domy
-- [ ] Den a noc (20 minut)
-- [ ] Kvalita Nízká / Střední / Vysoká s automatickou volbou
-- [ ] Nastavení ovládání, gamepad, přidání na plochu telefonu (PWA)
+- [x] Vzhled domů (okna, dveře, omítky, typy staveb), stromy, lampy, mlha, stíny
+- [x] Úvodní prolet 12–15 s, přeskočitelný
+- [x] Tři kamery s plynulým přechodem, neprocházejí domy
+- [x] Den a noc (20 minut)
+- [x] Kvalita Nízká / Střední / Vysoká s automatickou volbou
+- [x] Nastavení ovládání, gamepad, přidání na plochu telefonu (PWA)
+- [ ] Změřit FPS na telefonu autora (náměstí, Blančák, běh) a podle toho doladit kvalitu
 
 ## Etapa 3: Náměstí
 - [ ] 🛑 Fotky: kašna, radnice, dům č. p. 215, obvod náměstí (zepředu, z obou stran, detail)
@@ -56,7 +57,7 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 ## Etapa 7: Atmosféra a kamarádi
 - [ ] 🛑 Seznam 30 místních vtípků, autor vybere aspoň 15
 - [ ] 🛑 Kamarádi: přezdívky, vzhled, schválené hlášky a souhlas
-- [ ] Počasí, roční období, hudba a zvuky
+- [ ] Počasí, roční období, hudba a zvuky, hlasitosti v nastavení
 - [ ] Sdílený žebříček; při výpadku hra běží dál
 
 ## Etapa 8: Velké finále
@@ -73,4 +74,7 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - Šířka Malše je všude 12 m (odhad), střechy na náměstí nemusí mít správný směr. Opraví se v etapě 3 podle fotek.
 - Věž radnice zatím chybí, ve výškovém modelu není vidět.
 - iPhone obvykle neumí vibrace z webové stránky; tam budou vibrace vypnuté.
+- Okna, dveře, barvy omítek a typy střech jsou vymyšlené podle druhu a velikosti domu, nejsou podle skutečnosti.
+- Stromy jsou z výškového modelu (2009–2013), druh a tvar je náhodný. Lampy jsou až na 16 odhadnuté podél ulic, lavičky a přechody z OSM.
+- Na Vysokou kvalitu může být na náměstí a v proletu víc než 300 tisíc trojúhelníků (až asi 400 tisíc); automatika na ni přejde jen na rychlém telefonu.
 - Kaplice-nádraží je zatím mimo hru, data půjdou později rozšířit.

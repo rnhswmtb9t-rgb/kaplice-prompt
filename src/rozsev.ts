@@ -1,0 +1,114 @@
+// Stromy, lampy a lavičky. Stejný tvar se nakreslí najednou na mnoha místech (instancing), proto to telefon zvládne.
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import type { Mapa } from './mapa';
+import { ocaruj, ROZSEV_BOD, ROZSEV_V, spolecne } from './svetlo';
+
+const KUS = 60;      // místa jsou roztříděná do čtverců, aby se rychle vybraly jen ty viditelné
+
+// Obarví tvar jednou barvou. sviti = v noci září (hlava lampy).
+function barva(g: THREE.BufferGeometry, hex: string, sviti = false) {
+  const o = g.index ? g.toNonIndexed() : g, n = o.getAttribute('position').count, c = new Uint8Array(n * 4);
+  const h = parseInt(hex.slice(1), 16);
+  for (let i = 0; i < n; i++) c.set([h >> 16, (h >> 8) & 255, h & 255, sviti ? 0 : 255], i * 4);
+  o.setAttribute('color', new THREE.BufferAttribute(c, 4, true)); o.deleteAttribute('uv'); o.deleteAttribute('normal');
+  return o;
+}
+const slep = (...g: THREE.BufferGeometry[]) => mergeGeometries(g);
+const kuzel = (r: number, v: number, y: number, n: number, dno = false) => new THREE.ConeGeometry(r, v, n, 1, !dno).translate(0, y + v / 2, 0);
+
+// Stromy mají výšku 1, zvětší se podle skutečné výšky.
+const TVARY = {
+  listnaty: () => slep(barva(new THREE.CylinderGeometry(0.018, 0.032, 0.42, 5, 1, true).translate(0, 0.19, 0), '#7a5c43'),
+    barva(new THREE.IcosahedronGeometry(0.25, 1).scale(1, 1.05, 1).translate(0, 0.7, 0), '#6f9e4c'),
+    barva(new THREE.IcosahedronGeometry(0.17, 0).translate(0.15, 0.5, 0.07), '#638f45'), barva(new THREE.IcosahedronGeometry(0.16, 0).translate(-0.13, 0.55, -0.1), '#7cab56')),
+  listnatyDal: () => barva(new THREE.OctahedronGeometry(0.34, 0).scale(0.9, 1.15, 0.9).translate(0, 0.61, 0), '#69984a'),
+  jehlicnan: () => slep(barva(new THREE.CylinderGeometry(0.014, 0.022, 0.2, 5, 1, true).translate(0, 0.09, 0), '#6b4f3a'),
+    barva(kuzel(0.2, 0.42, 0.14, 7, true), '#3f6f4b'), barva(kuzel(0.155, 0.38, 0.36, 7, true), '#477a52'), barva(kuzel(0.1, 0.36, 0.64, 7, true), '#50855a')),
+  jehlicnanDal: () => barva(kuzel(0.17, 0.9, 0.1, 5), '#457650'),
+  lampa: () => slep(barva(new THREE.CylinderGeometry(0.05, 0.08, 5, 6, 1, true).translate(0, 2.5, 0), '#5b6266'),
+    barva(new THREE.BoxGeometry(1.1, 0.07, 0.07).translate(0.5, 5, 0), '#5b6266'), barva(new THREE.BoxGeometry(0.55, 0.1, 0.2).translate(1, 4.94, 0), '#efe7cf', true)),
+  lavicka: () => slep(barva(new THREE.BoxGeometry(0.45, 0.06, 1.7).translate(0, 0.45, 0), '#a9713f'), barva(new THREE.BoxGeometry(0.06, 0.4, 1.7).translate(-0.24, 0.75, 0), '#a9713f'),
+    barva(new THREE.BoxGeometry(0.4, 0.44, 0.08).translate(0, 0.22, 0.65), '#565b5e'), barva(new THREE.BoxGeometry(0.4, 0.44, 0.08).translate(0, 0.22, -0.65), '#565b5e')),
+};
+
+interface Misto { x: number; y: number; z: number; w: number; u: number }
+interface Ctverec { x: number; z: number; od: number; pocet: number }
+
+class Druh {
+  readonly sit: THREE.Mesh<THREE.InstancedBufferGeometry>;
+  private misto: Float32Array; private uhel: Float32Array; private aM: THREE.InstancedBufferAttribute; private aU: THREE.InstancedBufferAttribute;
+  constructor(tvar: THREE.BufferGeometry, private zdroj: { misto: Float32Array; uhel: Float32Array; ctverce: Ctverec[] }, vitr: boolean, stin: boolean) {
+    const n = zdroj.uhel.length;
+    this.misto = new Float32Array(n * 4); this.uhel = new Float32Array(n);
+    const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', tvar.getAttribute('position')); g.setAttribute('color', tvar.getAttribute('color'));
+    this.aM = new THREE.InstancedBufferAttribute(this.misto, 4); this.aU = new THREE.InstancedBufferAttribute(this.uhel, 1);
+    this.aM.setUsage(THREE.DynamicDrawUsage); this.aU.setUsage(THREE.DynamicDrawUsage);
+    g.setAttribute('misto', this.aM); g.setAttribute('uhel', this.aU); g.instanceCount = 0;
+    const uniformy = { uVitr: { value: vitr ? 1 : 0 }, uCasV: spolecne.uCas, uKoruna: { value: vitr ? 1 : 0 } };
+    const m = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }); m.userData.uniformy = uniformy; ocaruj(m, 'rozsev');
+    this.sit = new THREE.Mesh(g, m); this.sit.frustumCulled = false; this.sit.receiveShadow = true;
+    if (stin) {
+      this.sit.castShadow = true;
+      const d = new THREE.MeshDepthMaterial();      // stejné posunutí i pro výpočet stínu
+      d.onBeforeCompile = (s) => { Object.assign(s.uniforms, uniformy); s.vertexShader = ROZSEV_V + s.vertexShader.replace('#include <begin_vertex>', ROZSEV_BOD); };
+      this.sit.customDepthMaterial = d;
+    }
+  }
+  // Vybere čtverce mezi vzdáleností od–do, které jsou před kamerou.
+  vyber(kam: THREE.Vector3, sx: number, sz: number, kuzelu: number, od: number, dO: number) {
+    let n = 0;
+    for (const c of this.zdroj.ctverce) {
+      const dx = c.x - kam.x, dz = c.z - kam.z, d = Math.hypot(dx, dz);
+      if (d < od || d >= dO || (d > KUS * 1.3 && (dx * sx + dz * sz) / d < kuzelu - KUS / d)) continue;
+      this.misto.set(this.zdroj.misto.subarray(c.od * 4, (c.od + c.pocet) * 4), n * 4); this.uhel.set(this.zdroj.uhel.subarray(c.od, c.od + c.pocet), n); n += c.pocet;
+    }
+    this.sit.geometry.instanceCount = n; this.sit.visible = n > 0;
+    this.aM.clearUpdateRanges(); this.aU.clearUpdateRanges(); this.aM.addUpdateRange(0, n * 4); this.aU.addUpdateRange(0, n);
+    this.aM.needsUpdate = this.aU.needsUpdate = true;
+  }
+}
+
+function roztrid(mista: Misto[]) {
+  const klic = (m: Misto) => Math.floor(m.x / KUS) * 1000 + Math.floor(m.z / KUS);
+  mista.sort((a, b) => klic(a) - klic(b));
+  const misto = new Float32Array(mista.length * 4), uhel = new Float32Array(mista.length), ctverce: Ctverec[] = [];
+  let minuly = NaN;
+  mista.forEach((m, i) => {
+    misto.set([m.x, m.y, m.z, m.w], i * 4); uhel[i] = m.u;
+    if (klic(m) !== minuly) { minuly = klic(m); ctverce.push({ x: (Math.floor(m.x / KUS) + 0.5) * KUS, z: (Math.floor(m.z / KUS) + 0.5) * KUS, od: i, pocet: 0 }); }
+    ctverce[ctverce.length - 1].pocet++;
+  });
+  return { misto, uhel, ctverce };
+}
+
+export class Rozsev {
+  readonly skupina = new THREE.Group(); blizko = 130; daleko = 650;
+  private druhy: { d: Druh; jak: 'blizko' | 'daleko' | 'drobnost' }[] = []; private minule = new THREE.Vector3(1e9); private smer = new THREE.Vector3(); private staryX = 0; private staryZ = 0;
+
+  constructor(mapa: Mapa) {
+    const stromy: Misto[][] = [[], []], S = mapa.stromy;
+    for (let i = 0; i < S.length; i += 4) stromy[S[i + 3] & 1].push({ x: S[i] / 10, y: S[i + 2] / 10 - 0.15, z: -S[i + 1] / 10, w: (S[i + 3] >> 1) / 10, u: S[i] * 1.7 });
+    const cti = (p: Int16Array) => Array.from({ length: p.length / 4 }, (_, i) => ({ x: p[i * 4] / 10, y: p[i * 4 + 2] / 10 - 0.05, z: -p[i * 4 + 1] / 10, w: 1, u: p[i * 4 + 3] / 100 }));
+    const L = roztrid(stromy[0]), J = roztrid(stromy[1]);
+    const pridej = (tvar: THREE.BufferGeometry, z: ReturnType<typeof roztrid>, jak: 'blizko' | 'daleko' | 'drobnost') => {
+      const d = new Druh(tvar, z, jak !== 'drobnost', jak !== 'daleko'); this.druhy.push({ d, jak }); this.skupina.add(d.sit);
+    };
+    pridej(TVARY.listnaty(), L, 'blizko'); pridej(TVARY.listnatyDal(), L, 'daleko'); pridej(TVARY.jehlicnan(), J, 'blizko'); pridej(TVARY.jehlicnanDal(), J, 'daleko');
+    pridej(TVARY.lampa(), roztrid(cti(mapa.lampy)), 'drobnost'); pridej(TVARY.lavicka(), roztrid(cti(mapa.lavicky)), 'drobnost');
+  }
+
+  obnov(oko: THREE.PerspectiveCamera, vzdy = false) {
+    oko.getWorldDirection(this.smer);
+    const d = Math.hypot(this.smer.x, this.smer.z), svisle = d < 0.45;      // při pohledu shora bereme vše kolem
+    const sx = this.smer.x / (d || 1), sz = this.smer.z / (d || 1);
+    if (!vzdy && oko.position.distanceToSquared(this.minule) < 16 && sx * this.staryX + sz * this.staryZ > 0.992) return;
+    this.minule.copy(oko.position); this.staryX = sx; this.staryZ = sz;
+    const pulUhlu = Math.atan(Math.tan(oko.fov * Math.PI / 360) * Math.max(1, oko.aspect)) + 0.16, kuzelu = svisle ? -2 : Math.cos(Math.min(3, pulUhlu / Math.max(0.5, d)));
+    for (const { d: druh, jak } of this.druhy) {
+      if (jak === 'blizko') druh.vyber(oko.position, sx, sz, kuzelu, 0, this.blizko);
+      else if (jak === 'daleko') druh.vyber(oko.position, sx, sz, kuzelu, this.blizko, this.daleko);
+      else druh.vyber(oko.position, sx, sz, kuzelu, 0, this.blizko * 1.9);
+    }
+  }
+}
