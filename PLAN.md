@@ -1,6 +1,6 @@
 # Plán
 
-**Stav:** etapa 2 je hotová a vyzkoušená v prohlížeči. Čeká na zkoušku na telefonu a schválení autora.
+**Stav:** etapa 2 je schválená autorem. Etapa 3 čeká na fotky náměstí.
 
 Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo schválení autora.
 
@@ -37,6 +37,7 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 ## Etapa 3: Náměstí
 - [ ] 🛑 Fotky: kašna, radnice, dům č. p. 215, obvod náměstí (zepředu, z obou stran, detail)
 - [ ] Ruční modely těchto míst a přilehlých ulic
+- [ ] Opravit výšky domů: některé jsou ve hře přízemní, ale ve skutečnosti mají víc pater (postřeh autora). Příčina: mapa u nich uvádí 1 patro a hra jí dává přednost před změřenou výškou; ze 403 takových domů je jich 145 změřeno aspoň o 1,5 m vyšších
 
 ## Etapa 4: Kolo a auto
 - [ ] Kolo, auto, uskakující chodci (jednoduchá verze), odlétající lavičky
