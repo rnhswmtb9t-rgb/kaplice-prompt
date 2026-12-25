@@ -1,14 +1,22 @@
 # Plán
 
-**Stav:** příprava. Čeká se na odpovědi autora, programování ještě nezačalo.
+**Stav:** otázky zodpovězené. Před etapou 1 zbývá založit účet na GitHubu, programování ještě nezačalo.
 
 Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo schválení autora.
 
+## Rozhodnutí autora
+- Název hry: **KAPLICE: můj hood**
+- Blančák = Suchý vrch, 591 m (48.74166, 14.50227), asi 710 m od kašny, součást hlavní mapy
+- Florbal: silniční smyčka mezi bytovkami u Šumavské (přibližně 48.73433, 14.49533), „A?“ v `podklady/mapy/sumavska.png`
+- Kód veřejně na GitHubu, hra zveřejněná přes GitHub Pages; fotky se nenahrávají
+- Nejslabší cílový telefon: běžný, 3–4 roky starý
+
 ## Etapa 1: Procházka hrubým městem
-- [ ] 🛑 Odpovědi na úvodní otázky
+- [x] Odpovědi na úvodní otázky
+- [ ] 🛑 Účet na GitHubu a veřejný repozitář
 - [ ] Ověřit verze knihoven a licence datových sad, založit `LICENCE.md`
 - [ ] Skript na stažení a převod dat (OpenStreetMap, výšky z ČÚZK)
-- [ ] 🛑 Snímek mapy: potvrdit hranice světa, Blančák a florbalový kruháč na Šumavské
+- [ ] 🛑 Snímek mapy: potvrdit hranice světa (Blančák a florbal už potvrzené)
 - [ ] Kostra projektu, ladicí okno (FPS, volání, souřadnice)
 - [ ] Terén, ulice, chodníky, Malše
 - [ ] Domy z půdorysů s hrubými střechami, rozdělení na dlaždice
@@ -56,8 +64,6 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [ ] Zbytek příběhu, vrtulník, vyladění
 
 ## K ověření
-- `[OVĚŘIT]` Blančák: v OpenStreetMap je Suchý vrch (591 m) asi 710 m vzdušnou čarou od kašny, viz `podklady/mapy/mesto.png`
-- `[OVĚŘIT]` Kruhový objezd na Šumavské, kde se hraje florbal: v datech není označený, kandidát je smyčka „A?“ v `podklady/mapy/sumavska.png`
 - `[OVĚŘIT]` Historické údaje ze zadání, než se objeví ve hře (datace kašny, radnice, města)
 
 ## Známá omezení

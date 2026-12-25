@@ -1,4 +1,4 @@
-# KAPLICE – pravidla projektu
+# KAPLICE: můj hood – pravidla projektu
 
 Webová low-poly 3D hra z města Kaplice, hlavně pro mobil, otevře se odkazem.
 Úplné zadání je v `ZADANI.md`, stav prací v `PLAN.md`. Když se shrnutí a zadání liší, platí zadání.
