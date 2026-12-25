@@ -1,6 +1,6 @@
 # Plán
 
-**Stav:** otázky zodpovězené, projekt je uložený na GitHubu. Další na řadě je etapa 1, programování ještě nezačalo.
+**Stav:** otázky zodpovězené, projekt je uložený na GitHubu. Běží etapa 1, čeká se na schválení hranic herního světa.
 
 Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo schválení autora.
 
@@ -14,9 +14,10 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 ## Etapa 1: Procházka hrubým městem
 - [x] Odpovědi na úvodní otázky
 - [x] Účet na GitHubu a veřejný repozitář
-- [ ] Ověřit verze knihoven a licence datových sad, založit `LICENCE.md`
-- [ ] Skript na stažení a převod dat (OpenStreetMap, výšky z ČÚZK)
-- [ ] 🛑 Snímek mapy: potvrdit hranice světa (Blančák a florbal už potvrzené)
+- [x] Ověřit verze knihoven a licence datových sad, založit `LICENCE.md`
+- [x] Skript na stažení dat (`nastroje/stahni-data.mjs`)
+- [ ] Převod dat na malé soubory pro hru
+- [ ] 🛑 Potvrdit hranice světa podle `podklady/mapy/hranice-sveta.jpg` (Blančák a florbal už potvrzené)
 - [ ] Kostra projektu, ladicí okno (FPS, volání, souřadnice)
 - [ ] Terén, ulice, chodníky, Malše
 - [ ] Domy z půdorysů s hrubými střechami, rozdělení na dlaždice

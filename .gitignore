@@ -2,3 +2,5 @@ node_modules/
 dist/
 # Fotky autora se nezveřejňují
 podklady/fotky/
+# Stažená surová data, kdykoliv je obnoví nastroje/stahni-data.mjs
+podklady/mapova-data/
