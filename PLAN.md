@@ -1,6 +1,6 @@
 # Plán
 
-**Stav:** etapa 2 je schválená autorem. Etapa 4 je na přání autora udělaná dřív, vyzkoušená v prohlížeči a čeká na zkoušku na telefonu a schválení. Etapa 3 čeká na fotky náměstí.
+**Stav:** etapy 1, 2 a 4 jsou schválené autorem. Etapa 3 čeká na fotky náměstí, etapa 5 na výběr příběhu.
 
 Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo schválení autora.
 
@@ -44,7 +44,7 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Uskakující chodci (jednoduchá verze), odlétající lavičky a popelnice
 - [x] Průšvihoměr a strážník na kole, kázání a pokuta v mincích
 - [x] Dřevěné skokánky (9 ks, místa v `data/skokanky.json`)
-- [ ] 🛑 Schválení autora a zkouška na telefonu
+- [x] Schválení autora (jízda autem i na kole vyhovuje)
 
 ## Etapa 5: Živé město
 - [ ] 🛑 Před začátkem: rozepsat příběhy A–D (3 dějství, asi 10 úkolů), autor vybere
