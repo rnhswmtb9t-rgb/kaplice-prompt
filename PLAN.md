@@ -107,6 +107,7 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [ ] Autor chce postavit všechny části, pořadí nechal na Claudovi. Zbývá ovál s hřištěm, hlavní vchod ZŠ Školní a malba na žluté školce; všechno čeká na fotky (autor je pošle později)
 - [ ] Šumavská a okolí, Luční, Široká s poštou, Pivovarská a Pohorská u Archy: fotky 9403–9428 máme (26. 12. 2026), další autor ještě pošle
 - [ ] Bělidlo od Farského náměstí, fotbalové hřiště a koupaliště (napuštěné, později aktivity): fotky 9429–9444 máme
+- [ ] Kostelní a začátek Masné, včetně oprav počtu pater: fotky 9445–9451 máme
 - [ ] Ruční modely: obchody, park, Blančák, Malše s mostkem
 - [ ] Další mise, vrtulník, vyladění
 

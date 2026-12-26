@@ -72,6 +72,15 @@ Značky aut, loga a jména firem se do hry nepřenášejí, místo nich jen obec
 | 9436, 9437, 9442–9444 | Fotbalové hřiště: tribuna s černobílými sedačkami, žlutá klubovna, bílá nafukovací hala nad tenisem, lavičky, plot | 116178084, tenis 938440513 a 938440512 |
 | 9438, 9439 | Cesta podél hřiště ke koupališti, břízy, svah, kamenná zeď, parkoviště | parkoviště 938879216 |
 | 9440, 9441 | Koupaliště: betonový bazén s šikmými stěnami, modrá plošina, pavilon se zvlněnou střechou, plot, za ním protihluková stěna | 50892375, areál 938847426 |
+| 9445 | Z náměstí do Kostelní: vlevo oranžová radnice s podloubím, vpravo zelený dům č. 201, za křižovatkou modrý č. 128 | 116179092, 116177995, 116178958 |
+| 9446 | Masná na jih: vlevo modrý č. 128, vpravo zelený č. 201 (3 patra a půda), růžový č. 286, kavárna č. 200, na konci žlutý dům se stupňovitým štítem v Dlouhé | 116178958, 116177995, 218163460, 116178446 |
+| 9447 | Kostelní na východ: vlevo oranžová radnice, vpravo modrý č. 128 | 116179092, 116178958 |
+| 9448 | Kostelní vlevo: světle zelený č. 73 s výlohou, růžový č. 74 se štítem. Vpravo: béžový č. 127 s vraty, světle modrý č. 126 | 116178841, 116178218, 116179278, 116178899 |
+| 9449 | Vlevo oprýskaný žlutý č. 75 s odkrytými cihlami. Vpravo bílý č. 125, růžovočervený č. 124 s ozdobnými okny a portálem | 116179450, 116179047, 116179017 |
+| 9450 | Vlevo krémový č. 76 s klenutými dveřmi, okrový č. 77 s výlohou. Vpravo zelený č. 123 (3 podlaží, plechová střecha) | 116179159, 116179383, 116179358 |
+| 9451 | Roh Kostelní a Pohorské: žlutý č. 120 s růžovými rohy, věž kostela, oprýskaný č. 121 | 116178724, 116178027 |
+
+Podlaží v Kostelní podle fotek (mapa je má místy špatně): 3 mají č. 123 a 201 (201 navíc půdu s okénky), 2 mají č. 120, 124–128, 73–77 (74 má druhé ve štítu). Č. 121 je přízemní s podkrovím.
 
 ## Co k tomu řekl autor
 - Dvůr za průjezdem domu č. 206 **není slepý**, dá se z něj i jinudy `[OVĚŘIT]` kudy. Ve hře je zatím úzký průchod zadním domem do Dlouhé, jen pro pěší a kolo.
