@@ -93,6 +93,9 @@ Autor k ulici Kostelní: žlutý oprýskaný dům č. 75 nechat, jak je, a napsa
 Podlaží v Kostelní podle fotek (mapa je má místy špatně): 3 mají č. 123 a 201 (201 navíc půdu s okénky), 2 mají č. 120, 124–128, 73–77 (74 má druhé ve štítu). Č. 121 je přízemní s podkrovím.
 
 ## Co k tomu řekl autor
+- Krémový dům s balkonem v Nových domovech (116173123) je **prodejna kol a sportovních doplňků**. Autor pro ni chce ve hře jméno KŘÍŽEK. `[OVĚŘIT]` u autora, že to není skutečné jméno prodejny nebo majitele.
+- Za mříží u domu č. 334 je **umělecká škola**. Zprávy České školní inspekce to potvrzují: škola má dvě budovy vedle sebe, Linecká 2 (116173046) a Linecká 334 (116172088).
+- **Hřbitov** bude poklidné místo, kam se dá jen pěšky: bez aut a bez kol, s úctou. Pomníčky beze jmen, žádné mise ani vtípky.
 - Nové domovy (9452–9459): fotky jdou od hasičů doprava ke školce, po pravé straně je hřbitov. Žirafy jsou na budově 116173695. Žlutá budova téže školky u lékárny (1441572796) má jinou malbu, tam je motiv ve hře pořád vymyšlený.
 - Dvůr za průjezdem domu č. 206 **není slepý**, dá se z něj i jinudy `[OVĚŘIT]` kudy. Ve hře je zatím úzký průchod zadním domem do Dlouhé, jen pro pěší a kolo.
 - U nových bytovek má být ve hře **staveniště s jeřábem**.
