@@ -104,9 +104,10 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] 🛑 Linecká: autor neměl připomínky a poslal fotky k další části
 - [x] Českobudějovická: domy od náměstí po Horskou, bistro, parkoviště se záhony, dům č. 920, oranžové bytovky v Pod Vyhlídkou, trafostanice (`data/ceskobudejovicka-domy.json`, 26. 12. 2026)
 - [x] 🛑 Českobudějovická: autor neměl připomínky a chce pokračovat misemi
-- [ ] Autor chce postavit všechny části, pořadí nechal na Claudovi. Zbývá ovál s hřištěm, hlavní vchod ZŠ Školní a malba na žluté školce; všechno čeká na fotky (autor je pošle později)
+- [ ] Autor chce postavit všechny části, pořadí nechal na Claudovi. Zbývá ovál s hřištěm a malba na žluté školce (čeká na fotky) a oprava vchodů ZŠ Školní (fotky 9470 a 9472 máme)
 - [ ] Šumavská a okolí, Luční, Široká s poštou, Pivovarská a Pohorská u Archy: fotky 9403–9428 máme (26. 12. 2026), další autor ještě pošle
 - [ ] Nové domovy od hasičů ke školce se žirafami, vpravo hřbitov s kamennou zdí: fotky 9452–9459 máme
+- [ ] Omlenická od kruhového objezdu a Školní ke škole (zastávka, č. 436, bílý dům s oranžovou střechou, schránky na balíky, továrna s pilovitou střechou, panelák s ptáky, garáže): fotky 9460–9474 máme
 - [ ] Bělidlo od Farského náměstí, fotbalové hřiště a koupaliště (napuštěné, později aktivity): fotky 9429–9444 máme
 - [x] Kostelní a začátek Masné podle fotek 9445–9451, včetně oprav počtu pater. Oprýskaný dům č. 75 má podle autora nápis KANCL, kavárna v Masné se jmenuje KAPUČÍNO
 - [x] Hotel KORUNA naproti kavárně: vymyslel ho autor (pět podlaží, přízemí jako zrcadlo), skutečný dům na tom místě vypadá jinak

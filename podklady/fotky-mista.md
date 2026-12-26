@@ -87,6 +87,20 @@ Značky aut, loga a jména firem se do hry nepřenášejí, místo nich jen obec
 | 9457 | Školka se dvěma malovanými žirafami, přízemní křídlo, zelený plot se žlutými sloupky a branka | 116173695 |
 | 9458 | Bytovka č. 492–493 a za ní č. 444–445, vpředu ohrada na popelnice, vpravo plot školky | 116172587, 116172260, 116172425, 116173044 |
 | 9459 | Parkoviště u hřbitova: kamenná zeď s cihlovým obloukem, klepadlo, bříza. Vzadu věžička kaple a růžový dům č. 898 | 232067765, 1532977488, 116172922, 218163465 |
+| 9460 | Omlenická od kruhového objezdu na západ: vpravo krémový dům č. 436 celou délkou (3 podlaží, žlutozelené pásy, oranžové a bílé plochy mezi okny, kamenný sokl), řada lip, červený laťkový plot s kamennými sloupky, zastávka autobusu s přístřeškem a vývěskou | 116172099 |
+| 9461 | Dál po Omlenické: vlevo béžovohnědý bytový dům č. 450, vpravo konec č. 436 a bílý dům s velkou oranžovou střechou č. 387 | 116172924, 116172099, 116173114 |
+| 9462 | Bytový dům č. 450 (2 podlaží, dva široké vikýře, hnědý sokl), velká lípa a rovnaná hranice dřeva na trávníku. Vzadu žlutá vila | 116172924 |
+| 9463 | Bílý dům č. 387 s oranžovou valbovou střechou, okénka ve štítu, šedé přístavky, za ním krémové domy č. 780. Vlevo okraj č. 198 a šedožlutý dům č. 451, barevné kontejnery, přechod | 116173114, 116172453, 116173534, 116173591 |
+| 9464 | Šedobílý dům č. 198 s plochou střechou, schody ke dveřím, vedle nich dvě stěny výdejních schránek na balíky. Vpravo č. 451 | 116173534, 116173591 |
+| 9465, 9466 | Křižovatka Omlenická, SNP a Školní: šedobílá bytovka č. 296 s modrými lomenými pruhy, za ní č. 315, růžovooranžová bytovka v SNP, břízy, modrý drátěný plot, vlevo krémový dům se štítem č. 437 nebo 438 | 116172676, 116172555, 116172833, 116172694, 116173020 |
+| 9467 | Začátek SNP: bytovka s oranžovou střechou, okrový dům č. 375 za betonovým plotem se vzorem kamene, břízy, v dálce kopec | 116172833, 116172940 |
+| 9468 | Školní na sever: vlevo betonový plot a trafostanice, vpravo modrý plot a oprýskaná továrna s pilovitou střechou, vzadu obě školy | 116172915, 218163534 |
+| 9469 | Fotofirma za modrým plotem: bílá hala s modrým pruhem a žlutým pásem, vedle krémové domy č. 780, za nimi střecha č. 387 | 116172240, 116172453, 116173114 |
+| 9470 | Školní na sever: vlevo panelák č. 258 (oranžovobílý, na štítu malovaní ptáci), gabionová zeď, vzadu ZŠ Školní se vchodem pod stříškou | 218163534, 686579015, 116173552 |
+| 9471 | Štít paneláku č. 258 s ptáky a cesta k rodinným domům, gabionová zeď | 218163534, 686579015 |
+| 9472 | ZŠ Školní od jihu: blok s modře orámovaným vchodem a vysokým oknem, vpravo blok s oranžovými pruhy. Vlevo bytový dům č. 303 | 116173552, 116172659 |
+| 9473 | Parkoviště u ZŠ Fantova: křídlo s barevnými panely, lavička, zábradlí, smrk a břízy | 116172607 |
+| 9474 | Parkoviště na východ: béžovohnědá bytovka č. 327 s balkony, žlutá č. 325, řada starých garáží s plechovými vraty | 116172319, 116172662, garáže 116172622 až 116172236 |
 
 Autor k ulici Kostelní: žlutý oprýskaný dům č. 75 nechat, jak je, a napsat na něj KANCL. Vánoční světýlka zatím ne. Naproti kavárně stojí ve hře vymyšlený hotel KORUNA.
 
@@ -97,6 +111,8 @@ Podlaží v Kostelní podle fotek (mapa je má místy špatně): 3 mají č. 123
 - Za mříží u domu č. 334 je **umělecká škola**. Zprávy České školní inspekce to potvrzují: škola má dvě budovy vedle sebe, Linecká 2 (116173046) a Linecká 334 (116172088).
 - **Hřbitov** bude poklidné místo, kam se dá jen pěšky: bez aut a bez kol, s úctou. Pomníčky beze jmen, žádné mise ani vtípky.
 - Nové domovy (9452–9459): fotky jdou od hasičů doprava ke školce, po pravé straně je hřbitov. Žirafy jsou na budově 116173695. Žlutá budova téže školky u lékárny (1441572796) má jinou malbu, tam je motiv ve hře pořád vymyšlený.
+- Omlenická a Školní (9460–9474): cesta od kruhového objezdu s ostrůvkem ke škole. Skutečné názvy ze schránek na balíky, haly, plotů a aut do hry nepatří, stejně jako značky aut a člověk na fotce 9471.
+- Ovál: autor fotky ještě pošle.
 - Dvůr za průjezdem domu č. 206 **není slepý**, dá se z něj i jinudy `[OVĚŘIT]` kudy. Ve hře je zatím úzký průchod zadním domem do Dlouhé, jen pro pěší a kolo.
 - U nových bytovek má být ve hře **staveniště s jeřábem**.
 - Budova 116187881 u ZŠ Fantova v mapě je, ale na fotce i leteckém snímku už nestojí (je tam štěrkové parkoviště), proto ve hře není.
