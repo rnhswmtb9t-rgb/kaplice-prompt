@@ -105,7 +105,7 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Českobudějovická: domy od náměstí po Horskou, bistro, parkoviště se záhony, dům č. 920, oranžové bytovky v Pod Vyhlídkou, trafostanice (`data/ceskobudejovicka-domy.json`, 26. 12. 2026)
 - [x] 🛑 Českobudějovická: autor neměl připomínky a chce pokračovat misemi
 - [ ] Autor chce postavit všechny části, pořadí nechal na Claudovi. Malba na žluté školce pořád čeká na fotku zepředu
-- [ ] Pivovarská a Pohorská u Archy: fotky 9405 a 9406 máme (26. 12. 2026), další autor ještě pošle
+- [x] Pivovarská a Pohorská u Archy podle fotek 9405 a 9406 (26. 12. 2026)
 - [x] Nové domovy podle fotek 9452–9459: umělecká škola s mříží, prodejna kol KŘÍŽEK (jméno vymyšlené), zelené a béžové bytovky, školka se dvěma žirafami, parkoviště a kruhový plácek
 - [x] Hřbitov jako klidné místo bez vtipů a úkolů: kamenná zeď, asi 900 hrobů beze jmen, v noci svíčky. Jen pro pěší: auto ani kolo dovnitř nevjede, přivolané vozidlo stojí venku, strážník na hřbitov nejede
 - [x] Výkon: drobné věci na ulicích se kreslí po menších kusech, jen do 170 m, a tenké věci nevrhají stín. Drobnosti na domech se počítají jen blíž u hráče
@@ -144,7 +144,10 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Rekord plácku: hra měří skoky na kole a nejdelší napíše křídou na tabuli (`src/rekord.ts`, texty a místa v `data/plac.json`)
 - [x] Kolo se ze strmého skoku odráží naplno, délka skoku se měří od odrazu
 - [x] Oprava: kolo po poskoku nezůstane viset na černém sloupku (našla ji zkouška u hřbitovní brány)
-- [ ] 🛑 Pošta a Široká: schválení autora
+- [x] 🛑 Pošta a Široká: schválení autora (26. 12. 2026)
+- [x] Pivovarská podle fotky 9405: domky č. 207–212, na č. 206 křídlo s hostincem, věž hvozdu a cihlový komín, pódia, dodávka, popelnice a značky (`data/pivovarska-domy.json`, `src/pivovar.ts`)
+- [x] Pohorská u Archy podle fotky 9406: bílo-žlutý dům s vraty, růžový č. 289, stodola s oprýskaným štítem, papírnictví s čistírnou peří v č. 142
+- [ ] 🛑 Pivovarská a Pohorská u Archy: schválení autora
 - Plácek za poštou je podle autora „temnější místo“ a hodí se do příběhu. Ve hře tam jsou jen směšně zakázané věci, žádné drogy ani skutečné nelegální zboží.
 - [x] Kostelní a začátek Masné podle fotek 9445–9451, včetně oprav počtu pater. Oprýskaný dům č. 75 má podle autora nápis KANCL, kavárna v Masné se jmenuje KAPUČÍNO
 - [x] Hotel KORUNA naproti kavárně: vymyslel ho autor (pět podlaží, přízemí jako zrcadlo), skutečný dům na tom místě vypadá jinak
@@ -167,7 +170,9 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - `[OVĚŘIT]` Šumavská, Luční, Zahradní a Jabloňová: barvy zdí, okna a ploty domů, které na fotkách nejsou (tvar je z výškového modelu, barva střechy z leteckého snímku, zbytek odhad), zadní strany bytovek a hospody
 - `[OVĚŘIT]` Zadní a boční strany pošty, domů v Široké a Dlouhé, dům č. 173 a bok č. 219 do Široké (na fotkách nejsou). Skoky, harampádí, tabule, stánek a výdejní schránky u pošty jsou vymyšlené.
 - `[OVĚŘIT]` Florbalové branky a čáry ve dvoře jsou přidané kvůli budoucí Šumavské lize, na fotkách nejsou
-- `[OVĚŘIT]` Strany domu č. 206 do Dlouhé a Pivovarské a domy v Novohradské zezadu (bez fotek, jen jednoduché zdi)
+- `[OVĚŘIT]` Strana domu č. 206 do Dlouhé a domy v Novohradské zezadu (bez fotek, jen jednoduché zdi)
+- `[OVĚŘIT]` Pivovarská: průčelí č. 210–212 jsou na fotce jen zdálky a zešikma, okna, dveře a barvy jsou odhad
+- `[OVĚŘIT]` Pohorská: výška bílo-žlutého domu s vraty (výškový model tam má prázdno), jeho strana do Dlouhé a strana růžového č. 289 do Tržní
 - `[OVĚŘIT]` Zadní strany obou škol, polikliniky, bytovek a obchodů (bez fotek, odhad podle viditelných stran), motiv malby na školce, rozestavěný dům na staveništi je vymyšlený
 - `[OVĚŘIT]` Českobudějovická: nárožní dům 116178674, průčelí velkého žlutého domu 116172798 a zadní strany domů jsou odhad
 - `[OVĚŘIT]` Linecká: domy č. 390 a 414 jsou odhad (na fotkách nejsou vidět), zadní strany také; hasičské auto před hasiči je přidané navíc

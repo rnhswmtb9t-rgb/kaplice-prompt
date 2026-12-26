@@ -42,8 +42,8 @@ Značky aut, loga a jména firem se do hry nepřenášejí, místo nich jen obec
 | 9401 | Od domu č. 920 k parkovišti Na Vyhlídce | u 116172379 |
 | 9403 | Široká od Linecké dolů: vlevo bytové domy č. 185, 186, 190, vzadu řada v Dlouhé, vpravo parkoviště a pošta | 116173224, 116178552, 116178522, 116172435, 116172560, 116173069 |
 | 9404 | Prázdný pozemek za plotem na pneumatikách, pošta, vpravo dům č. 736 | pošta při západním okraji parkoviště, 116172981 |
-| 9405 | Pivovarská od Dlouhé k náměstí: vlevo bílý nárožní dům č. 207, vpravo dům č. 206 s cihlovým komínem | 116177974, 116179205 |
-| 9406 | Pohorská směrem k Arše: vlevo žlutý zdobený dům, vpravo bílo-žlutý dům s vraty, nízký dům, oprýskaný štít, Archa | 116179427 a domy před ní (přesná čísla ověřit při stavbě) |
+| 9405 | Pivovarská od Dlouhé k náměstí: vlevo bílý nárožní dům č. 207, vpravo dům č. 206 s cihlovým komínem | 116177974, 116179368, 116178273, 116178200, 116178579, 116178278, 116179205 |
+| 9406 | Pohorská směrem k Arše: vlevo žlutý zdobený dům, vpravo bílo-žlutý dům s vraty, nízký dům, oprýskaný štít, Archa | 116178771, relace 2889493, 116178788, 116178685, 116179427 |
 | 9407 | Rozcestí Pohorská a Luční: val se stromy, vpravo řada garáží, vzadu oranžový bytový dům | garáže kolem 258, −300 |
 | 9408 | Luční: tři staré garáže vlevo | 116178020, 116178858, 116178950 |
 | 9409 | Luční: žlutá garáž vlevo, dlouhý bílý dům č. 152 vpravo, šedý nový dům | 116178625 a sousední garáže, 116178671 |

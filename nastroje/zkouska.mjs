@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 const cast = process.argv[2];
 if (!cast) {
   // Nejvýš čtyři najednou, další část začne, až se uvolní místo.
-  const fronta = ['mise', 'jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti', 'mista', 'dvur', 'skoly', 'linecka', 'budejovicka', 'kostelni', 'domovy', 'skolni', 'oval', 'pumpa', 'belidlo', 'sumavska', 'siroka'], kody = [];
+  const fronta = ['mise', 'jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti', 'mista', 'dvur', 'skoly', 'linecka', 'budejovicka', 'kostelni', 'domovy', 'skolni', 'oval', 'pumpa', 'belidlo', 'sumavska', 'siroka', 'pivovarska'], kody = [];
   const spust = (c) => new Promise((hotovo) => { const od = Date.now(); spawn(process.execPath, [process.argv[1], c], { stdio: 'inherit' }).on('exit', (kod) => { console.log(`  (${c}: ${((Date.now() - od) / 1000).toFixed(0)} s)`); hotovo(kod); }); });
   await Promise.all(Array.from({ length: 4 }, async () => { while (fronta.length) kody.push(await spust(fronta.shift())); }));
   process.exit(kody.some(Boolean) ? 1 : 0);
@@ -213,7 +213,7 @@ if (cast === 'ovladani') {
     }
     // Do zaparkovaných aut, pomníku a soch se taky nedá vejít
     const pevne = { pomnik: 0.3, sochaPodstavec: 0.9, sochaSloup: 0.4, kriz: 0.2 };
-    for (const misto of [veci.farske, veci.kostel, veci.pohorska, veci.belidlo, veci.sumavska, veci.siroka, veci.dvur, veci.skoly, veci.poliklinika, veci.staveniste, veci.novohradska, veci.linecka, veci.ceskobudejovicka]) for (const [co, seznam] of Object.entries(misto.kusy)) {
+    for (const misto of [veci.farske, veci.kostel, veci.pohorska, veci.belidlo, veci.sumavska, veci.siroka, veci.pivovarska, veci.dvur, veci.skoly, veci.poliklinika, veci.staveniste, veci.novohradska, veci.linecka, veci.ceskobudejovicka]) for (const [co, seznam] of Object.entries(misto.kusy)) {
       const mez = co.startsWith('auto') ? 1.7 : pevne[co]; if (!mez) continue;
       for (const [x, y, u] of seznam) { const c = -Math.sin(u), s = Math.cos(u); dej(x + c * 3.4, y + s * 3.4); if (!fyzika.jeVolno(h.poloha.x, h.poloha.y, h.poloha.z)) continue; v.veci++; jdi(-c, -s, 80); const d = (h.poloha.x - x) * c + (-h.poloha.z - y) * s; if (d < mez) v.auta.push(`${co} ${x},${y}: ${d.toFixed(1)}`); }
     }
@@ -246,8 +246,13 @@ if (cast === 'ovladani') {
   over(!n.busy.length, `autobusy jsou pevné ${n.busy.join(' ')}`);
   over(!n.auta.length && n.veci > 25, `zaparkovaná auta, pomník a sochy jsou pevné (${n.veci} nárazů) ${n.auta.join('; ')}`);
   over(!n.propad && !n.zasek.length && !n.zdi.length && n.behu > 60, `volné běhání kolem míst podle fotek (${n.behu}×): ${(n.metru / 1000).toFixed(1)} km, propadnutí ${n.propad}, ve zdi ${n.zdi.join(' ') || 0}, zaseknutí ${n.zasek.join(' ') || 0}`);
-} else if (cast === 'linecka' || cast === 'budejovicka' || cast === 'kostelni' || cast === 'domovy' || cast === 'skolni' || cast === 'oval' || cast === 'pumpa' || cast === 'belidlo' || cast === 'sumavska' || cast === 'siroka') {
-  const CESTY = cast === 'siroka' ? {
+} else if (cast === 'linecka' || cast === 'budejovicka' || cast === 'kostelni' || cast === 'domovy' || cast === 'skolni' || cast === 'oval' || cast === 'pumpa' || cast === 'belidlo' || cast === 'sumavska' || cast === 'siroka' || cast === 'pivovarska') {
+  const CESTY = cast === 'pivovarska' ? {
+    'Pivovarskou od Dlouhé až na náměstí': [[[-34.5, -104], [-35.2, -92], [-35.9, -80], [-37.6, -66], [-39, -52], [-40, -40]]], 'po chodníku kolem krámků': [[[-35.4, -100], [-36.9, -88], [-38.6, -74], [-40.2, -57]]],
+    'mezi pódii ke dveřím hostince': [[[-36, -80.5], [-33.2, -80.7]]], 'přes obě pódia': [[[-33.6, -88], [-32.9, -83.4], [-32.7, -77.8], [-33.4, -73]]],
+    'Pohorskou k obloukovým vratům': [[[174.6, -82], [177.5, -92], [180.3, -100.8]]], 'kolem růžového domu do Tržní': [[[182.5, -102], [187.5, -117], [184, -120.5], [176, -122.5]]],
+    'k oprýskané stodole': [[[184, -121], [188.5, -120.8], [193, -127], [196.5, -135]]], 'ke dveřím papírnictví': [[[175.5, -77.5], [180, -79.6]]],
+  } : cast === 'siroka' ? {
     'Širokou od Linecké až do Dlouhé': [[[-117, -8], [-113, -27], [-109, -46], [-105, -66], [-99.5, -90], [-95, -108]]], 'Dlouhou kolem zeleného a růžového domu': [[[-80, -109], [-97, -111.5], [-120, -114], [-134, -117]]],
     'mezi auty ke vchodu pošty': [[[-142.4, -86], [-144.7, -85.6], [-150, -85.6], [-154.4, -86]]], 'přes celé parkoviště': [[[-139, -90], [-130, -84], [-125.5, -98.3], [-124, -104.5], [-109.4, -100.5], [-113.6, -80]]],
     'dírou v plotě na plácek a ke knedlíkům': [[[-131, -80], [-130.2, -75.1], [-129.2, -74], [-124.6, -72], [-123.3, -67], [-114.5, -62], [-117.6, -55], [-124, -52.6]]], 'ze Široké mezerou na plácek k tabuli': [[[-107.5, -57.5], [-114, -59], [-119, -55], [-129, -52.8]]],
@@ -287,7 +292,7 @@ if (cast === 'ovladani') {
     'do kopce ke školce': [[[-314, 148], [-311.6, 130], [-307, 100]]], 'k bistru na rohu Horské': [[[-122, 127], [-126, 121], [-130.2, 121]]], 'k portálu domu se štítem': [[[-108, 126], [-98, 126.4], [-97, 128.2]]],
     'z náměstí Českobudějovickou dolů': [[[-47, 18], [-53, 50], [-58.5, 85], [-62, 110], [-80, 121], [-120, 131], [-134, 137]]],
   };
-  const OBLASTI = cast === 'siroka' ? [[-142, 48, 32, 28], [-138, 72, 38, 36], [-156, 78, 16, 36], [-118, 8, 28, 100]] : cast === 'sumavska' ? [[118, 480, 90, 62], [30, 430, 90, 110], [20, 225, 170, 70], [180, 290, 95, 190]] : cast === 'belidlo' ? [[255, 20, 110, 120], [400, 50, 140, 130], [680, 115, 60, 80], [700, 180, 130, 55]] : cast === 'pumpa' ? [[-720, 280, 110, 90], [-810, 330, 90, 75], [-770, 385, 95, 75], [-815, 390, 90, 65]] : cast === 'oval' ? [[-690, -60, 75, 60], [-690, -130, 90, 60], [-760, -80, 60, 60], [-655, -100, 60, 70]] : cast === 'skolni' ? [[-480, 185, 70, 35], [-530, 185, 60, 50], [-600, 185, 75, 50], [-600, 40, 100, 130]] : cast === 'domovy' ? [[-300, -100, 95, 95], [-345, -75, 80, 100], [-225, -10, 40, 30], [-395, -60, 60, 85]] : cast === 'kostelni' ? [[48, 8, 60, 20], [105, 2, 65, 24], [44, 20, 28, 45], [44, 60, 45, 45]] : cast === 'linecka' ? [[-215, 35, 65, 65], [-300, 80, 90, 95], [-400, 135, 110, 85], [-485, 60, 85, 135]] : [[-405, -185, 85, 67], [-325, -205, 110, 70], [-160, -150, 70, 45], [-75, -110, 50, 95]];
+  const OBLASTI = cast === 'pivovarska' ? [[-44, 30, 14, 78], [-50, 98, 50, 14], [168, 66, 20, 60], [176, 108, 30, 34]] : cast === 'siroka' ? [[-142, 48, 32, 28], [-138, 72, 38, 36], [-156, 78, 16, 36], [-118, 8, 28, 100]] : cast === 'sumavska' ? [[118, 480, 90, 62], [30, 430, 90, 110], [20, 225, 170, 70], [180, 290, 95, 190]] : cast === 'belidlo' ? [[255, 20, 110, 120], [400, 50, 140, 130], [680, 115, 60, 80], [700, 180, 130, 55]] : cast === 'pumpa' ? [[-720, 280, 110, 90], [-810, 330, 90, 75], [-770, 385, 95, 75], [-815, 390, 90, 65]] : cast === 'oval' ? [[-690, -60, 75, 60], [-690, -130, 90, 60], [-760, -80, 60, 60], [-655, -100, 60, 70]] : cast === 'skolni' ? [[-480, 185, 70, 35], [-530, 185, 60, 50], [-600, 185, 75, 50], [-600, 40, 100, 130]] : cast === 'domovy' ? [[-300, -100, 95, 95], [-345, -75, 80, 100], [-225, -10, 40, 30], [-395, -60, 60, 85]] : cast === 'kostelni' ? [[48, 8, 60, 20], [105, 2, 65, 24], [44, 20, 28, 45], [44, 60, 45, 45]] : cast === 'linecka' ? [[-215, 35, 65, 65], [-300, 80, 90, 95], [-400, 135, 110, 85], [-485, 60, 85, 135]] : [[-405, -185, 85, 67], [-325, -205, 110, 70], [-160, -150, 70, 45], [-75, -110, 50, 95]];
   await p.evaluate(() => hra.kreslic.setAnimationLoop(null));
   const n = await p.evaluate(async ([CESTY, oblasti]) => {
     const { h, mapa, fyzika } = hra, v = { cesty: {}, propad: 0, skrz: [], zasek: [], metru: 0, naraz: 0 };
@@ -312,8 +317,21 @@ if (cast === 'ovladani') {
     return v;
   }, [CESTY, OBLASTI]);
   for (const [co, chyba] of Object.entries(n.cesty)) over(!chyba, `${co} se dojde ${chyba}`);
-  over(!n.skrz.length && !n.propad && !n.zasek.length, `běhání ${{ linecka: 'po Linecké', budejovicka: 'po Českobudějovické', kostelni: 'po Kostelní a Masné', domovy: 'po Nových domovech a hřbitově', skolni: 'po Omlenické a Školní', oval: 'po oválu a školním dvoře', pumpa: 'kolem KAPKY, policie a ALFRÉDA', belidlo: 'po Bělidle, stadionu a koupališti', sumavska: 'po Šumavské, Luční a dvoře', siroka: 'po Široké, u pošty a na plácku' }[cast]} a okolí (${n.naraz}×): ${(n.metru / 1000).toFixed(1)} km, propadnutí ${n.propad}, ve zdi ${n.skrz.slice(0, 5).join(' | ') || 0}, zaseknutí ${n.zasek.join(' ') || 0}`);
+  over(!n.skrz.length && !n.propad && !n.zasek.length, `běhání ${{ linecka: 'po Linecké', budejovicka: 'po Českobudějovické', kostelni: 'po Kostelní a Masné', domovy: 'po Nových domovech a hřbitově', skolni: 'po Omlenické a Školní', oval: 'po oválu a školním dvoře', pumpa: 'kolem KAPKY, policie a ALFRÉDA', belidlo: 'po Bělidle, stadionu a koupališti', sumavska: 'po Šumavské, Luční a dvoře', siroka: 'po Široké, u pošty a na plácku', pivovarska: 'po Pivovarské a Pohorské' }[cast]} a okolí (${n.naraz}×): ${(n.metru / 1000).toFixed(1)} km, propadnutí ${n.propad}, ve zdi ${n.skrz.slice(0, 5).join(' | ') || 0}, zaseknutí ${n.zasek.join(' ') || 0}`);
   // Plácek: přes každý skok se na kole opravdu letí, nikdo se nezasekne a rekord se zapíše.
+  // Pivovarská je kvůli pódiím a dodávce užší: auto jí musí projet nahoru i dolů bez zaseknutí.
+  if (cast === 'pivovarska') {
+    const o = await p.evaluate(() => {
+      const { h, jizda: J, fyzika, mapa } = hra, V = J.vozy.find((a) => a.typ === 'auto'), v = { propad: 0, casy: [] }, C = [[-34.5, -108], [-35.6, -92], [-36.4, -80], [-38.3, -66], [-38.8, -54], [-40, -40]];
+      for (const cesta of [C, [...C].reverse()]) {
+        const [a, b] = cesta; J.nasedni(V); fyzika.nactiOkoli(a[0], -a[1], true); V.v.presun(a[0], -a[1], Math.atan2(a[0] - b[0], b[1] - a[1])); h.nasleduj(V.v); let k = 1, i = 0;
+        for (; i < 1500 && k < cesta.length; i++) { const P = V.v.poloha, [cx, cy] = cesta[k]; if (Math.hypot(P.x - cx, -P.z - cy) < 2.5) { k++; continue; } if (i % 20 === 0) fyzika.nactiOkoli(P.x, P.z); const r = Math.atan2(P.x - cx, P.z + cy) - V.v.uhel, od = Math.atan2(Math.sin(r), Math.cos(r)); J.krok(1 / 60, { plyn: 0.5, zatacka: Math.max(-1, Math.min(1, -od * 2.5)), smyk: false, skok: false }); if (P.y < mapa.vyska(P.x, P.z) - 0.4) v.propad++; }
+        v.casy.push(k === cesta.length ? +(i / 60).toFixed(1) : `stojí u bodu ${k}`); J.vystup();
+      }
+      return v;
+    });
+    over(!o.propad && o.casy.every((c) => typeof c === 'number'), `auto projede Pivovarskou tam i zpět (${o.casy.join(' s, ')} s), propadnutí ${o.propad}`);
+  }
   if (cast === 'siroka') {
     const o = await p.evaluate(() => {
       const { h, jizda: J, fyzika, mapa, rekord } = hra, v = { skoky: {}, propad: 0 }, V = J.vozy.find((a) => a.typ === 'kolo');

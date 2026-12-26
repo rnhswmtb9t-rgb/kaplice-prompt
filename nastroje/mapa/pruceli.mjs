@@ -123,8 +123,10 @@ export function postavNamesti(dum, d, zem, povrch, ven, jeDum, kUlici, napisy) {
   const roviny = d.zdvih ? [[-n[0] * sk, -n[1] * sk, k0 * sk], [n[0] * sk, n[1] * sk, (D - k0) * sk]] : [[0, 0, 0]], pu = P[0] * u[0] + P[1] * u[1], sv = sk * 1.15;
   // „polovalba“ = zkosená je jen špička štítu, číslo říká, jak vysoko nad okapem začíná
   const hv = d.polovalba ?? 0;
-  if (d.valba?.includes('L')) roviny.push([u[0] * sv, u[1] * sv, (-pu - S0) * sv + hv]);
-  if (d.valba?.includes('P')) roviny.push([-u[0] * sv, -u[1] * sv, (pu + S1) * sv + hv]);
+  // „sikmeRohy“ = dům nemá pravé úhly, zkosení střechy se proto řídí skutečnou boční hranou
+  const bokem = (k) => { const s = strany.reduce((a, q) => (k * (q.n[0] * u[0] + q.n[1] * u[1]) > k * (a.n[0] * u[0] + a.n[1] * u[1]) ? q : a)); return [-s.n[0] * sv, -s.n[1] * sv, (s.p[0] * s.n[0] + s.p[1] * s.n[1]) * sv + hv]; };
+  if (d.valba?.includes('L')) roviny.push(d.sikmeRohy ? bokem(-1) : [u[0] * sv, u[1] * sv, (-pu - S0) * sv + hv]);
+  if (d.valba?.includes('P')) roviny.push(d.sikmeRohy ? bokem(1) : [-u[0] * sv, -u[1] * sv, (pu + S1) * sv + hv]);
   const oblasti = roviny.map((r, i) => ({ meze: roviny.filter((_, j) => j !== i).map((q) => [q[0] - r[0], q[1] - r[1], q[2] - r[2] + (roviny.indexOf(q) > i ? 1e-7 : 0)]), vyska: (p) => spodek + r[0] * p[0] + r[1] * p[1] + r[2] }));
   const vyska = (p) => Math.min(...oblasti.map((q) => q.vyska(p)));
   plast({ obrys: predek, oblasti, vyska, spodek, nula, pata: Math.min(...predek.map((p) => zem(...p))) - 0.5, strecha,

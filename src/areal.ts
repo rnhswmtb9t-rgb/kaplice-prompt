@@ -74,7 +74,7 @@ export const AREAL: Record<string, () => THREE.BufferGeometry> = {
   zabradliSchody: () => slep(tyc([-1.6, 1.0, 0], [0, 1.0, 0], 0.045, '#2e7a55'), tyc([0, 1.0, 0], [1.8, 0.2, 0], 0.045, '#2e7a55'), tyc([0, 0.5, 0], [1.8, -0.2, 0], 0.045, '#2e7a55'), ...[-1.5, 0, 1.75].map((x) => tyc([x, -0.4, 0], [x, x > 1 ? 0.2 : 1, 0], 0.045, '#2e7a55'))),
 };
 // Po těchhle věcech se dá vyběhnout i vyjet, proto mají místo krabice přesný tvar
-export const SVAHY = /^(hromada|pyramida|klouzacka|piskoviste|skok)/;
+export const SVAHY = /^(hromada|pyramida|klouzacka|piskoviste|skok|podium)/;
 // Skákací polštář: stojí na něm někdo? (střed, natočení a půlky stran)
 export function naPolstari(x: number, z: number) {
   return veci.bazen.kusy.polstar.some(([px, sever, u]) => { const dx = x - px, dz = z + sever, c = Math.cos(u), s = Math.sin(u); return Math.abs(dx * c - dz * s) < 4.15 && Math.abs(dx * s + dz * c) < 6.15; });
