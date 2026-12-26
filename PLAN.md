@@ -110,8 +110,12 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Hřbitov jako klidné místo bez vtipů a úkolů: kamenná zeď, asi 900 hrobů beze jmen, v noci svíčky. Jen pro pěší: auto ani kolo dovnitř nevjede, přivolané vozidlo stojí venku, strážník na hřbitov nejede
 - [x] Výkon: drobné věci na ulicích se kreslí po menších kusech, jen do 170 m, a tenké věci nevrhají stín. Drobnosti na domech se počítají jen blíž u hráče
 - [ ] Hřbitovní kaple, obřadní síň, průčelí Linecká 2 a rozmístění hrobů jsou jen odhad z leteckého snímku [OVĚŘIT], stačí fotka od brány
-- [ ] 🛑 Nové domovy a hřbitov: schválení autora
-- [ ] Omlenická od kruhového objezdu a Školní ke škole (zastávka, č. 436, bílý dům s oranžovou střechou, schránky na balíky, továrna s pilovitou střechou, panelák s ptáky, garáže): fotky 9460–9474 máme
+- [x] 🛑 Nové domovy a hřbitov: autor schválil, na jeho telefonu všude 60 FPS (26. 12. 2026)
+- [x] Omlenická od kruhového objezdu a Školní až ke škole podle fotek 9460–9474: škola č. 436 s nápisem, zastávka, bytovky, výdejní schránky KRABIČÁRNA a BALÍKOMAT, velký bílý dům, fotofirma ÚSMĚV FOTO, továrna s pilovitou střechou, panelák s ptáky, garáže, parkoviště (`data/omlenicka-domy.json`)
+- [x] ZŠ Školní od jihu opravená podle fotek 9470 a 9472: vchod se stříškou na sloupech a schody, modře orámovaný vchod
+- [x] Nový druh stromu: bříza (v datech stromů `"briza"`)
+- [ ] Zadní strany domů, tovární dvůr, sklad č. 742 a hala za garážemi jsou jen odhad z leteckého snímku [OVĚŘIT]
+- [ ] 🛑 Omlenická a Školní: schválení autora
 - [ ] Ovál a dvůr ZŠ Školní (atletická dráha, tráva s brankami, hřiště s koši, hlavní vchod školy, vchod do haly s lavičkami): fotky 9475–9480 máme, je to místo pro mise s během
 - [ ] Omlenická dál od centra (pneuservis, modrý dům, policie, čerpací stanice, supermarket, tovární haly): fotky 9481–9487 máme
 - [ ] Bělidlo od Farského náměstí, fotbalové hřiště a koupaliště (napuštěné, později aktivity): fotky 9429–9444 máme

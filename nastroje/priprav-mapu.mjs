@@ -21,7 +21,7 @@ const HLOUBKA_VODY = 1.2;
 
 const cti = async (co) => JSON.parse(await readFile(new URL(`../data/${co}.json`, import.meta.url)));
 const NAMESTI = { ...await cti('namesti-domy'), ...await cti('mista-domy'), ...await cti('novohradska-domy') }, { stromy: STROMKY, bezLamp, lampy: NOVE_LAMPY, jehlicnany: SMRKY, plochy: PLOCHY } = await cti('mista-veci');
-const SKOLY = await cti('skoly-domy'); for (const co of ['linecka-domy', 'ceskobudejovicka-domy', 'kostelni-domy', 'nove-domovy-domy']) { const d = await cti(co); SKOLY.budovy.push(...d.bloky); SKOLY.bezStromu.push(...d.bezStromu); Object.assign(NAMESTI, d.domy); STROMKY.push(...d.stromy ?? []); for (const [k, v] of Object.entries(d.plochy ?? {})) PLOCHY[k].push(...v); }
+const SKOLY = await cti('skoly-domy'); for (const co of ['linecka-domy', 'ceskobudejovicka-domy', 'kostelni-domy', 'nove-domovy-domy', 'omlenicka-domy']) { const d = await cti(co); SKOLY.budovy.push(...d.bloky); SKOLY.bezStromu.push(...d.bezStromu); Object.assign(NAMESTI, d.domy); STROMKY.push(...d.stromy ?? []); for (const [k, v] of Object.entries(d.plochy ?? {})) PLOCHY[k].push(...v); }
 const hranice = JSON.parse(await readFile(new URL('../data/hranice-sveta.json', import.meta.url))).body;
 const { tvary, podleId, relace, body } = await nactiOsm();
 const HRBITOV = await cti('hrbitov'); for (const id of HRBITOV.pesiny) podleId.get(id).znacky.barva = '#b3ab9d';      // na hřbitově jsou šotolinové cesty
@@ -155,7 +155,7 @@ const barvaCesty = ({ highway: h, barva }) => barva ? barva : h === 'path' || h 
 const maChodnik = (t) => t.znacky.name && ['residential', 'tertiary', 'living_street'].includes(t.znacky.highway) && t.znacky.sidewalk !== 'no'
   && t.body.some(([x, y]) => druh[Math.round((y - Y0) / KROK) * NX + Math.round((x - X0) / KROK)] === 1);
 
-const TRAVNIKY = new Set([1492334094, 1492334095, 1492334096, 938870914, 1546207669, 854503625, 1421249841, 1421249842]);      // malé trávníky u nádraží, na Farském náměstí a v Nových domovech, na hrubou mřížku terénu jsou moc drobné
+const TRAVNIKY = new Set([1492334094, 1492334095, 1492334096, 938870914, 1546207669, 854503625, 1421249841, 1421249842, 1421017685, 1421017686, 1421017687, 1421017701, 1421017702, 1421017703, 1421017704, 1421035158, 1421035159, 1421235296]);      // malé trávníky u nádraží, na Farském náměstí, v Nových domovech a ve Školní, na hrubou mřížku terénu jsou moc drobné
 const VRSTVY = [
   ...plochy.filter((p) => p.znacky.amenity === 'bus_station').map((p) => [p, B.CESTY.sluzebni]),
   ...plochy.filter((p) => p.znacky.leisure === 'pitch' || p.znacky.leisure === 'track').map((p) => [p, B.CESTY.hriste]),
@@ -342,7 +342,7 @@ const maStrom = new Okoli(6); for (const t of stromy) maStrom.pridej(t.x, t.y);
 const pridejStrom = (x, y) => { if (!uvnitr([x, y], hranice) || maStrom.jeBliz(x, y, 4) || vDome([x, y])) return; maStrom.pridej(x, y); stromy.push({ x, y, h: naNamesti(x, y) ? 3.5 + (Math.abs(x * 7.3) % 1) * 0.9 : 6, jehlicnan: false }); };
 for (const t of tvary) if (t.znacky.natural === 'tree_row') for (const b of poCare(t.body, naNamesti(...t.body[0]) ? 5.2 : 8)) pridejStrom(b.x, b.y);
 for (const [x, y] of body.stromy) pridejStrom(x, y);
-for (const [x, y, h] of STROMKY) { maStrom.pridej(x, y); stromy.push({ x, y, h, jehlicnan: false }); }
+for (const [x, y, h, druh] of STROMKY) { maStrom.pridej(x, y); stromy.push({ x, y, h, jehlicnan: druh === 'smrk', briza: druh === 'briza' }); }
 for (const t of stromy) if (t.h > 8 && SMRKY.some(([x0, y0, x1, y1]) => t.x > x0 && t.y > y0 && t.x < x1 && t.y < y1)) t.jehlicnan = true;      // za autobusy, u hřbitova a u kruhového plácku stojí smrky
 const lampy = [], maLampu = new Okoli(24);
 const pridejLampu = (x, y, ux, uy) => {
@@ -380,7 +380,7 @@ const hlava = {
   barvyZeme: DRUHY.map((d) => col(B.POVRCHY[d])), dno: DRUHY.indexOf('dno'),
   teren: uloz(Int16Array.from(teren, (v) => Math.round(v * 100))), druh: uloz(druh), ulice: uloz(Int16Array.from(uliceBody)), strany: uloz(Uint8Array.from(uliceStrany)),
   // stromy: x, y, země (všechno v dm), výška v dm × 2 + 1 pro jehličnan
-  stromy: uloz(Int16Array.from(stromy.flatMap((t) => [t.x * 10, t.y * 10, vyskaTeren(t.x, t.y) * 10, Math.round(t.h * 10) * 2 + (t.jehlicnan ? 1 : 0)].map(Math.round)))),
+  stromy: uloz(Int16Array.from(stromy.flatMap((t) => [t.x * 10, t.y * 10, vyskaTeren(t.x, t.y) * 10, (Math.round(t.h * 10) * 2 + (t.jehlicnan ? 1 : 0)) * (t.briza ? -1 : 1)].map(Math.round)))),
   // lampy a lavičky: x, y, země (dm), natočení v setinách radiánu
   lampy: uloz(Int16Array.from(lampy.flatMap(([x, y, u]) => [x * 10, y * 10, vyskaTeren(x, y) * 10, u * 100].map(Math.round)))),
   lavicky: uloz(Int16Array.from(lavicky.flatMap(([x, y, u]) => [x * 10, y * 10, vyskaTeren(x, y) * 10, u * 100].map(Math.round)))),

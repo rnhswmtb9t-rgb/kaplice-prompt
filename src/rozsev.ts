@@ -16,6 +16,10 @@ const TVARY = {
   listnatyDal: () => barva(new THREE.OctahedronGeometry(0.34, 0).scale(0.9, 1.15, 0.9).translate(0, 0.61, 0), '#69984a'),
   jehlicnan: () => slep(barva(new THREE.CylinderGeometry(0.014, 0.022, 0.2, 5, 1, true).translate(0, 0.09, 0), '#6b4f3a'),
     barva(kuzel(0.2, 0.42, 0.14, 7, true), '#3f6f4b'), barva(kuzel(0.155, 0.38, 0.36, 7, true), '#477a52'), barva(kuzel(0.1, 0.36, 0.64, 7, true), '#50855a')),
+  // Bříza: bílý kmen, úzká světlá koruna a převislé větve
+  briza: () => slep(barva(new THREE.CylinderGeometry(0.009, 0.02, 0.8, 5, 1, true).translate(0, 0.38, 0), '#ece9e0'), ...[0.12, 0.2, 0.29].map((y, i) => barva(new THREE.CylinderGeometry(0.019, 0.0195, 0.014, 5, 1, true).translate(0, y, 0), i % 2 ? '#4a4744' : '#2f2d2b')),
+    barva(new THREE.IcosahedronGeometry(0.15, 1).scale(1, 1.75, 1).translate(0, 0.7, 0), '#93b45c'), barva(new THREE.IcosahedronGeometry(0.11, 0).scale(1, 1.7, 1).translate(0.11, 0.5, 0.05), '#86a853'), barva(new THREE.IcosahedronGeometry(0.1, 0).scale(1, 1.7, 1).translate(-0.1, 0.55, -0.07), '#a0bf68')),
+  brizaDal: () => barva(new THREE.OctahedronGeometry(0.2, 0).scale(1, 1.95, 1).translate(0, 0.61, 0), '#8fb05a'),
   jehlicnanDal: () => barva(kuzel(0.17, 0.9, 0.1, 5), '#457650'),
   lampa: () => slep(barva(new THREE.CylinderGeometry(0.05, 0.08, 5, 6, 1, true).translate(0, 2.5, 0), '#5b6266'),
     barva(new THREE.BoxGeometry(1.1, 0.07, 0.07).translate(0.5, 5, 0), '#5b6266'), barva(new THREE.BoxGeometry(0.55, 0.1, 0.2).translate(1, 4.94, 0), '#efe7cf', true)),
@@ -82,14 +86,14 @@ export class Rozsev {
   private druhy: { d: Druh; jak: 'blizko' | 'daleko' | 'drobnost' }[] = []; private minule = new THREE.Vector3(1e9); private smer = new THREE.Vector3(); private staryX = 0; private staryZ = 0;
 
   constructor(mapa: Mapa) {
-    const stromy: Misto[][] = [[], []], S = mapa.stromy;
-    for (let i = 0; i < S.length; i += 4) stromy[S[i + 3] & 1].push({ x: S[i] / 10, y: S[i + 2] / 10 - 0.15, z: -S[i + 1] / 10, w: (S[i + 3] >> 1) / 10, u: S[i] * 1.7 });
+    const stromy: Misto[][] = [[], [], []], S = mapa.stromy;
+    for (let i = 0; i < S.length; i += 4) { const v = Math.abs(S[i + 3]); stromy[S[i + 3] < 0 ? 2 : v & 1].push({ x: S[i] / 10, y: S[i + 2] / 10 - 0.15, z: -S[i + 1] / 10, w: (v >> 1) / 10, u: S[i] * 1.7 }); }      // záporné číslo je bříza, liché jehličnan
     const cti = (p: Int16Array) => Array.from({ length: p.length / 4 }, (_, i) => ({ x: p[i * 4] / 10, y: p[i * 4 + 2] / 10 - 0.05, z: -p[i * 4 + 1] / 10, w: 1, u: p[i * 4 + 3] / 100 }));
-    const L = roztrid(stromy[0]), J = roztrid(stromy[1]);
+    const L = roztrid(stromy[0]), J = roztrid(stromy[1]), B = roztrid(stromy[2]);
     const pridej = (tvar: THREE.BufferGeometry, z: ReturnType<typeof roztrid>, jak: 'blizko' | 'daleko' | 'drobnost') => {
       const d = new Druh(tvar, z, jak !== 'drobnost', jak !== 'daleko'); this.druhy.push({ d, jak }); this.skupina.add(d.sit);
     };
-    pridej(TVARY.listnaty(), L, 'blizko'); pridej(TVARY.listnatyDal(), L, 'daleko'); pridej(TVARY.jehlicnan(), J, 'blizko'); pridej(TVARY.jehlicnanDal(), J, 'daleko');
+    pridej(TVARY.listnaty(), L, 'blizko'); pridej(TVARY.listnatyDal(), L, 'daleko'); pridej(TVARY.jehlicnan(), J, 'blizko'); pridej(TVARY.jehlicnanDal(), J, 'daleko'); pridej(TVARY.briza(), B, 'blizko'); pridej(TVARY.brizaDal(), B, 'daleko');
     pridej(TVARY.lampa(), roztrid(cti(mapa.lampy)), 'drobnost'); this.predmety = { lavicka: roztrid(cti(mapa.lavicky)), popelnice: roztrid(cti(mapa.lampy).filter((_, i) => i % 4 === 1).map((l) => {
       const x = l.x + Math.sin(l.u) * 1.1, z = l.z + Math.cos(l.u) * 1.1; return { ...l, x, z, y: mapa.vyska(x, z) };       // popelnice stojí vedle každé čtvrté lampy
     })) };
