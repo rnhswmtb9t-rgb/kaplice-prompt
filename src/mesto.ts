@@ -5,11 +5,11 @@ import type { Mapa } from './mapa';
 import { ocaruj } from './svetlo';
 
 const DETAIL = 130;       // do téhle vzdálenosti se kreslí i chodníky a bílé čáry
-const DROBNOSTI = 25;     // a do téhle od kraje dlaždice i hrany říms, parapetů a prken
 
 interface Dlazdice { x: number; z: number; zaklad: THREE.Mesh; povrch: THREE.Mesh; blizke: [number, number]; jemne: [number, number]; hrube: [number, number]; detail: number; konec: number; celkem: number }
 
 export class Mesto {
+  drobnosti = 25;   // do téhle vzdálenosti od kraje dlaždice se kreslí i hrany říms, parapetů a prken
   dohled = 1500; jemnyTeren = 330;                      // mění se podle kvality
   readonly skupina = new THREE.Group();
   readonly tvary: { body: Float32Array; indexy: Uint32Array }[] = [];   // pro fyziku, v metrech
@@ -104,7 +104,7 @@ export class Mesto {
       const v = Math.hypot(Math.max(0, Math.abs(kam.x - d.x) - pul), Math.max(0, Math.abs(kam.z - d.z) - pul));
       d.zaklad.visible = v < this.dohled;
       d.povrch.visible = v < this.dohled * 0.6 && d.celkem > 0;
-      const [od, pocet] = v < DROBNOSTI ? d.blizke : v < this.jemnyTeren ? d.jemne : d.hrube;
+      const [od, pocet] = v < this.drobnosti ? d.blizke : v < this.jemnyTeren ? d.jemne : d.hrube;
       d.zaklad.geometry.setDrawRange(od, pocet);
       if (v < DETAIL) d.povrch.geometry.setDrawRange(0, d.celkem); else d.povrch.geometry.setDrawRange(d.detail, d.konec - d.detail);
     }

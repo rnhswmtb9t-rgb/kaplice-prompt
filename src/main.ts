@@ -89,7 +89,7 @@ async function spust() {
   };
   const pouzijKvalitu = () => {
     const k = uroven();
-    nastavDohled(); mesto.jemnyTeren = k.teren; rozsev.blizko = k.stromyBlizko; rozsev.daleko = k.stromyDaleko; chodci.pocet = k.chodci;
+    nastavDohled(); mesto.jemnyTeren = k.teren; mesto.drobnosti = k.drobnosti; rozsev.blizko = k.stromyBlizko; rozsev.daleko = k.stromyDaleko; chodci.pocet = k.chodci;
     obloha.nastavStiny(k.stin, k.dosahStinu);
     velikost(); rozsev.obnov(kamera.oko, true);
   };

@@ -154,6 +154,7 @@ export function postavNamesti(dum, d, zem, povrch, ven, jeDum, kUlici, napisy) {
   } else if (d.boky?.P) { const Q = [P[0] + u[0] * W, P[1] + u[1] * W]; ozdob(rysovac(Q, [-n[0], -n[1]], u, nula, ven), D, { ...T, ...d.boky.P }, u, napisy); }
   if (d.boky?.L && !d.presne) ozdob(rysovac([P[0] - n[0] * D, P[1] - n[1] * D], n, [-u[0], -u[1]], nula, ven), D, { ...T, ...d.boky.L }, [-u[0], -u[1]], napisy);
   (d.vikyre ?? []).forEach((v) => vikyr(R, v, W, d, sk));
+  if (d.vikyreZ) { const Rz = rysovac([P[0] + u[0] * W - n[0] * D, P[1] + u[1] * W - n[1] * D], [-u[0], -u[1]], [-n[0], -n[1]], nula, ven); for (const v of d.vikyreZ) vikyr(Rz, v, W, d, sk); }      // vikýře a štíty na zadní straně střechy
   if (d.volutovyStit) stit(R, rysovac([P[0] + n[0] * 0.13, P[1] + n[1] * 0.13], u, n, nula, ven), d.volutovyStit, W, d, sk);
   for (const [x, t, v = 1.3, w = 0.7] of d.kominy ?? []) { const z0 = d.okap + Math.min(t, D - t) * sk - 0.4; R.kvadr(x * W - w / 2, x * W + w / 2, z0, z0 + v + 0.4, -t + 0.35, d.kominBarva ?? '#a5684f', -t - 0.35); R.kvadr(x * W - w / 2 - 0.08, x * W + w / 2 + 0.08, z0 + v + 0.4, z0 + v + 0.52, -t + 0.43, '#d9d2c4', -t - 0.43); }
   let sgrafito = null;
@@ -165,14 +166,16 @@ export function postavNamesti(dum, d, zem, povrch, ven, jeDum, kUlici, napisy) {
 }
 
 // Vikýř: [kde, jak hluboko ve střeše, šířka, výška, výška štítku, počet oken]
-function vikyr(R, [x, t, w, v, g, oken = 1], W, d, sk) {
-  const s = x * W, z = d.okap + t * sk, t1 = t + v / sk, t2 = t + (v + g) / sk, c = b(d.vikyrBarva ?? d.stena), r = b(d.vikyrStrecha ?? d.strecha), p = 0.18, l = s - w / 2, q = s + w / 2;
+// panel = barva ploch mezi okny
+function vikyr(R, [x, t, w, v, g, oken = 1, panel, barva], W, d, sk) {
+  const s = x * W, z = d.okap + t * sk, t1 = t + v / sk, t2 = t + (v + g) / sk, c = b(barva ?? d.vikyrBarva ?? d.stena), r = b(d.vikyrStrecha ?? d.strecha), p = 0.18, l = s - w / 2, q = s + w / 2;
   const F = (a, h, o) => R.bod(a, h, -o);
   if (v > 0.2) { R.ctyr(F(l, z, t), F(q, z, t), F(q, z + v, t), F(l, z + v, t), c); R.ctyr(F(l, z + v, t1), F(l, z, t), F(l, z + v, t), F(l, z + v, t), c); R.ctyr(F(q, z, t), F(q, z + v, t1), F(q, z + v, t), F(q, z + v, t), c); }
   R.ctyr(F(l, z + v, t), F(q, z + v, t), F(s, z + v + g, t), F(s, z + v + g, t), c);
   R.ctyr(F(l - p, z + v - p * 0.5, t - 0.2), F(s, z + v + g + 0.05, t - 0.2), F(s, z + v + g + 0.05, t2), F(l - p, z + v - p * 0.5, t1), r); R.ctyr(F(s, z + v + g + 0.05, t - 0.2), F(q + p, z + v - p * 0.5, t - 0.2), F(q + p, z + v - p * 0.5, t1), F(s, z + v + g + 0.05, t2), r);
   const ow = Math.min(0.95, w / oken * 0.62), ov = v > 0.2 ? Math.min(1.1, v * 0.78) : g * 0.45;
   for (let i = 0; i < oken; i++) R.sklo(l + w * (i + 0.5) / oken, z + (v > 0.2 ? v * 0.12 : 0.08), v > 0.2 ? ow : w * 0.35, ov, -t + 0.04, d.ram);
+  if (panel) for (let i = 1; i < oken; i++) { const a = l + w * i / oken; R.kvadr(a - (w / oken - ow) / 2 + 0.1, a + (w / oken - ow) / 2 - 0.1, z + v * 0.12, z + v * 0.12 + ov, -t + 0.03, panel, -t - 0.02); }
 }
 
 // Štít s volutami nad okapem (okrový dům č. p. 204)

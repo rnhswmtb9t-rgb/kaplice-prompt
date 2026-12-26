@@ -144,3 +144,4 @@ Podlaží v Kostelní podle fotek (mapa je má místy špatně): 3 mají č. 123
 - Nápis na tribuně fotbalového hřiště: **SPARŤÁK KAPLICE** (parodie, schválil autor), bez skutečného znaku.
 - **Hromady štěrku** za brankou ve hře zůstanou, dá se z nich skákat na kole. Za nimi je vidět bílá **nafukovací hala na tenis**.
 - Bělidlo, stadion a koupaliště (9429–9444): název firmy na bílém domě č. 116, reklama na kavárně, značky na ukazatelích a znak klubu do hry nepatří. Nápis na tribuně je SPARŤÁK KAPLICE, autor ho schválil. Koupaliště je na fotkách vypuštěné, ve hře je podle přání autora napuštěné.
+- Šumavská a Luční (9407–9428): poznávací značky aut ani jména na zvoncích do hry nepatří. Hospoda se ve hře jmenuje U ŽÍZNIVÉ KOZY (vymyšlené jméno, vybral autor).

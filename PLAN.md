@@ -105,7 +105,7 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Českobudějovická: domy od náměstí po Horskou, bistro, parkoviště se záhony, dům č. 920, oranžové bytovky v Pod Vyhlídkou, trafostanice (`data/ceskobudejovicka-domy.json`, 26. 12. 2026)
 - [x] 🛑 Českobudějovická: autor neměl připomínky a chce pokračovat misemi
 - [ ] Autor chce postavit všechny části, pořadí nechal na Claudovi. Malba na žluté školce pořád čeká na fotku zepředu
-- [ ] Šumavská a okolí, Luční, Široká s poštou, Pivovarská a Pohorská u Archy: fotky 9403–9428 máme (26. 12. 2026), další autor ještě pošle
+- [ ] Široká s poštou, Pivovarská a Pohorská u Archy: fotky 9403–9406 máme (26. 12. 2026), další autor ještě pošle
 - [x] Nové domovy podle fotek 9452–9459: umělecká škola s mříží, prodejna kol KŘÍŽEK (jméno vymyšlené), zelené a béžové bytovky, školka se dvěma žirafami, parkoviště a kruhový plácek
 - [x] Hřbitov jako klidné místo bez vtipů a úkolů: kamenná zeď, asi 900 hrobů beze jmen, v noci svíčky. Jen pro pěší: auto ani kolo dovnitř nevjede, přivolané vozidlo stojí venku, strážník na hřbitov nejede
 - [x] Výkon: drobné věci na ulicích se kreslí po menších kusech, jen do 170 m, a tenké věci nevrhají stín. Drobnosti na domech se počítají jen blíž u hráče
@@ -132,7 +132,12 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Napuštěné koupaliště: rovná hladina, v hloubce postava plave, písečná pláž, plošina, občerstvení, brouzdaliště, volejbal a skákací polštář, který opravdu vyhazuje
 - [ ] Odhad z leteckého snímku [OVĚŘIT]: co je žlutobíle pruhovaný obdélník na koupališti (ve hře skákací polštář), vnitřek areálu a pavilon zepředu, zadní strany domů, hřiště za tribunou. Kachny, lehátka a plavci jsou přidaní navíc
 - [ ] Aktivity na koupališti a na hřišti: vymyslet s autorem
-- [ ] 🛑 Bělidlo, stadion a koupaliště: schválení autora
+- [x] 🛑 Bělidlo, stadion a koupaliště: schválení autora (26. 12. 2026)
+- [x] Šumavská a Luční podle fotek 9407–9428 a leteckého snímku: deset růžových bytovek č. 886 až 895 kolem dvora, bílé se zelenými poli č. 730 a 731, krémové s hnědými balkony č. 732 a 733, dům č. 665, 112 rodinných a řadových domů, 38 garáží (`data/sumavska-domy.json`, předměty v `src/sidliste.ts`)
+- [x] Hospoda U ŽÍZNIVÉ KOZY s terasou, stolky a kozou na sudu, plácek na fotbal s brankami u oprýskané zdi
+- [x] Šumavský dvůr s parkovištěm a místem na florbal, hřiště s lanovou pyramidou, klouzačkou, pískovištěm a houpačkou
+- [x] Úspora pro telefon: jemné hrany domů se na nízké a střední kvalitě kreslí jen zblízka (nejhorší pohled 324 tisíc trojúhelníků, skoro všude do 300 tisíc)
+- [ ] 🛑 Šumavská a Luční: schválení autora
 - [x] Kostelní a začátek Masné podle fotek 9445–9451, včetně oprav počtu pater. Oprýskaný dům č. 75 má podle autora nápis KANCL, kavárna v Masné se jmenuje KAPUČÍNO
 - [x] Hotel KORUNA naproti kavárně: vymyslel ho autor (pět podlaží, přízemí jako zrcadlo), skutečný dům na tom místě vypadá jinak
 - [ ] 🛑 Kostelní a Masná: schválení autora
@@ -151,6 +156,8 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - `[OVĚŘIT]` Co je dnes ve žlutém rohovém domě č. p. 81 na Farském náměstí (na fotce označený jako škola) a co je napsané na desce pomníku
 - `[OVĚŘIT]` Sochy u kostelů jsou zjednodušené, nevíme, kdo na nich je; místo kamenného kříže je odhad
 - `[OVĚŘIT]` Kam vede druhý východ ze dvora č. 206 a jestli jím jezdí auta (ve hře úzký průchod do Dlouhé, odhad podle fotky a leteckého snímku)
+- `[OVĚŘIT]` Šumavská, Luční, Zahradní a Jabloňová: barvy zdí, okna a ploty domů, které na fotkách nejsou (tvar je z výškového modelu, barva střechy z leteckého snímku, zbytek odhad), zadní strany bytovek a hospody
+- `[OVĚŘIT]` Florbalové branky a čáry ve dvoře jsou přidané kvůli budoucí Šumavské lize, na fotkách nejsou
 - `[OVĚŘIT]` Strany domu č. 206 do Dlouhé a Pivovarské a domy v Novohradské zezadu (bez fotek, jen jednoduché zdi)
 - `[OVĚŘIT]` Zadní strany obou škol, polikliniky, bytovek a obchodů (bez fotek, odhad podle viditelných stran), motiv malby na školce, rozestavěný dům na staveništi je vymyšlený
 - `[OVĚŘIT]` Českobudějovická: nárožní dům 116178674, průčelí velkého žlutého domu 116172798 a zadní strany domů jsou odhad
