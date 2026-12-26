@@ -1,29 +1,28 @@
 // Doplňky na průčelích náměstí: vývěsní štíty, sgrafita na č. p. 215 a hodiny na radnici a na kostele, které ukazují herní čas.
 import * as THREE from 'three';
 import sgrafitoUrl from '../data/sgrafito.webp';
-import type { Mapa, Misto } from './mapa';
+import type { Mapa, Misto, Napis } from './mapa';
 import { ocaruj } from './svetlo';
 
 // Natočení a místo na zdi. Zeď se dívá směrem u, rovná deska se ve výchozí poloze dívá k +z.
 const naZed = (m: Misto, posun = 0) => new THREE.Matrix4().makeRotationY(m.u + Math.PI / 2).setPosition(m.x + Math.cos(m.u) * posun, m.z, -(m.y + Math.sin(m.u) * posun));
 
 function stity(mapa: Mapa) {
-  const S = 1024, V = 2048, RADEK = 72, platno = document.createElement('canvas'); platno.width = S; platno.height = V;
-  const c = platno.getContext('2d')!, body: number[] = [], uv: number[] = []; const radky: number[] = [], hotove = new Map<string, [number, number, number]>();      // stejný nápis se kreslí jen jednou
-  c.font = `800 ${RADEK * 0.62}px "Arial Narrow", system-ui, sans-serif`; c.textBaseline = 'middle';
+  const S = 2048, RADEK = 72, platno = document.createElement('canvas'), c = platno.getContext('2d')!, body: number[] = [], uv: number[] = [];
+  const pismo = () => { c.font = `800 ${RADEK * 0.62}px "Arial Narrow", system-ui, sans-serif`; c.textBaseline = 'middle'; }, klic = (n: Napis) => `${n.t}|${n.b}|${n.p}`;
+  // Nejdřív se každému nápisu najde místo (první řádek, kam se vejde), teprve pak se ví, jak velký obrázek je potřeba. Stejný nápis se kreslí jen jednou.
+  const radky: number[] = [], hotove = new Map<string, { x: number; y: number; w: number; n: Napis }>(); pismo();
+  for (const n of mapa.h.napisy) if (!hotove.has(klic(n))) {
+    const w = Math.ceil(c.measureText(n.t).width) + 34; let r = radky.findIndex((plno) => plno + w <= S); if (r < 0) r = radky.push(4) - 1;
+    hotove.set(klic(n), { x: radky[r], y: 4 + r * (RADEK + 6), w, n }); radky[r] += w + 6;
+  }
+  const V = 4 + radky.length * (RADEK + 6); platno.width = S; platno.height = V; pismo();
+  for (const { x, y, w, n } of hotove.values()) { c.fillStyle = n.p ?? n.b; if (n.p) c.fillRect(x, y, w, RADEK); c.fillStyle = n.b; c.fillText(n.t, x + 17, y + RADEK * 0.54); }
   for (const n of mapa.h.napisy) {
-    const klic = `${n.t}|${n.b}|${n.p}`; let misto = hotove.get(klic);
-    if (!misto) {
-      const w = Math.ceil(c.measureText(n.t).width) + 34; let r = radky.findIndex((plno) => plno + w <= S); if (r < 0) r = radky.push(4) - 1;      // první řádek, kam se nápis ještě vejde
-      const x = radky[r], y = 4 + r * (RADEK + 6); radky[r] += w + 6;
-      if (y + RADEK > V) console.error('Nápisy se nevejdou na obrázek:', n.t);
-      c.fillStyle = n.p ?? n.b; if (n.p) c.fillRect(x, y, w, RADEK);
-      c.fillStyle = n.b; c.fillText(n.t, x + 17, y + RADEK * 0.54); hotove.set(klic, misto = [x, y, w]);
-    }
-    const [X, Y, w] = misto, s = n.v * w / RADEK / 2, v = n.v / 2, m = naZed(n), q = [[-s, -v, X, Y + RADEK], [s, -v, X + w, Y + RADEK], [s, v, X + w, Y], [-s, v, X, Y]];
+    const { x: X, y: Y, w } = hotove.get(klic(n))!, s = n.v * w / RADEK / 2, v = n.v / 2, m = naZed(n), q = [[-s, -v, X, Y + RADEK], [s, -v, X + w, Y + RADEK], [s, v, X + w, Y], [-s, v, X, Y]];
     for (const i of [0, 1, 2, 0, 2, 3]) { const b = new THREE.Vector3(q[i][0], q[i][1], 0).applyMatrix4(m); body.push(b.x, b.y, b.z); uv.push(q[i][2] / S, 1 - q[i][3] / V); }
   }
-  if (location.search.includes('ladeni')) console.info(`nápisy: ${radky.length} řádků z ${Math.floor((V - 4) / (RADEK + 6))}`);
+  if (location.search.includes('ladeni')) console.info(`nápisy: ${hotove.size}, obrázek ${S} × ${V}`);
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(body, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals();
   const t = new THREE.CanvasTexture(platno); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   const latka = new THREE.MeshLambertMaterial({ map: t, transparent: true, alphaTest: 0.04, depthWrite: false }); ocaruj(latka, 'bezne'); return new THREE.Mesh(g, latka);

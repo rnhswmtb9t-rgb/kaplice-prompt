@@ -120,8 +120,13 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Dvůr ZŠ Školní podle fotek 9475–9477: hlavní vchod, žlutozelené pruhy mezi okny, hala s oranžovým vchodem a přístřeškem s modrými sedačkami, plácek, ploty a brány
 - [x] Cedule se jménem i pro místa bez ulice: Ovál, Školní dvůr (`data/pojmenovana-mista.json`)
 - [ ] Obchod s červenou střechou za hřištěm má podle fotky jen zadní stranu, asfaltová plocha severně od oválu je jen naznačená, zadní a jižní strana haly jsou odhad [OVĚŘIT]
-- [ ] 🛑 Ovál a školní dvůr: schválení autora
-- [ ] Omlenická dál od centra (pneuservis, modrý dům, policie, čerpací stanice, supermarket, tovární haly): fotky 9481–9487 máme
+- [x] 🛑 Ovál a školní dvůr: autor neměl připomínky a pokračuje dál (26. 12. 2026)
+- [x] Omlenická dál od centra podle fotek 9481–9487 a leteckého snímku: pneuservis, modrý dům, bytovky č. 298 a 316, čerpací stanice KAPKA, policie, supermarket ALFRÉD s parkovištěm, dílny, červená hala s vrátnicí, sběrný dvůr (`data/omlenicka-dal-domy.json`, předměty v `src/pumpa.ts`)
+- [x] Mapa se stahuje v poloviční velikosti (4,1 MB místo 8,4 MB): ukládají se rozdíly mezi čísly (`nastroje/mapa/baleni.mjs`, `src/rozbaleni.ts`)
+- [x] Obrázek s nápisy se zvětšuje podle potřeby, nápisy se už nemůžou ztratit
+- [ ] Vymyšlené nápisy k potvrzení autorem: reklama KAPKY, „ÚSMĚV 0,00“ na ceníku, VYRÁBÍME VĚCI na hale, červený motýlek u ALFRÉDA
+- [ ] Odhad z leteckého snímku [OVĚŘIT]: zadní strany domů, dům č. 174 vedle pneuservisu, vnitřek sběrného dvora, vchod do myčky, nedostavěná budova za supermarketem
+- [ ] 🛑 Omlenická dál od centra: schválení autora
 - [ ] Bělidlo od Farského náměstí, fotbalové hřiště a koupaliště (napuštěné, později aktivity): fotky 9429–9444 máme
 - [x] Kostelní a začátek Masné podle fotek 9445–9451, včetně oprav počtu pater. Oprýskaný dům č. 75 má podle autora nápis KANCL, kavárna v Masné se jmenuje KAPUČÍNO
 - [x] Hotel KORUNA naproti kavárně: vymyslel ho autor (pět podlaží, přízemí jako zrcadlo), skutečný dům na tom místě vypadá jinak

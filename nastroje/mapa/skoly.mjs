@@ -28,13 +28,13 @@ function balkon(R, s0, s1, z, h = 1.5, sklo = '#a7c3c4', deska = '#8d8f8e', tl =
   for (const s of [s0, s1]) { const a = [R.bod(s, z, 0), R.bod(s, z, h), R.bod(s, z + 1, h), R.bod(s, z + 1, 0)]; R.ctyr(...a, c); R.ctyr(...a.reverse(), c); }
 }
 // Stříška na sloupcích: rovná, nebo prosklený oblouk
-function striska(R, { od, do: k, z, hloubka: h, hex = '#6d7478', sloupky = [], oblouk }) {
+function striska(R, { od, do: k, z, hloubka: h, hex = '#6d7478', sloupky = [], oblouk, tloustka: q = 0.06 }) {
   if (!oblouk) { R.kvadr(od, k, z, z + 0.16, h, hex); R.ctyr(R.bod(od, z, 0), R.bod(k, z, 0), R.bod(k, z, h), R.bod(od, z, h), b(hex)); } else {
     const N = 6, p = (i) => { const a = Math.PI * i / N; return [h[0] + (h[1] - h[0]) * (0.5 - 0.5 * Math.cos(a)), z + oblouk * Math.sin(a)]; };
     for (let i = 0; i < N; i++) { const [o, v] = p(i), [q, y] = p(i + 1), t = [R.bod(od, v, o), R.bod(od, y, q), R.bod(k, y, q), R.bod(k, v, o)]; R.ctyr(...t, b(hex)); R.ctyr(...t.reverse(), b(hex)); }
     for (const s of [od, (od + k) / 2, k]) for (const o of h) R.kvadr(s - 0.06, s + 0.06, -0.3, z, o + 0.06, '#8d9598', o - 0.06);
   }
-  for (const [s, o] of sloupky) { R.kvadr(s - 0.06, s + 0.06, -0.3, z, o + 0.06, '#7d8589', o - 0.06); R.ctyr(R.bod(s + 0.06, -0.3, o - 0.06), R.bod(s - 0.06, -0.3, o - 0.06), R.bod(s - 0.06, z, o - 0.06), R.bod(s + 0.06, z, o - 0.06), b('#7d8589')); }
+  for (const [s, o] of sloupky) { R.kvadr(s - q, s + q, -0.3, z, o + q, '#7d8589', o - q); R.ctyr(R.bod(s + q, -0.3, o - q), R.bod(s - q, -0.3, o - q), R.bod(s - q, z, o - q), R.bod(s + q, z, o - q), b('#7d8589')); }
 }
 // Boční schodiště podél zdi: podesta u dveří a schody dolů doleva
 function schodiste(R, { x, sirka: w, z, delka: D, hloubka: h, hex, zabradli: Z }) {
@@ -93,7 +93,7 @@ export const idSkol = (data) => data.budovy.flatMap((x) => x.id ?? []);
 export function postavSkoly(data, zem, doDomu, napisy) {
   for (const x of data.budovy) {
     const bod = x.bloky?.[0]?.obrys[0] ?? x.steny?.[0]?.od ?? x.skelet.roh, ven = doDomu(...bod);
-    const hlavni = { stena: '#ece8d2', strecha: '#8f9190', ...x };
+    const napisuBylo = napisy.length, hlavni = { stena: '#ece8d2', strecha: '#8f9190', ...x };
     if (x.skelet) skelet(x.skelet, x.skelet.nula ?? zem(...x.skelet.roh), ven);
     for (const k of x.bloky ?? []) {
       const d = { ...hlavni, steny: null, ...k }, o = nahoru(k.obrys), v = d.nula + d.v, pata = d.nastavba ? d.nula - 0.05 : Math.min(d.nula, ...o.map((p) => zem(...p))) - 0.6;
@@ -107,6 +107,7 @@ export function postavSkoly(data, zem, doDomu, napisy) {
     }
     for (const k of x.valce ?? []) valec(k, x.nula, Math.min(x.nula, zem(...k.stred)) - 0.6, ven);
     for (const w of x.steny ?? []) stenaBudovy(w, x.nula, ven, napisy, hlavni);
+    if (x.volne) for (const q of napisy.slice(napisuBylo)) q.volne = true;      // střecha nad stojany, cenový sloup: za nápisem není zeď, dá se tudy projít
     for (const [od, k, z, w] of x.lavky ?? []) {      // lávka s oboustranným zábradlím
       const { L, u, n } = smer(od, k), R = rysovac([od[0] + n[0] * w / 2, od[1] + n[1] * w / 2], u, n, x.nula, ven), c = b('#9a9d9b');
       R.kvadr(0, L, z - 0.18, z, 0, '#9a9d9b', -w); R.ctyr(R.bod(0, z - 0.18, -w), R.bod(L, z - 0.18, -w), R.bod(L, z - 0.18, 0), R.bod(0, z - 0.18, 0), c); R.ctyr(R.bod(L, z - 0.18, -w), R.bod(0, z - 0.18, -w), R.bod(0, z, -w), R.bod(L, z, -w), c);

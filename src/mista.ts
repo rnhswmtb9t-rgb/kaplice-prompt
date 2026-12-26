@@ -4,6 +4,7 @@ import veci from '../data/mista-veci.json';
 import type { Fyzika } from './fyzika';
 import type { Mapa } from './mapa';
 import { TVARY as NAMESTI, valec } from './namesti';
+import { PUMPA, PUMPA_PREKAZKY } from './pumpa';
 import { SPORT, SPORT_PREKAZKY } from './sport';
 import { barva, dil, kvadr, modelKola, slep, tyc, vJednom } from './tvary';
 
@@ -43,7 +44,7 @@ const bunka = (hex: string) => slep(kvadr(6, 2.4, 2.4, 0, 1.4, 0, hex), kvadr(6.
 const kolo = (ram: string) => () => slep(vJednom(modelKola(ram).skupina));
 
 const TVARY: Record<string, () => THREE.BufferGeometry> = {
-  ...SPORT,
+  ...SPORT, ...PUMPA,
   autobus: () => autobus('#dfe3e4'), autobusZeleny: () => autobus('#5fae3c'), stojan: NAMESTI.stojan,
   kosBeton: () => slep(valec(0.3, 0.32, 0.8, 0, 9, '#8f8b84'), valec(0.24, 0.24, 0.02, 0.8, 9, '#33363a')),
   kosDrevo: () => slep(kvadr(0.44, 0.9, 0.44, 0, 0.47, 0, '#7a543c'), kvadr(0.48, 0.06, 0.48, 0, 0.94, 0, '#2b2e32')),
@@ -154,21 +155,21 @@ const TVARY: Record<string, () => THREE.BufferGeometry> = {
   stromek: () => slep(...[-0.4, 0.4].flatMap((x) => [-0.4, 0.4].map((z) => kvadr(0.07, 1.5, 0.07, x, 0.75, z, '#c49a5e'))), tyc([0, 0, 0], [0, 3, 0], 0.05, '#6b4f38'), barva(new THREE.IcosahedronGeometry(0.75, 0).scale(1, 1.35, 1).translate(0, 3.4, 0), '#7da556')),
 };
 // Pevné překážky: šířka, výška, délka
-const PREKAZKY: Record<string, [number, number, number]> = { ...SPORT_PREKAZKY, modryPlot: [2.5, 2, 0.18], modraPlachta: [2.5, 2, 0.18], betonPlot: [2.05, 1.95, 0.2], gabion: [2.52, 1.8, 0.55], sedaVrata: [2.6, 1.8, 0.15], pristresek: [3.9, 2.4, 0.2], oznacnik: [0.12, 2.8, 0.12], drevo: [4.6, 1.1, 1.2], skrinElektro: [2.5, 1.6, 0.5], dodavka: [1.95, 2.05, 5.1], zabradliHnede: [2.5, 1.05, 0.12],
+const PREKAZKY: Record<string, [number, number, number]> = { ...SPORT_PREKAZKY, ...PUMPA_PREKAZKY, modryPlot: [2.5, 2, 0.18], modraPlachta: [2.5, 2, 0.18], betonPlot: [2.05, 1.95, 0.2], gabion: [2.52, 1.8, 0.55], sedaVrata: [2.6, 1.8, 0.15], pristresek: [3.9, 2.4, 0.2], oznacnik: [0.12, 2.8, 0.12], drevo: [4.6, 1.1, 1.2], skrinElektro: [2.5, 1.6, 0.5], dodavka: [1.95, 2.05, 5.1], zabradliHnede: [2.5, 1.05, 0.12],
   plotSkolka: [2.5, 1.7, 0.2], plotSit: [2.62, 1.7, 0.3], zivyPlot: [2.1, 2, 0.8], zabradliSede: [2.5, 1.05, 0.12], znacka12t: [0.12, 2.5, 0.12], jenPesky: [0.12, 2.5, 0.12], latkovyPlot: [2.6, 1.8, 0.12], stojanKol: [2.7, 0.8, 1.4], tabuleStoj: [0.6, 1, 0.4], truhlik: [0.6, 0.5, 0.6],
   kamennaZed: [3.02, 2.6, 0.45], zedParkoviste: [3.02, 2.2, 0.35], tmavyPlot: [3.02, 2.2, 0.35], tujeVelka: [1.6, 5, 1.6], bilyPlot: [2.4, 1.1, 0.2], zabradliStribrne: [2.5, 1.05, 0.12], zabradliZelene: [2.5, 1.05, 0.12], balvan: [1.7, 0.95, 1.2], koule: [2.8, 1.5, 0.9], misaKvetin: [0.9, 0.7, 0.9], ostruvek: [0.4, 3, 0.4], rozhlas: [0.2, 7, 0.2], znackaP: [0.12, 2.5, 0.12], dejPrednost: [0.12, 2.5, 0.12], zona30: [0.12, 2.5, 0.12], zona30Konec: [0.12, 2.5, 0.12], stop: [0.12, 2.5, 0.12], cernySloupek: [0.13, 1, 0.13], stolek: [0.7, 0.85, 1.6], zlatyKvetinac: [0.5, 1.6, 0.5], ...Object.fromEntries(['Modry', 'Hnedy', 'Zeleny', 'Zluty'].map((b) => [`kontejner${b}`, [1.4, 1.4, 1.1]])), hasicskeAuto: [2.4, 2.9, 6.5], plotSkola: [3.02, 1.7, 0.45], dvorniVrata: [4.6, 2.2, 0.4], tuje: [1, 4, 1], plotDilec: [3.4, 2.1, 0.15], bunkaModra: [6.1, 2.7, 2.5], bunkaBila: [6.1, 2.7, 2.5], paletaBila: [1.2, 1.2, 1.2], paletaModra: [1.2, 1.6, 1.2], paletaCihel: [1.2, 1.15, 1.2], rezivo: [1.35, 0.85, 4.2], michacka: [1.1, 1.4, 0.9], zavora: [0.45, 1.2, 0.45], cervenyPlot: [2.9, 3.6, 0.12], bouda: [3, 2.6, 2.4], autobus: [2.5, 3, 12], autobusZeleny: [2.5, 3, 12], velkyKvetinac: [1.6, 1.5, 1.6], kosBeton: [0.6, 0.8, 0.6], vitrina: [1.4, 2.3, 0.2], betonLavice: [2.4, 0.46, 0.55], kostka: [0.5, 0.46, 0.5],
   pomnik: [1.3, 2, 0.9], sochaPodstavec: [2.2, 1.6, 2.2], sochaSloup: [1, 4, 1], infotabule: [1.4, 2, 0.2], kriz: [0.7, 2.8, 0.5], stromek: [0.9, 1.5, 0.9], zelenePlot: [2.4, 1.1, 0.12], kontejner: [1.4, 1.4, 1.1], zlutaZed: [3.9, 2.6, 0.3], popelniceZluta: [0.6, 1.05, 0.6], popelniceCerna: [0.6, 1.05, 0.6], bilaZerd: [3, 0.7, 0.12] };
 for (const b of ['Bile', 'Stribrne', 'Cerne', 'Modre', 'Cervene', 'Zlute']) PREKAZKY[`auto${b}`] = [1.75, 1.45, 4];
 const DOHLED = 170, KUS = 80;      // věci jsou slepené po čtvercích 80 × 80 m, dál než na 170 m se nekreslí
 // Tenké a drobné věci nevrhají stín: skoro by nebyl vidět a telefon by je musel kreslit dvakrát.
-const BEZ_STINU = /^(vysokaSit|pletivo|cervenyNizky|plotSkolka|modryPlot|modraPlachta|oznacnik|brankaSkolka|kolo|stojan|zluteKolo|latkovyPlot|susak|schranky|truhlik|strisska|tabule|plotDilec|bilyPlot|zelenePlot|zabradli|cernySloupek|kamenKolik|ruze|zahonTravy|znacka|zona30|kosDrevo|dlazdeni)/;
+const BEZ_STINU = /^(vysokaSit|vlajkaKapka|svetlaStrechy|plotZeleny|branaSeda|nabijecka|antenaStrecha|pletivo|cervenyNizky|plotSkolka|modryPlot|modraPlachta|oznacnik|brankaSkolka|kolo|stojan|zluteKolo|latkovyPlot|susak|schranky|truhlik|strisska|tabule|plotDilec|bilyPlot|zelenePlot|zabradli|cernySloupek|kamenKolik|ruze|zahonTravy|znacka|zona30|kosDrevo|dlazdeni)/;
 
 export class Mista {
   readonly skupina = new THREE.Group(); private kusy: { m: THREE.Mesh; x: number; z: number }[] = [];
   constructor(mapa: Mapa, fyzika: Fyzika) {
     const mat = new THREE.Matrix4(); let c = 0;
     const kusy = new Map<string, THREE.BufferGeometry[]>();
-    for (const misto of [veci.nadrazi, veci.kulturak, veci.farske, veci.kostel, veci.pohorska, veci.belidlo, veci.dvur, veci.novohradska, veci.skoly, veci.poliklinika, veci.staveniste, veci.linecka, veci.ceskobudejovicka, veci.kostelni, veci.noveDomovy, veci.omlenicka, veci.oval]) {
+    for (const misto of [veci.nadrazi, veci.kulturak, veci.farske, veci.kostel, veci.pohorska, veci.belidlo, veci.dvur, veci.novohradska, veci.skoly, veci.poliklinika, veci.staveniste, veci.linecka, veci.ceskobudejovicka, veci.kostelni, veci.noveDomovy, veci.omlenicka, veci.oval, veci.omlenickaDal]) {
       for (const [co, seznam] of Object.entries(misto.kusy)) {
         const tvar = TVARY[co](), P = PREKAZKY[co], stin = BEZ_STINU.test(co) ? 'bez' : 'stin';
         for (const [x, sever, u] of seznam) {

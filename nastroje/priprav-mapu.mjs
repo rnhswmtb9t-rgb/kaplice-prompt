@@ -22,7 +22,7 @@ const HLOUBKA_VODY = 1.2;
 
 const cti = async (co) => JSON.parse(await readFile(new URL(`../data/${co}.json`, import.meta.url)));
 const NAMESTI = { ...await cti('namesti-domy'), ...await cti('mista-domy'), ...await cti('novohradska-domy') }, { stromy: STROMKY, bezLamp, lampy: NOVE_LAMPY, jehlicnany: SMRKY, plochy: PLOCHY } = await cti('mista-veci');
-PLOCHY.barevne = []; const SKOLY = await cti('skoly-domy'); for (const co of ['linecka-domy', 'ceskobudejovicka-domy', 'kostelni-domy', 'nove-domovy-domy', 'omlenicka-domy', 'oval-domy']) { const d = await cti(co); SKOLY.budovy.push(...d.bloky); SKOLY.bezStromu.push(...d.bezStromu); Object.assign(NAMESTI, d.domy); STROMKY.push(...d.stromy ?? []); for (const [k, v] of Object.entries(d.plochy ?? {})) PLOCHY[k].push(...v); }
+PLOCHY.barevne = []; PLOCHY.bezPruhu = []; const SKOLY = await cti('skoly-domy'); for (const co of ['linecka-domy', 'ceskobudejovicka-domy', 'kostelni-domy', 'nove-domovy-domy', 'omlenicka-domy', 'oval-domy', 'omlenicka-dal-domy']) { const d = await cti(co); SKOLY.budovy.push(...d.bloky); SKOLY.bezStromu.push(...d.bezStromu); Object.assign(NAMESTI, d.domy); STROMKY.push(...d.stromy ?? []); for (const [k, v] of Object.entries(d.plochy ?? {})) PLOCHY[k].push(...v); }
 const hranice = JSON.parse(await readFile(new URL('../data/hranice-sveta.json', import.meta.url))).body;
 const { tvary, podleId, relace, body } = await nactiOsm();
 const HRBITOV = await cti('hrbitov'); for (const id of HRBITOV.pesiny) podleId.get(id).znacky.barva = '#b3ab9d';      // na hřbitově jsou šotolinové cesty
@@ -158,7 +158,7 @@ const maChodnik = (t) => t.znacky.name && ['residential', 'tertiary', 'living_st
 
 const TRAVNIKY = new Set([1492334094, 1492334095, 1492334096, 938870914, 1546207669, 854503625, 1421249841, 1421249842, 1421017685, 1421017686, 1421017687, 1421017701, 1421017702, 1421017703, 1421017704, 1421035158, 1421035159, 1421235296]);      // malé trávníky u nádraží, na Farském náměstí, v Nových domovech a ve Školní, na hrubou mřížku terénu jsou moc drobné
 const PODLE_DAT = new Set([760956432, 760956433, 760956434, 760956436, 760956438, 10546759, 232067759]);      // ovál a hřiště kolem něj se kreslí přesně podle data/oval-domy.json
-const BEZ_PRUHU = new Set([238257864, 938459643, 1268833152, 1268833153]);      // pěšiny na školním dvoře: chodí se po nich, ale vidět je asfalt a dlažba z dat
+const BEZ_PRUHU = new Set([238257864, 938459643, 1268833152, 1268833153, ...PLOCHY.bezPruhu]);      // pěšiny na školním dvoře: chodí se po nich, ale vidět je asfalt a dlažba z dat
 const VRSTVY = [
   ...plochy.filter((p) => p.znacky.amenity === 'bus_station').map((p) => [p, B.CESTY.sluzebni]),
   ...plochy.filter((p) => (p.znacky.leisure === 'pitch' || p.znacky.leisure === 'track') && !PODLE_DAT.has(p.id)).map((p) => [p, B.CESTY.hriste]),
@@ -188,7 +188,7 @@ for (const d of dily) d.detail = d.povrch.indexy.length;
 for (const [p, b] of VRSTVY) if (vMape(p.obrys)) for (const t of trojuhelniky(p.obrys, p.diry)) poloz(t, b, teren, 0.03);
 for (const [barva, d] of PLOCHY.barevne) for (const t of trojuhelniky(d)) poloz(t, B.CESTY[barva] ?? barva, teren, 0.03);      // ovál: dráha, tráva, dlažba
 for (const t of tvary) if (['stream', 'ditch'].includes(t.znacky.waterway) && !t.znacky.tunnel && vMape(t.body)) for (const k of pas(t.body, 1.3)) poloz(k, B.CESTY.voda, teren, 0.03);
-ulozCesty(pozemni.filter((t) => !jeDetail(t)));
+ulozCesty(pozemni.filter((t) => !jeDetail(t) && !BEZ_PRUHU.has(t.id)));
 for (const k of vodaDily) poloz(k, B.CESTY.voda, puvodni, -0.25);
 // 3) bílé značení, také jen zblízka
 for (const d of dily) d.konec = d.povrch.indexy.length;

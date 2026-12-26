@@ -129,7 +129,7 @@ Podlaží v Kostelní podle fotek (mapa je má místy špatně): 3 mají č. 123
 - Ovál (9477–9480): reklamní plocha nad stromy na fotkách 9479 a 9480 do hry nepatří. Čísla drah a jejich směr jsou podle leteckého snímku.
 - Omlenická a Školní ve hře: barvy schránek na balíky a fotofirmy jsou schválně jiné než ve skutečnosti. Nápis KOVOŠROT je obecné slovo. Výšky nových domů (č. 198, fotofirma) jsou odhadnuté podle fotek, výškový model je ještě nezná.
 - Hlavní vchod ZŠ Školní je ze dvora od severu (9475). Vchody na fotkách 9470 a 9472 jsou další vchody od jihu.
-- Omlenická dál od centra (9481–9487): názvy čerpací stanice, supermarketu, firem a reklam do hry nepatří, stejně tak barevná kombinace a znak čerpací stanice. Pneuservis a policie jsou obecná slova, znak policie ne.
+- Omlenická dál od centra (9481–9487): názvy čerpací stanice, supermarketu, firem a reklam do hry nepatří, stejně tak barevná kombinace a znak čerpací stanice. Pneuservis a policie jsou obecná slova, znak policie ne. Ve hře je stanice oranžovofialová s kapkou ve znaku, supermarket má zelenou ceduli a červeného motýlka.
 - Dvůr za průjezdem domu č. 206 **není slepý**, dá se z něj i jinudy `[OVĚŘIT]` kudy. Ve hře je zatím úzký průchod zadním domem do Dlouhé, jen pro pěší a kolo.
 - U nových bytovek má být ve hře **staveniště s jeřábem**.
 - Budova 116187881 u ZŠ Fantova v mapě je, ale na fotce i leteckém snímku už nestojí (je tam štěrkové parkoviště), proto ve hře není.
