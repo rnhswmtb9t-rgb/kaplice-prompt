@@ -4,6 +4,7 @@ export const POVRCHY = {
 };
 export const CESTY = {
   silnice: '#6d6f76', obytna: '#7c7d82', sluzebni: '#929089', chodnik: '#c9c1b0', pesina: '#c2a97f', dlazba: '#cbc3b5',
+  tartan: '#b85a4c', dlazbaSeda: '#a7a297',
   parkoviste: '#85868a', hriste: '#6fa56a', piskoviste: '#dcc58c', voda: '#5b9fc0', most: '#a9a49a',
 };
 export const OMITKY = ['#ecd9a8', '#f0e4cc', '#e3bf8e', '#d9a58a', '#cfd6bd', '#e6cfc0', '#dcc7a0', '#f3ead9', '#c9c4b4', '#e8c98a'];

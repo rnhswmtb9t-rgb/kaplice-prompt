@@ -115,8 +115,12 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] ZŠ Školní od jihu opravená podle fotek 9470 a 9472: vchod se stříškou na sloupech a schody, modře orámovaný vchod
 - [x] Nový druh stromu: bříza (v datech stromů `"briza"`)
 - [ ] Zadní strany domů, tovární dvůr, sklad č. 742 a hala za garážemi jsou jen odhad z leteckého snímku [OVĚŘIT]
-- [ ] 🛑 Omlenická a Školní: schválení autora
-- [ ] Ovál a dvůr ZŠ Školní (atletická dráha, tráva s brankami, hřiště s koši, hlavní vchod školy, vchod do haly s lavičkami): fotky 9475–9480 máme, je to místo pro mise s během
+- [x] 🛑 Omlenická a Školní: autor schválil (26. 12. 2026)
+- [x] Ovál podle fotek 9477–9480 a čar na leteckém snímku: čtyři dráhy dokola, šest na cílové rovince s čísly, tráva s brankami, hřiště s koši, vysoké sítě, skok daleký, střídačky, živý plot, smrkový lesík (`data/oval-domy.json`, předměty v `src/sport.ts`)
+- [x] Dvůr ZŠ Školní podle fotek 9475–9477: hlavní vchod, žlutozelené pruhy mezi okny, hala s oranžovým vchodem a přístřeškem s modrými sedačkami, plácek, ploty a brány
+- [x] Cedule se jménem i pro místa bez ulice: Ovál, Školní dvůr (`data/pojmenovana-mista.json`)
+- [ ] Obchod s červenou střechou za hřištěm má podle fotky jen zadní stranu, asfaltová plocha severně od oválu je jen naznačená, zadní a jižní strana haly jsou odhad [OVĚŘIT]
+- [ ] 🛑 Ovál a školní dvůr: schválení autora
 - [ ] Omlenická dál od centra (pneuservis, modrý dům, policie, čerpací stanice, supermarket, tovární haly): fotky 9481–9487 máme
 - [ ] Bělidlo od Farského náměstí, fotbalové hřiště a koupaliště (napuštěné, později aktivity): fotky 9429–9444 máme
 - [x] Kostelní a začátek Masné podle fotek 9445–9451, včetně oprav počtu pater. Oprýskaný dům č. 75 má podle autora nápis KANCL, kavárna v Masné se jmenuje KAPUČÍNO
@@ -128,7 +132,7 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 
 ### Fotky míst mimo náměstí (Wikimedia Commons, prohledáno 26. 12. 2026)
 - Jsou: autobusové nádraží, kulturní dům, kostel sv. Petra a Pavla, kostelík sv. Floriána (hlavně v noci), Archa, starý pivovar, dům označený jako „škola“ na Farském náměstí a jeho okolí, park s rybníkem, kusy ulic Linecká, Horská, Pohorská, Tržní, Novohradská a jedna fotka Šumavské.
-- Nejsou: ZŠ Fantova, ZŠ Školní, ovál, gymnázium, poliklinika, obchody u školy, florbalové místo. Potřebují fotky od autora.
+- Nejsou: ZŠ Fantova, gymnázium, poliklinika, obchody u školy, florbalové místo. Potřebují fotky od autora.
 - `[OVĚŘIT]` co je dnes v domě označeném jako „škola“ na Farském náměstí
 
 ## K ověření

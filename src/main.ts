@@ -30,6 +30,7 @@ import { Prusvih } from './prusvih';
 import { Rozhrani } from './rozhrani';
 import { Rozsev } from './rozsev';
 import { Hrbitov, naHrbitove } from './hrbitov';
+import { jmenoMista } from './pojmenovana';
 import { spolecne, upecSvetloLamp } from './svetlo';
 import { Zrcadlo } from './zrcadlo';
 
@@ -160,7 +161,7 @@ async function spust() {
       if (h.dopad) { if (h.dopad > 5) vibruj(Math.min(60, h.dopad * 4)); h.dopad = 0; }
 
       if ((ulicePo -= dt) < 0) {
-        ulicePo = 0.4; if (naHrbitove(h.poloha.x, h.poloha.z)) ui.ukazUlici(texty.hrbitov); else { const u = mapa.ulicePobliz(h.poloha.x, h.poloha.z, true); if (u.vzdalenost < 14) ui.ukazUlici(u.jmeno); }
+        ulicePo = 0.4; const misto = naHrbitove(h.poloha.x, h.poloha.z) ? texty.hrbitov : jmenoMista(h.poloha.x, h.poloha.z); if (misto) ui.ukazUlici(misto); else { const u = mapa.ulicePobliz(h.poloha.x, h.poloha.z, true); if (u.vzdalenost < 14) ui.ukazUlici(u.jmeno); }
       }
       okrajPo -= dt; vodaPo -= dt;
       if (h.zaOkrajem > 4 && okrajPo < 0) { okrajPo = 7; ui.hlaska(texty.okraj[Math.floor(Math.random() * texty.okraj.length)], 4); }
