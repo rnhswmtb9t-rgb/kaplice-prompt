@@ -46,15 +46,13 @@ export class Trasa {
     this.sit = new THREE.InstancedMesh(new THREE.ShapeGeometry(t).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: ZLUTA, transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }), SIPEK);
     this.sit.count = 0; this.sit.frustumCulled = false; this.sit.renderOrder = 2;
   }
-  // Nejbližší bod sítě, ze kterého se dá někam jít.
-  private pobliz(c: { x: number; z: number }) { const G = this.graf; let nej = -1, d = Infinity; for (const i of G.poblizku(c.x, c.z, 90)) { const q = Math.hypot(G.x[i] - c.x, G.z[i] - c.z); if (q < d && G.dal[i].length) { d = q; nej = i; } } return nej; }
   obnov(dt: number, kde: { x: number; y: number; z: number }, cil: Cil | null, auto = false) {
     if (!cil) { this.cil = null; this.body = []; this.sit.count = 0; this.sit.visible = false; this.kSipce = null; return; }
     if (cil === this.cil && (this.za -= dt) > 0) return;
     this.za = 0.2; const G = this.graf;
     // Kudy už hráč prošel, to zahodíme. Když odbočí jinam, najde se nová cesta.
     let kde0 = 0, d0 = Infinity; this.body.slice(0, 14).forEach((b, i) => { const d = Math.hypot(G.x[b] - kde.x, G.z[b] - kde.z); if (d < d0) { d0 = d; kde0 = i; } });
-    if (cil !== this.cil || d0 > 20 || auto !== this.auto) { this.auto = auto; this.body = G.cesta(this.pobliz(kde), this.pobliz(cil), 6000, auto).filter((b, i, c) => !i || G.delka(b, c[i - 1]) > 0.5); kde0 = 0; this.cil = cil; }
+    if (cil !== this.cil || d0 > 20 || auto !== this.auto) { this.auto = auto; this.body = G.cesta(G.pobliz(kde), G.pobliz(cil), 6000, auto).filter((b, i, c) => !i || G.delka(b, c[i - 1]) > 0.5); kde0 = 0; this.cil = cil; }
     this.body.splice(0, kde0);
     const cara = [{ x: kde.x, z: kde.z }, ...this.body.slice(1).map((b) => ({ x: G.x[b], z: G.z[b] })), cil], m = new THREE.Matrix4(), o = new THREE.Object3D();
     let ujeto = 0, dalsi = 4, n = 0, y = kde.y; this.kSipce = cil;

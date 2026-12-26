@@ -18,7 +18,7 @@ const v = await p.evaluate(async () => {
     hledej: for (let r = 0.6; r <= 4; r += 0.4) for (let u = 0; u < 12; u++) { const x = X[i] + Math.cos(u * 0.5236) * r, z = Z[i] + Math.sin(u * 0.5236) * r; if (volno(x, z) && nebe(x, z)) { posun.push(dm(X[i]), dm(Z[i]), dm(x), dm(z)); X[i] = x; Z[i] = z; break hledej; } }
   }
   // 2. Úseky: když rovná čára není volná, zkusí je hráč opravdu projít.
-  const projde = (a, b) => { fyzika.nactiOkoli(X[a], Z[a]); h.postav(X[a], zem(X[a], Z[a]) + 0.1, Z[a]); for (let k = 0; k < 170; k++) { const dx = X[b] - h.poloha.x, dz = Z[b] - h.poloha.z, d = Math.hypot(dx, dz); if (d < 0.7) return true; h.krok(1 / 60, { x: dx / d, z: dz / d }); } return false; };
+  const projde = (a, b) => { fyzika.nactiOkoli(X[a], Z[a]); h.postav(X[a], zem(X[a], Z[a]) + 0.1, Z[a]); for (let k = 0; k < 170 + 25 * Math.hypot(X[a] - X[b], Z[a] - Z[b]); k++) { const dx = X[b] - h.poloha.x, dz = Z[b] - h.poloha.z, d = Math.hypot(dx, dz); if (d < 0.7) return true; h.krok(1 / 60, { x: dx / d, z: dz / d }); } return false; };
   for (const [k, i] of poradi.entries()) {
     fyzika.nactiOkoli(X[i], Z[i]); if (k % 200 === 0) await new Promise((r) => setTimeout(r));
     for (const j of G.puvodni[i]) {

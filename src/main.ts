@@ -1,6 +1,7 @@
 // Začátek hry: všechno načte, propojí a rozběhne hlavní smyčku.
 import * as THREE from 'three';
 import './styl.css';
+import './telefon.css';
 import texty from '../data/texty.json';
 import textyJizda from '../data/prusvih.json';
 import dataPlac from '../data/plac.json';
@@ -34,6 +35,7 @@ import { Rozsev } from './rozsev';
 import { Hrbitov, naHrbitove } from './hrbitov';
 import { jmenoMista } from './pojmenovana';
 import { spolecne, upecSvetloLamp } from './svetlo';
+import { Telefon } from './telefon';
 import { Zrcadlo } from './zrcadlo';
 
 const ULOZENI = 'kaplice-poloha', KROK = 1 / 60;
@@ -123,6 +125,7 @@ async function spust() {
     zmena: () => { pouzijVolby(); const k = JSON.stringify(volby.kvalita); if (k !== minulaKvalita) { minulaKvalita = k; auto = 'stredni'; smiZvysit = true; pouzijKvalitu(); } },
   });
   const mise = new Mise({ mapa, fyzika, graf, h, jizda, prusvih, ui, scena, postava, kamera, vibruj, zvuky: () => volby.zvuky });
+  const telefon = new Telefon({ ui, mise, h, jizda, graf, mapa, obloha, prusvih, rekord, privolej: (t) => akce.privolej(t) });
   mise.rozhovor.priOtevreni = () => ovladani.pust();
   prusvih.onHlaska = (t, kde) => ui.bublina(t, kde); prusvih.onChycen = (kazani, pokuta) => { ovladani.pust(); ui.kazani(kazani, pokuta); vibruj(40); };
   ovladani.akce = { nasednout: () => akce.nasednout(), kamera: () => akce.kamera(), pauza: () => ui.prepniPauzu(), mluv: () => mise.promluv() };
@@ -187,7 +190,7 @@ async function spust() {
     kreslic.info.reset(); zrcadlo.obnov(kreslic, kamera.oko, dt, uroven().zrcadlo); kreslic.render(scena, kamera.oko);
     if (ladeni.obnov(kreslic, h.poloha) && !ui.otevreno && !document.hidden) hlidejPlynulost();
   });
-  if (ladeni.zapnuto) Object.assign(window, { hra: { h, kamera, mapa, fyzika, kreslic, ovladani, obloha, prolet, volby, akce, konecProletu, rozsev, jizda, chodci, predmety, prusvih, graf, ui, kasna, pruceli, mise, zrcadlo, postava, hrbitov, naHrbitove, rekord } });   // pro automatickou zkoušku
+  if (ladeni.zapnuto) Object.assign(window, { hra: { h, kamera, mapa, fyzika, kreslic, ovladani, obloha, prolet, volby, akce, konecProletu, rozsev, jizda, chodci, predmety, prusvih, graf, ui, kasna, pruceli, mise, zrcadlo, postava, hrbitov, naHrbitove, rekord, telefon } });   // pro automatickou zkoušku
   ui.nacteno(1); ui.pripraveno();
   // Uloží hru do telefonu, aby šla otevřít i bez internetu. Až teď, ať se to nepere s načítáním.
   if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => { /* hra funguje i bez toho */ });

@@ -10,13 +10,12 @@
   ],
   "okraj": ["Dál už je jen pole. A krtci.", "Tady hra končí. Otoč to zpátky do města.", "Tam nechoď, tam nejsou žádní lidi."],
   "zasekl": "Hop, a jsi zpátky na ulici.",
-  "napovedaZasek": "Nejde to? V menu je tlačítko „Zasekl jsem se“.",
+  "napovedaZasek": "Nejde to? V mobilu pod Odvozem je „Zasekl jsem se“.",
   "voda": "Brr, Malše studí!",
   "bazen": "Voda akorát. Jen plavky zůstaly doma.",
   "hrbitov": "Hřbitov",
   "hrbitovJizda": "Na hřbitov se chodí jen pěšky.",
   "oHre": {
-    "nadpis": "O hře",
     "odstavce": [
       "Hra pro kamarády z Kaplice. Město vzniklo z veřejných mapových dat, takže ulice i vzdálenosti odpovídají skutečnosti. Náměstí, kostely, Farské náměstí, Pohorská, Bělidlo, nádraží a kulturní dům jsou postavené podle fotek z Wikimedia Commons, vývěsní štíty a stánek s pizzou jsou vymyšlené.",
       "Stromy stojí tam, kde opravdu rostou.",

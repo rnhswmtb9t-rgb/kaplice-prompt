@@ -1,9 +1,11 @@
 // Vše, co je nad obrazem hry: úvod, menu, jméno ulice, hlášky.
 import texty from '../data/texty.json';
 import prusvih from '../data/prusvih.json';
+import telefon from '../data/telefon.json';
 import { Vector3, type PerspectiveCamera } from 'three';
 import { ulozVolby, type Volby } from './nastaveni';
 const $ = (id: string) => document.getElementById(id)!;
+const APLIKACE = ['mapa', 'denik', 'batoh', 'odvoz', 'nastaveni', 'ohre'] as const; type Aplikace = (typeof APLIKACE)[number];
 
 export class Rozhrani {
   otevreno = true;                       // když je otevřené menu, hra stojí
@@ -12,40 +14,43 @@ export class Rozhrani {
   constructor(akce: { zaseknuti: () => void; start: () => void; kamera: () => void; preskocit: () => void; namesti: () => void; zmena: () => void; nasednout: () => void; privolej: (typ: 'kolo' | 'auto') => void }, volby: Volby) {
     $('nazev').textContent = texty.nazev; $('podnazev').textContent = texty.podnazev;
     $('stav').textContent = texty.nacitam; $('hrat').textContent = texty.hrat;
-    $('ohre-nadpis').textContent = texty.oHre.nadpis;
     for (const o of texty.oHre.odstavce) { const p = document.createElement('p'); p.textContent = o; $('ohre-text').append(p); }
     for (const z of texty.oHre.zdroje) {
       const li = document.createElement('li'), a = document.createElement('a');
       a.textContent = z.text; a.href = z.odkaz; a.target = '_blank'; a.rel = 'noopener'; li.append(a); $('ohre-zdroje').append(li);
     }
-    const menu = $('menu'), ohre = $('ohre');
     $('hrat').onclick = () => { $('uvod').hidden = true; akce.start(); };
-    $('pauza').onclick = () => { menu.hidden = false; this.otevreno = true; };
-    $('pokracovat').onclick = () => { menu.hidden = true; this.otevreno = false; };
-    $('zasekl').onclick = () => { menu.hidden = true; this.otevreno = false; akce.zaseknuti(); this.hlaska(texty.zasekl); };
+    // --- mobil: plocha s ikonami a aplikace, které se otevírají přes ni ---
+    $('pauza').onclick = () => this.otevriMobil(); $('mapa-hud').onclick = () => this.otevriMobil('mapa'); $('pokracovat').onclick = () => this.zavriMobil();
+    for (const a of APLIKACE) { $(`${a}-tl`).onclick = () => this.otevriMobil(a); $(`${a}-zpet`).onclick = () => { $(a).hidden = true; }; $(a).querySelector<HTMLElement>('.zavri')!.onclick = () => this.zavriMobil(); $(`${a}-tl`).querySelector('span')!.textContent = $(a).querySelector('h2')!.textContent = telefon.texty.aplikace[a]; }
+    $('uvod-ohre').onclick = () => { $('ohre').hidden = false; };
+    $('zasekl').onclick = () => { this.zavriMobil(); akce.zaseknuti(); this.hlaska(texty.zasekl); };
     $('kamera').onclick = akce.kamera; $('preskocit').onclick = akce.preskocit;
-    $('namesti').onclick = () => { menu.hidden = true; akce.namesti(); };
+    $('namesti').onclick = () => { this.zavriMobil(); akce.namesti(); };
     $('nasednout').addEventListener('pointerdown', (e) => { e.preventDefault(); akce.nasednout(); });
-    for (const typ of ['kolo', 'auto'] as const) $(`privolej-${typ}`).onclick = () => { menu.hidden = true; this.otevreno = false; akce.privolej(typ); };
+    for (const typ of ['kolo', 'auto'] as const) $(`privolej-${typ}`).onclick = () => { this.zavriMobil(); akce.privolej(typ); };
     $('straznik-jmeno').textContent = prusvih.straznik.jmeno; $('straznik-slib').textContent = prusvih.straznik.slib;
     $('straznik-slib').onclick = () => { $('straznik').hidden = true; this.otevreno = false; };
-    const nast = $('nastaveni');
-    $('nastaveni-tl').onclick = () => { nast.hidden = false; }; $('nastaveni-zpet').onclick = () => { nast.hidden = true; };
     for (const k of Object.keys(volby) as (keyof Volby)[]) {      // každé políčko se jmenuje v-<název volby>
       const p = $(`v-${k}`) as HTMLInputElement, zaskrt = p.type === 'checkbox';
       if (zaskrt) p.checked = volby[k] as boolean; else p.value = String(volby[k]);
       p.oninput = () => { Object.assign(volby, { [k]: zaskrt ? p.checked : typeof volby[k] === 'number' ? Number(p.value) : p.value }); ulozVolby(volby); akce.zmena(); };
     }
-    $('ohre-tl').onclick = $('uvod-ohre').onclick = () => { ohre.hidden = false; };
-    $('ohre-zpet').onclick = () => { ohre.hidden = true; };
     addEventListener('keydown', (e) => {
+      if (e.code === 'KeyM' && !e.repeat && $('uvod').hidden && $('preskocit').hidden) { if (!$('mapa').hidden) this.zavriMobil(); else if (!this.otevreno || !$('menu').hidden) this.otevriMobil('mapa'); return; }
       if (e.code !== 'Escape') return;
       if (!$('preskocit').hidden) return akce.preskocit();
-      if (!$('uvod').hidden && ohre.hidden) return;
-      if (!ohre.hidden) ohre.hidden = true; else if (!nast.hidden) nast.hidden = true; else this.prepniPauzu();
+      if (!$('uvod').hidden && $('ohre').hidden) return;
+      this.prepniPauzu();
     });
   }
-  prepniPauzu() { if (!$('rozhovor').hidden) return; if (!$('denik').hidden) { $('denik').hidden = true; return; } if (!$('straznik').hidden) $('straznik-slib').click(); else if (!$('uvod').hidden) { if (!$('hrat').hidden) $('hrat').click(); } else if ($('preskocit').hidden) (this.otevreno ? $('pokracovat') : $('pauza')).click(); }
+  prepniPauzu() { if (!$('rozhovor').hidden) return; const a = APLIKACE.find((q) => !$(q).hidden); if (a) { $(a).hidden = true; return; } if (!$('straznik').hidden) $('straznik-slib').click(); else if (!$('uvod').hidden) { if (!$('hrat').hidden) $('hrat').click(); } else if ($('preskocit').hidden) (this.otevreno ? $('pokracovat') : $('pauza')).click(); }
+  priMobilu = () => {}; priOtevreni: Partial<Record<Aplikace, () => void>> = {};      // co se má obnovit, když se mobil nebo aplikace otevře
+  otevriMobil(aplikace?: Aplikace) {
+    this.otevreno = true; $('menu').hidden = false; this.priMobilu(); for (const a of APLIKACE) $(a).hidden = a !== aplikace; if (aplikace) this.priOtevreni[aplikace]?.();
+  }
+  // Na úvodní obrazovce mobil není, tam se zavře jen samotná stránka „O hře“.
+  zavriMobil() { for (const a of APLIKACE) $(a).hidden = true; if (!$('uvod').hidden) return; $('menu').hidden = true; this.otevreno = false; }
   // Během proletu je vidět jen tlačítko Přeskočit.
   prolet(bezi: boolean) { $('preskocit').hidden = !bezi; $('hud').hidden = bezi; this.otevreno = bezi; }
   nacteno(cast: number) { $('pruh').style.transform = `scaleX(${cast})`; }

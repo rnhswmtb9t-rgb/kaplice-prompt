@@ -7,7 +7,7 @@
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",
-    "mapa": "node nastroje/stahni-data.mjs && node nastroje/priprav-mapu.mjs",
+    "mapa": "node nastroje/stahni-data.mjs && node nastroje/priprav-mapu.mjs && node nastroje/mapka.mjs",
     "pruchodnost": "node nastroje/pruchodnost.mjs",
     "test": "node nastroje/zkouska.mjs"
   },

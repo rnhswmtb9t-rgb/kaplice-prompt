@@ -36,6 +36,8 @@ export class Graf {
     for (const i of this.poblizku(x, z, r)) { const q = Math.hypot(this.x[i] - x, this.z[i] - z); if (q < d) { d = q; nej = i; } }
     return nej;
   }
+  // Nejbližší bod sítě, ze kterého se dá někam jít. Do polí a na kopec ulice nevedou, tam hledá dál.
+  pobliz(c: { x: number; z: number }) { let nej = -1, d = Infinity; for (const r of [90, 250, 700]) { if (nej >= 0) break; for (const i of this.poblizku(c.x, c.z, r)) { const q = Math.hypot(this.x[i] - c.x, this.z[i] - c.z); if (q < d && this.dal[i].length) { d = q; nej = i; } } } return nej; }
   // Nejkratší cesta (postup A*). Když cíl nenajde včas, vrátí cestu k nejbližšímu místu, kam došel.
   cesta(od: number, kam: number, nejvic = 1500, auto = false): number[] {
     if (od < 0 || kam < 0) return [];

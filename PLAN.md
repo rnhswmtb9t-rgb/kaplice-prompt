@@ -1,6 +1,6 @@
 # Plán
 
-**Stav:** etapy 1 až 4 jsou schválené autorem. Etapa 5 běží: autor řekl začít s misemi (26. 12. 2026), staví se po jedné.
+**Stav:** etapy 1 až 4 jsou schválené autorem. Etapa 5 běží. Autor chce před dalšími misemi nejdřív funkce hráče (26. 12. 2026), viz níže.
 
 Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo schválení autora.
 
@@ -63,6 +63,15 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Mise 1: Teplá pizza (`data/mise.json`, `src/mise-rozvoz.ts`)
 - [ ] 🛑 Teplá pizza: schválení autora a výběr další mise
 - [ ] Autor vymyslí i vlastní mise
+
+### Funkce hráče (pořadí a obsah vybral autor 26. 12. 2026)
+- [x] 1. Menu jako mobil v ruce: Mapa, Mise, Batoh, Odvoz, Nastavení, O hře (`src/telefon.ts`, texty a místa v `data/telefon.json`)
+- [x] Mapa celé Kaplice: posun a přiblížení prsty, 30 míst, kolo, auto a mise, klepnutí na místo a navedení žlutými šipkami (`src/mapka.ts`, obrysy vyrábí `nastroje/mapka.mjs`)
+- [x] Síť cest pro šipky je propojená: přibyly polní cesty a konce ulic, takže se dá navést i na Blančák a na motokros
+- [ ] 🛑 Mobil s mapou: schválení autora
+- [ ] 2. Postavy: pokec s kýmkoli, asi 10 hlavních postaviček s pamětí, gesta (zamávat, placák, tanec), drobné prosby na půl minuty
+- [ ] 3. Nástroje: foťák s albem, florbalka s míčkem, baterka, megafon
+- [ ] 4. Obchod a oblečení za mince
 
 ### Mise vybrané autorem
 | Mise | O co jde |

@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 const cast = process.argv[2];
 if (!cast) {
   // Nejvýš čtyři najednou, další část začne, až se uvolní místo.
-  const fronta = ['mise', 'jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti', 'mista', 'dvur', 'skoly', 'linecka', 'budejovicka', 'kostelni', 'domovy', 'skolni', 'oval', 'pumpa', 'belidlo', 'sumavska', 'siroka', 'pivovarska'], kody = [];
+  const fronta = ['mise', 'mobil', 'jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti', 'mista', 'dvur', 'skoly', 'linecka', 'budejovicka', 'kostelni', 'domovy', 'skolni', 'oval', 'pumpa', 'belidlo', 'sumavska', 'siroka', 'pivovarska'], kody = [];
   const spust = (c) => new Promise((hotovo) => { const od = Date.now(); spawn(process.execPath, [process.argv[1], c], { stdio: 'inherit' }).on('exit', (kod) => { console.log(`  (${c}: ${((Date.now() - od) / 1000).toFixed(0)} s)`); hotovo(kod); }); });
   await Promise.all(Array.from({ length: 4 }, async () => { while (fronta.length) kody.push(await spust(fronta.shift())); }));
   process.exit(kody.some(Boolean) ? 1 : 0);
@@ -98,7 +98,7 @@ if (cast === 'ovladani') {
   const jede = await p.evaluate((o) => [Math.hypot(hra.h.poloha.x - o[0], hra.h.poloha.z - o[2]), document.getElementById('tachometr').textContent], od); await dotyk('touchEnd', []);
   over(jede[0] > 6 && parseInt(jede[1]) > 8, `kolo jede (${jede[0].toFixed(0)} m, ${jede[1]})`);
   await p.tap('#nasednout'); over(await p.waitForFunction(() => !hra.jizda.aktivni, null, { timeout: 6000 }).then(() => true, () => false), 'z kola se dá vystoupit');
-  await p.tap('#pauza'); await p.tap('#privolej-auto');
+  await p.tap('#pauza'); await p.tap('#odvoz-tl'); await p.tap('#privolej-auto');
   over(await p.evaluate(() => { const a = hra.jizda.vozy[1].v.poloha; return Math.hypot(a.x - hra.h.poloha.x, a.z - hra.h.poloha.z) < 40; }), 'auto jde přivolat k sobě');
   await p.evaluate(() => { hra.kreslic.setAnimationLoop(null); });
 
@@ -117,7 +117,9 @@ if (cast === 'ovladani') {
           const q = a.v.poloha; r.km += Math.abs(a.v.v) / 60000; r.max = Math.max(r.max, Math.abs(a.v.v) * 3.6); if (!(q.y > mapa.vyska(q.x, q.z) - 0.45)) r.propad++;
           if (k % 300 === 299) { stoji = Math.hypot(q.x - lx, q.z - lz) < 2 ? stoji + 1 : 0; lx = q.x; lz = q.z; }
         }
-        const o = { x: a.v.poloha.x, y: a.v.poloha.y + 1, z: a.v.poloha.z }; if (stoji > 1) r.zasek++;
+        const o = { x: a.v.poloha.x, y: a.v.poloha.y + 1, z: a.v.poloha.z };
+        // Zaseknuté je auto jen tehdy, když z místa nevycouvá ani rovně, ani s volantem do strany.
+        if (stoji > 1 && ![0, -1, 1].some((z) => { fyzika.nactiOkoli(o.x, o.z); for (let k = 0; k < 180; k++) J.krok(1 / 60, { plyn: -1, zatacka: z, smyk: false, skok: false }); return Math.hypot(a.v.poloha.x - o.x, a.v.poloha.z - o.z) > 2.5; })) r.zasek++;
         if (!Array.from({ length: 24 }, (_, i) => { const u = i * 0.785, y = [0.2, 0.7, 2][i >> 3], d = Math.hypot(1, y); return fyzika.volno(o, { x: Math.cos(u) / d, y: y / d, z: Math.sin(u) / d }, 80); }).some((d) => d >= 79)) r.vDome++;
         await new Promise((d) => setTimeout(d));
       }
@@ -152,6 +154,36 @@ if (cast === 'ovladani') {
   over(lide.odletela && lide.vratila, 'lavička odletí a zase se vrátí');
   over(lide.chycen && lide.pokuta > 0 && await p.isVisible('#straznik'), `strážník chytí stojícího hráče za ${lide.cas.toFixed(0)} s a vezme ${lide.pokuta} mincí`);
   await p.tap('#straznik-slib'); over(await p.isHidden('#straznik'), 'po kázání se hraje dál');
+} else if (cast === 'mobil') {
+  // Mobil: otevření tlačítkem, mapa, navedení na místo, přiblížení prsty, batoh, klávesa M a dojití do cíle.
+  await p.tap('#preskocit'); await p.evaluate(() => hra.h.presun(-6, 16)); await p.waitForTimeout(400);
+  const vidi = (id) => p.locator(id).isVisible(), hraje = () => p.evaluate(() => !hra.ui.otevreno);
+  await p.tap('#pauza'); over(await vidi('#mapa-tl') && !(await hraje()), 'mobil se otevře a hra stojí');
+  for (const a of ['mapa', 'denik', 'batoh', 'odvoz', 'nastaveni', 'ohre']) { await p.tap(`#${a}-tl`); const je = await vidi(`#${a} .obsah`); await p.tap(`#${a}-zpet`); if (!je || !(await vidi('#mapa-tl'))) over(false, `aplikace ${a} se otevře a vrátí zpět`); }
+  await p.tap('#odvoz-tl'); await p.tap('#odvoz .zavri'); over(await hraje() && !(await vidi('#menu')), 'křížek zavře celý mobil');
+  await p.tap('#mapa-hud'); await p.waitForFunction(() => hra.telefon.mapka.nactena); over(await vidi('#mapa-platno'), 'tlačítko mapy ji otevře rovnou');
+  await p.tap('#mapa-mista'); await p.tap('#mapa-seznam button:has-text("Plácek za poštou")');
+  over(await vidi('#mapa-ukaz') && await p.evaluate(() => hra.telefon.cesta.length > 5), 'výběr místa ukáže cestu na mapě');
+  await p.tap('#mapa-ukaz'); await p.waitForTimeout(700); over(await hraje() && await vidi('#ukol') && await p.evaluate(() => hra.mise.trasa.sit.count > 3), 'po „Ukázat cestu“ vedou žluté šipky');
+  // klepnutí do mapy a dva prsty
+  await p.tap('#mapa-hud'); await p.waitForTimeout(200); const kde = await p.locator('#mapa-platno').boundingBox(), sx = kde.x + kde.width / 2, sy = kde.y + kde.height / 3;
+  const cdp = await p.context().newCDPSession(p), dotyk = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints }), M = () => p.evaluate(() => { const { x, z, meritko } = hra.telefon.mapka; return { x, z, meritko }; });
+  const m0 = await M(); await dotyk('touchStart', [{ x: sx - 30, y: sy, id: 1 }, { x: sx + 30, y: sy, id: 2 }]); for (let i = 1; i <= 5; i++) await dotyk('touchMove', [{ x: sx - 30 - i * 10, y: sy, id: 1 }, { x: sx + 30 + i * 10, y: sy, id: 2 }]); await dotyk('touchEnd', []); const m1 = await M();
+  over(m1.meritko > m0.meritko * 1.8, `dvěma prsty se mapa přiblíží (${m0.meritko.toFixed(2)} → ${m1.meritko.toFixed(2)})`);
+  await dotyk('touchStart', [{ x: sx, y: sy, id: 1 }]); for (let i = 1; i <= 5; i++) await dotyk('touchMove', [{ x: sx + i * 12, y: sy, id: 1 }]); await dotyk('touchEnd', []); const m2 = await M(); over(Math.abs((m1.x - m2.x) * m2.meritko - 60) < 12 && Math.abs(m2.z - m1.z) < 2, 'prstem se mapa posune přesně o tah');
+  await p.evaluate(() => hra.telefon.mapka.stred({ x: 220, z: 60 }, 3)); await p.touchscreen.tap(sx, sy); over(await p.evaluate(() => { const { vyber, mapka: k } = hra.telefon, q = vyber && k.naObraz(vyber); return !!q && Math.hypot(q.x - k.platno.clientWidth / 2, q.y - k.platno.clientHeight / 3) < 28; }), 'klepnutí do mapy vybere místo pod prstem');
+  await p.evaluate(() => hra.telefon.vyberMisto({ x: hra.mise.cilCesty().x, z: hra.mise.cilCesty().z, jmeno: 'cíl', znacka: null })); await p.tap('#mapa-zrus'); over(await p.evaluate(() => !hra.mise.cilCesty()), 'cesta se dá zrušit');
+  await p.keyboard.press('KeyM'); const zavreno = await hraje(); await p.keyboard.press('KeyM'); over(zavreno && await vidi('#mapa-platno'), 'klávesa M mapu zavře i otevře'); await p.keyboard.press('Escape'); await p.keyboard.press('Escape'); over(await hraje(), 'Escape vrátí zpátky do hry');
+  // Ke každému místu ze seznamu vede cesta a stojí se u něj na volném místě.
+  const mista = await p.evaluate(() => { const { telefon: T, mapa, graf, fyzika } = hra, spatne = []; T.otevriMapu(); let pomalu = 0; for (const m of T.znacky().filter((q) => q.druh === 'misto')) { const t = performance.now(); T.vyberMisto({ x: m.x, z: m.z, jmeno: m.jmeno, znacka: m }); pomalu = Math.max(pomalu, performance.now() - t); fyzika.nactiOkoli(m.x, m.z, true); const volno = fyzika.jeVolno(m.x, mapa.vyska(m.x, m.z) + 0.15, m.z); if (!T.dojde || T.zbyva > 60 || !volno || mapa.zaOkrajem(m.x, m.z).kolik) spatne.push(`${m.jmeno} (chybí ${T.zbyva.toFixed(0)} m, volno ${volno})`); } T.vyberMisto(null); return { spatne, pomalu, n: graf.n }; });
+  over(!mista.spatne.length, `ke všem místům na mapě vede cesta ${mista.spatne.join(', ')}`); over(mista.pomalu < 400, `nejdelší hledání cesty ${mista.pomalu.toFixed(0)} ms`);
+  // Dojití do cíle: šipky zmizí a ozve se hláška.
+  const cil = await p.evaluate(() => { const { mise, h, ui } = hra; mise.nastavCil({ x: 41, z: -2, jmeno: 'Radnice', dosah: 9 }); ui.zavriMobil(); h.presun(38, 2); return true; }); await p.waitForTimeout(600); over(cil && await p.evaluate(() => !hra.mise.cilCesty() && document.querySelector('#hlaska').textContent.includes('Radnice')), 'v cíli šipky zmizí a hra to ohlásí');
+  // Přivolání kola přímo z mapy a čepice v batohu
+  await p.evaluate(() => { hra.jizda.pristav(hra.jizda.vozy[0], 60, 60); hra.ui.otevriMobil('mapa'); const k = hra.telefon.znacky().find((q) => q.druh === 'kolo'); hra.telefon.vyberMisto({ x: k.x, z: k.z, jmeno: k.jmeno, znacka: k }); }); await p.tap('#mapa-privolej'); over(await p.evaluate(() => { const k = hra.jizda.vozy[0].v.poloha; return Math.hypot(k.x - hra.h.poloha.x, k.z - hra.h.poloha.z) < 25; }), 'kolo jde přivolat z mapy');
+  await p.evaluate(() => { hra.mise.maCepici = true; hra.mise.nosi = false; }); await p.tap('#pauza'); await p.tap('#batoh-tl'); await p.tap('#batoh-cepice'); over(await p.evaluate(() => hra.mise.nosi && hra.mise.cepice.visible && JSON.parse(localStorage['kaplice-mise']).nosi), 'čepice se nasazuje v batohu'); await p.tap('#batoh .zavri');
+  // Na šířku i na malém telefonu se nic neschová mimo obraz.
+  for (const [width, height] of [[844, 390], [667, 375], [360, 640]]) { await p.setViewportSize({ width, height }); await p.waitForTimeout(150); await p.tap('#pauza'); await p.waitForTimeout(400); const mimo = await p.evaluate(() => [...document.querySelectorAll('#menu button')].filter((b) => { const r = b.getBoundingClientRect(); return r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight; }).map((b) => b.id)); await p.tap('#mapa-tl'); await p.evaluate(() => hra.telefon.vyberMisto({ x: 40, z: 172, jmeno: 'Autobusové nádraží', znacka: null }, true)); const karta = await p.evaluate(() => { const r = document.querySelector('#mapa-karta').getBoundingClientRect(); return r.bottom <= innerHeight && r.top > 40; }); over(!mimo.length && karta, `mobil se vejde na ${width} × ${height} ${mimo}`); await p.tap('#mapa .zavri'); }
 } else if (cast === 'namesti') {
   await p.evaluate(() => hra.kreslic.setAnimationLoop(null));
   const n = await p.evaluate(async () => {
@@ -403,7 +435,7 @@ if (cast === 'ovladani') {
   for (const typ of ['kolo', 'auto', 'pesky']) {
     const n = await p.evaluate(async (typ) => {
       const { h, mise, jizda: J, fyzika, graf: G, kamera } = hra, o = { typ, narazu: 0, predano: 0, mista: '' }, Z = mise.lide[0].zadani; if (J.aktivni) J.vystup(); h.presun(0.2, 12); mise.zacni(Z);
-      if (typ !== 'pesky') { const v = J.vozy.find((q) => q.typ === typ); if (typ === 'auto') J.pristav(v, 2, 21, -1.4); J.nasedni(v); }
+      if (typ === 'pesky') J.pristav(J.vozy.find((q) => q.typ === 'auto'), 2, 21, -1.4); else { const v = J.vozy.find((q) => q.typ === typ); if (typ === 'auto') J.pristav(v, 2, 21, -1.4); J.nasedni(v); }
       let zdi = 0, couva = 0; const puvodni = mise.vyhodnot; mise.vyhodnot = function (z, v) { o.vysl = v; puvodni.call(this, z, v); }; const dt = 1 / 60;
       for (let i = 0; i < 60 * 230 && !o.vysl; i++) {
         if (i % 6 === 0) { fyzika.nactiOkoli(h.poloha.x, h.poloha.z); mise.obnov(0.1, kamera.oko, true); }

@@ -1,0 +1,43 @@
+{
+  "popis": "Mobil ve hře: texty a místa na mapě. x = na východ od kašny, z = na JIH od kašny (metry). d = druh (barva tečky), v = důležitost: 1 je vidět i z dálky, 3 až po přiblížení. Místo přidáš novým řádkem, musí být na chodníku nebo ulici.",
+  "texty": {
+    "aplikace": { "mapa": "Mapa", "denik": "Mise", "batoh": "Batoh", "odvoz": "Odvoz", "nastaveni": "Nastavení", "ohre": "O hře" },
+    "ukaz": "Ukázat cestu", "zrus": "Zrušit cestu", "privolej": "Přivolat ke mně", "tady": "Jsi na místě: {co}", "ty": "Tady jsi ty", "kolo": "Tvoje kolo", "auto": "Tvoje auto", "vjem": "Právě v něm sedíš", "nakole": "Právě na něm jedeš",
+    "vydej": "Sleduj žluté šipky. Cíl: {co}", "mise": "Během mise vedou šipky k jejímu cíli.", "okraj": "Tam už hra končí.", "nedojdes": "Tam se nedá dojít.", "bod": "Vybrané místo", "terenem": ", pak {kolik} rovně terénem", "cestou": "{kolik} po ulicích",
+    "nenactena": "Mapu se nepovedlo načíst. Zavři ji a zkus to znovu.", "mince": "Mince: {kolik}", "rekord": "Nejdelší skok na plácku za poštou: {kolik} m", "bezRekordu": "Nejdelší skok na plácku za poštou: zatím žádný",
+    "bezObleceni": "Zatím tu nic není. Kuchařskou čepici dostaneš za tři hvězdy v Teplé pizze.", "obleceni": "Oblečení", "uspechy": "Mince a rekordy"
+  },
+  "druhy": { "mesto": "#a8231f", "sport": "#2f7d4f", "jidlo": "#c9701a", "sluzby": "#2f6f9f", "kultura": "#6b4a2f" },
+  "mista": [
+    { "jmeno": "Kašna na náměstí", "x": -3, "z": 12, "d": "mesto", "v": 1 },
+    { "jmeno": "Radnice", "x": 41, "z": -2, "d": "mesto", "v": 2 },
+    { "jmeno": "Stánek s pizzou", "x": 0, "z": 13, "d": "jidlo", "v": 3 },
+    { "jmeno": "Hostinec U KOTLE", "x": -36, "z": 81, "d": "jidlo", "v": 2 },
+    { "jmeno": "KAPUČÍNO", "x": 60, "z": 62, "d": "jidlo", "v": 3 },
+    { "jmeno": "Hotel KORUNA", "x": 68, "z": 66, "d": "sluzby", "v": 2 },
+    { "jmeno": "KANCL", "x": 118, "z": 13, "d": "sluzby", "v": 3 },
+    { "jmeno": "Papír a tužky", "x": 179, "z": 80, "d": "sluzby", "v": 3 },
+    { "jmeno": "Archa", "x": 208, "z": 141, "d": "kultura", "v": 2 },
+    { "jmeno": "Autobusové nádraží", "x": 40, "z": 172, "d": "sluzby", "v": 1 },
+    { "jmeno": "Kulturní dům a knihovna", "x": -217, "z": 121, "d": "kultura", "v": 1 },
+    { "jmeno": "Kino", "x": -254, "z": 118, "d": "kultura", "v": 2 },
+    { "jmeno": "Hasiči", "x": -181, "z": 46, "d": "sluzby", "v": 2 },
+    { "jmeno": "Pošta", "x": -150, "z": 85, "d": "sluzby", "v": 1 },
+    { "jmeno": "Plácek za poštou", "x": -124, "z": 58, "d": "sport", "v": 2 },
+    { "jmeno": "Hřbitov", "x": -206, "z": 6, "d": "mesto", "v": 2 },
+    { "jmeno": "KŘÍŽEK, kola a sport", "x": -268, "z": 33, "d": "sport", "v": 3 },
+    { "jmeno": "Poliklinika", "x": -440, "z": -101, "d": "sluzby", "v": 1 },
+    { "jmeno": "Základní škola Fantova", "x": -502, "z": -39, "d": "kultura", "v": 2 },
+    { "jmeno": "Škola ve Školní ulici", "x": -588, "z": -39, "d": "kultura", "v": 1 },
+    { "jmeno": "Ovál", "x": -678, "z": -40, "d": "sport", "v": 1 },
+    { "jmeno": "KAPKA, čerpací stanice", "x": -760, "z": 370, "d": "sluzby", "v": 2 },
+    { "jmeno": "ALFRÉD, potraviny", "x": -724, "z": 428, "d": "jidlo", "v": 2 },
+    { "jmeno": "Sběrný dvůr", "x": -648, "z": 365, "d": "sluzby", "v": 3 },
+    { "jmeno": "Sparťák Kaplice, fotbal", "x": 516, "z": 97, "d": "sport", "v": 1 },
+    { "jmeno": "Koupaliště", "x": 724, "z": 150, "d": "sport", "v": 1 },
+    { "jmeno": "U Žíznivé kozy", "x": 158, "z": 472, "d": "jidlo", "v": 1 },
+    { "jmeno": "Florbal v Šumavské", "x": 131, "z": 510, "d": "sport", "v": 2 },
+    { "jmeno": "Motokros", "x": 833, "z": -455, "d": "sport", "v": 1 },
+    { "jmeno": "Blančák", "x": 641, "z": -308, "d": "mesto", "v": 1 }
+  ]
+}
