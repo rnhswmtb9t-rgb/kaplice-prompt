@@ -22,7 +22,7 @@ export async function nactiOsm() {
   const misto = (u) => naMetry(u.lat, u.lon);
   const body = {
     prechody: new Set(zUzlu((t) => t.highway === 'crossing' && ['uncontrolled', 'marked', 'zebra', 'traffic_signals'].includes(t.crossing)).map((u) => u.id)),
-    lavicky: zUzlu((t) => t.amenity === 'bench').map(misto), lampy: zUzlu((t) => t.highway === 'street_lamp').map(misto), sloupy,
+    lavicky: zUzlu((t) => t.amenity === 'bench').map(misto), lampy: zUzlu((t) => t.highway === 'street_lamp').map(misto), stromy: zUzlu((t) => t.natural === 'tree').map(misto), sloupy,
   };
   return { body, tvary, podleId: new Map(tvary.map((t) => [t.id, t])), relace: [...relace.values()] };
 }

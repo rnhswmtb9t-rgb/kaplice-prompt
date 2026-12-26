@@ -1,6 +1,6 @@
 # Plán
 
-**Stav:** etapy 1, 2 a 4 jsou schválené autorem. Etapa 3 čeká na fotky náměstí, etapa 5 na pokyn autora (mise jsou vybrané, zatím se nestaví).
+**Stav:** etapy 1, 2 a 4 jsou schválené autorem. Etapa 3 je postavená a čeká na schválení, etapa 5 na pokyn autora (mise jsou vybrané, zatím se nestaví).
 
 Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo schválení autora.
 
@@ -38,9 +38,14 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [ ] Změřit FPS na telefonu autora (náměstí, Blančák, běh) a podle toho doladit kvalitu
 
 ## Etapa 3: Náměstí
-- [ ] 🛑 Fotky: kašna, radnice, dům č. p. 215, obvod náměstí (zepředu, z obou stran, detail)
-- [ ] Ruční modely těchto míst a přilehlých ulic
-- [ ] Opravit výšky domů: některé jsou ve hře přízemní, ale ve skutečnosti mají víc pater (postřeh autora). Příčina: mapa u nich uvádí 1 patro a hra jí dává přednost před změřenou výškou; ze 403 takových domů je jich 145 změřeno aspoň o 1,5 m vyšších
+- [x] Fotky: použity volně dostupné z Wikimedia Commons (seznam v `LICENCE.md`)
+- [x] Radnice s věží, kašna, dům č. p. 215 a dalších 18 domů po obvodu podle fotek (`data/namesti-domy.json`)
+- [x] Hodiny na věži ukazují herní čas, do kašny se dá skočit
+- [x] Mladé stromy, záhony, sloupky, knihobudka, stojany a zaparkovaná auta (`data/namesti-veci.json`)
+- [x] Opravit výšky domů: kde měření ukázalo aspoň o 1,5 m vyšší dům než mapa, platí měření (315 domů)
+- [ ] Přilehlé ulice podle fotek: na Wikimedii k nim fotky nejsou, čeká na fotky od autora
+- [ ] `[OVĚŘIT]` u autora: barvy domů (fotky jsou z let 2011 až 2025), zadní strany domů, druhy obchodů (štíty jsou vymyšlené)
+- [ ] 🛑 Schválení autora
 
 ## Etapa 4: Kolo a auto
 - [x] Kolo a auto: smyk, skoky, nasedání, přivolání z menu, světlomety, kamera za vozidlem

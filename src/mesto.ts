@@ -4,7 +4,7 @@ import type { Mapa } from './mapa';
 
 import { ocaruj } from './svetlo';
 
-const DETAIL = 300;
+const DETAIL = 190;       // do téhle vzdálenosti se kreslí i chodníky a bílé čáry
 
 interface Dlazdice { x: number; z: number; zaklad: THREE.Mesh; povrch: THREE.Mesh; jemne: [number, number]; hrube: [number, number]; detail: number; konec: number; celkem: number }
 
@@ -77,6 +77,10 @@ export class Mesto {
     okna.set(domy.okna, posun * 4); druhy.set(domy.druhy, posun * 4);
     zaklad.geometry.setAttribute('okna', new THREE.BufferAttribute(okna, 4)); zaklad.geometry.setAttribute('druhy', new THREE.BufferAttribute(druhy, 4));
     zaklad.castShadow = zaklad.receiveShadow = true;
+    // Stín vrhají jen domy, ne rovná zem. Telefon tím ušetří desítky tisíc trojúhelníků.
+    let rozsah = { start: 0, count: 0 };
+    zaklad.onBeforeShadow = () => { rozsah = { ...zaklad.geometry.drawRange }; zaklad.geometry.setDrawRange(jemny.length, domy.indexy.length); };
+    zaklad.onAfterShadow = () => zaklad.geometry.setDrawRange(rozsah.start, rozsah.count);
     const pov = sit(povrch.body, povrch.barvy, povrch.indexy, naZemi);
     pov.renderOrder = 1; pov.receiveShadow = true;
     this.dlazdice.push({

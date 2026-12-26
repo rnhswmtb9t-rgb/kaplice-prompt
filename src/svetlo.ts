@@ -56,6 +56,16 @@ const STENY = /* glsl */`
     vyskaNad = 0.0;
   } else if (typ > 8.5 && typ < 9.5) {                       // řady tašek na střeše
     diffuseColor.rgb *= 1.0 - 0.13 * smoothstep(0.55, 0.95, fract(p.y / 0.24)) * smoothstep(0.16, 0.05, px.y);
+  } else if (typ > 5.5 && typ < 6.5) {                       // okno nebo výloha domu podle fotek (barva stěny = barva rámu)
+    vyskaNad = 3.4; float a = max(aa, 0.008), vyl = step(0.5, vDruh.w), nahoda = nah(vec2(zrno * 1.7, floor(vSvet.y)));
+    float kraj = min(min(p.x, W - p.x), min(p.y, H - p.y)) - 0.06;
+    float pricka = vyl > 0.5 ? abs(mod(p.x, W / max(1.0, floor(W / 1.3 + 0.5))) - 0.02) - 0.03 : min(abs(p.x - W * 0.5) - 0.035, abs(p.y - H * 0.64) - 0.03);
+    float s = smoothstep(-a, a, kraj) * mix(0.9, smoothstep(-a, a, pricka), smoothstep(0.12, 0.03, a));
+    vec3 sklo = mix(vec3(0.055, 0.085, 0.12), uObloha * 0.75, 0.2 + 0.35 * clamp(p.y / H, 0.0, 1.0));
+    vec2 zb = vec2(floor(p.x * 3.0), floor(p.y * 2.2)); float vec_ = nah(zb + zrno);       // zboží za výlohou
+    sklo = mix(sklo, mix(vec3(0.45, 0.2, 0.12), vec3(0.2, 0.35, 0.4), nah(zb + zrno + 9.0)), vyl * step(0.55, vec_) * step(p.y, H * 0.62) * 0.55);
+    diffuseColor.rgb = mix(diffuseColor.rgb, sklo, s);
+    sviti = s * uNoc * (vyl > 0.5 ? 0.62 * step(0.12, uOkna) : step(nahoda, uOkna) * (0.6 + 0.3 * fract(nahoda * 91.0)));
   } else if (typ > 0.5 && typ < 8.5) {
     vec3 omitka = diffuseColor.rgb;
     bool dum = typ < 1.5, panel = typ > 1.5 && typ < 2.5, hala = typ > 2.5 && typ < 3.5, garaz = typ > 3.5 && typ < 4.5, kostel = typ > 4.5;

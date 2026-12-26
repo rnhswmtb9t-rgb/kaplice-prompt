@@ -1,11 +1,14 @@
 // Automatická zkouška hry v prohlížeči (potřebuje Playwright).
 // Nejdřív: npm run build && npm run preview -- --port 4173, potom: npm test
-// Běží ve čtyřech částech najednou, aby netrvala dlouho.
+// Běží v částech, čtyři najednou, aby netrvala dlouho.
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 const cast = process.argv[2];
 if (!cast) {
-  const kody = await Promise.all(['ovladani', 'jizda', 'robot-7', 'robot-99'].map((c) => new Promise((hotovo) => spawn(process.execPath, [process.argv[1], c], { stdio: 'inherit' }).on('exit', hotovo))));
+  // Nejvýš čtyři najednou, další část začne, až se uvolní místo.
+  const fronta = ['jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti'], kody = [];
+  const spust = (c) => new Promise((hotovo) => { const od = Date.now(); spawn(process.execPath, [process.argv[1], c], { stdio: 'inherit' }).on('exit', (kod) => { console.log(`  (${c}: ${((Date.now() - od) / 1000).toFixed(0)} s)`); hotovo(kod); }); });
+  await Promise.all(Array.from({ length: 4 }, async () => { while (fronta.length) kody.push(await spust(fronta.shift())); }));
   process.exit(kody.some(Boolean) ? 1 : 0);
 }
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -149,6 +152,46 @@ if (cast === 'ovladani') {
   over(lide.odletela && lide.vratila, 'lavička odletí a zase se vrátí');
   over(lide.chycen && lide.pokuta > 0 && await p.isVisible('#straznik'), `strážník chytí stojícího hráče za ${lide.cas.toFixed(0)} s a vezme ${lide.pokuta} mincí`);
   await p.tap('#straznik-slib'); over(await p.isHidden('#straznik'), 'po kázání se hraje dál');
+} else if (cast === 'namesti') {
+  await p.evaluate(() => hra.kreslic.setAnimationLoop(null));
+  const n = await p.evaluate(async () => {
+    const { h, mapa, fyzika, kasna, pruceli } = hra, v = { uvnitr: false, uvizl: [], domy: 0, skrz: [], propad: 0, zasek: 0, metru: 0, hodiny: '' }, K = kasna.skupina.position;
+    const jdi = (x, z, kroku, skok) => { for (let i = 0; i < kroku; i++) { if (skok && i % 25 === 0) h.skoc(); h.krok(1 / 60, { x, z }); } };
+    // Kašna: naskočit dovnitř a z každé strany zase ven
+    for (let k = 0; k < 8; k++) {
+      const a = k * 0.785 + 0.2, x = Math.cos(a), z = Math.sin(a); h.presun(K.x + 5 * x, K.z + 5 * z); jdi(-x, -z, 55, true); jdi(0, 0, 60);
+      if (Math.hypot(h.poloha.x - K.x, h.poloha.z - K.z) < 1.9) v.uvnitr = true;
+      h.postav(K.x + 1.15 * x, K.y + 1.4, K.z + 1.15 * z); jdi(0, 0, 40); jdi(x, z, 150, true); if (Math.hypot(h.poloha.x - K.x, h.poloha.z - K.z) < 3.2) v.uvizl.push(k);
+    }
+    // Průčelí se štítem: naběhnout do něj a zkontrolovat, že hráč zůstal venku
+    for (const s of [...mapa.h.napisy, mapa.h.sgrafito, mapa.h.hodiny[0]]) {
+      const nx = Math.cos(s.u), nz = -Math.sin(s.u);
+      for (const bok of [-3, 0, 3]) {
+        h.presun(s.x + nx * 5 - nz * bok, -s.y + nz * 5 + nx * bok); jdi(-nx, -nz, 120, bok === 0); v.domy++;
+        const hloubka = (h.poloha.x - s.x) * nx + (h.poloha.z + s.y) * nz; if (hloubka < -0.6) v.skrz.push(`${s.t ?? 'bez štítu'} ${bok}: ${hloubka.toFixed(1)}`);
+      }
+    }
+    // Volné běhání mezi auty, lavičkami a květináči
+    let sem = 5; const nah = () => (sem = (sem * 16807) % 2147483647) / 2147483647;
+    for (let kolo = 0; kolo < 40; kolo++) {
+      h.presun(-35 + nah() * 75, -28 + nah() * 45); if (!fyzika.jeVolno(h.poloha.x, h.poloha.y, h.poloha.z)) continue;
+      let smer = nah() * 7, klid = 0;
+      for (let i = 0; i < 900; i++) {
+        if (i % 60 === 0) smer += (nah() - 0.5) * 3; if (i % 150 === 0) h.skoc(); if (i % 30 === 0) fyzika.nactiOkoli(h.poloha.x, h.poloha.z);
+        h.krok(1 / 60, { x: Math.cos(smer), z: Math.sin(smer) }); v.metru += h.rychlost / 60; klid = h.rychlost < 0.2 ? klid + 1 : 0; if (klid > 480) { v.zasek++; break; }
+        if (h.poloha.y < mapa.vyska(h.poloha.x, h.poloha.z) - 0.35) v.propad++;
+      }
+      await new Promise((r) => setTimeout(r));
+    }
+    // Hodiny na věži: ve tři hodiny míří malá ručička vpravo, velká nahoru
+    const smery = []; pruceli.obnov(15, { x: 0, z: 0 }); const m = pruceli.rucicky.instanceMatrix.array, U = mapa.h.hodiny[0].u + Math.PI / 2;
+    for (const i of [0, 1]) { const [x, y, z] = m.slice(i * 16 + 4, i * 16 + 7), d = Math.hypot(x, y, z); smery.push((x * Math.cos(U) - z * Math.sin(U)) / d, y / d); }
+    v.hodiny = smery.map((q) => Math.round(q)).join(' '); return v;
+  });
+  over(n.uvnitr && !n.uvizl.length, `do kašny se dá skočit a z každé strany zase vylézt ${n.uvizl.join(' ')}`);
+  over(!n.skrz.length, `průčelí náměstí drží (${n.domy} naběhnutí) ${n.skrz.join(' | ')}`);
+  over(!n.propad && !n.zasek, `volné běhání po náměstí: ${(n.metru / 1000).toFixed(1)} km, propadnutí ${n.propad}, zaseknutí ${n.zasek}`);
+  over(n.hodiny === '1 0 0 1', `hodiny na věži ukazují správně (${n.hodiny})`);
 } else {
   await p.tap('#preskocit');
   over(await p.isVisible('#skok'), 'po přeskočení se hned hraje');

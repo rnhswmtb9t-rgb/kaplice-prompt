@@ -15,13 +15,14 @@
   "oHre": {
     "nadpis": "O hře",
     "odstavce": [
-      "Hra pro kamarády z Kaplice. Město vzniklo z veřejných mapových dat, takže ulice i vzdálenosti odpovídají skutečnosti.",
+      "Hra pro kamarády z Kaplice. Město vzniklo z veřejných mapových dat, takže ulice i vzdálenosti odpovídají skutečnosti. Domy na náměstí jsou postavené podle fotek z Wikimedia Commons, vývěsní štíty jsou vymyšlené.",
       "Stromy stojí tam, kde opravdu rostou.",
       "Všechny postavy, jejich jména i příhody jsou vymyšlené. Žádná postava není podle skutečného člověka a případná shoda jmen je čistě náhodná."
     ],
     "zdroje": [
       { "text": "Domy, ulice, voda a zeleň: © přispěvatelé OpenStreetMap, licence ODbL", "odkaz": "https://www.openstreetmap.org/copyright" },
       { "text": "Výšky terénu a budov: ČÚZK, 2026, licence CC BY 4.0, upraveno (zjednodušeno pro hru)", "odkaz": "https://creativecommons.org/licenses/by/4.0/deed.cs" },
+      { "text": "Sgrafita na č. p. 215: podle fotky „Kaplice, dům čp 215, průčelí“, autor Sandik, licence CC BY-SA 4.0, upraveno (narovnáno, dvě barvy)", "odkaz": "https://commons.wikimedia.org/wiki/File:Kaplice,_d%C5%AFm_%C4%8Dp_215,_pr%C5%AF%C4%8Del%C3%AD.jpg" },
       { "text": "Knihovny: Three.js (MIT), Rapier (Apache 2.0)", "odkaz": "https://threejs.org" }
     ]
   }

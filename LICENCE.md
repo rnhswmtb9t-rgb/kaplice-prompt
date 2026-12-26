@@ -6,9 +6,43 @@
 | Domy, ulice, voda a zeleň (`nastroje/stahni-data.mjs`) | © přispěvatelé OpenStreetMap | ODbL | https://www.openstreetmap.org/copyright |
 | Výšky terénu DMR 5G a povrchu DMP 1G, stínování v `hranice-sveta.jpg` (převzorkováno na mřížku asi 2 m) | ČÚZK, 2026 | CC BY 4.0 | https://atom.cuzk.gov.cz/ |
 | Poloha a výška stromů (rozdíl DMP 1G a DMR 5G, zjednodušeno) | ČÚZK, 2026 | CC BY 4.0 | https://atom.cuzk.gov.cz/ |
+| Sgrafita na domě č. p. 215 (`data/sgrafito.webp`), upraveno: narovnáno, zmenšeno, převedeno na dvě barvy, okna vynechána. Úprava je pod stejnou licencí | Sandik | CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Kaplice,_d%C5%AFm_%C4%8Dp_215,_pr%C5%AF%C4%8Del%C3%AD.jpg |
 | Modely, ikona hry a textury | vlastní, vytvořené kódem | – | – |
 
 ČÚZK požaduje uvedení zdroje ve tvaru „ČÚZK, rok“ a popis úprav.
+
+## Fotky, podle kterých je postavené náměstí
+
+Sloužily jen jako předloha pro vlastní modely. Ve hře ani v repozitáři nejsou (kromě sgrafit uvedených výše).
+
+| Fotka na Wikimedia Commons | Autor | Licence | Odkaz |
+|---|---|---|---|
+| Kaplice, dům na náměstí.jpg | Aktron | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_d%C5%AFm_na_n%C3%A1m%C4%9Bst%C3%AD.jpg |
+| Kaplice - radnice (prosinec 2018).jpg | MartinVeselka | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice_-_radnice_(prosinec_2018).jpg |
+| Náměstí Kaplice.jpg | Chmee2 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:N%C3%A1m%C4%9Bst%C3%AD_Kaplice.jpg |
+| Náměstí Kaplice2.jpg | Chmee2 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:N%C3%A1m%C4%9Bst%C3%AD_Kaplice2.jpg |
+| Kaplice (2025).jpg | DominikCK1999 | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice_(2025).jpg |
+| Kaplitz-2011-07-25-ZapadniStranaNamesti.jpg | Miloš Hlávka | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Kaplitz-2011-07-25-ZapadniStranaNamesti.jpg |
+| Kaplitz-2011-07-25-SeverniStranaNamesti.jpg | Miloš Hlávka | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Kaplitz-2011-07-25-SeverniStranaNamesti.jpg |
+| Kaplitz-2011-07-25-DomyNaZapadniStraneNamesti.jpg | Miloš Hlávka | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Kaplitz-2011-07-25-DomyNaZapadniStraneNamesti.jpg |
+| Kaplitz-2011-07-25-Radnice.jpg | Miloš Hlávka | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Kaplitz-2011-07-25-Radnice.jpg |
+| Kaplice, dům čp 215, průčelí.jpg | Sandik | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_d%C5%AFm_%C4%8Dp_215,_pr%C5%AF%C4%8Del%C3%AD.jpg |
+| Kašna na náměstí v Kaplici (Q37339593).jpg | Barocco | CC0 | https://commons.wikimedia.org/wiki/File:Ka%C5%A1na_na_n%C3%A1m%C4%9Bst%C3%AD_v_Kaplici_(Q37339593).jpg |
+| Kaplice, kašna s pranýřem.jpg | Sovicka169 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_ka%C5%A1na_s_pran%C3%BD%C5%99em.jpg |
+| Kaplice (Wikivoyage banner).jpg | DominikCK1999 | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice_(Wikivoyage_banner).jpg |
+| Kaplice, dům čp.215.jpg | Sovicka169 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_d%C5%AFm_%C4%8Dp.215.jpg |
+| Kaplice, městský pivovar.jpg | Sovicka169 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_m%C4%9Bstsk%C3%BD_pivovar.jpg |
+| Památky Kaplice 20260731 01.jpg | JAn Dudík | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pam%C3%A1tky_Kaplice_20260731_01.jpg |
+| Památky Kaplice 20260731 02.jpg | JAn Dudík | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pam%C3%A1tky_Kaplice_20260731_02.jpg |
+| Památky Kaplice 20260731 03.jpg | JAn Dudík | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pam%C3%A1tky_Kaplice_20260731_03.jpg |
+| Památky Kaplice 20260731 04.jpg | JAn Dudík | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pam%C3%A1tky_Kaplice_20260731_04.jpg |
+| Památky Kaplice 20260731 05.jpg | JAn Dudík | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pam%C3%A1tky_Kaplice_20260731_05.jpg |
+| Památky Kaplice 20260731 06.jpg | JAn Dudík | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pam%C3%A1tky_Kaplice_20260731_06.jpg |
+| Památky Kaplice 20260731 07.jpg | JAn Dudík | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pam%C3%A1tky_Kaplice_20260731_07.jpg |
+| Památky Kaplice 20260731 08.jpg | JAn Dudík | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pam%C3%A1tky_Kaplice_20260731_08.jpg |
+| 5.9.15 Kaplice Lovecke Slavnosti 028 (21012919250).jpg | donald judge | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:5.9.15_Kaplice_Lovecke_Slavnosti_028_(21012919250).jpg |
+| 5.9.15 Kaplice Lovecke Slavnosti 098 (20581028223).jpg | donald judge | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:5.9.15_Kaplice_Lovecke_Slavnosti_098_(20581028223).jpg |
+| Kaplice, dům čp 215, detail sgrafita s motivem řezníka.jpg | Sandik | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_d%C5%AFm_%C4%8Dp_215,_detail_sgrafita_s_motivem_%C5%99ezn%C3%ADka.jpg |
 
 ## Knihovny (použité verze)
 

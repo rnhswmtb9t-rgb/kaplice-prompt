@@ -4,9 +4,12 @@ import mapaUrl from '../data/mesto.mapa?url';
 type Kus = [zacatek: number, pocet: number];
 interface SitZapis { b: Kus; c: Kus; i: Kus; o?: Kus; d?: Kus }
 export interface Cedule { x: number; y: number; smer: number; bok: number }
+// Místo na průčelí: x = východ, y = sever, z = výška, u = kam se zeď dívá
+export interface Misto { x: number; y: number; z: number; u: number }
+export interface Napis extends Misto { t: string; v: number; b: string; p: string | null }
 interface Hlava {
   x0: number; y0: number; krok: number; nx: number; ny: number; dilek: number; sloupcu: number; radku: number;
-  hranice: [number, number][]; jmena: string[]; cedule: Cedule[]; barvyZeme: [number, number, number][]; dno: number;
+  hranice: [number, number][]; jmena: string[]; cedule: Cedule[]; napisy: Napis[]; hodiny: Misto[]; sgrafito: Misto & { s: number; v: number }; barvyZeme: [number, number, number][]; dno: number;
   teren: Kus; druh: Kus; ulice: Kus; strany: Kus; mosty: { od: [number, number]; do: [number, number]; jmeno: string; stred: [number, number] }[]; stromy: Kus; lampy: Kus; lavicky: Kus;
   dily: { domy: SitZapis; povrch: SitZapis; detail: number; konec: number }[];
 }

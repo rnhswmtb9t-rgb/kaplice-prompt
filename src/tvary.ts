@@ -18,7 +18,7 @@ const zuzeny = (s: number, v: number, h: number, kx: number, kz: number, y: numb
   for (let i = 0; i < p.count; i++) if (p.getY(i) > 0) p.setXYZ(i, p.getX(i) * kx, p.getY(i), p.getZ(i) * kz);
   return barva(g.translate(0, y, z), hex);
 };
-const tyc = (a: number[], b: number[], r: number, hex: string) => {
+export const tyc = (a: number[], b: number[], r: number, hex: string) => {
   const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), g = new THREE.CylinderGeometry(r, r, A.distanceTo(B), 5);
   g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize()));
   return barva(g.translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2), hex);
@@ -65,4 +65,11 @@ export function skokanek() {
   tvar.setAttribute('position', new THREE.Float32BufferAttribute(b.flat(), 3)); tvar.setIndex([0, 1, 3, 0, 3, 2, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3, 0, 4, 5, 0, 5, 1]);
   const pruhy = [0, 1, 2, 3].map((i) => { const t = (i + 0.5) / 4, g = new THREE.BoxGeometry(2 * s, 0.03, 0.22); g.rotateX(Math.atan2(v, 2 * d)); return barva(g.translate(0, 0.03 + v * t, d - 2 * d * t), i % 2 ? '#f1ead8' : '#c8402f'); });
   return { fyz: tvar.clone(), tvar: slep(barva(tvar, '#b98a55'), ...pruhy) };
+}
+
+// Slepí celý model do jednoho kusu (pro zaparkovaná auta a jiné věci, které se nehýbou).
+export function vJednom(o: THREE.Object3D) {
+  const kusy: THREE.BufferGeometry[] = []; o.updateMatrixWorld(true);
+  o.traverse((m) => { if (m instanceof THREE.Mesh) kusy.push(m.geometry.clone().applyMatrix4(m.matrixWorld)); });
+  return slep(...kusy);
 }
