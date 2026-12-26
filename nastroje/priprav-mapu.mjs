@@ -9,6 +9,7 @@ import { ID_KOSTELY, postavKostely } from './mapa/kostely.mjs';
 import { DLAZBA_TERASY, DLAZBA_U_LINECKE, ID_KNIHOVNA, ID_KULTURAK, ID_STRECHY, postavKulturak, postavNastupiste, srovnejTeren, VYSKA_TERASY } from './mapa/mista.mjs';
 import { DLAZBA_PRUJEZDU, postavDvur, vyrizniPrujezdy } from './mapa/dvur.mjs';
 import { idSkol, postavSkoly } from './mapa/skoly.mjs';
+import { postavHrbitov } from './mapa/hrbitov.mjs';
 import { mrizkaDomu, najdiStromy, obdelnicek, Okoli, poCare } from './mapa/doplnky.mjs';
 import { nactiOsm, nactiVysky } from './mapa/nacti.mjs';
 import { bezPosledniho, obal, orizni, pas, plochaSeZnamenkem, trojuhelniky, uvnitr } from './mapa/tvary.mjs';
@@ -20,9 +21,10 @@ const HLOUBKA_VODY = 1.2;
 
 const cti = async (co) => JSON.parse(await readFile(new URL(`../data/${co}.json`, import.meta.url)));
 const NAMESTI = { ...await cti('namesti-domy'), ...await cti('mista-domy'), ...await cti('novohradska-domy') }, { stromy: STROMKY, bezLamp, lampy: NOVE_LAMPY, jehlicnany: SMRKY, plochy: PLOCHY } = await cti('mista-veci');
-const SKOLY = await cti('skoly-domy'); for (const co of ['linecka-domy', 'ceskobudejovicka-domy', 'kostelni-domy']) { const d = await cti(co); SKOLY.budovy.push(...d.bloky); SKOLY.bezStromu.push(...d.bezStromu); Object.assign(NAMESTI, d.domy); }
+const SKOLY = await cti('skoly-domy'); for (const co of ['linecka-domy', 'ceskobudejovicka-domy', 'kostelni-domy', 'nove-domovy-domy']) { const d = await cti(co); SKOLY.budovy.push(...d.bloky); SKOLY.bezStromu.push(...d.bezStromu); Object.assign(NAMESTI, d.domy); STROMKY.push(...d.stromy ?? []); for (const [k, v] of Object.entries(d.plochy ?? {})) PLOCHY[k].push(...v); }
 const hranice = JSON.parse(await readFile(new URL('../data/hranice-sveta.json', import.meta.url))).body;
 const { tvary, podleId, relace, body } = await nactiOsm();
+const HRBITOV = await cti('hrbitov'); for (const id of HRBITOV.pesiny) podleId.get(id).znacky.barva = '#b3ab9d';      // na hřbitově jsou šotolinové cesty
 const [dmr, dmp] = await Promise.all([nactiVysky('dmr5g'), nactiVysky('dmp1g')]);
 const zem = (x, y) => dmr(x, y) - ZAKLAD, povrch = (x, y) => dmp(x, y) - ZAKLAD;
 const vMape = (b) => b.some(([x, y]) => x > X0 && x < X0 + SLOUPCU * DILEK && y > Y0 && y < Y0 + RADKU * DILEK);
@@ -147,13 +149,13 @@ const PESI = new Set(['footway', 'path', 'cycleway', 'steps', 'pedestrian']);
 const jeMost = (t) => t.znacky.bridge && t.znacky.bridge !== 'no';
 const cesty = tvary.filter((t) => SIRKY[t.znacky.highway] && t.znacky.area !== 'yes' && vMape(t.body));
 const pozemni = cesty.filter((t) => !jeMost(t) && !(t.znacky.tunnel && t.znacky.tunnel !== 'building_passage'));
-const barvaCesty = ({ highway: h }) => h === 'path' || h === 'track' ? B.CESTY.pesina : PESI.has(h) ? B.CESTY.chodnik
+const barvaCesty = ({ highway: h, barva }) => barva ? barva : h === 'path' || h === 'track' ? B.CESTY.pesina : PESI.has(h) ? B.CESTY.chodnik
   : ['service', 'raceway', 'construction'].includes(h) ? B.CESTY.sluzebni : ['residential', 'living_street'].includes(h) ? B.CESTY.obytna : B.CESTY.silnice;
 // Zjednodušení: ulice se jménem ve městě mají po stranách úzký chodník, i když ho OSM neuvádí.
 const maChodnik = (t) => t.znacky.name && ['residential', 'tertiary', 'living_street'].includes(t.znacky.highway) && t.znacky.sidewalk !== 'no'
   && t.body.some(([x, y]) => druh[Math.round((y - Y0) / KROK) * NX + Math.round((x - X0) / KROK)] === 1);
 
-const TRAVNIKY = new Set([1492334094, 1492334095, 1492334096, 938870914, 1546207669]);      // malé trávníky u nádraží a na Farském náměstí, na hrubou mřížku terénu jsou moc drobné
+const TRAVNIKY = new Set([1492334094, 1492334095, 1492334096, 938870914, 1546207669, 854503625, 1421249841, 1421249842]);      // malé trávníky u nádraží, na Farském náměstí a v Nových domovech, na hrubou mřížku terénu jsou moc drobné
 const VRSTVY = [
   ...plochy.filter((p) => p.znacky.amenity === 'bus_station').map((p) => [p, B.CESTY.sluzebni]),
   ...plochy.filter((p) => p.znacky.leisure === 'pitch' || p.znacky.leisure === 'track').map((p) => [p, B.CESTY.hriste]),
@@ -299,6 +301,7 @@ for (const b of budovy) {
 }
 postavKostely(zemHry, doDomu, napisy, hodiny);
 postavSkoly(SKOLY, zemHry, doDomu, napisy);
+postavHrbitov(HRBITOV, zemHry, doDomu);
 // Záhony s nízkými keři
 for (const k of plochy.filter((p) => p.znacky.natural === 'shrubbery' && plochaSeZnamenkem(p.obrys) !== 0 && uvnitr(p.obrys[0], hranice))) {
   const [x0, y0, x1, y1] = obal(k.obrys), x = (x0 + x1) / 2, y = (y0 + y1) / 2, z = k.obrys.reduce((a, p) => a + zemHry(...p), 0) / k.obrys.length;
@@ -340,7 +343,7 @@ const pridejStrom = (x, y) => { if (!uvnitr([x, y], hranice) || maStrom.jeBliz(x
 for (const t of tvary) if (t.znacky.natural === 'tree_row') for (const b of poCare(t.body, naNamesti(...t.body[0]) ? 5.2 : 8)) pridejStrom(b.x, b.y);
 for (const [x, y] of body.stromy) pridejStrom(x, y);
 for (const [x, y, h] of STROMKY) { maStrom.pridej(x, y); stromy.push({ x, y, h, jehlicnan: false }); }
-for (const t of stromy) if (t.x > SMRKY[0] && t.y > SMRKY[1] && t.x < SMRKY[2] && t.y < SMRKY[3] && t.h > 8) t.jehlicnan = true;      // za autobusy stojí smrky
+for (const t of stromy) if (t.h > 8 && SMRKY.some(([x0, y0, x1, y1]) => t.x > x0 && t.y > y0 && t.x < x1 && t.y < y1)) t.jehlicnan = true;      // za autobusy, u hřbitova a u kruhového plácku stojí smrky
 const lampy = [], maLampu = new Okoli(24);
 const pridejLampu = (x, y, ux, uy) => {
   if (!uvnitr([x, y], hranice) || maLampu.jeBliz(x, y, 21) || bezLamp.some(([a, b, r]) => Math.hypot(a - x, b - y) < r) || !volneMisto(x, y, 0.3)) return;

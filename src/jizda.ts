@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import type { Fyzika } from './fyzika';
 import type { Hrac } from './hrac';
+import { naHrbitove } from './hrbitov';
 import type { Mapa } from './mapa';
 import { spolecne } from './svetlo';
 import { modelAuta, modelKola, type Model } from './tvary';
@@ -20,7 +21,7 @@ export class Jizda {
     let u: Record<string, number[]> = {}; try { u = JSON.parse(localStorage.getItem(ULOZENI) ?? '{}') ?? {}; } catch { /* poškozené uložení */ }
     for (const v of this.vozy) {
       const m = u[v.typ];
-      if (Array.isArray(m) && m.length === 4 && m.every(Number.isFinite) && mapa.zaOkrajem(m[0], m[1]).kolik === 0) { fyzika.nactiOkoli(m[0], m[1], true); v.v.presun(m[0], m[1], m[2], m[3]); }
+      if (Array.isArray(m) && m.length === 4 && m.every(Number.isFinite) && mapa.zaOkrajem(m[0], m[1]).kolik === 0 && !naHrbitove(m[0], m[1])) { fyzika.nactiOkoli(m[0], m[1], true); v.v.presun(m[0], m[1], m[2], m[3]); }
       else this.pristav(v, ...START[v.typ]);
       this.prekazka(v); this.kresli(v, 1, 0);
     }
@@ -45,11 +46,14 @@ export class Jizda {
   privolej(typ: Typ) {
     const v = this.vozy.find((q) => q.typ === typ)!; if (v === this.aktivni) return;
     if (typ === 'auto') this.fyzika.zaparkuj('auto');
+    const b = this.mistoNaUlici(typ); this.pristav(v, b.x, b.z); this.kresli(v, 1, 0); this.uloz();
+  }
+  // Volné místo na ulici poblíž hráče, nikdy ne na hřbitově.
+  private mistoNaUlici(typ: Typ) {
     const { x, z } = this.h.poloha, u = this.mapa.ulice, body: { x: number; z: number; d: number }[] = [];
-    for (let i = 0; i < u.length; i += 3) { const bx = u[i] / 10, bz = -u[i + 1] / 10, d = Math.hypot(bx - x, bz - z); if (d < 90 && (typ === 'kolo' || this.mapa.strany[i / 3])) body.push({ x: bx, z: bz, d: Math.abs(d - 5) }); }
+    for (let i = 0; i < u.length; i += 3) { const bx = u[i] / 10, bz = -u[i + 1] / 10, d = Math.hypot(bx - x, bz - z); if (d < 130 && !naHrbitove(bx, bz) && (typ === 'kolo' || this.mapa.strany[i / 3])) body.push({ x: bx, z: bz, d: Math.abs(d - 5) }); }
     body.sort((a, b) => a.d - b.d);
-    const b = body.find((q) => Math.hypot(q.x - x, q.z - z) > 2.6 && this.mistoProVuz(q.x, q.z)) ?? this.mapa.ulicePobliz(x, z);
-    this.pristav(v, b.x, b.z); this.kresli(v, 1, 0); this.uloz();
+    return body.find((q) => Math.hypot(q.x - x, q.z - z) > 2.6 && this.mistoProVuz(q.x, q.z)) ?? body[0] ?? this.mapa.ulicePobliz(x, z);
   }
   private mistoProVuz(x: number, z: number) { const u = this.podelUlice(x, z), s = Math.sin(u), c = Math.cos(u); return [-1.7, 0, 1.7].every((k) => [-0.6, 0.6].every((b) => { const px = x + s * k + c * b, pz = z + c * k - s * b; return !this.mapa.jeVoda(px, pz) && this.fyzika.jeVolno(px, this.mapa.vyska(px, pz) + 0.1, pz); })); }
 
@@ -70,7 +74,7 @@ export class Jizda {
     if (dobre) this.h.postav(dobre.x, p.y + 0.15, dobre.z); else { this.h.postav(p.x, p.y, p.z); this.h.naUlici(); }
     this.h.natoceni = uhel; this.uloz();
   }
-  zaseknuti() { const a = this.aktivni; if (!a) return; this.h.naUlici(); const { x, z } = this.h.poloha; a.v.presun(x, z, this.podelUlice(x, z)); this.h.nasleduj(a.v); }
+  zaseknuti() { const a = this.aktivni; if (!a) return; this.h.naUlici(); if (naHrbitove(this.h.poloha.x, this.h.poloha.z)) { const b = this.mistoNaUlici(a.typ); this.h.presun(b.x, b.z); } const { x, z } = this.h.poloha; a.v.presun(x, z, this.podelUlice(x, z)); this.h.nasleduj(a.v); }
 
   krok(dt: number, o: Povely) {
     const a = this.aktivni!; if (this.vystupuje) o = { plyn: Math.abs(a.v.v) > 0.6 ? -Math.sign(a.v.v) : 0, zatacka: o.zatacka, smyk: false, skok: false };

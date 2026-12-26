@@ -103,7 +103,7 @@ export class Mesto {
     for (const d of this.dlazdice) {
       const v = Math.hypot(Math.max(0, Math.abs(kam.x - d.x) - pul), Math.max(0, Math.abs(kam.z - d.z) - pul));
       d.zaklad.visible = v < this.dohled;
-      d.povrch.visible = v < this.dohled * 0.8 && d.celkem > 0;
+      d.povrch.visible = v < this.dohled * 0.6 && d.celkem > 0;
       const [od, pocet] = v < DROBNOSTI ? d.blizke : v < this.jemnyTeren ? d.jemne : d.hrube;
       d.zaklad.geometry.setDrawRange(od, pocet);
       if (v < DETAIL) d.povrch.geometry.setDrawRange(0, d.celkem); else d.povrch.geometry.setDrawRange(d.detail, d.konec - d.detail);

@@ -106,7 +106,11 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] 🛑 Českobudějovická: autor neměl připomínky a chce pokračovat misemi
 - [ ] Autor chce postavit všechny části, pořadí nechal na Claudovi. Malba na žluté školce pořád čeká na fotku zepředu
 - [ ] Šumavská a okolí, Luční, Široká s poštou, Pivovarská a Pohorská u Archy: fotky 9403–9428 máme (26. 12. 2026), další autor ještě pošle
-- [ ] Nové domovy od hasičů ke školce se žirafami, vpravo hřbitov s kamennou zdí: fotky 9452–9459 máme
+- [x] Nové domovy podle fotek 9452–9459: umělecká škola s mříží, prodejna kol KŘÍŽEK (jméno vymyšlené), zelené a béžové bytovky, školka se dvěma žirafami, parkoviště a kruhový plácek
+- [x] Hřbitov jako klidné místo bez vtipů a úkolů: kamenná zeď, asi 900 hrobů beze jmen, v noci svíčky. Jen pro pěší: auto ani kolo dovnitř nevjede, přivolané vozidlo stojí venku, strážník na hřbitov nejede
+- [x] Výkon: drobné věci na ulicích se kreslí po menších kusech, jen do 170 m, a tenké věci nevrhají stín. Drobnosti na domech se počítají jen blíž u hráče
+- [ ] Hřbitovní kaple, obřadní síň, průčelí Linecká 2 a rozmístění hrobů jsou jen odhad z leteckého snímku [OVĚŘIT], stačí fotka od brány
+- [ ] 🛑 Nové domovy a hřbitov: schválení autora
 - [ ] Omlenická od kruhového objezdu a Školní ke škole (zastávka, č. 436, bílý dům s oranžovou střechou, schránky na balíky, továrna s pilovitou střechou, panelák s ptáky, garáže): fotky 9460–9474 máme
 - [ ] Ovál a dvůr ZŠ Školní (atletická dráha, tráva s brankami, hřiště s koši, hlavní vchod školy, vchod do haly s lavičkami): fotky 9475–9480 máme, je to místo pro mise s během
 - [ ] Omlenická dál od centra (pneuservis, modrý dům, policie, čerpací stanice, supermarket, tovární haly): fotky 9481–9487 máme

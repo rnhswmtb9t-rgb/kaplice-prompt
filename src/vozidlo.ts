@@ -2,6 +2,7 @@
 // a sama se nakloní do kopce.
 import * as THREE from 'three';
 import type { Fyzika } from './fyzika';
+import { naHrbitove } from './hrbitov';
 import type { Mapa } from './mapa';
 
 export const DRUHY = {
@@ -13,7 +14,7 @@ export interface Povely { plyn: number; zatacka: number; smyk: boolean; skok: bo
 const TIZE = 17;
 
 export class Vozidlo {
-  readonly p; readonly poloha = new THREE.Vector3(); uhel = 0; v = 0; bok = 0; naZemi = true; naraz = 0; veVode = false; zaOkrajem = 0; marne = 0; draha = 0; toci = 0; letel = 0; dopad = 0;
+  readonly p; readonly poloha = new THREE.Vector3(); uhel = 0; v = 0; bok = 0; naZemi = true; naraz = 0; veVode = false; zaOkrajem = 0; marne = 0; draha = 0; toci = 0; letel = 0; dopad = 0; uBrany = false;
   private nap = [new THREE.Vector3(), new THREE.Vector3()]; private vy = [0, 0]; private naKolech = [true, true];
   private minula = new THREE.Vector3(); private minulyUhel = 0; private minulySklon = 0; private sklon = 0; private naklon = 0;
   readonly kde = new THREE.Vector3(); readonly otoceni = new THREE.Euler(0, 0, 0, 'YXZ');
@@ -60,7 +61,7 @@ export class Vozidlo {
 
     // --- posun obou náprav ---
     const cx = this.poloha.x + vx * dt, cz = this.poloha.z + vz * dt, drz = Math.abs(this.v) < 5;
-    let zem = 0;
+    let zem = 0; const pred = this.nap.map((n) => n.toArray()), puvodni = this.uhel, venku = !naHrbitove(this.poloha.x, this.poloha.z);
     this.nap.forEach((n, i) => {
       const k = (i ? 1 : -1) * p.d; this.vy[i] = Math.max(-32, this.vy[i] - TIZE * dt);
       const m = this.fyzika.posunNapravu(p.r, p.pul, n, { x: cx + s * k - n.x, y: this.vy[i] * dt, z: cz + c * k - n.z }, drz && this.vy[i] <= 0);
@@ -73,6 +74,8 @@ export class Vozidlo {
       } else if (m.y < this.vy[i] * dt * 0.5 && this.vy[i] > 0) this.vy[i] = 0;
       const z = this.mapa.vyska(n.x, n.z); if (n.y < z - 0.5 || !Number.isFinite(n.y)) { n.y = z + 0.1; this.vy[i] = 0; }   // pojistka proti propadnutí
     });
+    // Na hřbitov se nejezdí: vozidlo se u brány zastaví. Couvnout pryč může vždycky.
+    if (venku && this.nap.some((n, i) => { const k = (i ? 1 : -1) * p.r; return naHrbitove(n.x + s * k, n.z + c * k); })) { this.nap.forEach((n, i) => n.fromArray(pred[i])); this.uhel = puvodni; this.v *= -0.2; this.bok = this.toci = 0; this.vy = [0, 0]; this.uBrany = true; }
     this.letel = zem ? 0 : this.letel + dt; this.naZemi = zem > 0;
     const F = this.nap[0], R = this.nap[1], dx = F.x - R.x, dz = F.z - R.z, roztec = Math.hypot(dx, dz);
     if (roztec > p.d * 0.8) this.uhel = Math.atan2(-dx, -dz);

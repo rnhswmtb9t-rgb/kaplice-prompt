@@ -122,6 +122,7 @@ Podlaží v Kostelní podle fotek (mapa je má místy špatně): 3 mají č. 123
 - Za mříží u domu č. 334 je **umělecká škola**. Zprávy České školní inspekce to potvrzují: škola má dvě budovy vedle sebe, Linecká 2 (116173046) a Linecká 334 (116172088).
 - **Hřbitov** bude poklidné místo, kam se dá jen pěšky: bez aut a bez kol, s úctou. Pomníčky beze jmen, žádné mise ani vtípky.
 - Nové domovy (9452–9459): fotky jdou od hasičů doprava ke školce, po pravé straně je hřbitov. Žirafy jsou na budově 116173695. Žlutá budova téže školky u lékárny (1441572796) má jinou malbu, tam je motiv ve hře pořád vymyšlený.
+- Hřbitov u Nových domovů: zeď a cihlové výklenky jsou podle fotek, obrys, cesty a směr řad podle OpenStreetMap a leteckého snímku ČÚZK. Vzhled hřbitovní kaple (116172733), obřadní síně (116172406), kříže a stromů je odhad [OVĚŘIT]. Skutečné hroby ani jména se do hry nedávají.
 - Vymyšlená jména schválená autorem: čerpací stanice **KAPKA**, supermarket **ALFRÉD**, schránky na balíky **KRABIČÁRNA** a **BALÍKOMAT**, fotofirma **ÚSMĚV FOTO**, hospoda v Šumavské **U ŽÍZNIVÉ KOZY**. V Kostelní zůstávají VINOTÉKA (č. 130) a SECOND HAND (č. 129).
 - Dům č. 436 v Omlenické je **škola**. Dostane nápis ŠKOLA, jaká přesně to je, `[OVĚŘIT]`.
 - Omlenická a Školní (9460–9474): cesta od kruhového objezdu s ostrůvkem ke škole. Skutečné názvy ze schránek na balíky, haly, plotů a aut do hry nepatří, stejně jako značky aut a člověk na fotce 9471.

@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import texty from '../data/prusvih.json';
 import type { Fyzika } from './fyzika';
 import type { Graf } from './graf';
+import { naHrbitove } from './hrbitov';
 import type { Mapa } from './mapa';
 import { Postava, OBLEK } from './postava';
 import { modelKola } from './tvary';
@@ -30,7 +31,7 @@ export class Prusvih {
 
   // Postaví strážníka na ulici kousek od hráče, nejlíp mimo záběr.
   private naskoc(c: Cil, oko: THREE.Camera) {
-    const smer = oko.getWorldDirection(new THREE.Vector3()), body = this.graf.poblizku(c.x, c.z, 62).filter((i) => Math.hypot(this.graf.x[i] - c.x, this.graf.z[i] - c.z) > 38 && this.graf.dal[i].length);
+    const smer = oko.getWorldDirection(new THREE.Vector3()), body = this.graf.poblizku(c.x, c.z, 62).filter((i) => Math.hypot(this.graf.x[i] - c.x, this.graf.z[i] - c.z) > 38 && this.graf.dal[i].length && !naHrbitove(this.graf.x[i], this.graf.z[i]));
     if (!body.length) return false;
     const vzadu = body.filter((i) => (this.graf.x[i] - oko.position.x) * smer.x + (this.graf.z[i] - oko.position.z) * smer.z < 0), i = vyber(vzadu.length ? vzadu : body);
     this.jezdec.presun(this.graf.x[i], this.graf.z[i], Math.atan2(this.graf.x[i] - c.x, this.graf.z[i] - c.z)); this.cesta = []; this.hledej = 0; this.stoji = 0; this.ukaz(true); return true;
@@ -59,7 +60,7 @@ export class Prusvih {
     if (this.stav === 'honi') {
       this.honiUz += dt;
       if (this.stoji > 2.2 || d > 140 || (d > 25 && Math.abs(j.poloha.y - c.y) > 25)) if (d > 25) { if (d < 95) this.naskoc(c, oko); this.stoji = 0; }
-      this.vzdal = d > 65 ? this.vzdal + dt : Math.max(0, this.vzdal - dt * 0.5);
+      this.vzdal = d > 65 || naHrbitove(c.x, c.z) ? this.vzdal + dt : Math.max(0, this.vzdal - dt * 0.5);
       this.chyta = d < 3 && c.rychlost < 3 && Math.abs(c.y - j.poloha.y) < 3 ? this.chyta + dt : 0;
       if ((this.hlasi -= dt) < 0) { this.hlasi = 6 + Math.random() * 4; if (d < 45) this.onHlaska(vyber(texty.straznik.honi), j.kde); }
       if (this.vzdal > 6) { this.onHlaska(vyber(texty.straznik.vzdal), new THREE.Vector3(c.x, c.y + 0.6, c.z)); this.konec(); this.imunita = 4; }
