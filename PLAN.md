@@ -93,7 +93,7 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Kostel sv. Petra a Pavla, kostelík sv. Floriána, Farské náměstí, část Pohorské, Archa s parkovištěm a Bělidlo podle fotek z Wikimedia (autor poslal poslední fotky 26. 12. 2026)
 - [ ] 🛑 Kostely, Farské náměstí, Archa a Bělidlo: schválení autora
 - [ ] Další na řadě, pokud autor bude chtít: starý pivovar (fotky jsou), školy a ovál (fotky pořídí autor)
-- [ ] ZŠ Fantova, ZŠ Školní a ovál, až autor pošle fotky
+- [ ] ZŠ Fantova, ZŠ Školní, poliklinika, Linecká, Novohradská a průjezd do dvora č. 206 podle autorových fotek (seznam v `podklady/fotky-mista.md`); ovál čeká na fotky
 - [ ] Ruční modely: obchody, park, Blančák, Malše s mostkem
 - [ ] Další mise, vrtulník, vyladění
 
