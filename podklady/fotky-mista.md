@@ -84,3 +84,6 @@ Značky aut, loga a jména firem se do hry nepřenášejí, místo nich jen obec
 - Bílý dům u hřiště (9416) je **místní hospoda**. Travnatý plácek s brankou u její oprýskané zdi je místo na **fotbal**.
 - **Florbal** (Šumavská liga) patří na asfalt ve dvoře před parkoviště (9414, 9415, 9417).
 - **Koupaliště** je teď vypuštěné, ve hře bude **normálně napuštěné** a v provozu. Časem na něm vzniknou aktivity.
+- Žlutá budova č. 101 v Bělidle jsou jen **městské byty**, žádný úřad ani instituce.
+- Nápis na tribuně fotbalového hřiště: **SPARŤÁK KAPLICE** (parodie, schválil autor), bez skutečného znaku.
+- **Hromady štěrku** za brankou ve hře zůstanou, dá se z nich skákat na kole. Za nimi je vidět bílá **nafukovací hala na tenis**.
