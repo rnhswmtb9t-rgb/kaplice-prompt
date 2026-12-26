@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 const cast = process.argv[2];
 if (!cast) {
   // Nejvýš čtyři najednou, další část začne, až se uvolní místo.
-  const fronta = ['jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti'], kody = [];
+  const fronta = ['jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti', 'mista'], kody = [];
   const spust = (c) => new Promise((hotovo) => { const od = Date.now(); spawn(process.execPath, [process.argv[1], c], { stdio: 'inherit' }).on('exit', (kod) => { console.log(`  (${c}: ${((Date.now() - od) / 1000).toFixed(0)} s)`); hotovo(kod); }); });
   await Promise.all(Array.from({ length: 4 }, async () => { while (fronta.length) kody.push(await spust(fronta.shift())); }));
   process.exit(kody.some(Boolean) ? 1 : 0);
@@ -164,7 +164,7 @@ if (cast === 'ovladani') {
       h.postav(K.x + 1.15 * x, K.y + 1.4, K.z + 1.15 * z); jdi(0, 0, 40); jdi(x, z, 150, true); if (Math.hypot(h.poloha.x - K.x, h.poloha.z - K.z) < 3.2) v.uvizl.push(k);
     }
     // Průčelí se štítem: naběhnout do něj a zkontrolovat, že hráč zůstal venku
-    for (const s of [...mapa.h.napisy, mapa.h.sgrafito, mapa.h.hodiny[0]]) {
+    for (const s of [...mapa.h.napisy.filter((q) => q.t.length > 1), mapa.h.sgrafito, mapa.h.hodiny[0]]) {
       const nx = Math.cos(s.u), nz = -Math.sin(s.u);
       for (const bok of [-3, 0, 3]) {
         h.presun(s.x + nx * 5 - nz * bok, -s.y + nz * 5 + nx * bok); jdi(-nx, -nz, 120, bok === 0); v.domy++;
@@ -192,6 +192,42 @@ if (cast === 'ovladani') {
   over(!n.skrz.length, `průčelí náměstí drží (${n.domy} naběhnutí) ${n.skrz.join(' | ')}`);
   over(!n.propad && !n.zasek, `volné běhání po náměstí: ${(n.metru / 1000).toFixed(1)} km, propadnutí ${n.propad}, zaseknutí ${n.zasek}`);
   over(n.hodiny === '1 0 0 1', `hodiny na věži ukazují správně (${n.hodiny})`);
+} else if (cast === 'mista') {
+  await p.evaluate(() => hra.kreslic.setAnimationLoop(null));
+  const n = await p.evaluate(async (veci) => {
+    const { h, mapa, fyzika } = hra, v = { schody: 0, rampa: 0, terasa: [], strecha: 0, busy: [], propad: 0, zasek: [], metru: 0 };
+    const jdi = (x, y, kroku) => { for (let i = 0; i < kroku; i++) h.krok(1 / 60, { x, z: -y }); }, dej = (x, y) => { h.presun(x, -y); jdi(0, 0, 20); };
+    // Nádraží: po schodech i po rampě ke dveřím
+    dej(-4.7, -182); let y0 = h.poloha.y; jdi(-0.97, -0.246, 150); v.schody = h.poloha.y - y0;
+    dej(-7.6, -192.2); y0 = h.poloha.y; for (let i = 0; i < 40; i++) { jdi(-0.246, 0.97, 5); if (h.naZemi) v.rampa = Math.max(v.rampa, h.poloha.y - y0); }
+    // Kulturák: z chodníku po dvou schodech až ke dveřím
+    dej(-234.1, -117.8); jdi(0.573, -0.819, 300); v.terasa = [(h.poloha.x + 229.6) * -0.573 + (-h.poloha.z + 137.9) * 0.819, h.poloha.y];
+    // Pod střechou nástupiště od jednoho konce k druhému
+    dej(26.7, -168.6); let x0 = h.poloha.x; jdi(0.976, 0.2175, 700); v.strecha = h.poloha.x - x0;
+    // Do autobusů se nedá vejít
+    for (const [x, y, u] of [...veci.nadrazi.kusy.autobus, ...veci.nadrazi.kusy.autobusZeleny]) for (const k of [-1, 1]) {
+      const c = Math.cos(u) * k, s = Math.sin(u) * k; dej(x + c * 2.1, y + s * 2.1); jdi(-c, -s, 90); const d = (h.poloha.x - x) * c + (-h.poloha.z - y) * s; if (d < 1.4) v.busy.push(d.toFixed(1));
+    }
+    // Volné běhání po obou místech
+    let sem = 11; const nah = () => (sem = (sem * 16807) % 2147483647) / 2147483647;
+    for (let kolo = 0; kolo < 60; kolo++) {
+      if (kolo % 2) h.presun(-20 + nah() * 105, 155 + nah() * 45); else h.presun(-260 + nah() * 85, 98 + nah() * 75);
+      fyzika.nactiOkoli(h.poloha.x, h.poloha.z, true); if (!fyzika.jeVolno(h.poloha.x, h.poloha.y, h.poloha.z)) continue;
+      let smer = nah() * 7, klid = 0;
+      for (let i = 0; i < 700; i++) {
+        if (i % 60 === 0) smer += (nah() - 0.5) * 3; if (i % 150 === 0) h.skoc(); if (i % 30 === 0) fyzika.nactiOkoli(h.poloha.x, h.poloha.z);
+        h.krok(1 / 60, { x: Math.cos(smer), z: Math.sin(smer) }); v.metru += h.rychlost / 60; klid = h.rychlost < 0.2 ? klid + 1 : 0; if (klid > 480) { v.zasek.push(`${h.poloha.x.toFixed(0)},${(-h.poloha.z).toFixed(0)}`); break; }
+        if (h.poloha.y < mapa.vyska(h.poloha.x, h.poloha.z) - 0.35) v.propad++;
+      }
+      await new Promise((r) => setTimeout(r));
+    }
+    return v;
+  }, JSON.parse(await (await import('node:fs/promises')).readFile(new URL('../data/mista-veci.json', import.meta.url))));
+  over(n.schody > 0.4 && n.rampa > 0.4, `na nádraží se vyjde po schodech (${n.schody.toFixed(2)} m) i po rampě (${n.rampa.toFixed(2)} m)`);
+  over(n.terasa[0] > 0 && n.terasa[0] < 1 && n.terasa[1] > 5.9, `ke dveřím kulturáku se dojde (${n.terasa[0].toFixed(1)} m od zdi)`);
+  over(n.strecha > 45, `pod střechou nástupiště se dá projít (${n.strecha.toFixed(0)} m)`);
+  over(!n.busy.length, `autobusy jsou pevné ${n.busy.join(' ')}`);
+  over(!n.propad && !n.zasek.length, `volné běhání u nádraží a kulturáku: ${(n.metru / 1000).toFixed(1)} km, propadnutí ${n.propad}, zaseknutí ${n.zasek.join(' ') || 0}`);
 } else {
   await p.tap('#preskocit');
   over(await p.isVisible('#skok'), 'po přeskočení se hned hraje');

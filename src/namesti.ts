@@ -5,8 +5,8 @@ import type { Fyzika } from './fyzika';
 import type { Mapa } from './mapa';
 import { barva, dil, kvadr, modelAuta, modelKola, slep, tyc, vJednom } from './tvary';
 
-const valec = (r0: number, r1: number, v: number, y: number, n: number, hex: string) => barva(new THREE.CylinderGeometry(r1, r0, v, n).translate(0, y + v / 2, 0), hex);
-const TVARY: Record<string, () => THREE.BufferGeometry> = {
+export const valec = (r0: number, r1: number, v: number, y: number, n: number, hex: string) => barva(new THREE.CylinderGeometry(r1, r0, v, n).translate(0, y + v / 2, 0), hex);
+export const TVARY: Record<string, () => THREE.BufferGeometry> = {
   sloupek: () => slep(valec(0.06, 0.055, 0.95, -0.05, 6, '#363c42'), valec(0.075, 0.05, 0.1, 0.88, 6, '#2a2f34')),
   kvetinac: () => slep(valec(0.3, 0.56, 0.5, 0, 10, '#2c2f33'), ...[0, 1, 2, 3, 4, 5].map((i) => barva(new THREE.IcosahedronGeometry(0.17, 0).translate(0.3 * Math.cos(i * 1.05), 0.55, 0.3 * Math.sin(i * 1.05)), ['#e8c12f', '#5d8c46', '#d9622f'][i % 3]))),
   budka: () => slep(kvadr(1, 2.2, 1, 0, 1.15, 0, '#eceae2'), kvadr(1.14, 0.16, 1.14, 0, 2.3, 0, '#d8d5cb'), kvadr(0.9, 0.14, 0.9, 0, 2.43, 0, '#e6e3da'),

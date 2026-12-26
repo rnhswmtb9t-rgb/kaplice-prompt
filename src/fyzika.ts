@@ -51,11 +51,11 @@ export class Fyzika {
     const m = this.ovladacVozu.computedMovement();
     return { x: m.x, y: m.y, z: m.z, naZemi: this.ovladacVozu.computedGrounded() };
   }
-  // Zaparkované auto je pevná překážka. Bez rozměrů se překážka odstraní.
-  zaparkuj(jmeno: string, p?: { x: number; y: number; z: number; uhel: number; sirka: number; vyska: number; delka: number }) {
+  // Zaparkované auto je pevná překážka. Bez rozměrů se překážka odstraní. clonaKamere = kamera nesmí dovnitř (autobus).
+  zaparkuj(jmeno: string, p?: { x: number; y: number; z: number; uhel: number; sirka: number; vyska: number; delka: number }, clonaKamere = false) {
     const s = this.stojici.get(jmeno); if (s) { this.svet.removeCollider(s, false); this.stojici.delete(jmeno); }
     if (p) this.stojici.set(jmeno, this.svet.createCollider(RAPIER.ColliderDesc.cuboid(p.sirka / 2, p.vyska / 2, p.delka / 2)
-      .setTranslation(p.x, p.y + p.vyska / 2, p.z).setRotation({ x: 0, y: Math.sin(p.uhel / 2), z: 0, w: Math.cos(p.uhel / 2) }).setCollisionGroups(JEN_KMEN)));
+      .setTranslation(p.x, p.y + p.vyska / 2, p.z).setRotation({ x: 0, y: Math.sin(p.uhel / 2), z: 0, w: Math.cos(p.uhel / 2) }).setCollisionGroups(clonaKamere ? 0xffffffff : JEN_KMEN)));
     this.svet.step();
   }
   pridejTvar(body: Float32Array, indexy: Uint32Array) { this.svet.createCollider(RAPIER.ColliderDesc.trimesh(body, indexy)); this.zmena = true; }

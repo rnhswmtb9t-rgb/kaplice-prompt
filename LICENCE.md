@@ -43,6 +43,10 @@ Sloužily jen jako předloha pro vlastní modely. Ve hře ani v repozitáři nej
 | 5.9.15 Kaplice Lovecke Slavnosti 028 (21012919250).jpg | donald judge | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:5.9.15_Kaplice_Lovecke_Slavnosti_028_(21012919250).jpg |
 | 5.9.15 Kaplice Lovecke Slavnosti 098 (20581028223).jpg | donald judge | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:5.9.15_Kaplice_Lovecke_Slavnosti_098_(20581028223).jpg |
 | Kaplice, dům čp 215, detail sgrafita s motivem řezníka.jpg | Sandik | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_d%C5%AFm_%C4%8Dp_215,_detail_sgrafita_s_motivem_%C5%99ezn%C3%ADka.jpg |
+| Kaplice, Autobusové nádraží.jpg | Aktron | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_Autobusov%C3%A9_n%C3%A1dra%C5%BE%C3%AD.jpg |
+| Kaplice, Tržní, bus station (2025) 01.jpg | Czeva | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_Tr%C5%BEn%C3%AD,_bus_station_(2025)_01.jpg |
+| Kaplice, Tržní.jpg | Aktron | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_Tr%C5%BEn%C3%AD.jpg |
+| Kaplice, Kulturní dům.jpg | Aktron | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_Kulturn%C3%AD_d%C5%AFm.jpg |
 
 ## Knihovny (použité verze)
 

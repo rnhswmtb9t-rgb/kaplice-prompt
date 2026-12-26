@@ -15,6 +15,7 @@ import { Kasna } from './kasna';
 import { Ladeni } from './ladeni';
 import { Mapa } from './mapa';
 import { Mesto } from './mesto';
+import { Mista } from './mista';
 import { postavNamesti } from './namesti';
 import { HODINY, KVALITA, nactiVolby, type Uroven } from './nastaveni';
 import { Obloha } from './obloha';
@@ -51,7 +52,7 @@ async function spust() {
   const fyzika = new Fyzika(mapa, mesto.tvary); await fyzika.spust();
   const h = new Hrac(mapa, fyzika), kamera = new Kamera(fyzika, mapa), postava = new Postava(), prolet = new Prolet(); postava.pridejDo(scena);
   const graf = new Graf(mapa), chodci = new Chodci(mapa, fyzika, graf), predmety = new Predmety(mapa, rozsev), prusvih = new Prusvih(mapa, fyzika, graf, scena);
-  const kasna = new Kasna(mapa, fyzika), pruceli = new Pruceli(mapa); scena.add(kasna.skupina, pruceli.skupina, postavNamesti(mapa, fyzika));
+  const kasna = new Kasna(mapa, fyzika), pruceli = new Pruceli(mapa), mista = new Mista(mapa, fyzika); scena.add(kasna.skupina, mista.skupina, pruceli.skupina, postavNamesti(mapa, fyzika));
   scena.add(chodci.sit, predmety.skupina, postavSkokanky(mapa, fyzika));
 
   let hraje = false;                       // false = běží úvod nebo prolet
@@ -166,7 +167,7 @@ async function spust() {
     if (!hraje) { nastavDohled(); if (prolet.obnov(dt, kamera.oko)) konecProletu(); }
     kamera.oko.updateMatrixWorld();
     obloha.obnov(hraje && ui.otevreno && volby.doba === 'plyne' ? 0 : dt, kamera.oko.position, kde);
-    mesto.obnov(kamera.oko.position); kasna.obnov(kamera.oko.position); pruceli.obnov(obloha.hodina, kamera.oko.position); rozsev.obnov(kamera.oko); ui.obnov(dt); ui.obnovBublinu(dt, kamera.oko);
+    mesto.obnov(kamera.oko.position); kasna.obnov(kamera.oko.position); mista.obnov(kamera.oko.position); pruceli.obnov(obloha.hodina, kamera.oko.position); rozsev.obnov(kamera.oko); ui.obnov(dt); ui.obnovBublinu(dt, kamera.oko);
     kreslic.info.reset(); kreslic.render(scena, kamera.oko);
     if (ladeni.obnov(kreslic, h.poloha) && !ui.otevreno && !document.hidden) hlidejPlynulost();
   });

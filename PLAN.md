@@ -88,7 +88,10 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 
 ## Etapa 8: Velké finále
 - [ ] 🛑 Fotky míst druhé priority
-- [ ] Ruční modely: kulturní dům, kostely, školy, obchody, park, Blančák, Malše s mostkem
+- [x] Autobusové nádraží a kulturní dům podle fotek z Wikimedia (předběhnuto na přání autora 26. 12. 2026)
+- [ ] 🛑 Nádraží a kulturní dům: schválení autora
+- [ ] ZŠ Fantova, ZŠ Školní a ovál, až autor pošle fotky
+- [ ] Ruční modely: kostely, obchody, park, Blančák, Malše s mostkem
 - [ ] Další mise, vrtulník, vyladění
 
 ### Fotky míst mimo náměstí (Wikimedia Commons, prohledáno 26. 12. 2026)
@@ -97,6 +100,8 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - `[OVĚŘIT]` co je dnes v domě označeném jako „škola“ na Farském náměstí
 
 ## K ověření
+- `[OVĚŘIT]` Kulturní dům zboku a zezadu a boky nádraží, které fotky neukazují (ve hře jen jednoduché zdi s pár okny)
+- `[OVĚŘIT]` Čísla stanovišť na nástupišti a velká šedá hala v Tržní naproti nádraží
 - `[OVĚŘIT]` Historické údaje ze zadání, než se objeví ve hře (datace kašny, radnice, města)
 
 ## Známá omezení

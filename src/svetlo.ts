@@ -63,7 +63,7 @@ const STENY = /* glsl */`
     float s = smoothstep(-a, a, kraj) * mix(0.9, smoothstep(-a, a, pricka), smoothstep(0.12, 0.03, a));
     vec3 sklo = mix(vec3(0.055, 0.085, 0.12), uObloha * 0.75, 0.2 + 0.35 * clamp(p.y / H, 0.0, 1.0));
     vec2 zb = vec2(floor(p.x * 3.0), floor(p.y * 2.2)); float vec_ = nah(zb + zrno);       // zboží za výlohou
-    sklo = mix(sklo, mix(vec3(0.45, 0.2, 0.12), vec3(0.2, 0.35, 0.4), nah(zb + zrno + 9.0)), vyl * step(0.55, vec_) * step(p.y, H * 0.62) * 0.55);
+    sklo = mix(sklo, mix(vec3(0.45, 0.2, 0.12), vec3(0.2, 0.35, 0.4), nah(zb + zrno + 9.0)), vyl * step(vDruh.w, 1.5) * step(0.55, vec_) * step(p.y, H * 0.62) * 0.55);
     diffuseColor.rgb = mix(diffuseColor.rgb, sklo, s);
     sviti = s * uNoc * (vyl > 0.5 ? 0.62 * step(0.12, uOkna) : step(nahoda, uOkna) * (0.6 + 0.3 * fract(nahoda * 91.0)));
   } else if (typ > 0.5 && typ < 8.5) {
