@@ -7,6 +7,7 @@ import type { Mapa } from './mapa';
 
 export const DRUHY = {
   kolo: { r: 0.36, pul: 0.45, d: 0.5, max: 11.5, zpet: 2.4, zrych: 6.5, brzda: 15, zatac: 2.7, drzi: 14, smyk: 5, skok: 5.4 },
+  motorka: { r: 0.38, pul: 0.43, d: 0.62, max: 22, zpet: 2.4, zrych: 11.5, brzda: 19, zatac: 2.35, drzi: 10, smyk: 4, skok: 4.2 },
   auto: { r: 0.78, pul: 0.05, d: 1.24, max: 23, zpet: 7, zrych: 9.5, brzda: 22, zatac: 1.95, drzi: 7.5, smyk: 1.2, skok: 0 },
 };
 export type Typ = keyof typeof DRUHY;
@@ -66,7 +67,7 @@ export class Vozidlo {
       const k = (i ? 1 : -1) * p.d; this.vy[i] = Math.max(-32, this.vy[i] - TIZE * dt);
       const m = this.fyzika.posunNapravu(p.r, p.pul, n, { x: cx + s * k - n.x, y: this.vy[i] * dt, z: cz + c * k - n.z }, drz && this.vy[i] <= 0);
       n.x += m.x; n.y += m.y; n.z += m.z;
-      const nahoru = this.vy[i] > 2 && !(this.typ === 'kolo' && this.v > 6 && m.naZemi && m.y > this.vy[i] * dt + 0.002);      // právě odskočil; rozjeté kolo, které skok ještě tlačí vzhůru, ale pořád nabírá odraz
+      const nahoru = this.vy[i] > 2 && !(this.typ !== 'auto' && this.v > 6 && m.naZemi && m.y > this.vy[i] * dt + 0.002);      // právě odskočil; rozjeté kolo, které skok ještě tlačí vzhůru, ale pořád nabírá odraz
       this.naKolech[i] = m.naZemi && !nahoru;
       if (this.naKolech[i]) {
         if (this.vy[i] < -7) this.dopad = Math.max(this.dopad, -this.vy[i]);
@@ -98,7 +99,7 @@ export class Vozidlo {
     this.kde.lerpVectors(this.minula, this.poloha, cast);
     const du = Math.atan2(Math.sin(this.uhel - this.minulyUhel), Math.cos(this.uhel - this.minulyUhel)), uhel = this.minulyUhel + du * cast;
     let chci = 0;
-    if (this.typ === 'kolo') chci = Math.max(-0.6, Math.min(0.6, this.toci * this.v * 0.055));
+    if (this.typ !== 'auto') chci = Math.max(-0.6, Math.min(0.6, this.toci * this.v * 0.055));
     else {
       const s = Math.sin(uhel), c = Math.cos(uhel), { x, y, z } = this.kde;
       if (this.naZemi && Math.abs(y - this.mapa.vyska(x, z)) < 0.5) chci = Math.atan2(this.mapa.vyska(x + c * 0.75, z - s * 0.75) - this.mapa.vyska(x - c * 0.75, z + s * 0.75), 1.5);

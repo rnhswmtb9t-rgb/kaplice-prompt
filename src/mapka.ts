@@ -3,7 +3,7 @@ import mapkaUrl from '../data/mapka.json?url';
 import data from '../data/telefon.json';
 
 export interface Bod { x: number; z: number }
-export interface Znacka extends Bod { druh: 'kolo' | 'auto' | 'mise' | 'misto'; jmeno: string; barva?: string; v?: number }
+export interface Znacka extends Bod { druh: 'kolo' | 'auto' | 'motorka' | 'mise' | 'misto'; jmeno: string; barva?: string; v?: number }
 export interface CoJeNaMape { hrac: Bod & { uhel: number }; znacky: Znacka[]; cil: Bod | null; cesta: Bod[] }
 interface Soubor { hranice: number[]; vrstvy: Record<string, number[][]>; jmena: [string, number, number, number, number][] }
 
@@ -12,7 +12,7 @@ const VRSTVY: [string, string, number?][] = [['pole', '#e9e4c4'], ['trava', '#cf
   ['pesina', '#d9c9a5', 1.8], ['ulice', '#ffffff', 6], ['hlavni', '#ffe3a0', 8.5], ['domy', '#cdb9a0']];
 const PISMO = '"Segoe UI", system-ui, -apple-system, Roboto, sans-serif', MIN = 0.12, MAX = 7;
 // Ikony 24 × 24, stejné jako na ploše mobilu
-const IKONY = { kolo: 'M6 12.5a4 4 0 1 0 .01 0M18 12.5a4 4 0 1 0 .01 0M6 16.5l3.5-8h6l2.5 8M9.5 8.5l4 8M8 6.5h3M15.5 8.5V6h2.5', auto: 'M3 16v-4l2.5-1 2-4.5h9l2 4.5L21 12v4zM6.5 16v2M17.5 16v2M6 11.5h12' };
+const IKONY = { kolo: 'M6 12.5a4 4 0 1 0 .01 0M18 12.5a4 4 0 1 0 .01 0M6 16.5l3.5-8h6l2.5 8M9.5 8.5l4 8M8 6.5h3M15.5 8.5V6h2.5', motorka: 'M6 12.5a4 4 0 1 0 .01 0M18 12.5a4 4 0 1 0 .01 0M6 16.5l4-6h5l3 6M4 8.5l6 2M14 10.5 16 6.5h2.5M10 16h4', auto: 'M3 16v-4l2.5-1 2-4.5h9l2 4.5L21 12v4zM6.5 16v2M17.5 16v2M6 11.5h12' };
 
 export class Mapka {
   x = 0; z = 0; meritko = 1.4;                 // střed obrazu a kolik bodů obrazovky má metr
@@ -112,7 +112,7 @@ export class Mapka {
       }
     }
     for (const q of serazene) {
-      if (q.druh === 'misto') continue; const p = this.naObraz(q); g.beginPath(); g.arc(p.x, p.y, 13, 0, 7); g.fillStyle = q.druh === 'mise' ? '#ffc928' : q.druh === 'kolo' ? '#2f7d4f' : '#2f6f9f'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = q.druh === 'mise' ? '#2b2a33' : '#fff'; g.stroke();
+      if (q.druh === 'misto') continue; const p = this.naObraz(q); g.beginPath(); g.arc(p.x, p.y, 13, 0, 7); g.fillStyle = q.druh === 'mise' ? '#ffc928' : q.druh === 'kolo' ? '#2f7d4f' : q.druh === 'motorka' ? '#d06a12' : '#2f6f9f'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = q.druh === 'mise' ? '#2b2a33' : '#fff'; g.stroke();
       if (q.druh === 'mise') { g.font = `800 17px ${PISMO}`; g.fillStyle = '#2b2a33'; g.fillText('!', p.x, p.y + 1); } else { g.save(); g.translate(p.x - 9, p.y - 9); g.scale(0.75, 0.75); g.lineWidth = 2; g.stroke(new Path2D(IKONY[q.druh])); g.restore(); }
     }
     if (cil) { const p = this.naObraz(cil); g.beginPath(); g.moveTo(p.x, p.y); g.bezierCurveTo(p.x - 4, p.y - 10, p.x - 12, p.y - 14, p.x - 12, p.y - 23); g.arc(p.x, p.y - 23, 12, Math.PI, 0); g.bezierCurveTo(p.x + 12, p.y - 14, p.x + 4, p.y - 10, p.x, p.y); g.fillStyle = '#a8231f'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#fff'; g.stroke(); g.beginPath(); g.arc(p.x, p.y - 23, 4.5, 0, 7); g.fillStyle = '#fff'; g.fill(); }

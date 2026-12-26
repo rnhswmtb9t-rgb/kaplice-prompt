@@ -45,3 +45,9 @@ export const mekot = () => hraj((z, t) => { for (let i = 0; i < 5; i++) ton(z, t
 export const klakson = () => hraj((z, t) => { for (const [f, d] of [[392, 0], [494, 0], [392, 0.28], [494, 0.28]]) ton(z, t + d, 'square', f, f, 0.2, 0.05); });
 export const pipnuti = () => hraj((z, t) => { [880, 1320, 1760].forEach((f, i) => ton(z, t + i * 0.08, 'sine', f, f * 1.3, 0.12, 0.1)); });
 export const vznos = () => hraj((z, t) => { ton(z, t, 'sine', 90, 620, 5.5, 0.12); ton(z, t, 'triangle', 135, 940, 5.5, 0.05); for (let i = 0; i < 14; i++) ton(z, t + i * 0.36, 'sine', 700 + i * 60, 900 + i * 70, 0.16, 0.05); });
+// Zvuk motoru, který trvá: volá se každý snímek s výškou a hlasitostí. Když volání přestane, sám utichne.
+const motory: Record<number, { o: OscillatorNode; p: OscillatorNode; h: GainNode }> = {};
+export const motor = (ktery: number, vyska: number, sila: number) => hraj((z, t) => {
+  const m = motory[ktery] ??= (() => { const o = z.createOscillator(), p = z.createOscillator(), h = z.createGain(), f = z.createBiquadFilter(); o.type = 'sawtooth'; p.type = 'square'; f.type = 'lowpass'; f.frequency.value = 900; h.gain.value = 0; o.connect(f); p.connect(f); f.connect(h).connect(z.destination); o.start(); p.start(); return { o, p, h }; })();
+  m.o.frequency.setTargetAtTime(vyska, t, 0.05); m.p.frequency.setTargetAtTime(vyska * 0.502, t, 0.05); m.h.gain.cancelScheduledValues(t); m.h.gain.setTargetAtTime(sila, t, 0.06); m.h.gain.setTargetAtTime(0, t + 0.3, 0.08);
+});

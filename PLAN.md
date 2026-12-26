@@ -94,7 +94,19 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Mise Koza na náměstí: zadá ji hospodský Pípa, Amálka se objeví až potom a odvede se do hospody U ŽÍZNIVÉ KOZY na Šumavské, kde má zahrádku plnou zelí (`src/mise-koza.ts`, `src/koza.ts`, `src/zahradka.ts`)
 - [x] Mise Šumavská liga: zadá ji trenérka Blažena, devět nájezdů na tři brankáře, občas projede auto (`src/mise-liga.ts`)
 - [x] Mise Co svítí na Blančáku? Zadá ji paní Zvěstová, v noci s baterkou (`src/mise-svetlo.ts`, `src/talir.ts`)
-- [ ] 🛑 Noční várka: schválení autora
+- [x] 🛑 Noční várka: autor schválil (26. 12. 2026)
+
+### Velká várka (zadal autor 26. 12. 2026)
+- [x] 1. KOTLINA: motokrosová dráha podle mapy a leteckého snímku, skoky, tribuna u rovinky (domek pod startem), jezdci, volná motorka a ježdění s nimi; do budoucna závody
+- [ ] 2. Vnitřek hotelu KORUNA s lobby
+- [ ] 3. Vnitřek čerpací stanice KAPKA
+- [ ] 4. Tělocvična, vchod z oválu: po celé delší straně u oválu tribuna se třemi řadami, basketbalové koše a hřiště, háže se míčem
+- [ ] 5. Bar DŽUNGLE v podzemí (jméno vybral autor), vchod v průjezdu na náměstí vedle nápisu BAR: tmavý moderní noční bar, DJ, stěna z rostlin
+- [ ] 6. Požár: vznikne, vyjedou hasiči (auto a pět hasičů), hadice, voda, uhašení. Kdy a kde má hořet, se s autorem ještě doladí
+- [ ] 7. Závod na 100 metrů na oválu: běh podle rychlosti klepání, náhodný start, předčasný start je neplatný pokus
+- [ ] 8. Minigolf na koupališti: pět jamek na odrazy, pohled shora
+- [ ] 9. Bistro U DVOU M uvnitř kulturního domu (pivo, drinky, káva, polévka, tortilla), z něj vchod do kina, sezení a film o vzniku hry (autor je ve filmu jen „autor“)
+- [ ] 🛑 Velká várka: schválení autora
 
 ### Mise vybrané autorem
 | Mise | O co jde |

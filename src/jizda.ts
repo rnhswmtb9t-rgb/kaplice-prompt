@@ -5,18 +5,19 @@ import type { Hrac } from './hrac';
 import { naHrbitove } from './hrbitov';
 import type { Mapa } from './mapa';
 import { spolecne } from './svetlo';
+import { modelMotorky } from './motorka';
 import { modelAuta, modelKola, type Model } from './tvary';
 import { Vozidlo, type Povely, type Typ } from './vozidlo';
 
-const START: Record<Typ, [number, number, number]> = { kolo: [1.5, 20.2, -1.4], auto: [-13, 22.2, -1.4] };      // na náměstí, podél ulice
-const ULOZENI = 'kaplice-vozy', DOSAH = { kolo: 2.4, auto: 3.4 };
+const START: Record<Typ, [number, number, number]> = { kolo: [1.5, 20.2, -1.4], auto: [-13, 22.2, -1.4], motorka: [858.6, -429.5, -1.2] };      // na náměstí podél ulice, motorka v Kotlině u tribuny
+const ULOZENI = 'kaplice-vozy', DOSAH = { kolo: 2.4, motorka: 2.6, auto: 3.4 }, MODELY = { kolo: modelKola, auto: modelAuta, motorka: modelMotorky };
 export interface Vuz { typ: Typ; v: Vozidlo; model: Model; rid: number }
 
 export class Jizda {
   readonly vozy: Vuz[]; aktivni: Vuz | null = null; vystupuje = false; nejdelsiSkok = 0; private odskok: THREE.Vector3 | null = null; private odraz = new THREE.Vector3();
 
   constructor(private mapa: Mapa, private fyzika: Fyzika, private h: Hrac, scena: THREE.Scene) {
-    this.vozy = (['kolo', 'auto'] as const).map((typ) => ({ typ, v: new Vozidlo(typ, mapa, fyzika), model: typ === 'auto' ? modelAuta() : modelKola(), rid: 0 }));
+    this.vozy = (['kolo', 'auto', 'motorka'] as const).map((typ) => ({ typ, v: new Vozidlo(typ, mapa, fyzika), model: MODELY[typ](), rid: 0 }));
     for (const v of this.vozy) scena.add(v.model.skupina);
     let u: Record<string, number[]> = {}; try { u = JSON.parse(localStorage.getItem(ULOZENI) ?? '{}') ?? {}; } catch { /* poškozené uložení */ }
     for (const v of this.vozy) {
@@ -51,7 +52,7 @@ export class Jizda {
   // Volné místo na ulici poblíž hráče, nikdy ne na hřbitově.
   private mistoNaUlici(typ: Typ) {
     const { x, z } = this.h.poloha, u = this.mapa.ulice, body: { x: number; z: number; d: number }[] = [];
-    for (let i = 0; i < u.length; i += 3) { const bx = u[i] / 10, bz = -u[i + 1] / 10, d = Math.hypot(bx - x, bz - z); if (d < 130 && !naHrbitove(bx, bz) && (typ === 'kolo' || this.mapa.strany[i / 3])) body.push({ x: bx, z: bz, d: Math.abs(d - 5) }); }
+    for (let i = 0; i < u.length; i += 3) { const bx = u[i] / 10, bz = -u[i + 1] / 10, d = Math.hypot(bx - x, bz - z); if (d < 130 && !naHrbitove(bx, bz) && (typ !== 'auto' || this.mapa.strany[i / 3])) body.push({ x: bx, z: bz, d: Math.abs(d - 5) }); }
     body.sort((a, b) => a.d - b.d);
     return body.find((q) => Math.hypot(q.x - x, q.z - z) > 2.6 && this.mistoProVuz(q.x, q.z)) ?? body[0] ?? this.mapa.ulicePobliz(x, z);
   }
@@ -87,7 +88,7 @@ export class Jizda {
   private kresli(v: Vuz, cast: number, dt: number, zatacka = 0) {
     v.v.dopocti(cast, dt); const m = v.model; m.skupina.position.copy(v.v.kde); m.skupina.rotation.copy(v.v.otoceni);
     v.rid += (zatacka - v.rid) * Math.min(1, dt * 10); for (const r of m.riditka) r.rotation.y = -v.rid * 0.5; for (const k of m.kola) k.rotation.x = -v.v.draha / 0.34;
-    if (v.typ === 'kolo' && v !== this.aktivni) m.skupina.rotation.z = 0.16;      // opřené na stojánku
+    if (v.typ !== 'auto' && v !== this.aktivni) m.skupina.rotation.z = 0.16;      // opřené na stojánku
   }
   obnov(dt: number, cast: number, zatacka: number) {
     for (const v of this.vozy) { if (v === this.aktivni) this.kresli(v, cast, dt, zatacka); v.model.skupina.visible = Math.hypot(v.v.poloha.x - this.h.poloha.x, v.v.poloha.z - this.h.poloha.z) < 160; if (v !== this.aktivni && dt) this.kresli(v, 1, dt); }

@@ -11,6 +11,7 @@ import { DLAZBA_TERASY, DLAZBA_U_LINECKE, ID_KNIHOVNA, ID_KULTURAK, ID_STRECHY, 
 import { DLAZBA_PRUJEZDU, postavDvur, vyrizniPrujezdy } from './mapa/dvur.mjs';
 import { idSkol, postavSkoly } from './mapa/skoly.mjs';
 import { postavHrbitov } from './mapa/hrbitov.mjs';
+import { pripravKotlinu } from './mapa/kotlina.mjs';
 import { mrizkaDomu, najdiStromy, obdelnicek, Okoli, poCare } from './mapa/doplnky.mjs';
 import { nactiOsm, nactiVysky } from './mapa/nacti.mjs';
 import { bezPosledniho, obal, orizni, pas, plochaSeZnamenkem, trojuhelniky, uvnitr } from './mapa/tvary.mjs';
@@ -29,6 +30,9 @@ const HRBITOV = await cti('hrbitov'); for (const id of HRBITOV.pesiny) podleId.g
 for (const { pesina } of BAZENY) for (const [i, bod] of Object.entries(pesina.body)) podleId.get(pesina.id).body[i] = bod;      // pěšina na koupališti vede kousek nad vodou
 const [dmr, dmp] = await Promise.all([nactiVysky('dmr5g'), nactiVysky('dmp1g')]);
 const zem = (x, y) => dmr(x, y) - ZAKLAD, povrch = (x, y) => dmp(x, y) - ZAKLAD;
+const KOTLINA_DATA = await cti('kotlina'), KOTLINA = pripravKotlinu(KOTLINA_DATA, zem); await KOTLINA.uloz(new URL('../data/kotlina-osa.json', import.meta.url));
+for (const t of tvary) if (t.znacky.highway === 'raceway' && t.znacky.sport === 'motocross') t.znacky.barva = '#c2a37a';      // motokrosové cesty jsou hliněné
+SKOLY.zrusit.push(...KOTLINA_DATA.zrusit); PLOCHY.barevne.push(...KOTLINA_DATA.plochy); SKOLY.bezStromu.push(...KOTLINA_DATA.bezStromu);
 const vMape = (b) => b.some(([x, y]) => x > X0 && x < X0 + SLOUPCU * DILEK && y > Y0 && y < Y0 + RADKU * DILEK);
 const col = (h) => B.odstin(h, 0);
 
@@ -65,7 +69,7 @@ const teren = new Float32Array(NX * NY), puvodni = new Float32Array(NX * NY), dr
 const DRUHY = ['louka', 'mesto', 'trava', 'pole', 'les', 'lom', 'dno'];
 for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
   const x = X0 + i * KROK, y = Y0 + j * KROK;
-  puvodni[j * NX + i] = teren[j * NX + i] = srovnejTeren(x, y, zem(x, y));
+  puvodni[j * NX + i] = teren[j * NX + i] = KOTLINA.srovnej(x, y, srovnejTeren(x, y, zem(x, y)));
 }
 function vybarvi(pl, co) {
   const [x0, y0, x1, y1] = obal(pl.obrys);
@@ -354,6 +358,7 @@ const stromy = najdiStromy({
 const naNamesti = (x, y) => x > -44 && x < 46 && y > -26 && y < 34;
 for (let i = stromy.length; i--;) if (naNamesti(stromy[i].x, stromy[i].y)) stromy.splice(i, 1);
 for (let i = stromy.length; i--;) if (SKOLY.bezStromu.some((o) => uvnitr([stromy[i].x, stromy[i].y], o))) stromy.splice(i, 1);
+for (let i = stromy.length; i--;) if (KOTLINA.nejbliz(stromy[i].x, stromy[i].y) < 6.5) stromy.splice(i, 1);
 const maStrom = new Okoli(6); for (const t of stromy) maStrom.pridej(t.x, t.y);
 const pridejStrom = (x, y) => { if (!uvnitr([x, y], hranice) || maStrom.jeBliz(x, y, 4) || vDome([x, y])) return; maStrom.pridej(x, y); stromy.push({ x, y, h: naNamesti(x, y) ? 3.5 + (Math.abs(x * 7.3) % 1) * 0.9 : 6, jehlicnan: false }); };
 for (const t of tvary) if (t.znacky.natural === 'tree_row') for (const b of poCare(t.body, naNamesti(...t.body[0]) ? 5.2 : 8)) pridejStrom(b.x, b.y);

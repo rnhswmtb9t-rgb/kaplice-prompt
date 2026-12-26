@@ -97,6 +97,13 @@ export class Postava {
     }
   }
 
+  // Sedí na motorce: nohy na stupačkách, v zatáčce je vidět náklon, ve skoku se zvedne ze sedla.
+  naMotorce(motorka: THREE.Object3D, zeme: number, vzduch: number) {
+    this.telo.quaternion.copy(motorka.quaternion); this.telo.position.set(0, 0.17 + 0.16 * vzduch, 0.22 + 0.08 * vzduch).applyQuaternion(motorka.quaternion).add(motorka.position);
+    this.nohy[0].rotation.x = this.nohy[1].rotation.x = 0.62 - 0.2 * vzduch; this.ruce[0].rotation.x = this.ruce[1].rotation.x = 1.12; this.ruce[0].rotation.z = -0.3; this.ruce[1].rotation.z = 0.3; this.trup.rotation.set(-0.34 - 0.12 * vzduch, 0, 0); this.trup.position.y = 0.82;
+    this.stin.position.set(motorka.position.x, zeme + 0.06, motorka.position.z); this.stin.scale.setScalar(1.2);
+  }
+
   // Sedí na kole: tělo drží s kolem, nohy šlapou podle ujeté dráhy.
   naKole(kolo: THREE.Object3D, draha: number, slape: boolean, zeme: number) {
     this.telo.quaternion.copy(kolo.quaternion); this.telo.position.set(0, 0.13, 0.2).applyQuaternion(kolo.quaternion).add(kolo.position);

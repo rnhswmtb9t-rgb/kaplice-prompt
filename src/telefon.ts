@@ -1,6 +1,7 @@
 // Mobil ve hře: plocha s ikonami, mapa s naváděním a batoh. Otevírání a zavírání obrazovek řeší rozhrani.ts, texty jsou v data/telefon.json.
 import postavicka from '../data/postavicka.json';
 import data from '../data/telefon.json';
+import type { Typ } from './vozidlo';
 import type { Graf } from './graf';
 import type { Hrac } from './hrac';
 import type { Jizda } from './jizda';
@@ -22,7 +23,7 @@ interface Vyber extends Bod { jmeno: string; znacka: Znacka | null }
 export class Telefon {
   readonly mapka = new Mapka($('mapa-platno') as HTMLCanvasElement); vyber: Vyber | null = null; cesta: Bod[] = []; private metru = 0; private dojde = false; private zbyva = 0; private poprve = true;
 
-  constructor(private s: { ui: Rozhrani; mise: Mise; h: Hrac; jizda: Jizda; graf: Graf; mapa: Mapa; obloha: Obloha; prusvih: Prusvih; rekord: RekordPlacu; nastroje: Nastroje; nakup: Nakup; satnik: () => void; privolej: (typ: 'kolo' | 'auto') => void }) {
+  constructor(private s: { ui: Rozhrani; mise: Mise; h: Hrac; jizda: Jizda; graf: Graf; mapa: Mapa; obloha: Obloha; prusvih: Prusvih; rekord: RekordPlacu; nastroje: Nastroje; nakup: Nakup; satnik: () => void; privolej: (typ: Typ) => void }) {
     const { ui } = s;
     ui.priMobilu = () => this.stavovyRadek(); ui.priOtevreni.mapa = () => this.otevriMapu(); ui.priOtevreni.batoh = () => this.batoh();
     this.mapka.naKlepnuti = (kde, znacka) => this.klepnuto(kde, znacka);
@@ -30,7 +31,7 @@ export class Telefon {
     $('mapa-ja').onclick = () => { this.mapka.stred(s.h.poloha, Math.max(1.4, this.mapka.meritko)); };
     $('mapa-mista').onclick = () => { const l = $('mapa-seznam'); l.hidden = !l.hidden; if (!l.hidden) this.seznam(); };
     $('mapa-ukaz').onclick = () => this.jdi(); $('mapa-zrus').onclick = () => { s.mise.nastavCil(null); this.vyberMisto(null); };
-    $('mapa-privolej').onclick = () => { const z = this.vyber?.znacka; if (z?.druh === 'kolo' || z?.druh === 'auto') { ui.zavriMobil(); s.privolej(z.druh); } };
+    $('mapa-privolej').onclick = () => { const z = this.vyber?.znacka; if (z && z.druh !== 'mise' && z.druh !== 'misto') { ui.zavriMobil(); s.privolej(z.druh); } };
     $('mapa-karta-zavri').onclick = () => this.vyberMisto(null);
     for (const [id, text] of [['mapa-ukaz', T.ukaz], ['mapa-zrus', T.zrus], ['mapa-privolej', T.privolej]]) $(id).textContent = text;
   }
@@ -68,7 +69,7 @@ export class Telefon {
     const od = graf.pobliz(h.poloha), body = graf.cesta(od, graf.pobliz(v), 6000, jizda.aktivni?.typ === 'auto').map((i) => ({ x: graf.x[i], z: graf.z[i] })), konec = body.at(-1) ?? h.poloha, vzduchem = Math.hypot(v.x - h.poloha.x, v.z - h.poloha.z);
     this.zbyva = Math.hypot(konec.x - v.x, konec.z - v.z); this.dojde = this.zbyva < 700 || vzduchem < 60; this.cesta = this.dojde ? [{ x: h.poloha.x, z: h.poloha.z }, ...body.slice(1), v] : [];
     this.metru = this.cesta.slice(1).reduce((a, b, i) => a + Math.hypot(b.x - this.cesta[i].x, b.z - this.cesta[i].z), 0);
-    const c = mise.cilCesty(), stejny = !!c && Math.hypot(c.x - v.x, c.z - v.z) < 1, vuz = v.znacka?.druh === 'kolo' || v.znacka?.druh === 'auto';
+    const c = mise.cilCesty(), stejny = !!c && Math.hypot(c.x - v.x, c.z - v.z) < 1, vuz = !!v.znacka && v.znacka.druh !== 'mise' && v.znacka.druh !== 'misto';
     this.karta(v.jmeno, mise.bezi ? (stejny ? T.cestou.replace('{kolik}', metry(this.metru)) : T.mise) : !this.dojde ? T.nedojdes : T.cestou.replace('{kolik}', metry(this.metru - this.zbyva)) + (this.zbyva > 60 ? T.terenem.replace('{kolik}', metry(this.zbyva)) : ''));
     $('mapa-ukaz').hidden = !!mise.bezi || !this.dojde || stejny; $('mapa-zrus').hidden = !!mise.bezi || !stejny; $('mapa-privolej').hidden = !vuz;
     if (ukazCelou && this.cesta.length > 1) { const k = $('mapa-karta'), vedle = k.offsetWidth < this.mapka.platno.clientWidth * 0.6; this.mapka.naCestu(this.cesta, vedle ? 0 : k.offsetHeight + 20, vedle ? k.offsetWidth + 20 : 0); } this.prekresli();

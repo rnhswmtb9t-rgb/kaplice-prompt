@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 const cast = process.argv[2];
 if (!cast) {
   // Nejvýš čtyři najednou, další část začne, až se uvolní místo.
-  const fronta = ['vnitrky', 'satnik', 'koza', 'liga', 'svetlo', 'mise', 'lide', 'nastroje', 'mobil', 'chodci', 'jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti', 'mista', 'dvur', 'skoly', 'linecka', 'budejovicka', 'kostelni', 'domovy', 'skolni', 'oval', 'pumpa', 'belidlo', 'sumavska', 'siroka', 'pivovarska'], kody = [];
+  const fronta = ['vnitrky', 'satnik', 'koza', 'liga', 'svetlo', 'kotlina', 'mise', 'lide', 'nastroje', 'mobil', 'chodci', 'jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti', 'mista', 'dvur', 'skoly', 'linecka', 'budejovicka', 'kostelni', 'domovy', 'skolni', 'oval', 'pumpa', 'belidlo', 'sumavska', 'siroka', 'pivovarska'], kody = [];
   const spust = (c) => new Promise((hotovo) => { const od = Date.now(); spawn(process.execPath, [process.argv[1], c], { stdio: 'inherit' }).on('exit', (kod) => { console.log(`  (${c}: ${((Date.now() - od) / 1000).toFixed(0)} s)`); hotovo(kod); }); });
   await Promise.all(Array.from({ length: 4 }, async () => { while (fronta.length) kody.push(await spust(fronta.shift())); }));
   process.exit(kody.some(Boolean) ? 1 : 0);
@@ -109,6 +109,33 @@ if (cast === 'vnitrky') {
     });
     over(v.noc && v.baterka && v.kopec && v.talirSkryty, `světlo: setmí se, baterka je v ruce a na kopci začne hledání (${v.noc}, ${v.baterka}, ${v.kopec}, ${v.talirSkryty})`); over(v.mista.length === 4 && v.mista.every((q) => q === true), `světlo: světýlko uteče, jen když se na něj posvítí (${v.mista.join(', ')})`); over(v.baterkaDoje, 'světlo: baterka se vybije a zase vzpamatuje'); over(v.ufon === 'Ufon Blik' && v.talir && v.odlet === 'odlet' && v.letel > 5, `světlo: ufon promluví a talíř odletí (${v.ufon}, ${v.letel?.toFixed(0)} m)`); over(v.hvezd >= 1 && v.stoji === null && v.den > 7 && v.den < 19 && v.uklid, `světlo: po misi je zase den a uklizeno (${v.hvezd}, ${v.den?.toFixed(1)}, ${v.uklid})`);
   }
+} else if (cast === 'kotlina') {
+  p.setDefaultTimeout(8000); await p.tap('#preskocit'); await p.evaluate(() => hra.kreslic.setAnimationLoop(null));
+  const v = await p.evaluate(async () => {
+    const { h, jizda: J, fyzika, mapa, kotlina: K, kamera } = hra, D = K.draha, V = J.vozy.find((q) => q.typ === 'motorka'), v = { propad: 0, uvizl: 0, vzduch: 0, nejskok: 0, hlasky: [], max: 0, mimo: 0, pod: 0 }, dt = 1 / 60, oko = kamera.oko;
+    v.uTribuny = Math.hypot(V.v.poloha.x - 862, V.v.poloha.z + 420) < 40; const puv = hra.ui.hlaska; hra.ui.hlaska = (t) => v.hlasky.push(t);
+    for (let s = 0; s < D.DELKA; s += 3) for (const o of [-3.2, 0, 3.2]) { const q = D.naDraze(s, o); if (mapa.vyskaZeme(q.x, q.z) > q.y - 0.03) v.pod++; if (Math.abs(mapa.vyska(q.x, q.z) - q.y) > 0.45) v.mimo++; }
+    const start = D.naDraze(985); J.nasedni(V); fyzika.nactiOkoli(start.x, start.z, true); V.v.presun(start.x, start.z, start.uhel); h.nasleduj(V.v); let stoji = 0, kol = 0;
+    for (let i = 0; i < 60 * 260 && kol < 2; i++) {
+      const a = V.v, q = D.kdeNaDraze(a.poloha.x, a.poloha.z, 12) ?? { s: 0, o: 0 }, c = D.naDraze(q.s + 5 + Math.abs(a.v) * 0.45, 0), r = Math.atan2(-(c.x - a.poloha.x), -(c.z - a.poloha.z)) - a.uhel, od = Math.atan2(Math.sin(r), Math.cos(r)); let k = 0; for (let d = 0; d < 26; d += 4) k = Math.max(k, Math.abs(D.krivostV(q.s + d))); const chci = Math.min(17, Math.sqrt(9 / Math.max(0.03, k)));
+      if (i % 6 === 0) fyzika.nactiOkoli(h.poloha.x, h.poloha.z); J.krok(dt, { plyn: a.v > chci + 1 ? -0.6 : a.v < chci ? 1 : 0, zatacka: Math.max(-1, Math.min(1, -od * 2.6)), smyk: false, skok: false });
+      v.nejskok = Math.max(v.nejskok, J.nejdelsiSkok); J.nejdelsiSkok = 0; if (!a.naZemi) v.vzduch += dt; v.max = Math.max(v.max, a.v); if (a.poloha.y < mapa.vyska(a.poloha.x, a.poloha.z) - 0.6) v.propad++; stoji = Math.abs(a.v) < 0.5 ? stoji + 1 : 0; if (stoji === 180) v.uvizl++;
+      oko.position.copy(h.poloha); K.obnov(dt, oko.position, h.poloha, a, true); kol = v.hlasky.filter((t) => /^Kolo za \d/.test(t)).length; if (i % 900 === 0) await new Promise((f) => setTimeout(f));
+    }
+    v.nej = K.nej; v.stopky = K.stopky; J.vystup(); hra.ui.hlaska = puv;
+    // jezdci: každý objede dráhu, skáčou a nikdy nezmizí pod zemí
+    const j = { kola: [], skoky: 0, pod: 0, srazky: 0 }, A = K.jezdci.vsichni; oko.position.set(960, 30, -450);
+    for (let i = 0; i < 60 * 230; i++) { K.jezdci.obnov(dt, oko.position, null); for (const q of A) { if (q.vzduch > 0 && q.vzduch < dt * 1.5) j.skoky++; const m = D.naDraze(q.s, q.o); if (!Number.isFinite(q.kde.y) || q.kde.y < m.y - 0.05 || q.kde.y > m.y + 6) j.pod++; for (const w of A) if (w !== q && Math.hypot(w.kde.x - q.kde.x, w.kde.z - q.kde.z) < 0.5 && Math.abs(w.kde.y - q.kde.y) < 1) j.srazky++; } if (i % 900 === 0) await new Promise((f) => setTimeout(f)); }
+    j.kola = A.map((q) => +q.nej.toFixed(1)); v.j = j;
+    // pěšky na tribunu až do horní řady a po dráze sem a tam
+    const T = [862.55, -396.5], y0 = mapa.vyska(866, -406); h.presun(T[0], T[1]); fyzika.nactiOkoli(T[0], T[1], true); for (let i = 0; i < 260; i++) h.krok(dt, { x: 0, z: -0.6 }); v.tribuna = h.poloha.y - y0; v.napis = [h.poloha.x, h.poloha.z].map((q) => +q.toFixed(1));
+    let nahore = 0; for (let k = 0; k < 40; k++) { const q = D.naDraze(k * 26, (k % 3 - 1) * 3); h.presun(q.x, q.z); fyzika.nactiOkoli(q.x, q.z, true); for (let i = 0; i < 90; i++) h.krok(dt, { x: Math.sin(k), z: Math.cos(k) }); if (h.poloha.y > mapa.vyska(h.poloha.x, h.poloha.z) - 0.4) nahore++; } v.pesky = nahore; return v;
+  });
+  over(v.uTribuny && !v.pod && !v.mimo, `motorka stojí u tribuny a zem nikde neprorůstá dráhou (${v.uTribuny}, ${v.pod}, ${v.mimo})`);
+  over(v.hlasky.length >= 3 && v.nej > 60 && v.nej < 130 && !v.uvizl && !v.propad, `robot objede Kotlinu na motorce dvakrát (nejlíp ${v.nej.toFixed(1)} s, uvízl ${v.uvizl}×, propad ${v.propad}) ${v.hlasky.join(' | ')}`);
+  over(v.vzduch > 5 && v.nejskok > 6, `skoky motorku opravdu zvednou (${v.vzduch.toFixed(1)} s ve vzduchu, nejdelší ${v.nejskok.toFixed(1)} m, nejvíc ${(v.max * 3.6).toFixed(0)} km/h)`);
+  over(v.j.kola.every((t) => t > 50 && t < 120) && v.j.skoky > 60 && !v.j.pod && v.j.srazky < 60, `šest jezdců krouží a skáče (${v.j.kola.join(', ')} s, skoků ${v.j.skoky}, pod zemí ${v.j.pod}, překrytí ${v.j.srazky})`);
+  over(v.tribuna > 1.2 && v.pesky === 40, `na tribunu se dá vylézt (${v.tribuna.toFixed(1)} m, ${v.napis}) a po dráze jít pěšky (${v.pesky}/40)`);
 } else if (cast === 'satnik') {
   p.setDefaultTimeout(8000); await p.tap('#preskocit'); const uloz = () => p.evaluate(() => JSON.parse(localStorage.getItem('kaplice-postava') ?? '{}')), v = (klic) => p.evaluate((k) => hra.satnik.vzhled[k], klic), dej = async (z, klic, h) => { await p.tap(`#satnik-zalozky [data-id=${z}]`); await p.tap(`[data-v="${klic}:${h}"]`); };
   await p.tap('#pauza'); await p.tap('#postava-tl'); over(await p.isVisible('#satnik-panel'), 'úprava postavičky se otevře z mobilu');

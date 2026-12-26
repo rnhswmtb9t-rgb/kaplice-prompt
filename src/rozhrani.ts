@@ -1,4 +1,5 @@
 // Vše, co je nad obrazem hry: úvod, menu, jméno ulice, hlášky.
+import type { Typ } from './vozidlo';
 import texty from '../data/texty.json';
 import prusvih from '../data/prusvih.json';
 import telefon from '../data/telefon.json';
@@ -11,7 +12,7 @@ export class Rozhrani {
   otevreno = true;                       // když je otevřené menu, hra stojí
   private casHlasky = 0; private casUlice = 0; private ulice = '';
 
-  constructor(akce: { zaseknuti: () => void; start: () => void; kamera: () => void; preskocit: () => void; namesti: () => void; zmena: () => void; nasednout: () => void; privolej: (typ: 'kolo' | 'auto') => void }, volby: Volby) {
+  constructor(akce: { zaseknuti: () => void; start: () => void; kamera: () => void; preskocit: () => void; namesti: () => void; zmena: () => void; nasednout: () => void; privolej: (typ: Typ) => void }, volby: Volby) {
     $('nazev').textContent = texty.nazev; $('podnazev').textContent = texty.podnazev;
     $('stav').textContent = texty.nacitam; $('hrat').textContent = texty.hrat;
     for (const o of texty.oHre.odstavce) { const p = document.createElement('p'); p.textContent = o; $('ohre-text').append(p); }
@@ -28,7 +29,7 @@ export class Rozhrani {
     $('kamera').onclick = akce.kamera; $('preskocit').onclick = akce.preskocit;
     $('namesti').onclick = () => { this.zavriMobil(); akce.namesti(); };
     $('nasednout').addEventListener('pointerdown', (e) => { e.preventDefault(); akce.nasednout(); });
-    for (const typ of ['kolo', 'auto'] as const) $(`privolej-${typ}`).onclick = () => { this.zavriMobil(); akce.privolej(typ); };
+    for (const typ of ['kolo', 'auto', 'motorka'] as const) $(`privolej-${typ}`).onclick = () => { this.zavriMobil(); akce.privolej(typ); };
     $('straznik-jmeno').textContent = prusvih.straznik.jmeno;
     $('straznik-slib').onclick = () => { $('straznik').hidden = true; this.otevreno = false; };
     for (const k of Object.keys(volby) as (keyof Volby)[]) {      // každé políčko se jmenuje v-<název volby>
@@ -65,9 +66,9 @@ export class Rozhrani {
   }
   private pis(id: string, text: string) { const e = $(id); if (e.textContent !== text) e.textContent = text; }
   // Tlačítka a ukazatele pro jízdu. nabidka = text tlačítka Nasednout / Vystoupit.
-  jizda(nabidka: string, vuz: 'kolo' | 'auto' | null, kmh: number, prusvih: number, honi: boolean) {
+  jizda(nabidka: string, vuz: Typ | null, kmh: number, prusvih: number, honi: boolean, stopky = '') {
     $('nasednout').hidden = !nabidka; if (nabidka) this.pis('nasednout', nabidka);
-    this.pis('skok', vuz === 'auto' ? 'Smyk' : 'Skok'); $('tachometr').hidden = !vuz; if (vuz) this.pis('tachometr', `${Math.round(kmh)} km/h`);
+    this.pis('skok', vuz === 'auto' ? 'Smyk' : 'Skok'); $('tachometr').hidden = !vuz; if (vuz) this.pis('tachometr', `${Math.round(kmh)} km/h${stopky && ` · ${stopky}`}`);
     $('prusvih').hidden = prusvih < 1 && !honi; $('prusvih').classList.toggle('honi', honi); $('prusvih-pruh').style.transform = `scaleX(${(prusvih / 100).toFixed(2)})`;
   }
   kazani(text: string, pokuta: string, slib: string) { $('straznik-slib').textContent = slib; $('straznik-text').textContent = text; $('straznik-pokuta').textContent = pokuta; $('straznik').hidden = false; this.otevreno = true; }

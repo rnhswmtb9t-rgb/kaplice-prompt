@@ -60,7 +60,10 @@ export class Mapa {
     const i = Math.floor(fx), j = Math.floor(fy);
     return { k: j * nx + i, a: fx - i, b: fy - j };
   }
-  vyska(x: number, z: number): number {
+  // Výška, po které se chodí a jezdí: na motokrosu povrch dráhy, jinde země.
+  povrch: (x: number, z: number) => number | null = () => null;
+  vyska(x: number, z: number): number { return this.povrch(x, z) ?? this.vyskaZeme(x, z); }
+  vyskaZeme(x: number, z: number): number {
     const { k, a, b } = this.bunka(x, z), t = this.teren, nx = this.h.nx;
     const v = a >= b
       ? t[k] + (t[k + 1] - t[k]) * a + (t[k + nx + 1] - t[k + 1]) * b

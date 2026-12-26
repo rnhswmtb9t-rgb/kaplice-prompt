@@ -1,0 +1,63 @@
+{
+  "popis": "KOTLINA: motokrosová dráha za Blančákem. Osa dráhy podle mapy OpenStreetMap a leteckého snímku ČÚZK, skoky a vzhled jsou vymyšlené. Body jsou [východ, sever] v metrech od kašny, jede se v pořadí, jak jdou za sebou.",
+  "sirka": 7,
+  "osa": [[885, 419], [905, 418], [930, 416], [943, 420], [950, 432], [951, 452], [952, 474], [957, 490], [968, 503], [983, 514], [997, 522], [1008, 520], [1015, 510], [1015, 497], [1015, 487], [1023, 481], [1040, 482], [1053, 488], [1060, 503], [1063, 530], [1067, 565], [1070, 594], [1075, 604], [1082, 604], [1086, 594], [1084, 565], [1080, 530], [1077, 495], [1072, 470], [1056, 452], [1038, 427], [1024, 408], [1010, 400], [996, 397], [987, 388], [981, 376], [970, 369], [955, 374], [938, 384], [924, 390], [914, 384], [914, 368], [919, 350], [917, 339], [909, 338], [904, 350], [900, 368], [896, 381], [888, 382], [885, 370], [889, 350], [893, 332], [887, 322], [878, 322], [872, 334], [872, 355], [873, 378], [875, 398], [877, 412]],
+  "zrusit": [844157946],
+  "plochy": [
+    ["#cdb183", [[869, 497], [884, 494], [913, 484], [914, 470], [908, 452], [905, 440], [893, 433], [886, 425], [866, 425], [868, 440], [872, 455], [871, 480]]],
+    ["#c7aa7c", [[832, 500], [848, 500], [868, 492], [869, 482], [852, 470], [850, 458], [868, 450], [869, 440], [846, 452], [836, 446], [832, 462]]],
+    ["#c7aa7c", [[861, 398], [868, 398], [868, 425], [861, 425]]]
+  ],
+  "bezStromu": [
+    [[869, 500], [916, 488], [912, 440], [893, 430], [864, 425], [868, 440], [871, 480]],
+    [[856, 396], [872, 396], [872, 430], [856, 430]],
+    [[832, 500], [850, 500], [850, 452], [834, 446]]
+  ],
+  "skoky": [
+    {"s": 34, "typ": "stul", "v": 1.1},
+    {"s": 100, "typ": "stul", "v": 1.5},
+    {"s": 160, "typ": "dvojak", "v": 1},
+    {"s": 214, "typ": "stul", "v": 0.9},
+    {"s": 322, "typ": "stul", "v": 1.7},
+    {"s": 362, "typ": "dvojak", "v": 1.4},
+    {"s": 446, "typ": "vlny", "v": 0.5, "n": 6},
+    {"s": 500, "typ": "stul", "v": 1.5},
+    {"s": 580, "typ": "stul", "v": 1},
+    {"s": 650, "typ": "stul", "v": 1.3},
+    {"s": 725, "typ": "dvojak", "v": 1},
+    {"s": 842, "typ": "stul", "v": 1.1},
+    {"s": 976, "typ": "stul", "v": 1.7}
+  ],
+  "cil": 1008,
+  "tribuna": {"x": 862, "z": -406},
+  "start": [[877, -483], [914, -475]],
+  "reklamy": [
+    [66, 1, "BLÁTO ZDARMA", "#2f7d6b", "#fff8e6"],
+    [250, -1, "MÁMA SE DÍVÁ", "#c8402f", "#fff8e6"],
+    [345, 1, "PRAČKA TĚ NENÁVIDÍ", "#f0c23a", "#2b2a33"],
+    [560, -1, "BRZDY JSOU VPŘEDU", "#26425f", "#fff8e6"],
+    [700, 1, "KDO BRZDÍ, VIDÍ ZATÁČKU", "#f4f1e6", "#c8402f"],
+    [790, -1, "NAHORU TO JDE VŽDYCKY", "#2f7d6b", "#fff8e6"]
+  ],
+  "jezdci": [
+    {"jmeno": "Jirka Plyn", "um": 1.0, "lak": "#c8402f", "druha": "#23262b", "obleceni": {"vrch": "#c8402f", "spodek": "#f4f1e6", "barva2": "#f0c23a"}},
+    {"jmeno": "Bláťa", "um": 0.9, "lak": "#2f7d6b", "druha": "#23262b", "obleceni": {"vrch": "#2f7d6b", "spodek": "#23262b", "barva2": "#f4f1e6"}},
+    {"jmeno": "Simona Rampa", "um": 1.03, "lak": "#8a4fa3", "druha": "#f4f1e6", "obleceni": {"vrch": "#8a4fa3", "spodek": "#2b2a33", "barva2": "#f7c6de", "strih": "culik"}},
+    {"jmeno": "Děda Karburátor", "um": 0.8, "lak": "#e9d9a8", "druha": "#7a4a2c", "obleceni": {"vrch": "#7a5a3c", "spodek": "#4a4e53", "barva2": "#e9d9a8", "vous": "plnovous", "vlasy": "#e5e2da"}},
+    {"jmeno": "Tonda Kopec", "um": 0.95, "lak": "#f0c23a", "druha": "#26425f", "obleceni": {"vrch": "#26425f", "spodek": "#26425f", "barva2": "#f0c23a", "sirka": 1.12}},
+    {"jmeno": "Číslo 13", "um": 0.97, "lak": "#3f7fb5", "druha": "#f4f1e6", "obleceni": {"vrch": "#3f7fb5", "spodek": "#f4f1e6", "barva2": "#c8402f"}}
+  ],
+  "divaci": [
+    [0, -5.4, {"vrch": "#3f7fb5", "pokryvka": "ksiltovka", "barva2": "#c8402f"}],
+    [0, -4.5, {"vrch": "#e0a03a", "strih": "mikado", "vlasy": "#7a3a20"}],
+    [0, 3, {"vrch": "#4f8a4a", "vous": "knir"}],
+    [1, -2.1, {"vrch": "#a85a9a", "strih": "dlouhe", "vlasy": "#d9b25a"}],
+    [1, 4.7, {"vrch": "#c8402f", "triko": "pruhy"}],
+    [1, 5.6, {"vrch": "#e8e4d8", "pokryvka": "slamak"}],
+    [2, -6.4, {"vrch": "#33475f", "strih": "plesata", "vous": "plnovous"}],
+    [2, 1.3, {"vrch": "#f0c23a", "strih": "culiky", "vyska": 0.72, "sirka": 0.95}],
+    [2, 2.2, {"vrch": "#7a6a5a", "strih": "drdol", "vlasy": "#d9d5cc", "bryle": "dioptricke"}],
+    [3, -3.8, {"vrch": "#2f7d6b", "pokryvka": "kulich"}]
+  ],
+  "texty": {"nazev": "KOTLINA", "brana": "START · CÍL", "start": "Kolo začíná! Jeď po dráze až zpátky pod bránu.", "kolo": "Kolo za {cas}. Tvoje nejlepší je {nej}.", "rekord": "Kolo za {cas}. To je tvůj rekord!", "porazen": "{kdo} má {cas} a kouše řídítka.", "rychlejsi": "{kdo} to umí za {cas}.", "jezdci": ["Plyn! Plýýýn!", "Kdo brzdí, prohrává!", "Uhni, mám rozjeto!", "Viděls ten skok?!", "Mám bláto i v ponožkách!", "Leváááá!", "Ještě jedno kolo a jdu na polívku!"], "pesky": ["Z dráhy! Tady se lítá!", "Pěšky?! Tady?!", "Uhni, já neumím zastavit!"]}
+}
