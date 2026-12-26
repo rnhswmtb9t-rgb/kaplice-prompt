@@ -32,6 +32,9 @@ Značky aut, loga a jména firem se do hry nepřenášejí, místo nich jen obec
 | 9389, 9390 | Bílý domek s vikýřem, trafostanice a parkoviště u parku | 116172589, 116173040 |
 | 9391 | Nízký světlý dům za kamennou zdí, vpravo park | 116172379 |
 | 9391, 9392 | Růžový bytový dům č. 920, Pod Vyhlídkou | 116173018 |
+| 9393, 9396 | Parkoviště mezi Českobudějovickou a Pod Vyhlídkou, záhony s trávami, zídka s červeným plotem, naproti park | u 116172379 |
+| 9394 | Pěšina do kopce od parkoviště ke školce, vpravo vzadu poliklinika | mezi 116172379 a 116173695 |
+| 9395 | Růžový bytový dům č. 920 z boku, garáže | 116173018 |
 
 ## Co k tomu řekl autor
 - Dvůr za průjezdem domu č. 206 **není slepý**, dá se z něj i jinudy `[OVĚŘIT]` kudy.
