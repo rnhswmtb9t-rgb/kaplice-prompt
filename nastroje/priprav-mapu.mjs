@@ -8,6 +8,7 @@ import { postavNamesti } from './mapa/pruceli.mjs';
 import { ID_KOSTELY, postavKostely } from './mapa/kostely.mjs';
 import { DLAZBA_TERASY, DLAZBA_U_LINECKE, ID_KNIHOVNA, ID_KULTURAK, ID_STRECHY, postavKulturak, postavNastupiste, srovnejTeren, VYSKA_TERASY } from './mapa/mista.mjs';
 import { DLAZBA_PRUJEZDU, postavDvur, vyrizniPrujezdy } from './mapa/dvur.mjs';
+import { idSkol, postavSkoly } from './mapa/skoly.mjs';
 import { mrizkaDomu, najdiStromy, obdelnicek, Okoli, poCare } from './mapa/doplnky.mjs';
 import { nactiOsm, nactiVysky } from './mapa/nacti.mjs';
 import { bezPosledniho, obal, orizni, pas, plochaSeZnamenkem, trojuhelniky, uvnitr } from './mapa/tvary.mjs';
@@ -19,6 +20,7 @@ const HLOUBKA_VODY = 1.2;
 
 const cti = async (co) => JSON.parse(await readFile(new URL(`../data/${co}.json`, import.meta.url)));
 const NAMESTI = { ...await cti('namesti-domy'), ...await cti('mista-domy'), ...await cti('novohradska-domy') }, { stromy: STROMKY, bezLamp, lampy: NOVE_LAMPY, jehlicnany: SMRKY, plochy: PLOCHY } = await cti('mista-veci');
+const SKOLY = await cti('skoly-domy');
 const hranice = JSON.parse(await readFile(new URL('../data/hranice-sveta.json', import.meta.url))).body;
 const { tvary, podleId, relace, body } = await nactiOsm();
 const [dmr, dmp] = await Promise.all([nactiVysky('dmr5g'), nactiVysky('dmp1g')]);
@@ -67,7 +69,7 @@ function vybarvi(pl, co) {
     for (let i = Math.max(0, Math.ceil((x0 - X0) / KROK)); i <= Math.min(NX - 1, (x1 - X0) / KROK); i++)
       if (vPlose([X0 + i * KROK, Y0 + j * KROK], pl)) co(j * NX + i);
 }
-const budovy = plochy.filter((p) => p.znacky.building && p.znacky.building !== 'no' && vMape(p.obrys));
+const budovy = plochy.filter((p) => p.znacky.building && p.znacky.building !== 'no' && vMape(p.obrys) && !SKOLY.zrusit.includes(p.id));      // zrušené budovy už ve skutečnosti nestojí
 for (const b of budovy) {
   const [x0, y0, x1, y1] = obal(b.obrys), o = 22;
   vybarvi({ obrys: [[x0 - o, y0 - o], [x1 + o, y0 - o], [x1 + o, y1 + o], [x0 - o, y1 + o]], diry: [] }, (k) => { druh[k] = 1; });
@@ -282,7 +284,7 @@ for (const t of trojuhelniky(DLAZBA_TERASY)) poloz(t, B.CESTY.chodnik, VYSKA_TER
 for (const b of budovy) {
   const [x0, y0, x1, y1] = obal(b.obrys), x = (x0 + x1) / 2, y = (y0 + y1) / 2;
   if (x < X0 || y < Y0 || x > X0 + SLOUPCU * DILEK || y > Y0 + RADKU * DILEK) continue;
-  if ([ID_STRECHY, ID_KULTURAK, ID_KNIHOVNA, ...ID_KOSTELY].includes(b.id)) { souhrn.podleFotek++; continue; }
+  if ([ID_STRECHY, ID_KULTURAK, ID_KNIHOVNA, ...ID_KOSTELY, ...idSkol(SKOLY)].includes(b.id)) { souhrn.podleFotek++; continue; }
   if (NAMESTI[b.id]?.casti) {      // dům do L poskládaný z několika křídel, každé má vlastní střechu
     const { casti, stena, strecha } = NAMESTI[b.id]; casti.forEach((obrys, i) => postavDum({ id: b.id + i, obrys, znacky: { building: 'house', 'building:levels': 1 }, barvy: { stena: col(stena), strecha: col(strecha) } }, zemHry, povrch, doDomu(x, y), (p) => vDome(p, b), kUlici)); souhrn.podleFotek++; continue;
   }
@@ -296,6 +298,7 @@ for (const b of budovy) {
   if (process.argv.includes('--vysoke') && v?.zdroj === 'model' && v.vyska > 14) console.log('  vysoké:', Math.round(x), Math.round(y), v.vyska.toFixed(1), 'm', Math.round(x1 - x0), '×', Math.round(y1 - y0), JSON.stringify(b.znacky).slice(0, 160));
 }
 postavKostely(zemHry, doDomu, napisy, hodiny);
+postavSkoly(SKOLY, zemHry, doDomu, napisy);
 // Záhony s nízkými keři
 for (const k of plochy.filter((p) => p.znacky.natural === 'shrubbery' && plochaSeZnamenkem(p.obrys) !== 0 && uvnitr(p.obrys[0], hranice))) {
   const [x0, y0, x1, y1] = obal(k.obrys), x = (x0 + x1) / 2, y = (y0 + y1) / 2, z = k.obrys.reduce((a, p) => a + zemHry(...p), 0) / k.obrys.length;
@@ -331,6 +334,7 @@ const stromy = najdiStromy({
 // Výškový model je z doby před přestavbou náměstí: velké stromy tam už nestojí. Nové aleje a jednotlivé stromy jsou v mapě OSM.
 const naNamesti = (x, y) => x > -44 && x < 46 && y > -26 && y < 34;
 for (let i = stromy.length; i--;) if (naNamesti(stromy[i].x, stromy[i].y)) stromy.splice(i, 1);
+for (let i = stromy.length; i--;) if (SKOLY.bezStromu.some((o) => uvnitr([stromy[i].x, stromy[i].y], o))) stromy.splice(i, 1);
 const maStrom = new Okoli(6); for (const t of stromy) maStrom.pridej(t.x, t.y);
 const pridejStrom = (x, y) => { if (!uvnitr([x, y], hranice) || maStrom.jeBliz(x, y, 4) || vDome([x, y])) return; maStrom.pridej(x, y); stromy.push({ x, y, h: naNamesti(x, y) ? 3.5 + (Math.abs(x * 7.3) % 1) * 0.9 : 6, jehlicnan: false }); };
 for (const t of tvary) if (t.znacky.natural === 'tree_row') for (const b of poCare(t.body, naNamesti(...t.body[0]) ? 5.2 : 8)) pridejStrom(b.x, b.y);

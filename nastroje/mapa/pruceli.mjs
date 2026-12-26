@@ -37,7 +37,7 @@ export function rysovac(P, u, n, nula, ven) {
     okno(s, z, w, v, k = {}) {
       const r = k.sirkaRamu ?? 0.14;
       if (k.oram) R.kvadr(s - w / 2 - r, s + w / 2 + r, z - (k.rimsa ? 0.32 : r), z + v + r, 0.05, k.oram);
-      R.sklo(s, z, w, v, k.oram ? 0.07 : 0.04, k.ram);
+      R.sklo(s, z, w, v, k.vystup ?? (k.oram ? 0.07 : 0.04), k.ram);
       if (k.rimsa) R.kvadr(s - w / 2 - r - 0.12, s + w / 2 + r + 0.12, z + v + r + 0.02, z + v + r + 0.16, 0.2, k.rimsa);
       if (k.parapet !== null) R.kvadr(s - w / 2 - 0.1, s + w / 2 + 0.1, z - 0.09, z, 0.15, k.parapet ?? k.oram ?? '#8f8a80');
       if (k.kvetiny) { R.kvadr(s - w / 2, s + w / 2, z, z + 0.16, 0.3, '#4f7a3f', 0.08); R.kvadr(s - w / 2 + 0.06, s + w / 2 - 0.06, z + 0.14, z + 0.3, 0.34, k.kvetiny, 0.1); }
@@ -76,7 +76,7 @@ const PRIZEMI = {
 };
 
 // Okna, přízemí, barevné plochy a nápisy na jedné stěně
-function ozdob(R, W, d, n, napisy) {
+export function ozdob(R, W, d, n, napisy) {
   for (const [x0, x1, z0, z1, hex, o = 0.03] of d.pole ?? []) R.kvadr(x0 * W, x1 * W, z0, z1, o, hex);
   for (const r of d.okna ?? []) {
     const xs = r.x ?? Array.from({ length: r.pocet }, (_, i) => (i + 0.5) / r.pocet);

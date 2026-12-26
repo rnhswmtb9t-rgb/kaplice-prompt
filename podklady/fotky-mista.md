@@ -18,7 +18,7 @@ Značky aut, loga a jména firem se do hry nepřenášejí, místo nich jen obec
 | 9360–9364 | Poliklinika | 116173263 |
 | 9359 | Lékárna z tmavých cihel, Gen. Fanty 36 | 116172058 |
 | 9359, 9360 | Žlutá školka s malbou | 1441572796 |
-| 9361, 9363 | Nové oranžové bytovky a stavba s jeřábem `[OVĚŘIT]` přesné místo | 1562178271, 1562178272 |
+| 9361, 9363 | Nové oranžové bytovky a stavba s jeřábem (místo potvrzuje letecký snímek ČÚZK) | 1562178271, 1562178272 |
 | 9361, 9362 | Barevný panelák s anténami | 116172925 |
 | 9373 | Posilovna v Tržní 736, parkoviště a řada domů v Dlouhé | 116172981 |
 | 9374–9376 | Květinářství, Dlouhá 168 a přístavba podél parkoviště | 116178476, 116179051 |
@@ -39,5 +39,6 @@ Značky aut, loga a jména firem se do hry nepřenášejí, místo nich jen obec
 ## Co k tomu řekl autor
 - Dvůr za průjezdem domu č. 206 **není slepý**, dá se z něj i jinudy `[OVĚŘIT]` kudy. Ve hře je zatím úzký průchod zadním domem do Dlouhé, jen pro pěší a kolo.
 - U nových bytovek má být ve hře **staveniště s jeřábem**.
+- Budova 116187881 u ZŠ Fantova v mapě je, ale na fotce i leteckém snímku už nestojí (je tam štěrkové parkoviště), proto ve hře není.
 - Dveře se žlutým schodištěm v ZŠ Školní (9357) jsou **školní družina**.
 - V jednom z domů 9348 / 9347 je škola, autor zjistí jaká `[OVĚŘIT]`.

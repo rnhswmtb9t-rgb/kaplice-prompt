@@ -95,7 +95,9 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [ ] Další na řadě, pokud autor bude chtít: starý pivovar (fotky jsou), školy a ovál (fotky pořídí autor)
 - [x] Průjezd domem č. 206, dvůr s druhým východem a Novohradská ulice podle autorových fotek (26. 12. 2026)
 - [ ] 🛑 Průjezd, dvůr a Novohradská: schválení autora
-- [ ] Další části podle autorových fotek, pořadí vybírá autor (seznam v `podklady/fotky-mista.md`): B) ZŠ Fantova, ZŠ Školní, poliklinika a staveniště s jeřábem, C) Linecká, hasiči a kino, D) Českobudějovická s parkovištěm a domem č. 920; ovál čeká na fotky
+- [x] ZŠ Fantova, ZŠ Školní, poliklinika, lékárna, školka, obchody Na Vyhlídce, panelák s anténami, nové bytovky a staveniště s otáčecím jeřábem podle autorových fotek (`data/skoly-domy.json`, 26. 12. 2026)
+- [ ] 🛑 Školy, poliklinika a staveniště: schválení autora
+- [ ] Autor chce postavit všechny části, pořadí nechal na Claudovi. Zbývá: C) Linecká, hasiči a kino, D) Českobudějovická s parkovištěm a domem č. 920; ovál čeká na fotky
 - [ ] Ruční modely: obchody, park, Blančák, Malše s mostkem
 - [ ] Další mise, vrtulník, vyladění
 
@@ -111,6 +113,7 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - `[OVĚŘIT]` Sochy u kostelů jsou zjednodušené, nevíme, kdo na nich je; místo kamenného kříže je odhad
 - `[OVĚŘIT]` Kam vede druhý východ ze dvora č. 206 a jestli jím jezdí auta (ve hře úzký průchod do Dlouhé, odhad podle fotky a leteckého snímku)
 - `[OVĚŘIT]` Strany domu č. 206 do Dlouhé a Pivovarské a domy v Novohradské zezadu (bez fotek, jen jednoduché zdi)
+- `[OVĚŘIT]` Zadní strany obou škol, polikliniky, bytovek a obchodů (bez fotek, odhad podle viditelných stran), motiv malby na školce, rozestavěný dům na staveništi je vymyšlený
 - `[OVĚŘIT]` Kulturní dům zboku a zezadu a boky nádraží, které fotky neukazují (ve hře jen jednoduché zdi s pár okny)
 - `[OVĚŘIT]` Čísla stanovišť na nástupišti a velká šedá hala v Tržní naproti nádraží
 - `[OVĚŘIT]` Historické údaje ze zadání, než se objeví ve hře (datace kašny, radnice, města)
