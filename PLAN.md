@@ -91,9 +91,9 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Vnitřek supermarketu ALFRÉD a potravin na náměstí, nakupování s košíkem a pokladnou (`src/obchod.ts`, zboží v `data/obchody.json`)
 - [x] Vnitřek kavárny KAPUČÍNO: posadit se a dát si kávu (`src/kavarna.ts`, texty v `data/kavarna.json`)
 - [x] Úprava postavičky jako v simulátoru života (`src/satnik.ts`, možnosti v `data/postavicka.json`, oblečení z ALFRÉDA se odemkne koupí)
-- [ ] Mise Koza na náměstí: zadá ji někdo slovem, koza se objeví až potom a odvede se do hospody U ŽÍZNIVÉ KOZY na Šumavské, kde má zahrádku plnou zelí
-- [ ] Mise Šumavská liga
-- [ ] Mise Co svítí na Blančáku?
+- [x] Mise Koza na náměstí: zadá ji hospodský Pípa, Amálka se objeví až potom a odvede se do hospody U ŽÍZNIVÉ KOZY na Šumavské, kde má zahrádku plnou zelí (`src/mise-koza.ts`, `src/koza.ts`, `src/zahradka.ts`)
+- [x] Mise Šumavská liga: zadá ji trenérka Blažena, devět nájezdů na tři brankáře, občas projede auto (`src/mise-liga.ts`)
+- [x] Mise Co svítí na Blančáku? Zadá ji paní Zvěstová, v noci s baterkou (`src/mise-svetlo.ts`, `src/talir.ts`)
 - [ ] 🛑 Noční várka: schválení autora
 
 ### Mise vybrané autorem

@@ -36,7 +36,7 @@ export class Satnik {
     $('satnik-zalozky').replaceChildren(...ZALOZKY.map((z) => { const b = document.createElement('button'); b.textContent = z.jmeno; b.dataset.id = z.id; b.onclick = () => { this.zalozka = z; this.kresli(); $('satnik-volby').scrollTop = 0; }; return b; }));
   }
   private get kuchar() { return this.s.mise.nosi; }
-  private smi(klic?: string) { return !klic || (klic === 'kuchar' ? this.s.mise.maCepici : this.s.nakup.ma(klic)); }
+  private smi(klic?: string) { return !klic || (klic.startsWith('mise:') ? this.s.mise.postup[klic.slice(5)]?.hvezd === 3 : klic === 'kuchar' ? this.s.mise.maCepici : this.s.nakup.ma(klic)); }
   // Kuchařská čepice patří misi. Když ji má hráč na hlavě, jiná pokrývka se schová.
   private obleceni() { const o = this.kuchar ? { ...this.vzhled, pokryvka: 'zadna', strih: ['patka', 'afro', 'jezek', 'drdol', 'ciro', 'kudrny'].includes(this.vzhled.strih) ? 'kratke' : this.vzhled.strih } : this.vzhled; this.s.postava.oblec(o); return o; }
   private uloz() { try { localStorage.setItem(ULOZENI, JSON.stringify(Object.fromEntries(RADKY.map((r) => [r.klic, (this.vzhled as unknown as Record<string, unknown>)[r.klic]])))); } catch { /* soukromý režim */ } }
@@ -65,7 +65,7 @@ export class Satnik {
       else for (const [hodnota, jmeno, koupit] of r.volby!) {
         const b = document.createElement('button'), smi = this.smi(koupit), kuchar = hodnota === 'kuchar', je = r.klic === 'pokryvka' && this.kuchar ? kuchar : v[r.klic] === hodnota; b.dataset.v = `${r.klic}:${hodnota}`; b.setAttribute('aria-pressed', String(je)); if (!smi) b.classList.add('zamek');
         if (r.obrazky) { const i = document.createElement('img'); i.alt = ''; i.src = this.obrazek(r.obrazky, kuchar ? { pokryvka: 'zadna', strih: 'kratke' } : { [r.klic]: hodnota }, kuchar); b.append(i); } const s = document.createElement('span'); s.textContent = jmeno; b.append(s);
-        b.onclick = () => { if (smi) this.nastav(r.klic, hodnota); else { $('satnik-rada').textContent = kuchar ? T.kuchar : `${ZBOZI[koupit!].jmeno}: ${T.zamceno.replace('{kolik}', String(ZBOZI[koupit!].cena))}`; $('satnik-rada').classList.add('je'); clearTimeout(this.radaZa); this.radaZa = window.setTimeout(() => $('satnik-rada').classList.remove('je'), 3500); } }; rada.append(b);
+        b.onclick = () => { if (smi) this.nastav(r.klic, hodnota); else { $('satnik-rada').textContent = kuchar ? T.kuchar : koupit!.startsWith('mise:') ? T.zaMisi.replace('{co}', this.s.mise.nazev(koupit!.slice(5))) : `${ZBOZI[koupit!].jmeno}: ${T.zamceno.replace('{kolik}', String(ZBOZI[koupit!].cena))}`; $('satnik-rada').classList.add('je'); clearTimeout(this.radaZa); this.radaZa = window.setTimeout(() => $('satnik-rada').classList.remove('je'), 3500); } }; rada.append(b);
       }
       return d;
     }));

@@ -11,6 +11,12 @@ export interface Misto { x: number; z: number; r: number; text: () => string | n
 export interface Nekdo { f: Figurka; jmeno: string; hlas: number; hlasky: string[]; dal: number }
 export const PATRO = 400, VYSKA_STEN = 3.1;
 
+// Cedulka s textem na obrázku
+export function cedulka(text: string, w: number, v: number, pozadi: string, pismo: string) {
+    const p = document.createElement('canvas'), k = 256 / Math.max(w, v) * (w > 1.5 ? 1.6 : 1), radky = text.split('\n'); p.width = Math.round(w * k); p.height = Math.round(v * k); const c = p.getContext('2d')!; c.fillStyle = pozadi; c.fillRect(0, 0, p.width, p.height);
+    c.fillStyle = pismo; c.textAlign = 'center'; c.textBaseline = 'middle'; const vel = p.height / radky.length * 0.68; c.font = `800 ${vel}px system-ui, sans-serif`; radky.forEach((r, i) => c.fillText(r, p.width / 2, p.height * (i + 0.54) / radky.length, p.width * 0.9));
+    const t = new THREE.CanvasTexture(p); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return new THREE.Mesh(new THREE.PlaneGeometry(w, v), new THREE.MeshLambertMaterial({ map: t }));
+}
 export class Pokoj {
   readonly scena = new THREE.Scene(); readonly skupina = new THREE.Group(); readonly mista: Misto[] = []; readonly lide: Nekdo[] = [];
   private kusy: Tvar[] = []; private pevne: Tvar[] = []; private zem = { vyska: () => PATRO } as unknown as Mapa;
@@ -39,9 +45,7 @@ export class Pokoj {
   }
   // Nápis na stěně nebo nad regálem. u = kam se dívá (0 = k hráči u dveří).
   napis(text: string, x: number, y: number, z: number, w: number, v: number, pozadi: string, pismo: string, u = 0) {
-    const p = document.createElement('canvas'), k = 256 / Math.max(w, v) * (w > 1.5 ? 1.6 : 1), radky = text.split('\n'); p.width = Math.round(w * k); p.height = Math.round(v * k); const c = p.getContext('2d')!; c.fillStyle = pozadi; c.fillRect(0, 0, p.width, p.height);
-    c.fillStyle = pismo; c.textAlign = 'center'; c.textBaseline = 'middle'; const vel = p.height / radky.length * 0.68; c.font = `800 ${vel}px system-ui, sans-serif`; radky.forEach((r, i) => c.fillText(r, p.width / 2, p.height * (i + 0.54) / radky.length, p.width * 0.9));
-    const t = new THREE.CanvasTexture(p); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; const m = new THREE.Mesh(new THREE.PlaneGeometry(w, v), new THREE.MeshLambertMaterial({ map: t })); m.position.set(x, y, z); m.rotation.y = u; this.skupina.add(m); return m;
+    const m = cedulka(text, w, v, pozadi, pismo); m.position.set(x, y, z); m.rotation.y = u; this.skupina.add(m); return m;
   }
   clovek(kdo: { jmeno: string; hlas?: number; hlasky: string[]; obleceni: object; dal?: number }, x: number, z: number, u: number) {
     const n: Nekdo = { f: new Figurka(this.scena, this.zem, { x: this.stred.x + x, z: this.stred.z + z, u }, { batoh: null, ...kdo.obleceni }), jmeno: kdo.jmeno, hlas: kdo.hlas ?? 200, hlasky: kdo.hlasky, dal: kdo.dal ?? 0 }; this.lide.push(n); this.pevne.push(new THREE.BoxGeometry(0.5, 1.8, 0.5).translate(x, 0.9, z)); return n;

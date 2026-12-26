@@ -41,7 +41,9 @@ const PUSY: Record<string, () => G[]> = {
 };
 const POKRYVKY: Record<string, (o: Vzhled) => G[]> = {
   zadna: () => [], ksiltovka: (o) => [cast(0.243, 1.5, 0, 0.95, 0.01, o.barva2), kvadr(0.26, 0.025, 0.17, 0, 0.965, -0.27, stin(o.barva2, 0.7)), koule(0.025, 0, 1.195, 0.01, stin(o.barva2, 0.7), [1, 0.6, 1], 0)],
-  kulich: () => DOPLNKY.kulich(), slamak: () => DOPLNKY.slamak(), prilba: (o) => [cast(0.262, 1.35, -0.12, 0.96, 0.01, o.barva2), ...[-0.09, 0, 0.09].map((x) => kvadr(0.03, 0.03, 0.3, x, 1.2 - Math.abs(x) * 0.4, 0.01, '#26272d')), ...[-1, 1].map((s) => tyc([s * 0.215, 0.95, 0], [s * 0.05, 0.7, -0.1], 0.01, '#26272d'))], celenka: (o) => [valec(0.234, 0.234, 0.06, 0.99, o.barva2, 11)],
+  kulich: () => DOPLNKY.kulich(), slamak: () => DOPLNKY.slamak(), prilba: (o) => [cast(0.262, 1.35, -0.12, 0.96, 0.01, o.barva2), ...[-0.09, 0, 0.09].map((x) => kvadr(0.03, 0.03, 0.3, x, 1.2 - Math.abs(x) * 0.4, 0.01, '#26272d')), ...[-1, 1].map((s) => tyc([s * 0.215, 0.95, 0], [s * 0.05, 0.7, -0.1], 0.01, '#26272d'))], rohy: () => [cast(0.226, 1.2, 0.1, 0.95, 0.02, '#6d5a48'), ...[-1, 1].flatMap((s) => [tyc([s * 0.1, 1.1, -0.04], [s * 0.19, 1.33, 0.03], 0.05, '#8a7460'), tyc([s * 0.19, 1.33, 0.03], [s * 0.23, 1.38, 0.24], 0.034, '#6d5a48'), barva(new THREE.BoxGeometry(0.2, 0.05, 0.1).rotateZ(s * -0.4).translate(s * 0.27, 0.99, 0.02), '#cfc6b6')])],
+  antenky: () => [valec(0.234, 0.234, 0.04, 1.02, '#33403c', 11), ...[-1, 1].flatMap((s) => [tyc([s * 0.1, 1.06, 0], [s * 0.19, 1.4, -0.03], 0.012, '#33403c'), barva(new THREE.IcosahedronGeometry(0.06, 1).translate(s * 0.19, 1.43, -0.03), '#7dffc8', true)])],
+  celenka: (o) => [valec(0.234, 0.234, 0.06, 0.99, o.barva2, 11)],
 };
 const DLOUHE_RUKAVY = ['svetr', 'mikina', 'pruhy', 'kosile', 'bunda'], VYSOKE = ['patka', 'jezek', 'afro', 'drdol', 'ciro', 'kudrny'];
 
@@ -60,6 +62,7 @@ export function tvarTrupu(o: Vzhled): G[] {
   if (o.triko === 'pruhy') for (const y of [0.14, 0.3, 0.46]) k.push(telo(0.259 - y * 0.08 + 0.002, 0.262 - y * 0.075 + 0.002, 0.07, y, b));
   if (o.triko === 'kosile') k.push(kvadr(0.05, 0.56, 0.02, 0, 0.36, -0.18, stin(o.vrch, 1.25)), ...[0.16, 0.3, 0.44].map((y) => kvadr(0.022, 0.022, 0.02, 0, y, -0.192, b)), ...[-1, 1].map((s) => barva(new THREE.BoxGeometry(0.1, 0.045, 0.05).rotateZ(s * 0.5).translate(s * 0.06, 0.65, -0.14), b)));
   if (o.triko === 'bunda') k.push(kvadr(0.13, 0.56, 0.03, 0, 0.37, -0.172, b), ...[-1, 1].map((s) => barva(new THREE.BoxGeometry(0.05, 0.6, 0.03).rotateZ(s * -0.06).translate(s * 0.085, 0.36, -0.185), stin(o.vrch, 0.75))), koule(0.13, 0, 0.66, 0.02, stin(o.vrch, 0.75), [1.3, 0.35, 1.1]));
+  if (o.triko === 'dres') k.push(kvadr(0.05, 0.2, 0.02, 0.06, 0.4, -0.178, b), kvadr(0.12, 0.045, 0.02, -0.06, 0.48, -0.178, b), kvadr(0.045, 0.2, 0.02, -0.06, 0.4, -0.178, b), kvadr(0.12, 0.04, 0.02, -0.06, 0.31, -0.178, b), telo(0.243, 0.247, 0.05, 0.1, b), telo(0.208, 0.211, 0.04, 0.61, b), kvadr(0.2, 0.2, 0.02, 0, 0.42, 0.172, b));
   if (o.triko === 'triko') k.push(kvadr(0.13, 0.13, 0.02, 0, 0.42, -0.172, b));
   if (o.triko === 'saty' || o.kalhoty === 'sukne') { const hex = o.triko === 'saty' ? o.vrch : o.spodek; k.push(barva(new THREE.CylinderGeometry(0.225, 0.37, 0.46, 10).scale(1, 1, 0.85).translate(0, -0.08, 0), hex), barva(new THREE.CylinderGeometry(0.366, 0.374, 0.035, 10).scale(1, 1, 0.86).translate(0, -0.28, 0), b)); if (o.triko === 'saty') k.push(telo(0.239, 0.244, 0.05, 0.14, b)); }
   if (o.batoh) k.push(kvadr(0.3, 0.36, 0.16, 0, 0.4, 0.24, o.batoh));

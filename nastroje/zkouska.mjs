@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 const cast = process.argv[2];
 if (!cast) {
   // Nejvýš čtyři najednou, další část začne, až se uvolní místo.
-  const fronta = ['vnitrky', 'satnik', 'mise', 'lide', 'nastroje', 'mobil', 'chodci', 'jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti', 'mista', 'dvur', 'skoly', 'linecka', 'budejovicka', 'kostelni', 'domovy', 'skolni', 'oval', 'pumpa', 'belidlo', 'sumavska', 'siroka', 'pivovarska'], kody = [];
+  const fronta = ['vnitrky', 'satnik', 'koza', 'liga', 'svetlo', 'mise', 'lide', 'nastroje', 'mobil', 'chodci', 'jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti', 'mista', 'dvur', 'skoly', 'linecka', 'budejovicka', 'kostelni', 'domovy', 'skolni', 'oval', 'pumpa', 'belidlo', 'sumavska', 'siroka', 'pivovarska'], kody = [];
   const spust = (c) => new Promise((hotovo) => { const od = Date.now(); spawn(process.execPath, [process.argv[1], c], { stdio: 'inherit' }).on('exit', (kod) => { console.log(`  (${c}: ${((Date.now() - od) / 1000).toFixed(0)} s)`); hotovo(kod); }); });
   await Promise.all(Array.from({ length: 4 }, async () => { while (fronta.length) kody.push(await spust(fronta.shift())); }));
   process.exit(kody.some(Boolean) ? 1 : 0);
@@ -62,6 +62,53 @@ if (cast === 'vnitrky') {
   over(await p.evaluate(() => { const { h, vnitrky, fyzika } = hra; return !vnitrky.uvnitr.sedi && fyzika.jeVolno(h.poloha.x, h.poloha.y + 0.05, h.poloha.z); }), 'ze židle se dá vstát na volné místo');
   const vstavani = await p.evaluate(() => { const v = hra.vnitrky.uvnitr, { h, fyzika } = hra; return v.pokoj.mista.filter((m) => m.r === 0.95).map((m) => { m.udelej(); v.vstan(); return fyzika.jeVolno(h.poloha.x, h.poloha.y + 0.05, h.poloha.z); }); }); over(vstavani.length === 4 && vstavani.every(Boolean), `vstát jde ze všech ${vstavani.length} míst`);
   const ulozeno = await p.evaluate(() => { dispatchEvent(new Event('pagehide')); return JSON.parse(localStorage.getItem('kaplice-poloha')); }); over(Math.hypot(ulozeno.x - 58.2, ulozeno.z - 61.7) < 0.1, 'po zavření hry uvnitř se příště začne před dveřmi');
+} else if (cast === 'koza' || cast === 'liga' || cast === 'svetlo') {
+  // Tři mise, které zadává člověk slovem. Hra se krokuje ručně, aby zkouška nečekala.
+  p.setDefaultTimeout(8000); await p.tap('#preskocit'); await p.evaluate(() => {
+    const { h, mise, lide, nastroje, kamera, chodci, fyzika, ui, jizda } = hra; hra.kreslic.setAnimationLoop(null);
+    hra.krok = (n) => { for (let i = 0; i < n; i++) { if (!ui.otevreno) { mise.krok(1 / 60); nastroje.krok(1 / 60); } mise.obnov(1 / 60, kamera.oko, true); lide.obnov(1 / 60, kamera.oko, true); nastroje.obnov(1 / 60, !ui.otevreno && !jizda.aktivni, ui.otevreno); if (mise.rozhovor.otevreny) return i; } return n; };
+    hra.jdi = (x, z) => { h.presun(x, z); h.rychlost = 0; fyzika.nactiOkoli(x, z, true); };
+    hra.tl = () => [...document.querySelectorAll('#rozhovor-volby button')]; hra.rekni = (re) => { const b = hra.tl().find((q) => re.test(q.textContent)); if (!b) return false; b.click(); return true; };
+  });
+  const id = cast, zad = await p.evaluate((q) => { const { mise, lide } = hra, z = mise.zadani(q), o = z.postava.osoba && lide.osoby.find((w) => w.d.id === z.postava.osoba); if (o) lide.pamet.potkal[o.d.id] = 1; const k = o ? o.f.doma : z.postava, v = { pred: !!mise.bezi }; hra.jdi(k.x + 1.6, k.z + 0.6); hra.krok(5); v.promluvit = !document.querySelector('#mluv').hidden; mise.promluv(); v.text = document.querySelector('#rozhovor-mista').textContent; if (z.postava.osoba) { hra.rekni(/Něco jiného/); hra.jinak = document.querySelector('#rozhovor-mista').textContent !== v.text && hra.tl().length >= 4; hra.rekni(new RegExp(z.pozvanka.slice(0, 9))); } let kroku = 0; while (!mise.bezi && kroku++ < 6) hra.tl()[0].click(); v.jinak = !z.postava.osoba || hra.jinak; v.kroku = kroku; v.bezi = mise.bezi?.zadani.id; return v; }, id);
+  over(zad.promluvit && zad.text.length > 40 && zad.bezi === id && zad.kroku >= 3 && !zad.pred && zad.jinak, `misi ${id} zadá člověk slovem (${zad.kroku} odpovědi)`);
+  if (cast === 'koza') {
+    const v = await p.evaluate(() => {
+      const { h, mise, mapa, jizda, scena } = hra, b = mise.bezi.beh, v = {}; v.zahradka = !mise.zahradka.bydli; hra.krok(3); v.naNamesti = Math.hypot(b.kde.x, b.kde.z) < 40 && b.koza.skupina.parent === scena; v.zeli = b.zeli.visible;
+      const kde0 = b.kde.clone(); hra.jdi(b.kde.x + 6, b.kde.z); h.rychlost = 7; hra.krok(2); v.utika = b.stav === 'utika'; h.rychlost = 0; hra.krok(900); v.jinde = b.stav === 'ceka' && b.kde.distanceTo(kde0) > 10;
+      hra.jdi(b.kde.x + 5, b.kde.z); h.rychlost = 2; hra.krok(30); v.pliz = b.stav === 'ceka'; hra.jdi(b.kde.x + 1.8, b.kde.z); hra.krok(3); v.jde = b.stav === 'jde';
+      // cesta domů po hrubé trase: hráč jde, koza za ním; když se zastaví, vrátí se pro ni
+      const cesta = [[60, 30], [110, 90], [130, 200], [140, 330], [146, 440], [150, 480], [158.5, 481]], pos = { x: h.poloha.x, z: h.poloha.z }; let kroku = 0, zastavek = 0, nej = 0, nezapomnel = 0; v.typy = new Set();
+      while (cesta.length && kroku++ < 40000 && mise.bezi && b.stav !== 'doma') {
+        const stoji = b.stav !== 'jde'; if (stoji && !b.videl) { b.videl = 1; zastavek++; v.typy.add(b.stav); if (zastavek === 2) { hra.krok(60 * 7); nezapomnel = b.sezrano; } } if (!stoji) b.videl = 0; const c = stoji ? [b.kde.x, b.kde.z] : cesta[0], dx = c[0] - pos.x, dz = c[1] - pos.z, d = Math.hypot(dx, dz); if (!stoji && d < 0.5) { cesta.shift(); continue; }
+        if (d > 0.3) { pos.x += dx / d * Math.min(d, 7.2 / 60); pos.z += dz / d * Math.min(d, 7.2 / 60); } h.poloha.set(pos.x, mapa.vyska(pos.x, pos.z), pos.z); h.rychlost = 7; hra.krok(1); if (b.stav === 'jde') nej = Math.max(nej, Math.hypot(b.kde.x - pos.x, b.kde.z - pos.z));
+      }
+      v.zastavek = zastavek; v.nej = nej; v.snedla = nezapomnel; v.typy = [...v.typy]; hra.krok(1200); v.stav = b.stav; v.konec = document.querySelector('#rozhovor-mista').textContent; v.hvezd = mise.postup.koza?.hvezd; v.bydli = mise.zahradka.bydli; mise.rozhovor.zavri(); hra.krok(3); v.koza = mise.zahradka.koza.skupina.visible; v.uklid = !b.koza.skupina.parent && !hra.nastroje.nese; return v;
+    });
+    over(v.naNamesti && v.zahradka && v.zeli, 'koza se objeví na náměstí až po zadání a hráč nese zelí'); over(v.utika && v.jinde && v.pliz && v.jde, `koza před běžícím uteče, před plížícím ne (${v.utika}, ${v.jinde}, ${v.pliz}, ${v.jde})`); over(v.zastavek >= 6 && v.typy.length >= 2 && v.snedla === 1 && v.nej < 10, `cestou se zastavuje (${v.zastavek}×), bez dozoru něco sní (${v.snedla}) a jinak drží krok (${v.nej.toFixed(1)} m)`); over(v.stav === 'doma' && v.hvezd === 3 && /Kozí rohy/.test(v.konec) && v.bydli && v.koza && v.uklid, `koza dojde do zahrádky a zůstane tam (${v.stav}, ${v.hvezd} hvězdy, ${v.bydli}, ${v.koza}, ${v.uklid})`);
+  } else if (cast === 'liga') {
+    const v = await p.evaluate(() => {
+      const { h, mise, nastroje, kamera } = hra, b = mise.bezi.beh, m = nastroje.micek, v = { brankari: [], auto: 0, rany: [] }; hra.jdi(131.2, 500.9); v.hokejka = nastroje.drzi === 'florbalka'; const mir = (o) => { const x = b.b.x + b.b.c * o, z = b.b.z - b.b.s * o; h.natoceni = kamera.uhel = Math.atan2(-(x - h.poloha.x), -(z - h.poloha.z)); };
+      const cekej = () => { for (let i = 0; i < 2000 && (b.pauza > 0 || !m.drzim); i++) { hra.krok(1); if (b.auto.skupina.visible) v.auto++; if (mise.rozhovor.otevreny) return false; } return true; };
+      hra.krok(200); hra.jdi(126, 500.9); cekej(); hra.krok(20); mir(0.5); m.strel(0.5, kamera.uhel); hra.krok(5); v.blizko = b.pokus === 0; hra.krok(200); hra.jdi(131.2, 500.9); m.dej();
+      while (cekej() && b.pokus < 9) {
+        if (!v.brankari.includes(b.kdo)) v.brankari.push(b.kdo); const pred = b.pokus, chybit = pred === 1; mir(0.6); hra.krok(b.kdo === 2 ? 90 : 1);
+        if (chybit) { b.t = 0; for (let i = 0; i < 400 && Math.abs(b.bok) > 0.03; i++) hra.krok(1); mir(b.bok); } else if (b.kdo === 2) mir(-0.6); else { for (let i = 0; i < 400 && b.bok > -0.05; i++) hra.krok(1); mir(0.6); }
+        m.strel(0.8, kamera.uhel); for (let i = 0; i < 400 && b.pokus === pred; i++) hra.krok(1); v.rany.push(b.goly);
+      }
+      hra.krok(400); v.goly = b.goly; v.text = document.querySelector('#rozhovor-mista').textContent; v.hvezd = mise.postup.liga?.hvezd; mise.rozhovor.zavri(); hra.krok(3); v.uklid = !m.brankar && !m.naGol && !b.auto.skupina.parent && !b.terc.parent; return v;
+    });
+    over(v.hokejka && v.blizko, 'liga: hokejka je v ruce a zblízka se střílet nesmí'); over(v.brankari.length === 3 && v.rany[1] === v.rany[0] && v.goly >= 7, `liga: tři brankáři, do brankáře gól není, vedle něj ano (${v.rany.join(' ')})`); over(v.auto > 60, `liga: projede auto (${v.auto} snímků)`); over(v.hvezd === 3 && /Dres/.test(v.text) && v.uklid, `liga: dres za tři hvězdy a po misi uklizeno (${v.hvezd}, ${v.uklid})`);
+  } else {
+    const v = await p.evaluate(() => {
+      const { h, mise, nastroje, kamera, obloha, mapa } = hra, b = mise.bezi.beh, v = { mista: [] }, noc = (s) => { for (let i = 0; i < s * 60; i++) obloha.obnov(1 / 60, kamera.oko.position, h.poloha); }; hra.krok(3); noc(8); v.noc = obloha.hodina > 21.5 || obloha.hodina < 1; v.baterka = nastroje.drzi === 'baterka'; v.talirSkryty = !b.talir.skupina.visible;
+      hra.jdi(646, -288); hra.krok(5); v.kopec = b.stav === 'hleda';
+      for (let i = 0; i < 4; i++) { const m = b.z.mista[i], x = m.x + 5, z = m.z + 2; hra.jdi(x, z); v.mista.push(mapa.vyska(x, z) > 0 && hra.fyzika.jeVolno(x, h.poloha.y, z)); h.natoceni = Math.atan2(-(m.x - x), -(m.z - z)); nastroje.baterka.sviti = false; hra.krok(60); const pred = b.i; nastroje.baterka.sviti = true; hra.krok(60); if (pred !== i || b.i !== i + 1) v.mista.push(`zhasnutá ${pred}, rozsvícená ${b.i}`); hra.krok(120); }
+      v.baterkaDoje = (() => { const i0 = b.i; b.i = 0; b.leti = 1; nastroje.baterka.sviti = true; hra.jdi(600, -290); let n = 0; while (nastroje.baterka.sviti && n++ < 4000) hra.krok(1); const doslo = n; hra.krok(60 * 5); b.i = i0; return doslo < 3000 && nastroje.baterka.sviti; })();
+      hra.jdi(668, -307); hra.krok(5); v.ufon = document.querySelector('#rozhovor-jmeno').textContent; v.talir = b.talir.skupina.visible; let n = 0; while (mise.rozhovor.otevreny && n++ < 6) hra.tl()[0].click(); v.odlet = b.stav; const y0 = b.talir.skupina.position.y; hra.krok(400); v.letel = b.talir.skupina.position.y - y0; hra.krok(400); v.text = document.querySelector('#rozhovor-mista').textContent; v.hvezd = mise.postup.svetlo?.hvezd; mise.rozhovor.zavri(); noc(8); hra.krok(400); v.den = obloha.hodina; v.stoji = obloha.stoji; v.uklid = !b.talir.skupina.parent && !b.svetlo.parent; return v;
+    });
+    over(v.noc && v.baterka && v.kopec && v.talirSkryty, `světlo: setmí se, baterka je v ruce a na kopci začne hledání (${v.noc}, ${v.baterka}, ${v.kopec}, ${v.talirSkryty})`); over(v.mista.length === 4 && v.mista.every((q) => q === true), `světlo: světýlko uteče, jen když se na něj posvítí (${v.mista.join(', ')})`); over(v.baterkaDoje, 'světlo: baterka se vybije a zase vzpamatuje'); over(v.ufon === 'Ufon Blik' && v.talir && v.odlet === 'odlet' && v.letel > 5, `světlo: ufon promluví a talíř odletí (${v.ufon}, ${v.letel?.toFixed(0)} m)`); over(v.hvezd >= 1 && v.stoji === null && v.den > 7 && v.den < 19 && v.uklid, `světlo: po misi je zase den a uklizeno (${v.hvezd}, ${v.den?.toFixed(1)}, ${v.uklid})`);
+  }
 } else if (cast === 'satnik') {
   p.setDefaultTimeout(8000); await p.tap('#preskocit'); const uloz = () => p.evaluate(() => JSON.parse(localStorage.getItem('kaplice-postava') ?? '{}')), v = (klic) => p.evaluate((k) => hra.satnik.vzhled[k], klic), dej = async (z, klic, h) => { await p.tap(`#satnik-zalozky [data-id=${z}]`); await p.tap(`[data-v="${klic}:${h}"]`); };
   await p.tap('#pauza'); await p.tap('#postava-tl'); over(await p.isVisible('#satnik-panel'), 'úprava postavičky se otevře z mobilu');
@@ -213,7 +260,7 @@ if (cast === 'vnitrky') {
     for (const o of lide.osoby) {
       const d = o.d, k = o.f.doma; for (const m of [k, ...(d.mista ?? [])]) { const dal = dojdu(m.x, m.z); if (!volno(m.x, m.z) || dal > 45) v.mista.push(`${d.jmeno} (volno ${volno(m.x, m.z)}, od cesty ${dal.toFixed(0)} m)`); }
       let u = 0; for (; u < 12; u++) if (volno(k.x + Math.cos(u * 0.52) * 2.4, k.z + Math.sin(u * 0.52) * 2.4)) break; h.presun(k.x + Math.cos(u * 0.52) * 2.4, k.z + Math.sin(u * 0.52) * 2.4); fyzika.nactiOkoli(h.poloha.x, h.poloha.z, true); h.rychlost = 0; h.krok(dt, { x: 0, z: 0 }); snimek(); snimek();
-      lide.promluv(); const prvni = document.querySelector('#rozhovor-jmeno').textContent === d.jmeno && document.querySelector('#rozhovor-mista').textContent === d.zacatek.text; klik(1); const odpoved = document.querySelector('#rozhovor-mista').textContent === d.zacatek.volby[1][1]; klik(1); const novinka = d.povidky.includes(document.querySelector('#rozhovor-mista').textContent); klik(0); klik(0);
+      lide.promluv(); const prvni = document.querySelector('#rozhovor-jmeno').textContent === d.jmeno && document.querySelector('#rozhovor-mista').textContent === d.zacatek.text; klik(1); const odpoved = document.querySelector('#rozhovor-mista').textContent === d.zacatek.volby[1][1], m = mise.zadava(d.id) ? 1 : 0; klik(1 + m); const novinka = d.povidky.includes(document.querySelector('#rozhovor-mista').textContent); klik(m); klik(0);
       if (!prvni || !odpoved || !novinka || !lide.prosba || ui.otevreno) { v.mluvi.push(`${d.jmeno} ${prvni} ${odpoved} ${novinka} ${!!lide.prosba}`); mise.rozhovor.zavri(); }
       for (const q of d.prosba.kroky) for (const [x, z] of q.body ?? (q.x !== undefined ? [[q.x, q.z]] : [])) if (!volno(x, z)) v.veci.push(`${d.jmeno} ${x},${z}`);
       const mince = prusvih.mince; let cas = 0;

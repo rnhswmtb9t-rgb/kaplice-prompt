@@ -1,34 +1,124 @@
 {
-  "popis": "Mise. Místa jsou v metrech: x = na východ od kašny, z = na JIH od kašny (sever je záporný), u = kam se postava dívá. Texty můžeš měnit, jak chceš. V rozhovoru má každý kousek text a odpovědi; „jdi“ říká, který kousek následuje, „udelej“: „zacni“ spustí misi, „zavri“ rozhovor ukončí.",
+  "popis": "Mise. Místa jsou v metrech: x = na východ od kašny, z = na JIH od kašny (sever je záporný), u = kam se postava dívá. Texty můžeš měnit, jak chceš. V rozhovoru má každý kousek text a odpovědi; „jdi“ říká, který kousek následuje, „udelej“: „zacni“ spustí misi, „zavri“ rozhovor ukončí. U postavy znamená „osoba“, že misi zadává člověk z data/postavy.json. „najdi“ je hláška po začátku mise, „odmena3“ věc za tři hvězdy.",
   "spolecne": {
-    "mluv": "Promluvit", "vzdat": "Vzdát misi", "vzdano": "Mise zrušena. Nikdo se nezlobí. Skoro nikdo.", "doved": "Ukázat cestu", "znovu": "Zkusit znovu", "nechat": "Teď ne", "diky": "Paráda",
-    "denik": "Mise", "nehrano": "Ještě nehráno", "dalsi": "Další mise se právě chystají.", "mince": "Mince: {kolik}", "najdi": "Sleduj žluté šipky na zemi.", "bezi": "Právě běží", "kolo": "Kolo stojí vedle.",
-    "cepiceAno": "Nasadit kuchařskou čepici", "cepiceNe": "Sundat kuchařskou čepici"
+    "mluv": "Promluvit",
+    "vzdat": "Vzdát misi",
+    "vzdano": "Mise zrušena. Nikdo se nezlobí. Skoro nikdo.",
+    "doved": "Ukázat cestu",
+    "znovu": "Zkusit znovu",
+    "nechat": "Teď ne",
+    "diky": "Paráda",
+    "denik": "Mise",
+    "nehrano": "Ještě nehráno",
+    "dalsi": "Další mise se právě chystají.",
+    "mince": "Mince: {kolik}",
+    "najdi": "Sleduj žluté šipky na zemi.",
+    "bezi": "Právě běží",
+    "kolo": "Kolo stojí vedle.",
+    "cepiceAno": "Nasadit kuchařskou čepici",
+    "cepiceNe": "Sundat kuchařskou čepici",
+    "jine": "Něco jiného",
+    "nove": "V Postavičce na tebe čeká: {co}."
   },
   "mise": [
     {
-      "id": "pizza", "typ": "rozvoz", "nazev": "Teplá pizza", "popis": "Rozvez pět krabic, než vystydnou. Každý náraz jednu rozmačká.",
-      "postava": { "jmeno": "Šéfkuchař Oregano", "x": 1, "z": 9.5, "u": 3.14, "hlas": 150, "obleceni": { "vrch": "#f4f1e8", "spodek": "#3b3f4a", "vlasy": "#2e2320", "vesta": "#c8402f", "batoh": null } },
-      "start": { "x": 0.2, "z": 12.4, "u": -0.2 }, "kolo": [-2.4, 13, 1.4],
+      "id": "pizza",
+      "typ": "rozvoz",
+      "nazev": "Teplá pizza",
+      "popis": "Rozvez pět krabic, než vystydnou. Každý náraz jednu rozmačká.",
+      "postava": {
+        "jmeno": "Šéfkuchař Oregano",
+        "x": 1,
+        "z": 9.5,
+        "u": 3.14,
+        "hlas": 150,
+        "obleceni": {"vrch": "#f4f1e8", "spodek": "#3b3f4a", "vlasy": "#2e2320", "vesta": "#c8402f", "batoh": null},
+        "kuchar": true
+      },
+      "start": {"x": 0.2, "z": 12.4, "u": -0.2},
+      "kolo": [-2.4, 13, 1.4],
       "rozhovor": {
-        "zacatek": { "text": "Á, nohy! Teda… zákazník! Ne, nohy. Potřebuju nohy.", "volby": [{ "text": "Na co nohy?", "jdi": "ukol" }, { "text": "Spěchám", "jdi": "odmitl" }] },
-        "znovu": { "text": "Moje nejrychlejší nohy! Lidi mají zase hlad. Já nevím, kam to dávají.", "volby": [{ "text": "Jedu!", "udelej": "zacni" }, { "text": "Teď ne", "jdi": "odmitl" }] },
-        "ukol": { "text": "Pět pizz a pět hladových lidí po celém městě. Můj poslíček šel v úterý na záchod a ještě se nevrátil.", "volby": [{ "text": "Beru to", "jdi": "rada" }, { "text": "Kolik za to?", "jdi": "penize" }] },
-        "penize": { "text": "Dvacet mincí za pizzu. Za rozmačkanou pět. Tu pak vydávám za specialitu podniku.", "volby": [{ "text": "Beru to", "jdi": "rada" }, { "text": "Radši ne", "jdi": "odmitl" }] },
-        "rada": { "text": "Krabice drž rovně! Každý náraz jednu rozmáčkne. Vezmi si kolo nebo auto, pěšky ti vystydnou. A hlavně žádné skákání přes lavičky.", "volby": [{ "text": "Jedu!", "udelej": "zacni" }] },
-        "odmitl": { "text": "Jak myslíš. Vystydnou. A já s nimi.", "volby": [{ "text": "Tak ahoj", "udelej": "zavri" }] }
+        "zacatek": {
+          "text": "Á, nohy! Teda… zákazník! Ne, nohy. Potřebuju nohy.",
+          "volby": [{"text": "Na co nohy?", "jdi": "ukol"}, {"text": "Spěchám", "jdi": "odmitl"}]
+        },
+        "znovu": {
+          "text": "Moje nejrychlejší nohy! Lidi mají zase hlad. Já nevím, kam to dávají.",
+          "volby": [{"text": "Jedu!", "udelej": "zacni"}, {"text": "Teď ne", "jdi": "odmitl"}]
+        },
+        "ukol": {
+          "text": "Pět pizz a pět hladových lidí po celém městě. Můj poslíček šel v úterý na záchod a ještě se nevrátil.",
+          "volby": [{"text": "Beru to", "jdi": "rada"}, {"text": "Kolik za to?", "jdi": "penize"}]
+        },
+        "penize": {
+          "text": "Dvacet mincí za pizzu. Za rozmačkanou pět. Tu pak vydávám za specialitu podniku.",
+          "volby": [{"text": "Beru to", "jdi": "rada"}, {"text": "Radši ne", "jdi": "odmitl"}]
+        },
+        "rada": {
+          "text": "Krabice drž rovně! Každý náraz jednu rozmáčkne. Vezmi si kolo nebo auto, pěšky ti vystydnou. A hlavně žádné skákání přes lavičky.",
+          "volby": [{"text": "Jedu!", "udelej": "zacni"}]
+        },
+        "odmitl": {"text": "Jak myslíš. Vystydnou. A já s nimi.", "volby": [{"text": "Tak ahoj", "udelej": "zavri"}]}
       },
       "zadani": {
-        "cas": 210, "zaCelou": 20, "zaRozmackanou": 5, "teplaOd": 0.25,
+        "cas": 210,
+        "zaCelou": 20,
+        "zaRozmackanou": 5,
+        "teplaOd": 0.25,
         "stupne": ["Horká", "Teplá", "Vlažná", "Skoro led"],
         "krup": ["Křup! Jedna krabice je placka.", "Křup. To byla šunková.", "Křach! Olivy jsou všude.", "Křup! Teď je to dvojitá pizza v jedné."],
         "voda": "Žbluňk! Jedna krabice plave.",
         "zakaznici": [
-          { "kdo": "Babča z rohu", "kam": "Roh Horské", "x": -126.5, "z": -120.6, "u": -1.2, "cela": "Koláč mám taky. Ale ten je pro hosty.", "mackla": "No co, zuby už stejně nemám.", "obleceni": { "vrch": "#8a5a94", "spodek": "#5b4a68", "vlasy": "#d9d5cc", "batoh": null } },
-          { "kdo": "Soused na dietě", "kam": "Dům č. 920", "x": -333, "z": -163, "u": -1.7, "cela": "Držím dietu. Proto jen jednu.", "mackla": "Placatá má míň kalorií, že jo?", "obleceni": { "vrch": "#3d6da3", "spodek": "#7a7f63", "vlasy": "#6d4a2d", "batoh": null } },
-          { "kdo": "Stavbař s helmou", "kam": "Staveniště", "x": -446, "z": -206, "u": 0.6, "cela": "Výborně, základy jsou tady. Teda oběda.", "mackla": "Tohle uválcoval kolega?", "obleceni": { "vrch": "#53565f", "spodek": "#33475f", "vlasy": "#3b2a1f", "batoh": null, "cepice": "#f2c230", "vesta": "#ee7b22" } },
-          { "kdo": "Kluk s penálem", "kam": "Škola Fantova", "x": -495, "z": -38.4, "u": -1.5, "cela": "Svačinu jsem vyměnil za kartičky.", "mackla": "Ty jo, pizza komiks! Je celá plochá.", "obleceni": { "vrch": "#4f8a6b", "spodek": "#33475f", "vlasy": "#c79b5a", "batoh": "#c8402f" } },
-          { "kdo": "Filmový fanda", "kam": "Kino", "x": -248, "z": 114, "u": 0.9, "cela": "Popcorn byl předkrm.", "mackla": "Viděl jsem to jako trhák. A ono jo.", "obleceni": { "vrch": "#2c2f36", "spodek": "#54493f", "vlasy": "#b5532f", "batoh": null } }
+          {
+            "kdo": "Babča z rohu",
+            "kam": "Roh Horské",
+            "x": -126.5,
+            "z": -120.6,
+            "u": -1.2,
+            "cela": "Koláč mám taky. Ale ten je pro hosty.",
+            "mackla": "No co, zuby už stejně nemám.",
+            "obleceni": {"vrch": "#8a5a94", "spodek": "#5b4a68", "vlasy": "#d9d5cc", "batoh": null}
+          },
+          {
+            "kdo": "Soused na dietě",
+            "kam": "Dům č. 920",
+            "x": -333,
+            "z": -163,
+            "u": -1.7,
+            "cela": "Držím dietu. Proto jen jednu.",
+            "mackla": "Placatá má míň kalorií, že jo?",
+            "obleceni": {"vrch": "#3d6da3", "spodek": "#7a7f63", "vlasy": "#6d4a2d", "batoh": null}
+          },
+          {
+            "kdo": "Stavbař s helmou",
+            "kam": "Staveniště",
+            "x": -446,
+            "z": -206,
+            "u": 0.6,
+            "cela": "Výborně, základy jsou tady. Teda oběda.",
+            "mackla": "Tohle uválcoval kolega?",
+            "obleceni": {"vrch": "#53565f", "spodek": "#33475f", "vlasy": "#3b2a1f", "batoh": null, "cepice": "#f2c230", "vesta": "#ee7b22"}
+          },
+          {
+            "kdo": "Kluk s penálem",
+            "kam": "Škola Fantova",
+            "x": -495,
+            "z": -38.4,
+            "u": -1.5,
+            "cela": "Svačinu jsem vyměnil za kartičky.",
+            "mackla": "Ty jo, pizza komiks! Je celá plochá.",
+            "obleceni": {"vrch": "#4f8a6b", "spodek": "#33475f", "vlasy": "#c79b5a", "batoh": "#c8402f"}
+          },
+          {
+            "kdo": "Filmový fanda",
+            "kam": "Kino",
+            "x": -248,
+            "z": 114,
+            "u": 0.9,
+            "cela": "Popcorn byl předkrm.",
+            "mackla": "Viděl jsem to jako trhák. A ono jo.",
+            "obleceni": {"vrch": "#2c2f36", "spodek": "#54493f", "vlasy": "#b5532f", "batoh": null}
+          }
         ],
         "konec": [
           "Lidi se najedli. Nikdo neřekl jak. Ale najedli se!",
@@ -39,6 +129,291 @@
         "vystydly": "Volal mi zákazník, že si o pizzu zlomil lžičku. Vystydly, kamaráde.",
         "odmena": "Výdělek: {kolik} mincí. Celkem máš {celkem}."
       }
+    },
+    {
+      "id": "koza",
+      "typ": "koza",
+      "nazev": "Koza na náměstí",
+      "popis": "Najdi Amálku na náměstí a doveď ji do zahrádky u hospody. Sní všechno, co potká.",
+      "odmena3": "Kozí rohy",
+      "najdi": "Amálka je na náměstí. Zelí máš v ruce.",
+      "postava": {
+        "jmeno": "Hospodský Pípa",
+        "x": 159.2,
+        "z": 474.2,
+        "u": 1.6,
+        "hlas": 125,
+        "obleceni": {
+          "vrch": "#f1ead8",
+          "spodek": "#3a3f45",
+          "boty": "#3a2c20",
+          "vlasy": "#6d4a2d",
+          "batoh": null,
+          "vesta": "#4c6b45",
+          "vous": "knir",
+          "strih": "plesata",
+          "sirka": 1.18
+        }
+      },
+      "start": {"x": -20, "z": 20, "u": -0.8},
+      "rozhovor": {
+        "zacatek": {
+          "text": "Prosím tě, neviděl někdo Amálku? Bílá, dva rohy, čtyři nohy a žádné vychování.",
+          "volby": [{"text": "Kdo je Amálka?", "jdi": "ukol"}, {"text": "Neviděl nikdo", "jdi": "odmitl"}]
+        },
+        "znovu": {
+          "text": "Tak je zase pryč. Zahrádka plná zelí a ona jde na náměstí. Prý kvůli atmosféře.",
+          "volby": [{"text": "Přivedu ji", "udelej": "zacni"}, {"text": "Teď ne", "jdi": "odmitl"}]
+        },
+        "ukol": {
+          "text": "Naše koza! Je na znaku hospody a myslí si, že jí patří město. Teď stojí na náměstí a ochutnává ho.",
+          "volby": [{"text": "Přivedu ji", "jdi": "rada"}, {"text": "Co když uteče?", "jdi": "utece"}]
+        },
+        "utece": {
+          "text": "Uteče. Když poběžíš, uteče třikrát. Když se budeš plížit, možná ani jednou. Pak už to udělá zelí.",
+          "volby": [{"text": "Dobře, jdu", "jdi": "rada"}, {"text": "Koz se bojím", "jdi": "odmitl"}]
+        },
+        "rada": {
+          "text": "Tady máš hlávku. Drž ji v ruce a Amálka půjde za tebou. Když se cestou zastaví, rychle se k ní vrať, nebo něco sní. Pět věcí ještě zaplatím. Šest ne.",
+          "volby": [{"text": "Jdu pro ni!", "udelej": "zacni"}]
+        },
+        "odmitl": {"text": "Rozumím. Kdyby ti cestou snědla batoh, tak se známe.", "volby": [{"text": "Tak ahoj", "udelej": "zavri"}]}
+      },
+      "zadani": {
+        "start": [-14, 10],
+        "uteky": [[13, -12], [-12, -18], [16, 14]],
+        "veci": 5,
+        "odmena3": 1,
+        "odmena": "Výdělek: {kolik} mincí. Celkem máš {celkem}.",
+        "mince": [30, 50, 80],
+        "utika": ["Méééé! Zelí ano, běhání ne!", "Mééé! Chytni si mě!", "Méé… poslední… kolečko…"],
+        "chycena": "Méé? Zelí! Tak jdeme. Běž napřed.",
+        "laka": ["Méé! Tohle voní!", "Mňam, co je tohle?", "Méé! Svačina!", "Počkej, tohle ještě neznám."],
+        "sezrala": [
+          "Chroup! Amálka snědla jízdní řád. Autobus teď nejede nikdy.",
+          "Chroup! Byl to plakát. Koncert se ruší.",
+          "Chroup! Rohožka s nápisem VÍTEJTE. Zbylo TE.",
+          "Chroup! Někdo dneska nedostane dopis.",
+          "Chroup! Muškáty. Prý trochu kořeněné.",
+          "Chroup! Ceník z hospody. Všechno je zadarmo."
+        ],
+        "sedla": ["Méé. Bolí mě kopyta.", "Méé. Nejdu. Urazila jsem se.", "Méé. Přestávka. Mám na ni nárok."],
+        "vstala": ["Tak jo. Ale jen kvůli zelí.", "Méé. Přemluveno.", "No dobře. Jde se."],
+        "auto": "Méé! Do auta nelezu. Pěšky, nebo nic!",
+        "daleko": "Amálka ti nestačí. Vrať se pro ni!",
+        "doma": "Amálka je doma. A zelí mizí.",
+        "popisy": {
+          "domu": "Zahrádka u hospody",
+          "ceka": "Koza Amálka",
+          "utika": "Amálka utíká!",
+          "zere": "Amálka žere! Vrať se",
+          "sedi": "Amálka trucuje",
+          "nasycena": "Vyzvedni Amálku",
+          "cekaStav": "Pase se",
+          "utikaStav": "Peláší",
+          "jdeStav": "Jde",
+          "zereStav": "Žere!",
+          "sediStav": "Sedí",
+          "nasycenaStav": "Čeká",
+          "domaStav": "Doma"
+        },
+        "konec": [
+          "Je doma! A město je… lehčí. Pošlu na radnici sud.",
+          "Výborně! Pár věcí chybí, ale řekneme, že to byl vítr.",
+          "Vždyť ona skoro nic nesnědla! Ty to s kozami umíš. Nebo se zelím."
+        ],
+        "opakovane": "Zase čistá práce. Amálka o tobě mečí jen v dobrém."
+      }
+    },
+    {
+      "id": "liga",
+      "typ": "liga",
+      "nazev": "Šumavská liga",
+      "popis": "Devět nájezdů proti třem brankářům. A pozor, občas jede auto.",
+      "odmena3": "Dres ligy",
+      "pozvanka": "Šumavská liga",
+      "najdi": "Podrž tlačítko s hokejkou, zamiř a pusť.",
+      "postava": {"jmeno": "Trenérka Blažena", "osoba": "blazena", "hlas": 215, "x": 131, "z": 509, "u": 2.8},
+      "start": {"x": 132, "z": 500.6, "u": 1.57},
+      "rozhovor": {
+        "zacatek": {
+          "text": "Hej hola! Dneska se hraje liga. Šumavská proti zbytku světa. Zbytek světa nepřišel, takže hraješ ty.",
+          "volby": [{"text": "Jaká jsou pravidla?", "jdi": "ukol"}, {"text": "Radši fandím", "jdi": "odmitl"}]
+        },
+        "znovu": {"text": "Odveta! Popelnice celou noc trénovala.", "volby": [{"text": "Jdu na to", "udelej": "zacni"}, {"text": "Teď ne", "jdi": "odmitl"}]},
+        "ukol": {
+          "text": "Tři brankáři, na každého tři rány. První je popelnice. Nesměj se, loni byla brankář roku.",
+          "volby": [{"text": "A ti další?", "jdi": "dalsi"}, {"text": "Jdu na to", "udelej": "zacni"}]
+        },
+        "dalsi": {
+          "text": "Luboš, ten se pořád hýbe. A paní Vlasta s koštětem. Ta čte myšlenky. Namiř na jednu stranu a střel na druhou.",
+          "volby": [{"text": "Jdu na to", "jdi": "rada"}]
+        },
+        "rada": {
+          "text": "Střílí se od půlky, blíž ne. A když někdo zavolá AUTO, uhni. To je nejstarší pravidlo ulice.",
+          "volby": [{"text": "Hrajem!", "udelej": "zacni"}]
+        },
+        "odmitl": {"text": "Fanoušek se taky počítá. Tak hlasitě!", "volby": [{"text": "Tak ahoj", "udelej": "zavri"}]}
+      },
+      "zadani": {
+        "branka": [123.4, 500.9],
+        "pulka": 6.2,
+        "ran": 3,
+        "auta": [2, 5, 7],
+        "hranice": [131, 501, 17],
+        "zaGol": 8,
+        "odmena": "Výdělek: {kolik} mincí. Celkem máš {celkem}.",
+        "trasa": [[138.6, 476], [138, 494], [134.5, 499.4], [127.4, 500.4], [124.4, 504.5], [123.8, 516], [123.8, 530]],
+        "auto": "AUTO! Všichni stranou!",
+        "projelo": "Projelo. Hrajem dál!",
+        "blizko": "Moc blízko! Střílí se od půlky.",
+        "vlastni": "To byla naše branka!",
+        "vedle": ["Vedle! Míček šel na procházku.", "Těsně! O jednu škodovku.", "Vedle. Ale hezky."],
+        "bezHokejky": "Bez hokejky to nejde. Tady je.",
+        "popisek": "{kdo} · góly {goly}",
+        "brankari": [
+          {
+            "jmeno": "Popelnice",
+            "typ": "kos",
+            "sirka": 0.4,
+            "dosah": 0.3,
+            "rychlost": 1.3,
+            "nastup": "Loňský brankář roku.",
+            "chytil": ["Dunk! Popelnice chytá!", "Klap! Rovnou do koše."],
+            "dostal": ["Popelnice mlčí. Je zklamaná.", "Popelnice čekala bioodpad."]
+          },
+          {
+            "jmeno": "Luboš",
+            "typ": "clovek",
+            "sirka": 0.4,
+            "dosah": 0.55,
+            "rychlost": 2.5,
+            "nastup": "Pořád se hýbe. Prý má v botě kamínek.",
+            "chytil": ["Mám ho! Můžu si ho nechat?", "Kamínek pomohl!"],
+            "dostal": ["To bylo tím kamínkem!", "Nekoukal jsem. Ještě jednou!"],
+            "obleceni": {"vrch": "#3f7fb5", "spodek": "#26272d", "vlasy": "#c98f4a", "pokryvka": "prilba", "barva2": "#c8402f", "triko": "pruhy"}
+          },
+          {
+            "jmeno": "Paní Vlasta",
+            "typ": "koste",
+            "sirka": 0.44,
+            "dosah": 0.6,
+            "rychlost": 1.25,
+            "nastup": "Vidí, kam míříš. Zkus ji splést.",
+            "chytil": ["Zameteno!", "Já jsem chytala ještě tenisák!", "Kam míříš, tam zametám."],
+            "dostal": ["No teda! A já tam zrovna zametla.", "Moje oči! Ty brýle jsou na čtení."],
+            "obleceni": {"vrch": "#8a5a94", "spodek": "#5b4a68", "vlasy": "#d9d5cc", "strih": "drdol", "bryle": "dioptricke", "kalhoty": "sukne", "barva2": "#f1ead8"}
+          }
+        ],
+        "konec": [
+          "Góly: {goly}. Nevadí, liga je dlouhá. Asi šedesát let.",
+          "Góly: {goly}. Popelnice tě pochválila. Svým způsobem.",
+          "Góly: {goly}! Slušná forma. Vlasta si jde pro druhé koště.",
+          "Góly: {goly}! Šumavská má mistra! Dres je tvůj, praný byl skoro nedávno."
+        ],
+        "opakovane": "Góly: {goly}! Mistr obhájil. Popelnice jde do důchodu."
+      }
+    },
+    {
+      "id": "svetlo",
+      "typ": "svetlo",
+      "nazev": "Co svítí na Blančáku?",
+      "popis": "V noci tam bliká světlo a nikdo neví proč. Vezmi baterku.",
+      "odmena3": "Tykadla",
+      "pozvanka": "Co svítí na Blančáku?",
+      "najdi": "Stmívá se. Jeď na Blančák, tam to bliká.",
+      "postava": {"jmeno": "Paní Zvěstová", "osoba": "zvestova", "hlas": 250, "x": -10, "z": 21, "u": 0.4},
+      "start": {"x": 645, "z": -284, "u": 0},
+      "kolo": [-6, 26, 1.2],
+      "rozhovor": {
+        "zacatek": {
+          "text": "Pojď blíž. Víš, že na Blančáku v noci něco bliká? Říkala jsem to včera jen čtyřiceti lidem.",
+          "volby": [{"text": "Co to je?", "jdi": "ukol"}, {"text": "To bude vysílač", "jdi": "vysilac"}]
+        },
+        "znovu": {
+          "text": "Bliká to zas! Prý se ten tvůj známý vrátil pro ponožky.",
+          "volby": [{"text": "Podívám se", "udelej": "zacni"}, {"text": "Teď ne", "jdi": "odmitl"}]
+        },
+        "vysilac": {
+          "text": "Vysílač nebliká třikrát krátce, třikrát dlouze a třikrát krátce. Já to počítala. Místo oveček.",
+          "volby": [{"text": "Podívám se tam", "jdi": "rada"}, {"text": "Počkám na zprávy", "jdi": "odmitl"}]
+        },
+        "ukol": {
+          "text": "To právě nikdo neví! Pan Parůžek říká srna. Ale srna s baterkou? Potřebuju někoho, kdo se podívá. A pak mi to řekne první.",
+          "volby": [{"text": "Podívám se tam", "jdi": "rada"}, {"text": "Tmy se bojím", "jdi": "odmitl"}]
+        },
+        "rada": {
+          "text": "Vezmi baterku. Na světýlko posviť zblízka. Baterka nevydrží věčně, tak ji občas zhasni. A kdyby to byla srna, pozdravuj ji.",
+          "volby": [{"text": "Jdu na to", "udelej": "zacni"}]
+        },
+        "odmitl": {"text": "Tak já si něco vymyslím. Stejně to tak vždycky dopadne.", "volby": [{"text": "Tak ahoj", "udelej": "zavri"}]}
+      },
+      "zadani": {
+        "kopec": [644, -300],
+        "talir": [678, -314],
+        "hodina": 22.5,
+        "tri": 70,
+        "dve": 120,
+        "odmena": "Výdělek: {kolik} mincí. Celkem máš {celkem}.",
+        "mince": [40, 60, 90],
+        "mista": [
+          {"x": 650, "z": -311, "text": "Stopa. Tři prsty. To není srna."},
+          {"x": 623, "z": -303, "text": "Obal od sušenky. Složený do letadýlka."},
+          {"x": 618, "z": -325, "text": "Ponožka. Se třemi prsty. Zelená."},
+          {"x": 643, "z": -337, "text": "Nápis v hlíně: MÁTE TU BATERKY?"}
+        ],
+        "ufon": {
+          "x": 671,
+          "z": -309,
+          "u": 1.3,
+          "jmeno": "Ufon Blik",
+          "hlas": 420,
+          "obleceni": {
+            "kuze": "#8fc28a",
+            "vrch": "#8d9296",
+            "spodek": "#5c666e",
+            "boty": "#33403c",
+            "batoh": null,
+            "strih": "plesata",
+            "pokryvka": "antenky",
+            "pusa": "uzas",
+            "vyska": 0.74,
+            "sirka": 0.95,
+            "barva2": "#7dffc8",
+            "triko": "bunda"
+          }
+        },
+        "prichod": "Mezi stromy něco bliká. Dojdi k tomu a posviť na to.",
+        "vybito": "Baterka zhasla. Nech ji chvilku odpočinout.",
+        "paruzek": "Pššt. Vidíš tu srnu? Ta je dneska nějak moc zelená.",
+        "odlet": "Blik nasedá. Ustup kousek, bude to foukat!",
+        "rozhovor": {
+          "zacatek": {
+            "text": "No konečně! Blikám tu třetí týden. Tři krátce, tři dlouze. Copak tu nikdo neumí číst?",
+            "volby": [{"text": "Co potřebuješ?", "jdi": "baterky"}, {"text": "Ty nejsi srna", "jdi": "srna"}]
+          },
+          "srna": {
+            "text": "To mi říká ten pán s dalekohledem taky. Pořád mi nosí seno. Já to jím, ze slušnosti.",
+            "volby": [{"text": "A co potřebuješ?", "jdi": "baterky"}]
+          },
+          "baterky": {
+            "text": "Vybil se mi talíř. Nechal jsem rozsvíceno. Stačily by dvě tužkové baterky. Doma mi za to vynadají ve všech třech dimenzích.",
+            "volby": [{"text": "Vezmi si moje", "jdi": "dik"}]
+          },
+          "dik": {
+            "text": "Ty mi dáš svoje? U nás se za tohle staví sochy. Nemám s sebou sochu. Tak aspoň mince, našel jsem je v kašně.",
+            "volby": [{"text": "Šťastnou cestu!", "jdi": "odlet"}]
+          }
+        },
+        "popisy": {"cesta": "Kopec Blančák", "hleda": "Najdi světýlko", "ufon": "Kdo to tam stojí?", "odlet": "Blik letí domů", "baterka": "Baterka"},
+        "konec": [
+          "Ufon? Zelený? Trvalo ti to, ale stojí to za to. Už to ví celé náměstí.",
+          "Ufon! A slušně vychovaný. Já říkala, že to srna není. Teda teď to říkám.",
+          "Ufon a ještě ho pošleš domů, než jsem stihla dopít kafe! Tady je něco, co mu spadlo z talíře."
+        ],
+        "opakovane": "Tak rychle jsem se novinku ještě nikdy nedozvěděla. A že jich bylo."
+      }
     }
-  ]
+  ],
+  "zahradka": {"cedule": "ZELÍ JE AMÁLKY", "x": 162.8, "z": 478.0, "u": -1.07}
 }

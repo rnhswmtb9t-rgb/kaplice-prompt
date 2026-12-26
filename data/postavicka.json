@@ -1,6 +1,6 @@
 {
   "popis": "Úprava postavičky: záložky, možnosti a barvy. koupit = věc z obchodu (id z obchody.json), která možnost odemkne. Barvy jsou v zápisu #rrggbb.",
-  "texty": { "nadpis": "Postavička", "nahoda": "Náhoda", "hotovo": "Hotovo", "barva": "Barva", "barva2": "Doplňková barva", "zamceno": "Prodává ALFRÉD za {kolik} mincí.", "otevri": "Upravit postavičku", "kuchar": "Tu má na starost šéfkuchař Oregano. Dává ji za tři hvězdy v Teplé pizze.", "bez": "bez barvy",
+  "texty": { "nadpis": "Postavička", "nahoda": "Náhoda", "hotovo": "Hotovo", "barva": "Barva", "barva2": "Doplňková barva", "zamceno": "Prodává ALFRÉD za {kolik} mincí.", "otevri": "Upravit postavičku", "kuchar": "Tu má na starost šéfkuchař Oregano. Dává ji za tři hvězdy v Teplé pizze.", "bez": "bez barvy", "zaMisi": "Dostaneš za tři hvězdy v misi {co}.",
     "hlasky": ["Sluší!", "Tohle na náměstí ještě nikdo neměl.", "Odvážné. Líbí se mi to.", "Zrcadlo kývlo.", "Teď už jen cestu na červený koberec.", "Módní policie bere dovolenou."] },
   "barvy": {
     "kuze": ["#f6d3b5", "#e8b48f", "#d69a70", "#b97a50", "#8f5a3a", "#64402b", "#f3c6c0", "#8fc28a"],
@@ -24,7 +24,7 @@
       { "klic": "pihy", "jmeno": "Pihy", "volby": [[false, "Bez pih"], [true, "S pihami"]] }
     ] },
     { "id": "vrsek", "jmeno": "Vršek", "pohled": "cela", "radky": [
-      { "klic": "triko", "jmeno": "Co nahoru", "obrazky": "trup", "volby": [["svetr", "Svetr"], ["triko", "Tričko"], ["mikina", "Mikina"], ["pruhy", "Pruhy"], ["kosile", "Košile"], ["bunda", "Bunda"], ["saty", "Šaty"]] },
+      { "klic": "triko", "jmeno": "Co nahoru", "obrazky": "trup", "volby": [["svetr", "Svetr"], ["triko", "Tričko"], ["mikina", "Mikina"], ["pruhy", "Pruhy"], ["kosile", "Košile"], ["bunda", "Bunda"], ["saty", "Šaty"], ["dres", "Dres ligy", "mise:liga"]] },
       { "klic": "vrch", "jmeno": "Barva", "barvy": "latka" },
       { "klic": "barva2", "jmeno": "Doplňková barva", "barvy": "latka" }
     ] },
@@ -35,7 +35,7 @@
       { "klic": "boty", "jmeno": "Barva bot", "barvy": "latka" }
     ] },
     { "id": "doplnky", "jmeno": "Doplňky", "pohled": "cela", "radky": [
-      { "klic": "pokryvka", "jmeno": "Na hlavu", "obrazky": "hlava", "volby": [["zadna", "Nic"], ["ksiltovka", "Kšiltovka"], ["celenka", "Čelenka"], ["prilba", "Přilba"], ["kulich", "BAMBULA", "kulich"], ["slamak", "CHALUPÁŘ", "slamak"], ["kuchar", "Kuchařská", "kuchar"]] },
+      { "klic": "pokryvka", "jmeno": "Na hlavu", "obrazky": "hlava", "volby": [["zadna", "Nic"], ["ksiltovka", "Kšiltovka"], ["celenka", "Čelenka"], ["prilba", "Přilba"], ["kulich", "BAMBULA", "kulich"], ["slamak", "CHALUPÁŘ", "slamak"], ["kuchar", "Kuchařská", "kuchar"], ["rohy", "Kozí rohy", "mise:koza"], ["antenky", "Tykadla", "mise:svetlo"]] },
       { "klic": "krk", "jmeno": "Na krk", "obrazky": "trup", "volby": [["zadny", "Nic"], ["sala", "Šála"], ["kravata", "Kravata"], ["motylek", "Motýlek", "motylek"]] },
       { "klic": "batoh", "jmeno": "Batoh", "barvy": "latka", "bez": true }
     ] }

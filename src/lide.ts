@@ -49,7 +49,11 @@ export class Lide {
     const { d } = o, poprve = !this.pamet.potkal[d.id]; this.natoc(o.f.kde); this.pamet.potkal[d.id] = (this.pamet.potkal[d.id] ?? 0) + 1; this.uloz();
     if (this.prosba?.kdo === d) { this.rekni(o, T.bezi, [{ text: T.beru, udelej: () => this.zavri() }, { text: T.zrus, udelej: () => { this.zavri(); this.zrusProsbu(true); } }]); return; }
     if (poprve) { this.rekni(o, d.zacatek.text, d.zacatek.volby.map(([otazka, odpoved]) => ({ text: otazka, udelej: () => this.rekni(o, odpoved, this.nabidka(o)) }))); return; }
-    const plati = d.kdyz.find(([kdy]) => !o.rikal.has(kdy as string) && this.plati(kdy as string, d)); if (plati) o.rikal.add(plati[0] as string);
+    // Kdo zadává misi, kterou ještě nikdo nehrál, začne sám o ní.
+    const mise = this.s.mise.nabidka(d.id); if (mise?.hned) mise.rekni(() => this.pozdrav(o)); else this.pozdrav(o);
+  }
+  private pozdrav(o: Osoba) {
+    const { d } = o, plati = d.kdyz.find(([kdy]) => !o.rikal.has(kdy as string) && this.plati(kdy as string, d)); if (plati) o.rikal.add(plati[0] as string);
     this.rekni(o, plati ? (plati[1] as string) : d.znovu[this.pamet.potkal[d.id] % d.znovu.length], this.nabidka(o));
   }
   private plati(kdy: string, d: Kdo) {
@@ -59,8 +63,8 @@ export class Lide {
   private rekni(o: Osoba, text: string, volby: Odpoved[]) { this.s.mise.rozhovor.rekni(o.d.jmeno, text, volby, o.d.hlas); }
   private zavri() { this.s.mise.rozhovor.zavri(); }
   private nabidka(o: Osoba): Odpoved[] {
-    const { d } = o, p = d.prosba;
-    return [{ text: p.tlacitko, udelej: () => this.rekni(o, p.nabidka, [{ text: T.beru, udelej: () => { this.zavri(); this.zacniProsbu(d); } }, { text: T.ne, udelej: () => this.zavri() }]) },
+    const { d } = o, p = d.prosba, m = this.s.mise.nabidka(d.id);
+    return [...(m ? [m.volba] : []), { text: p.tlacitko, udelej: () => this.rekni(o, p.nabidka, [{ text: T.beru, udelej: () => { this.zavri(); this.zacniProsbu(d); } }, { text: T.ne, udelej: () => this.zavri() }]) },
       { text: T.povidej, udelej: () => this.rekni(o, d.povidky[o.rec++ % d.povidky.length], this.nabidka(o)) }, { text: T.ahoj, udelej: () => this.zavri() }];
   }
   // Náhodná věta, ale ne žádná z posledních deseti.
@@ -115,7 +119,7 @@ export class Lide {
       const ma = this.misto(o.d); if ((ma.x !== o.f.doma.x || ma.z !== o.f.doma.z) && !this.prosba && !mluvi && [ma, o.f.doma].every((q) => Math.hypot(q.x - k.x, q.z - k.z) > 90)) o.f.presun(ma);
       o.f.obnov(dt, k, vuz); const d = Math.hypot(o.f.kde.x - k.x, o.f.kde.z - k.z); o.f.mava = d < 20 && d > 6 && !this.pamet.potkal[o.d.id] && !mluvi;
       if (d < nej && h.rychlost < 4 && Math.abs(o.f.kde.y - k.y) < 2.5) { nej = d; this.pobliz = o; }
-      if (hraje && !mluvi && d < 70 && !mise.bezi && !this.prosba) { const s = Math.min(2.2, Math.max(1, d / 16)), y = o.f.kde.y + 2.32 + Math.sin(this.cas * 2.4 + n) * 0.06; m.makeRotationY(Math.atan2(oko.position.x - o.f.kde.x, oko.position.z - o.f.kde.z)).scale(new THREE.Vector3(s, s, s)).setPosition(o.f.kde.x, y + (s - 1) * 0.25, o.f.kde.z); this.bubliny.setMatrixAt(n, m); this.bubliny.setColorAt(n++, barvicka.set(this.pamet.prosby[o.d.id] ? '#ffffff' : '#ffc928')); }
+      if (hraje && !mluvi && d < 70 && !mise.bezi && !this.prosba && !mise.zadava(o.d.id)) { const s = Math.min(2.2, Math.max(1, d / 16)), y = o.f.kde.y + 2.32 + Math.sin(this.cas * 2.4 + n) * 0.06; m.makeRotationY(Math.atan2(oko.position.x - o.f.kde.x, oko.position.z - o.f.kde.z)).scale(new THREE.Vector3(s, s, s)).setPosition(o.f.kde.x, y + (s - 1) * 0.25, o.f.kde.z); this.bubliny.setMatrixAt(n, m); this.bubliny.setColorAt(n++, barvicka.set(this.pamet.prosby[o.d.id] ? '#ffffff' : '#ffc928')); }
     }
     this.bubliny.count = n; this.bubliny.visible = n > 0; this.bubliny.instanceMatrix.needsUpdate = true; if (this.bubliny.instanceColor) this.bubliny.instanceColor.needsUpdate = true;
     if (mluvi && this.mluviS) { this.mluviS.stoji = 0.6; chodci.obnov(dt, k.x, k.z, vuz); } else this.mluviS = null;      // svět kolem se při pokecu hýbe dál

@@ -22,7 +22,7 @@ import { Lide } from './lide';
 import { Mapa } from './mapa';
 import { Mesto } from './mesto';
 import { Jerab } from './jerab';
-import { Mise } from './mise';
+import { Mise, type Vic } from './mise';
 import { Mista } from './mista';
 import { postavNamesti } from './namesti';
 import { HODINY, KVALITA, nactiVolby, type Uroven } from './nastaveni';
@@ -130,9 +130,10 @@ async function spust() {
     namesti: () => { if (vnitrky.uvnitr) vnitrky.venHned(); if (jizda.aktivni) jizda.vystup(); prusvih.konec(); h.presun(START.x, START.z); h.natoceni = kamera.uhel = 0; zbytek = 0; zacniProlet(true); },
     zmena: () => { pouzijVolby(); const k = JSON.stringify(volby.kvalita); if (k !== minulaKvalita) { minulaKvalita = k; auto = 'stredni'; smiZvysit = true; pouzijKvalitu(); } },
   });
-  const mise = new Mise({ mapa, fyzika, graf, h, jizda, prusvih, ui, scena, postava, kamera, vibruj, zvuky: () => volby.zvuky });
-  const lide = new Lide({ mapa, fyzika, graf, h, jizda, prusvih, ui, scena, postava, kamera, vibruj, zvuky: () => volby.zvuky, mise, chodci, obloha, naHrbitove });
+  const vic = { chodniky, obloha } as Vic, mise = new Mise({ mapa, fyzika, graf, h, jizda, prusvih, ui, scena, postava, kamera, vibruj, zvuky: () => volby.zvuky, vic });
+  const lide = new Lide({ mapa, fyzika, graf, h, jizda, prusvih, ui, scena, postava, kamera, vibruj, zvuky: () => volby.zvuky, mise, chodci, obloha, naHrbitove, vic });
   const nastroje = new Nastroje({ mapa, fyzika, h, jizda, prusvih, ui, scena, postava, kamera, chodci, lide, obloha, naHrbitove, vibruj, zvuky: () => volby.zvuky });
+  Object.assign(vic, { lide, nastroje, rozhovor: mise.rozhovor, zahradka: mise.zahradka, majak: mise.majak, mise });
   const vnitrky = new Vnitrky({ h, ui, postava, prusvih, mise, jizda, nastroje, obloha, kamera, ovladani, fyzika, mapa, scena, kreslic, zvuky: () => volby.zvuky, vibruj });
   const satnik = new Satnik({ postava, nakup: vnitrky.nakup, mise, ui, kreslic, hlaska: (t) => ui.hlaska(t, 3) }); $('postava-tl').onclick = () => { ui.zavriMobil(); ovladani.pust(); satnik.otevri(); };
   const telefon = new Telefon({ satnik: () => { ui.zavriMobil(); satnik.otevri(); }, nakup: vnitrky.nakup, nastroje, ui, mise, h, jizda, graf, mapa, obloha, prusvih, rekord, privolej: (t) => akce.privolej(t) });

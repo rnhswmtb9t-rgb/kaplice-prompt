@@ -13,7 +13,7 @@ import type { Mapa } from './mapa';
 import { Megafon, modelMegafonu } from './megafon';
 import { Micek, modelFlorbalky } from './micek';
 import type { Obloha } from './obloha';
-import type { Postava } from './postava';
+import type { Naradi, Postava } from './postava';
 import type { Prusvih } from './prusvih';
 import type { Rozhrani } from './rozhrani';
 
@@ -27,7 +27,8 @@ const IKONY: Record<Druh, string> = {
 const ikona = (d: Druh) => `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKONY[d]}</svg>`;
 
 export class Nastroje {
-  drzi: VRuce | null = null; readonly fotak: Fotak; readonly micek: Micek; readonly baterka: Baterka; readonly megafon: Megafon; readonly pamet = { ukoly: [] as string[], kocky: [] as string[], micek: { goly: 0, nejGol: 0 } };
+  drzi: VRuce | null = null; nese: Naradi | null = null;      // nese = věc z mise, když ruka nemá jiný nástroj
+  readonly fotak: Fotak; readonly micek: Micek; readonly baterka: Baterka; readonly megafon: Megafon; readonly pamet = { ukoly: [] as string[], kocky: [] as string[], micek: { goly: 0, nejGol: 0 } };
   private modely: Record<VRuce, THREE.Group>; private nabiji = -1; private smi = false; private ukazano = '';
 
   constructor(private s: SvetNastroju) {
@@ -68,7 +69,7 @@ export class Nastroje {
   obnov(dt: number, smi: boolean, stoji: boolean) {
     const { h, postava, ui, jizda, naHrbitove } = this.s, foto = this.fotak.zapnuto; if (this.drzi && ((this.drzi !== 'baterka' && !stoji && naHrbitove(h.poloha.x, h.poloha.z)) || h.plave)) { ui.hlaska(h.plave ? T.voda : T.hrbitov, 3); this.schovej(); }
     this.smi = smi && !foto; if (!this.smi) { this.nabiji = -1; if (!$('hesla').hidden) this.megafon.otevri(false); } if (jizda.aktivni && this.micek.sit.visible) this.micek.schovej(); else if (this.drzi === 'florbalka' && !jizda.aktivni && !this.micek.sit.visible) this.micek.dej();
-    if (this.nabiji >= 0) this.nabiji += dt; postava.zvednuto = this.drzi === 'megafon' ? Math.min(1, this.megafon.zvednuto * 4) : Math.min(1, Math.max(0, this.nabiji) / 0.9); postava.naradi = foto && this.fotak.jeSelfie ? 'selfie' : this.drzi;
+    if (this.nabiji >= 0) this.nabiji += dt; postava.zvednuto = this.drzi === 'megafon' ? Math.min(1, this.megafon.zvednuto * 4) : Math.min(1, Math.max(0, this.nabiji) / 0.9); postava.naradi = foto && this.fotak.jeSelfie ? 'selfie' : this.drzi ?? this.nese;
     postava.drzNastroj(stoji ? 0 : dt); this.micek.obnov(stoji ? 0 : dt); this.baterka.obnov(stoji ? 0 : dt, this.drzi === 'baterka' && !jizda.aktivni); this.megafon.obnov(stoji ? 0 : dt); this.fotak.obnov(stoji ? 0 : dt);
     const tl = $('akce-tl'), text = !this.drzi ? '' : this.drzi === 'florbalka' ? (this.micek.drzim ? T.strela : T.novy) : this.drzi === 'baterka' ? (this.baterka.sviti ? T.sviti : T.nesviti) : T.zakric; tl.hidden = !this.smi || !this.drzi; tl.style.setProperty('--sila', `${Math.round(Math.min(1, Math.max(0, this.nabiji) / 0.9) * 100)}%`);
     if (this.ukazano !== `${this.drzi}${text}`) { this.ukazano = `${this.drzi}${text}`; if (this.drzi) { tl.innerHTML = ikona(this.drzi); tl.setAttribute('aria-label', text); } tl.classList.toggle('sviti', this.drzi === 'baterka' && this.baterka.sviti); for (const d of DRUHY) $(`nastroj-${d}`).setAttribute('aria-pressed', String(d === this.drzi)); }

@@ -9,13 +9,17 @@ import { gol, tuk } from './zvuky';
 const R = 0.075, T = data.micek, vyber = (a: string[]) => a[Math.floor(Math.random() * a.length)];
 // Branky: šířka a výška otvoru. Otevřená strana míří k −z modelu.
 const ROZMERY: Record<string, [number, number]> = { branka: [7.3, 2.44], brankaMala: [3.2, 2], florbalBranka: [1.6, 1.15] };
-interface Branka { x: number; z: number; s: number; c: number; sirka: number; vyska: number }
+export interface Branka { x: number; z: number; s: number; c: number; sirka: number; vyska: number }
 export const BRANKY: Branka[] = Object.values(veci).flatMap((m) => (typeof m === 'object' && 'kusy' in m ? Object.entries(m.kusy as Record<string, number[][]>).flatMap(([co, kde]) => (ROZMERY[co] ? kde.map(([x, sever, u]) => ({ x, z: -sever, s: Math.sin(u), c: Math.cos(u), sirka: ROZMERY[co][0], vyska: ROZMERY[co][1] })) : [])) : []));
 const SKODOVKY = (veci.sumavska.kusy as Record<string, number[][]>).autoCerne.map(([x, y]) => ({ x, z: -y }));
 export const modelFlorbalky = () => { const g = new THREE.Group(), cepel = barva(new THREE.BoxGeometry(0.05, 0.09, 0.3).rotateY(0.25).translate(0.3, -0.74, -0.95), '#f0e23a'); g.add(dil(tyc([0.12, 0.42, -0.24], [0.28, -0.7, -0.82], 0.019, '#26272d')), dil(tyc([0.12, 0.42, -0.24], [0.155, 0.18, -0.36], 0.026, '#c8402f')), dil(cepel)); return g; };
 
 export class Micek {
   readonly sit = dil(barva(new THREE.IcosahedronGeometry(R, 1), '#fdfdf6')); readonly p = new THREE.Vector3(); readonly v = new THREE.Vector3(); drzim = false; vSiti = 0; private volny = 0; private vraceno = false; private odkud = { x: 0, z: 0 }; private toc = 0; private skoda = 0; private smer = new THREE.Vector3();
+  // Šumavská liga: brankář, který může míček chytit, a co se má stát při ráně a gólu.
+  brankar: ((x: number, z: number, p: THREE.Vector3) => boolean) | null = null; naGol: ((b: Branka) => void) | null = null; naStrelu: (() => void) | null = null; get dobaLetu() { return this.volny; }
+  // O kolik do strany od středu branky by míček letěl, kdyby šel z místa x, z směrem u.
+  bokV(b: Branka, x: number, z: number, u: number) { const sx = -Math.sin(u), sz = -Math.cos(u), k = sx * b.s + sz * b.c, lz = (x - b.x) * b.s + (z - b.z) * b.c; if (k < 0.2) return 0; const d = -lz / k; return (x + sx * d - b.x) * b.c - (z + sz * d - b.z) * b.s; }
   constructor(private s: SvetNastroju, private pocty: { goly: number; nejGol: number }, private uloz: () => void) { this.sit.visible = false; s.scena.add(this.sit); }
   // Nový míček k noze.
   dej() { this.drzim = true; this.vSiti = this.volny = 0; this.v.set(0, 0, 0); this.uHole(1); this.sit.visible = true; }
@@ -24,8 +28,10 @@ export class Micek {
   // Vystřelí tam, kam se dívá kamera. sila 0 až 1. Když je poblízku branka, ránu trochu srovná.
   strel(sila: number, uhel: number) {
     if (!this.drzim) return; const { h, zvuky } = this.s, k = h.poloha; let u = uhel;
-    for (const b of BRANKY) { const dx = b.x + b.s * 0.4 - k.x, dz = b.z + b.c * 0.4 - k.z, d = Math.hypot(dx, dz), r = Math.atan2(-dx, -dz) - uhel, o = Math.atan2(Math.sin(r), Math.cos(r)); if (d < 32 && Math.abs(o) < 0.24 && dx * b.s + dz * b.c > 0) u = uhel + o * 0.85; }
-    const v = 9 + sila * 17; this.v.set(-Math.sin(u) * v, 1.2 + sila * 2.6, -Math.cos(u) * v); this.drzim = this.vraceno = false; this.volny = 0; this.odkud = { x: k.x, z: k.z }; if (zvuky()) tuk(0.5 + sila / 2);
+    // Při lize se rána jen přidrží mezi tyčemi, trefit se vedle brankáře musí hráč sám.
+    if (this.brankar) for (const b of BRANKY) { const o = this.bokV(b, k.x, k.z, uhel), d = Math.hypot(b.x - k.x, b.z - k.z); if (o && d < 20 && Math.abs(o) < 2.2) { const l = Math.max(-0.62, Math.min(0.62, o)); u = Math.atan2(-(b.x + b.c * l - this.p.x), -(b.z - b.s * l - this.p.z)); } }
+    else for (const b of BRANKY) { const dx = b.x + b.s * 0.4 - k.x, dz = b.z + b.c * 0.4 - k.z, d = Math.hypot(dx, dz), r = Math.atan2(-dx, -dz) - uhel, o = Math.atan2(Math.sin(r), Math.cos(r)); if (d < 32 && Math.abs(o) < 0.24 && dx * b.s + dz * b.c > 0) u = uhel + o * 0.85; }
+    const v = 9 + sila * 17; this.v.set(-Math.sin(u) * v, 1.2 + sila * 2.6, -Math.cos(u) * v); this.drzim = this.vraceno = false; this.volny = 0; this.odkud = { x: k.x, z: k.z }; if (zvuky()) tuk(0.5 + sila / 2); this.naStrelu?.();
   }
   // Míček u čepele: při běhu se ťuká ze strany na stranu.
   private uHole(dt: number) {
@@ -42,6 +48,7 @@ export class Micek {
     if (this.vSiti > 0) { this.vSiti += dt; v.x *= 0.9; v.z *= 0.9; if (this.vSiti > 1.6 && dh > 2.6) { this.dej(); return; } }
     else if (this.volny > 0.35 && dh < 1 && Math.abs(p.y - k.y) < 1 && v.length() < 14) { this.dej(); return; }
     if (this.volny > 14 || dh > 75) { this.dej(); return; }
+    if (this.brankar && !this.vSiti && this.brankar(px, pz, this.smer.set(px + v.x * dt, p.y, pz + v.z * dt))) { v.multiplyScalar(-0.25); v.y = 1; return; }
     v.y -= 14 * dt; const vh = Math.hypot(v.x, v.z), krokem = vh * dt;
     if (krokem > 1e-4 && !this.vSiti) {
       this.smer.set(v.x / vh, 0, v.z / vh); const o = krokem + R + 0.06; if (this.golem(px, p.y, pz, px + this.smer.x * o, pz + this.smer.z * o)) return;
@@ -67,7 +74,7 @@ export class Micek {
       if (Math.abs(x - b.x) > 5 || Math.abs(z - b.z) > 5) continue; const lz = (x - b.x) * b.s + (z - b.z) * b.c, lz2 = (x2 - b.x) * b.s + (z2 - b.z) * b.c, t = (-0.34 - lz) / (lz2 - lz || 1), predni = b.vyska < 1.5 ? -0.34 : -0.08;      // florbalová branka má pevnou překážku už kousek před tyčemi
       if (lz > predni || lz2 < predni) continue; const lx = ((x + (x2 - x) * Math.min(1, Math.max(0, t))) - b.x) * b.c - ((z + (z2 - z) * Math.min(1, Math.max(0, t))) - b.z) * b.s; if (Math.abs(lx) > b.sirka / 2 - R || y > mapa.vyska(b.x, b.z) + b.vyska - R) continue;
       this.p.set(x2 + b.s * 0.45, y, z2 + b.c * 0.45); this.v.multiplyScalar(0.12); this.vSiti = 0.001; const dal = Math.round(Math.hypot(this.odkud.x - b.x, this.odkud.z - b.z)), prvni = !this.pocty.goly, rekord = dal > this.pocty.nejGol && !prvni; this.pocty.goly++; this.pocty.nejGol = Math.max(dal, this.pocty.nejGol); this.uloz();
-      ui.hlaska((rekord ? T.rekord : vyber(T.gol)).replace('{kolik}', String(dal)) + (prvni ? ` ${T.prvni.replace('{kolik}', String(T.odmena))}` : ''), 3); if (prvni) this.s.prusvih.vydelej(T.odmena); if (zvuky()) gol(); vibruj(60); this.oslava(h.poloha); return true;
+      if (this.naGol) this.naGol(b); else ui.hlaska((rekord ? T.rekord : vyber(T.gol)).replace('{kolik}', String(dal)) + (prvni ? ` ${T.prvni.replace('{kolik}', String(T.odmena))}` : ''), 3); if (prvni) this.s.prusvih.vydelej(T.odmena); if (zvuky()) gol(); vibruj(60); this.oslava(h.poloha); return true;
     }
     return false;
   }

@@ -40,3 +40,8 @@ export const megafon = (slabik: number) => hraj((z, t) => {
   const f = z.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1300; f.Q.value = 1.6; f.connect(z.destination); ton(z, t, 'square', 2400, 2300, 0.07, 0.1, f);
   for (let i = 0; i < Math.min(9, slabik); i++) { const v = 210 + Math.random() * 130; ton(z, t + 0.13 + i * 0.14, 'sawtooth', v, v * (0.75 + Math.random() * 0.5), 0.13, 0.5, f); }
 });
+// Zvuky misí: koza, auto, světýlko a vzlet talíře.
+export const mekot = () => hraj((z, t) => { for (let i = 0; i < 5; i++) ton(z, t + i * 0.075, 'sawtooth', 430 - i * 18, 360 - i * 18, 0.07, 0.07); });
+export const klakson = () => hraj((z, t) => { for (const [f, d] of [[392, 0], [494, 0], [392, 0.28], [494, 0.28]]) ton(z, t + d, 'square', f, f, 0.2, 0.05); });
+export const pipnuti = () => hraj((z, t) => { [880, 1320, 1760].forEach((f, i) => ton(z, t + i * 0.08, 'sine', f, f * 1.3, 0.12, 0.1)); });
+export const vznos = () => hraj((z, t) => { ton(z, t, 'sine', 90, 620, 5.5, 0.12); ton(z, t, 'triangle', 135, 940, 5.5, 0.05); for (let i = 0; i < 14; i++) ton(z, t + i * 0.36, 'sine', 700 + i * 60, 900 + i * 70, 0.16, 0.05); });
