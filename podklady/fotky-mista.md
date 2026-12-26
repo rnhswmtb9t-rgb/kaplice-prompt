@@ -69,3 +69,7 @@ Značky aut, loga a jména firem se do hry nepřenášejí, místo nich jen obec
 - Budova 116187881 u ZŠ Fantova v mapě je, ale na fotce i leteckém snímku už nestojí (je tam štěrkové parkoviště), proto ve hře není.
 - Dveře se žlutým schodištěm v ZŠ Školní (9357) jsou **školní družina**.
 - V jednom z domů 9348 / 9347 je škola, autor zjistí jaká `[OVĚŘIT]`.
+- Šedá budova na fotkách 9403 a 9404 je **pošta, v provozu**.
+- Prázdný pozemek vedle pošty: nechat rozbitý s plotem na pneumatikách, udělat na něm **skákání na kole**. Atmosféra temnějšího místa, možná se později zapojí do příběhu.
+- Bílý dům u hřiště (9416) je **místní hospoda**. Travnatý plácek s brankou u její oprýskané zdi je místo na **fotbal**.
+- **Florbal** (Šumavská liga) patří na asfalt ve dvoře před parkoviště (9414, 9415, 9417).
