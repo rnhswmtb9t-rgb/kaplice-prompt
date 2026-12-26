@@ -5,7 +5,7 @@ import type { Figurka } from './figurka';
 import type { Gesto } from './gesta-pohyb';
 import type { Hrac } from './hrac';
 import type { Postava } from './postava';
-import { plesk } from './rozhovor';
+import { plesk } from './zvuky';
 import type { Rozhrani } from './rozhrani';
 
 const $ = (id: string) => document.getElementById(id)!, vyber = (a: string[]) => a[Math.floor(Math.random() * a.length)], G = data.gesta;
@@ -17,7 +17,7 @@ export class Gesta {
   constructor(private s: Svet) {
     const nabidka = $('gesta'), tl = $('gesta-tl'); tl.setAttribute('aria-label', data.gestaNazvy.otevri);
     tl.addEventListener('pointerdown', (e) => { e.preventDefault(); this.otevri(!!nabidka.hidden); });
-    for (const g of ['mavani', 'placak', 'tanec'] as const) { const b = document.createElement('button'); b.id = `gesto-${g}`; b.textContent = data.gestaNazvy[g]; b.addEventListener('pointerdown', (e) => { e.preventDefault(); this.otevri(false); this.udelej(g); }); nabidka.append(b); }
+    for (const g of ['mavani', 'placak', 'tanec'] as const) { const b = document.createElement('button'); b.id = `gesto-${g}`; b.textContent = data.gestaNazvy[g]; b.addEventListener('pointerdown', (e) => { e.preventDefault(); this.otevri(false); this.udelej(g); }); $('gesta-rada').append(b); }
     addEventListener('keydown', (e) => { const g = ({ Digit1: 'mavani', Digit2: 'placak', Digit3: 'tanec' } as Record<string, Gesto>)[e.code]; if (g && !e.repeat) this.udelej(g); });
   }
   otevri(ano: boolean) { $('gesta').hidden = !ano; $('gesta-tl').setAttribute('aria-expanded', String(ano)); }

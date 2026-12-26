@@ -6,6 +6,7 @@ import type { Jizda } from './jizda';
 import type { Mapa } from './mapa';
 import { Mapka, MISTA, type Bod, type Znacka } from './mapka';
 import type { Mise } from './mise';
+import type { Nastroje } from './nastroje';
 import type { Obloha } from './obloha';
 import { jmenoMista } from './pojmenovana';
 import type { Prusvih } from './prusvih';
@@ -19,7 +20,7 @@ interface Vyber extends Bod { jmeno: string; znacka: Znacka | null }
 export class Telefon {
   readonly mapka = new Mapka($('mapa-platno') as HTMLCanvasElement); vyber: Vyber | null = null; cesta: Bod[] = []; private metru = 0; private dojde = false; private zbyva = 0; private poprve = true;
 
-  constructor(private s: { ui: Rozhrani; mise: Mise; h: Hrac; jizda: Jizda; graf: Graf; mapa: Mapa; obloha: Obloha; prusvih: Prusvih; rekord: RekordPlacu; privolej: (typ: 'kolo' | 'auto') => void }) {
+  constructor(private s: { ui: Rozhrani; mise: Mise; h: Hrac; jizda: Jizda; graf: Graf; mapa: Mapa; obloha: Obloha; prusvih: Prusvih; rekord: RekordPlacu; nastroje: Nastroje; privolej: (typ: 'kolo' | 'auto') => void }) {
     const { ui } = s;
     ui.priMobilu = () => this.stavovyRadek(); ui.priOtevreni.mapa = () => this.otevriMapu(); ui.priOtevreni.batoh = () => this.batoh();
     this.mapka.naKlepnuti = (kde, znacka) => this.klepnuto(kde, znacka);
@@ -83,10 +84,10 @@ export class Telefon {
     })); $('mapa-seznam').scrollTop = 0;
   }
 
-  // --- batoh: oblečení a úspěchy. Nástroje do ruky přibudou později. ---
+  // --- batoh: nástroje, oblečení a úspěchy ---
   private batoh() {
-    const { mise, rekord, prusvih } = this.s, dil = (nadpis: string, ...co: Node[]) => { const d = document.createElement('section'), h = document.createElement('h3'); h.textContent = nadpis; d.append(h, ...co); return d; }, p = (t: string) => { const e = document.createElement('p'); e.textContent = t; return e; };
+    const { mise, rekord, prusvih, nastroje } = this.s, n = nastroje.doBatohu(), dil = (nadpis: string, ...co: Node[]) => { const d = document.createElement('section'), h = document.createElement('h3'); h.textContent = nadpis; d.append(h, ...co); return d; }, p = (t: string) => { const e = document.createElement('p'); e.textContent = t; return e; };
     const cepice = document.createElement('button'); cepice.id = 'batoh-cepice'; cepice.textContent = mise.textCepice(); cepice.onclick = () => { mise.prevlecCepici(); this.batoh(); };
-    $('batoh-obsah').replaceChildren(dil(T.obleceni, mise.maCepici ? cepice : p(T.bezObleceni)), dil(T.uspechy, p(T.mince.replace('{kolik}', String(prusvih.mince))), p(rekord.nej ? T.rekord.replace('{kolik}', rekord.nej.toFixed(1).replace('.', ',')) : T.bezRekordu)));
+    $('batoh-obsah').replaceChildren(dil(n.nadpis, ...n.obsah), dil(T.obleceni, mise.maCepici ? cepice : p(T.bezObleceni)), dil(T.uspechy, p(T.mince.replace('{kolik}', String(prusvih.mince))), p(rekord.nej ? T.rekord.replace('{kolik}', rekord.nej.toFixed(1).replace('.', ',')) : T.bezRekordu), ...n.statistiky));
   }
 }

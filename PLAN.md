@@ -76,8 +76,14 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Gesta: zamávat, placák, tanec; lidé kolem reagují, na hřbitově se netancuje (`src/gesta.ts`)
 - [x] Aplikace Lidi v mobilu: koho hráč zná, kde stojí, cesta k němu, stav prosby
 - [x] Bistro U DVOU M před kinem místo kavárny (`src/bistro.ts`)
-- [ ] 🛑 Postavy: schválení autora
-- [ ] 3. Nástroje: foťák s albem, florbalka s míčkem, baterka, megafon
+- [x] 🛑 Postavy: schválení autora
+- [x] 3. Nástroje do ruky: nabídka pod tlačítkem s rukou i v Batohu, tlačítko akce vedle skoku (`src/nastroje.ts`, texty a místa v `data/nastroje.json`)
+  - Foťák: pohled očima postavy, selfie, přiblížení, 12 foto úkolů za mince (`src/fotak.ts`). Fotky zůstávají jen v telefonu hráče, nejvýš 60 (`src/album.ts`).
+  - Florbalka: míček se odráží od zdí, gól platí do každé branky ve městě, trefený člověk ho vrátí (`src/micek.ts`)
+  - Baterka: svítí v noci, najde se s ní 8 koček (`src/baterka.ts`)
+  - Megafon: čtyři hesla, lidé reagují, strážník taky (`src/megafon.ts`)
+- [x] Postavy a chodci mají oči a pusu, aby byly na fotkách vidět výrazy
+- [ ] 🛑 Nástroje: schválení autora
 - [ ] 4. Obchod a oblečení za mince
 
 ### Mise vybrané autorem

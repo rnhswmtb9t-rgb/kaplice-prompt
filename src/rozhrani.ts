@@ -5,7 +5,7 @@ import telefon from '../data/telefon.json';
 import { Vector3, type PerspectiveCamera } from 'three';
 import { ulozVolby, type Volby } from './nastaveni';
 const $ = (id: string) => document.getElementById(id)!;
-const APLIKACE = ['mapa', 'lide', 'denik', 'batoh', 'odvoz', 'nastaveni', 'ohre'] as const; type Aplikace = (typeof APLIKACE)[number];
+const APLIKACE = ['mapa', 'lide', 'album', 'denik', 'batoh', 'odvoz', 'nastaveni', 'ohre'] as const; type Aplikace = (typeof APLIKACE)[number];
 
 export class Rozhrani {
   otevreno = true;                       // když je otevřené menu, hra stojí
@@ -29,7 +29,7 @@ export class Rozhrani {
     $('namesti').onclick = () => { this.zavriMobil(); akce.namesti(); };
     $('nasednout').addEventListener('pointerdown', (e) => { e.preventDefault(); akce.nasednout(); });
     for (const typ of ['kolo', 'auto'] as const) $(`privolej-${typ}`).onclick = () => { this.zavriMobil(); akce.privolej(typ); };
-    $('straznik-jmeno').textContent = prusvih.straznik.jmeno; $('straznik-slib').textContent = prusvih.straznik.slib;
+    $('straznik-jmeno').textContent = prusvih.straznik.jmeno;
     $('straznik-slib').onclick = () => { $('straznik').hidden = true; this.otevreno = false; };
     for (const k of Object.keys(volby) as (keyof Volby)[]) {      // každé políčko se jmenuje v-<název volby>
       const p = $(`v-${k}`) as HTMLInputElement, zaskrt = p.type === 'checkbox';
@@ -44,7 +44,8 @@ export class Rozhrani {
       this.prepniPauzu();
     });
   }
-  prepniPauzu() { if (!$('rozhovor').hidden) return; const a = APLIKACE.find((q) => !$(q).hidden); if (a) { $(a).hidden = true; return; } if (!$('straznik').hidden) $('straznik-slib').click(); else if (!$('uvod').hidden) { if (!$('hrat').hidden) $('hrat').click(); } else if ($('preskocit').hidden) (this.otevreno ? $('pokracovat') : $('pauza')).click(); }
+  zpet: () => boolean = () => false;      // foťák: Escape nejdřív zavře jeho
+  prepniPauzu() { if (this.zpet()) return; if (!$('rozhovor').hidden) return; const a = APLIKACE.find((q) => !$(q).hidden); if (a) { $(a).hidden = true; return; } if (!$('straznik').hidden) $('straznik-slib').click(); else if (!$('uvod').hidden) { if (!$('hrat').hidden) $('hrat').click(); } else if ($('preskocit').hidden) (this.otevreno ? $('pokracovat') : $('pauza')).click(); }
   priMobilu = () => {}; priOtevreni: Partial<Record<Aplikace, () => void>> = {};      // co se má obnovit, když se mobil nebo aplikace otevře
   otevriMobil(aplikace?: Aplikace) {
     this.otevreno = true; $('menu').hidden = false; this.priMobilu(); for (const a of APLIKACE) $(a).hidden = a !== aplikace; if (aplikace) this.priOtevreni[aplikace]?.();
@@ -69,7 +70,7 @@ export class Rozhrani {
     this.pis('skok', vuz === 'auto' ? 'Smyk' : 'Skok'); $('tachometr').hidden = !vuz; if (vuz) this.pis('tachometr', `${Math.round(kmh)} km/h`);
     $('prusvih').hidden = prusvih < 1 && !honi; $('prusvih').classList.toggle('honi', honi); $('prusvih-pruh').style.transform = `scaleX(${(prusvih / 100).toFixed(2)})`;
   }
-  kazani(text: string, pokuta: string) { $('straznik-text').textContent = text; $('straznik-pokuta').textContent = pokuta; $('straznik').hidden = false; this.otevreno = true; }
+  kazani(text: string, pokuta: string, slib: string) { $('straznik-slib').textContent = slib; $('straznik-text').textContent = text; $('straznik-pokuta').textContent = pokuta; $('straznik').hidden = false; this.otevreno = true; }
   // Bublina s textem nad hlavou někoho ve hře.
   private bub: { kde: { x: number; y: number; z: number }; cas: number } | null = null; private b = new Vector3();
   bublina(text: string, kde: { x: number; y: number; z: number }, cas = 2.6) { this.casHlasky = Math.min(this.casHlasky, 0.01); $('bublina').textContent = text; this.bub = { kde, cas }; }

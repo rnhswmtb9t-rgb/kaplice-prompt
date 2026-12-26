@@ -6,14 +6,20 @@ import { barva, dil, kvadr, slep } from './tvary';
 
 export const OBLEK = { kuze: '#e8b48f', vrch: '#c8402f', spodek: '#33475f', boty: '#f2efe6', vlasy: '#5a3a26', batoh: '#e0b13f' as string | null, cepice: null as string | null, vesta: null as string | null, doplnky: [] as string[] };
 
+export type Naradi = 'florbalka' | 'baterka' | 'megafon' | 'selfie';
+
 export class Postava {
   readonly telo = new THREE.Group();
   readonly trup = new THREE.Group(); drzi = false; gesto: Hraje | null = null; private nohy: THREE.Mesh[] = []; private ruce: THREE.Mesh[] = [];
+  // Nástroj: drzak je v pravé ruce a drží vodorovně, hul (florbalka) visí na těle a dá se s ní švihnout.
+  readonly drzak = new THREE.Group(); readonly hul = new THREE.Group(); naradi: Naradi | null = null; svih = 0; zvednuto = 0;
   readonly stin: THREE.Mesh; private faze = 0; private lezi = 0;
 
   constructor(o = OBLEK) {
     const kusy = [barva(new THREE.CylinderGeometry(0.2, 0.25, 0.62, 7).scale(1, 1, 0.75).translate(0, 0.36, 0), o.vrch), barva(new THREE.IcosahedronGeometry(0.2, 1).translate(0, 0.88, 0), o.kuze),
       barva(new THREE.SphereGeometry(0.225, 8, 5, 0, Math.PI * 2, 0, 1.75).rotateX(0.25).translate(0, 0.92, 0.03), o.vlasy)];
+    for (const x of [-0.075, 0.075]) kusy.push(kvadr(0.034, 0.05, 0.02, x, 0.9, -0.186, '#2b2a33'));      // oči a pusa
+    kusy.push(kvadr(0.066, 0.016, 0.02, 0, 0.8, -0.178, '#8a4a3c'), ...[-1, 1].map((s) => kvadr(0.02, 0.018, 0.02, s * 0.039, 0.811, -0.177, '#8a4a3c')));
     if (o.batoh) kusy.push(kvadr(0.3, 0.36, 0.16, 0, 0.4, 0.24, o.batoh));
     if (o.vesta) kusy.push(barva(new THREE.CylinderGeometry(0.225, 0.26, 0.4, 7).scale(1, 1, 0.78).translate(0, 0.42, 0), o.vesta), barva(new THREE.CylinderGeometry(0.25, 0.257, 0.07, 7).scale(1, 1, 0.8).translate(0, 0.4, 0), '#f2f2ea'));
     if (o.cepice) kusy.push(barva(new THREE.CylinderGeometry(0.27, 0.23, 0.13, 8).translate(0, 1.08, 0.01), o.cepice), kvadr(0.3, 0.03, 0.16, 0, 1.02, -0.25, '#1d2229'));
@@ -24,6 +30,7 @@ export class Postava {
       const ruka = dil(slep(kvadr(0.12, 0.44, 0.14, 0, -0.22, 0, o.vrch), kvadr(0.11, 0.14, 0.12, 0, -0.5, 0, o.kuze))); ruka.position.set(0.28 * s, 0.6, 0); ruka.rotation.z = 0.12 * s;
       this.nohy.push(noha); this.ruce.push(ruka); this.telo.add(noha); this.trup.add(ruka);
     }
+    this.drzak.position.y = -0.52; this.ruce[1].add(this.drzak); this.trup.add(this.hul);
     this.trup.position.y = 0.82; this.telo.add(this.trup);
     this.stin = new THREE.Mesh(new THREE.CircleGeometry(0.42, 16).rotateX(-Math.PI / 2),
       new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: 0.15, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
@@ -36,7 +43,7 @@ export class Postava {
   // rychlost v m/s, zeme = výška země pod nohama
   obnov(dt: number, kde: THREE.Vector3, natoceni: number, rychlost: number, naZemi: boolean, zeme: number, plave = false, veVode = false) {
     this.lezi += ((plave && rychlost > 0.35 ? 1 : 0) - this.lezi) * Math.min(1, dt * 5);      // plavání: tělo se položí na hladinu, na místě se jen šlape voda
-    this.trup.rotation.y = 0; this.ruce[1].rotation.z = 0.12;      // zbytky po gestu
+    this.trup.rotation.y = 0; this.ruce[0].rotation.z = -0.12; this.ruce[1].rotation.z = 0.12;      // zbytky po gestu
     const l = this.lezi, vzad = 0.95 * l;
     this.telo.position.set(kde.x + Math.sin(natoceni) * vzad, kde.y + 0.05 + 0.72 * l, kde.z + Math.cos(natoceni) * vzad); this.telo.rotation.set(-1.3 * l, natoceni, 0, 'YXZ');
     const beh = Math.min(1, rychlost / 7), hyb = Math.min(1, rychlost / 1.6);
@@ -62,6 +69,15 @@ export class Postava {
     this.obnov(dt, kde, natoceni, 0, true, zeme); this.telo.position.y = kde.y + 0.05; const t = performance.now() / 1000;
     if (this.drzi) this.ruce[0].rotation.x = this.ruce[1].rotation.x = 1.15; else if (mava) this.ruce[1].rotation.x = 2.7;
     this.ruce[1].rotation.z = !this.drzi && mava ? 0.35 + Math.sin(t * 9) * 0.35 : 0.12;
+  }
+
+  // Ruce s nástrojem se kreslí přes běžnou chůzi, ale pod gestem.
+  drzNastroj(dt: number) {
+    const [r0, r1] = this.ruce, n = this.naradi; if (!n) return;
+    if (n === 'florbalka') { this.svih = Math.max(0, this.svih - dt * 3.2); const s = this.svih; r0.rotation.x = 0.95; r0.rotation.z = 0.35; r1.rotation.x = 0.7; this.hul.rotation.y = this.zvednuto * -1.1 + Math.sin(Math.min(1, s * 1.3) * Math.PI) * 0.9; this.trup.rotation.y = this.hul.rotation.y * 0.45; return; }
+    r0.rotation.z = -0.12;
+    if (n === 'baterka') r1.rotation.x = 1.15; else if (n === 'selfie') { r1.rotation.x = 1.62; r1.rotation.z = -0.1; } else { const k = this.zvednuto; r1.rotation.x = 0.35 + 1.85 * k; r1.rotation.z = 0.12 - 0.6 * k; }
+    this.drzak.quaternion.copy(r1.quaternion).invert();
   }
 
   // Gesto se kreslí přes běžný pohyb: zamávání, placák nebo tanec.

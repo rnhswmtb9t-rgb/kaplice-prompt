@@ -1,0 +1,38 @@
+// Zvuky hry. Všechny se počítají přímo v prohlížeči, žádné nahrávky se nestahují.
+let zvuk: AudioContext | null = null;
+// Jedna slabika: krátké pípnutí s náhodnou výškou.
+export function slabika(vyska: number) {
+  try {
+    zvuk ??= new AudioContext(); if (zvuk.state === 'suspended') void zvuk.resume();
+    const t = zvuk.currentTime, o = zvuk.createOscillator(), h = zvuk.createGain(), f = vyska * (0.85 + Math.random() * 0.45);
+    o.type = 'triangle'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * (0.8 + Math.random() * 0.5), t + 0.07);
+    h.gain.setValueAtTime(0.0001, t); h.gain.exponentialRampToValueAtTime(0.12, t + 0.012); h.gain.exponentialRampToValueAtTime(0.0001, t + 0.085);
+    o.connect(h).connect(zvuk.destination); o.start(t); o.stop(t + 0.1);
+  } catch { /* bez zvuku se hraje taky */ }
+}
+
+// Tlesknutí při placáku: kratičký šum.
+export function plesk() {
+  try {
+    zvuk ??= new AudioContext(); if (zvuk.state === 'suspended') void zvuk.resume(); const n = Math.floor(zvuk.sampleRate * 0.07), b = zvuk.createBuffer(1, n, zvuk.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3; const z = zvuk.createBufferSource(), f = zvuk.createBiquadFilter(), h = zvuk.createGain(); f.type = 'bandpass'; f.frequency.value = 1500; f.Q.value = 0.7; h.gain.value = 0.5; z.buffer = b; z.connect(f).connect(h).connect(zvuk.destination); z.start();
+  } catch { /* bez zvuku se hraje taky */ }
+}
+
+// Zvuk zapneme, až když je potřeba. Prohlížeč ho dovolí teprve po klepnutí.
+function hraj(co: (z: AudioContext, t: number) => void) { try { zvuk ??= new AudioContext(); if (zvuk.state === 'suspended') void zvuk.resume(); co(zvuk, zvuk.currentTime); } catch { /* bez zvuku se hraje taky */ } }
+// Jeden tón: z jaké výšky do jaké, jak dlouho a jak nahlas.
+function ton(z: AudioContext, t: number, typ: OscillatorType, od: number, doVysky: number, delka: number, sila: number, kam: AudioNode = z.destination) {
+  const o = z.createOscillator(), h = z.createGain(); o.type = typ; o.frequency.setValueAtTime(od, t); o.frequency.exponentialRampToValueAtTime(doVysky, t + delka);
+  h.gain.setValueAtTime(0.0001, t); h.gain.exponentialRampToValueAtTime(sila, t + 0.015); h.gain.exponentialRampToValueAtTime(0.0001, t + delka); o.connect(h).connect(kam); o.start(t); o.stop(t + delka + 0.02);
+}
+export const cvak = () => hraj((z, t) => { ton(z, t, 'square', 1900, 900, 0.03, 0.08); ton(z, t + 0.07, 'square', 1300, 600, 0.04, 0.08); });
+export const tuk = (sila = 1) => hraj((z, t) => ton(z, t, 'triangle', 950, 420, 0.06, 0.05 + 0.2 * Math.min(1, sila)));
+export const gol = () => hraj((z, t) => [523, 659, 784, 1047].forEach((f, i) => ton(z, t + i * 0.11, 'triangle', f, f, i === 3 ? 0.5 : 0.16, 0.16)));
+export const mnau = () => hraj((z, t) => { ton(z, t, 'sawtooth', 520, 860, 0.16, 0.05); ton(z, t + 0.15, 'sawtooth', 860, 430, 0.34, 0.05); });
+export const cink = () => hraj((z, t) => { ton(z, t, 'triangle', 988, 988, 0.09, 0.13); ton(z, t + 0.09, 'triangle', 1319, 1319, 0.32, 0.13); });
+// Megafon: zapraskání a pár plechových slabik.
+export const megafon = (slabik: number) => hraj((z, t) => {
+  const f = z.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1300; f.Q.value = 1.6; f.connect(z.destination); ton(z, t, 'square', 2400, 2300, 0.07, 0.1, f);
+  for (let i = 0; i < Math.min(9, slabik); i++) { const v = 210 + Math.random() * 130; ton(z, t + 0.13 + i * 0.14, 'sawtooth', v, v * (0.75 + Math.random() * 0.5), 0.13, 0.5, f); }
+});

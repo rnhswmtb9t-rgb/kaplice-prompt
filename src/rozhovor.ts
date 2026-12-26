@@ -1,26 +1,8 @@
 // Rozhovor: jméno, text, který se postupně vypisuje, odpovědi a legrační žvatlání místo hlasu.
+import { slabika } from './zvuky';
+
 const $ = (id: string) => document.getElementById(id)!;
 export interface Odpoved { text: string; udelej: () => void }
-
-let zvuk: AudioContext | null = null;
-// Jedna slabika: krátké pípnutí s náhodnou výškou.
-function slabika(vyska: number) {
-  try {
-    zvuk ??= new AudioContext(); if (zvuk.state === 'suspended') void zvuk.resume();
-    const t = zvuk.currentTime, o = zvuk.createOscillator(), h = zvuk.createGain(), f = vyska * (0.85 + Math.random() * 0.45);
-    o.type = 'triangle'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * (0.8 + Math.random() * 0.5), t + 0.07);
-    h.gain.setValueAtTime(0.0001, t); h.gain.exponentialRampToValueAtTime(0.12, t + 0.012); h.gain.exponentialRampToValueAtTime(0.0001, t + 0.085);
-    o.connect(h).connect(zvuk.destination); o.start(t); o.stop(t + 0.1);
-  } catch { /* bez zvuku se hraje taky */ }
-}
-
-// Tlesknutí při placáku: kratičký šum.
-export function plesk() {
-  try {
-    zvuk ??= new AudioContext(); if (zvuk.state === 'suspended') void zvuk.resume(); const n = Math.floor(zvuk.sampleRate * 0.07), b = zvuk.createBuffer(1, n, zvuk.sampleRate), d = b.getChannelData(0);
-    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3; const z = zvuk.createBufferSource(), f = zvuk.createBiquadFilter(), h = zvuk.createGain(); f.type = 'bandpass'; f.frequency.value = 1500; f.Q.value = 0.7; h.gain.value = 0.5; z.buffer = b; z.connect(f).connect(h).connect(zvuk.destination); z.start();
-  } catch { /* bez zvuku se hraje taky */ }
-}
 
 export class Rozhovor {
   otevreny = false; priOtevreni = () => {}; private text = ''; private kolik = 0; private hlas = 200; private volby: Odpoved[] = [];

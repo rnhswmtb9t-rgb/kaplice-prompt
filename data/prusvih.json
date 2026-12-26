@@ -15,7 +15,12 @@
     ],
     "pokuta": "Pokuta: {kolik} mincí. Zbývá ti {zbyva}.",
     "bezPenez": "Nemáš ani minci. Píše si tě na dluhový lístek a ztrácí ho.",
-    "slib": "Slibuju, že zpomalím"
+    "slib": "Slibuju, že zpomalím",
+    "megafon": {
+      "start": ["Kdo to tady křičí?! Kromě mě!", "Ten megafon! Mám na něj čekací listinu od března!", "Slyšel jsem to až na služebně!"],
+      "kazani": ["Megafon je úřední nástroj. Já ho nemám. Vy ho máte. Vidíte ten problém?", "Pizza zdarma? Přijel jsem v rámci výkonu služby. A nic. Ani kousek.", "Hluk se měří v decibelech. Naměřil jsem jich hodně. Přesněji to nevím, přístroj se lekl."],
+      "slib": "Slibuju, že budu šeptat"
+    }
   },
   "skok": "Skok {kolik} m!",
   "vodaVuz": "Tohle není loď. Vystup, nebo couvej.",

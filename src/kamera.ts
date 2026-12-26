@@ -13,6 +13,7 @@ const REZIMY = [
 
 export class Kamera {
   readonly oko = new THREE.PerspectiveCamera(60, 1, 0.25, 1900);
+  foto: { selfie: boolean; zvetseni: number } | null = null;      // foťák: pohled očima, nebo z natažené ruky
   uhel = 0; sklon = 0.24; rezim = 0; citlivost = 1;
   private nasobek = 1; private jizda = 0; private chci = 5.5; private ted = 5.5; private prechod = 1; private z = { sklon: 0, odstup: 0 };
   private cil = new THREE.Vector3(); private smer = new THREE.Vector3();
@@ -26,8 +27,21 @@ export class Kamera {
   skoc(kde: THREE.Vector3) { this.cil.copy(kde); this.cil.y += 1.5; this.ted = this.chci * this.nasobek; }
   prepni(kam = (this.rezim + 1) % REZIMY.length) { this.z = { sklon: this.sklon, odstup: this.chci }; this.rezim = kam; this.prechod = 0; }
 
+  // Foťák: kamera je v očích postavy, u selfie na konci natažené ruky a dívá se zpátky.
+  private naFoto(kde: THREE.Vector3, o: Ovladani) {
+    const f = this.foto!, p = this.oko.position, zaklad = innerWidth > innerHeight ? 58 : 70, c = 0.0044 * this.citlivost / f.zvetseni;
+    f.zvetseni = f.selfie ? 1 : Math.max(1, Math.min(6, f.zvetseni * (1 - o.priblizeni * 0.006))); const fov = 2 * Math.atan(Math.tan(zaklad * Math.PI / 360) / f.zvetseni) * 180 / Math.PI;
+    if (Math.abs(this.oko.fov - fov) > 0.01) { this.oko.fov = fov; this.oko.updateProjectionMatrix(); }
+    this.uhel -= o.pohled.x * c; this.sklon = Math.max(f.selfie ? -0.5 : -1.35, Math.min(f.selfie ? 0.7 : 1.2, this.sklon + o.pohled.y * c)); o.pohled.x = o.pohled.y = o.priblizeni = 0;
+    const s = Math.cos(this.sklon); this.smer.set(Math.sin(this.uhel) * s, Math.sin(this.sklon), Math.cos(this.uhel) * s); this.cil.set(kde.x, this.cil.y + (kde.y + 1.5 - this.cil.y) * 0.5, kde.z);
+    p.copy(this.cil); p.y += 0.14; if (f.selfie) p.addScaledVector(this.smer, Math.min(1.5, this.fyzika.volno(p, this.smer, 1.8) - 0.3)); else p.addScaledVector(this.smer, -0.16);
+    this.oko.rotation.set(-this.sklon, this.uhel, 0, 'YXZ'); spolecne.uVyrez.value = 0; spolecne.uHrac.value.copy(kde);
+  }
+  zapniFoto(f: Kamera['foto']) { if (!!f !== !!this.foto) { this.sklon = f ? 0 : REZIMY[this.rezim = 0].sklon; this.prechod = 1; this.chci = REZIMY[0].odstup; } this.foto = f; if (!f) { this.zmenVelikost(); this.ted = 2; } }
+
   // vuz = když hráč jede: kam míří, jak rychle a jestli je to auto
   obnov(dt: number, kde: THREE.Vector3, o: Ovladani, vuz?: { uhel: number; v: number; auto: boolean } | null) {
+    if (this.foto) { this.naFoto(kde, o); return; }
     const r = REZIMY[this.rezim], citlivost = 0.0052 * this.citlivost;
     this.uhel -= o.pohled.x * citlivost;
     if (this.prechod < 1) {

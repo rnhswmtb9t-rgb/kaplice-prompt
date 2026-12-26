@@ -1,0 +1,59 @@
+{
+  "popis": "Nástroje do ruky: texty, foto úkoly, noční kočky a hlášky na megafon. x = na východ od kašny, z = na JIH (metry). Úkol pro foťák: typ bod (místo, y = výška nad zemí, r = velikost v metrech, dal = nejdál), clovek (id z postavy.json), selfie, selfieMisto, zapad, straznik, tanec.",
+  "texty": {
+    "otevri": "Gesta a nástroje", "fotak": "Foťák", "florbalka": "Florbalka", "baterka": "Baterka", "megafon": "Megafon", "nadpis": "Nástroje", "vezmi": "Vzít: {co}", "schovej": "Schovat: {co}",
+    "hrbitov": "Tady ne. Tady je klid.", "voda": "Ve vodě to nejde.", "vuz": "Nejdřív vystup.",
+    "strela": "Střela", "novy": "Nový míček", "sviti": "Zhasnout", "nesviti": "Rozsvítit", "zakric": "Zakřičet",
+    "navod": { "florbalka": "Podrž tlačítko a pusť. Čím déle, tím větší rána.", "baterka": "Svítíš. V noci prý lesknou kočičí oči.", "baterkaDen": "Svítíš, ale ve dne to nikdo neocení. Zkus to v noci.", "megafon": "Klepni na megafon a vyber, co zakřičíš." },
+    "statGoly": "Góly: {kolik}", "statNej": "Nejdelší gól: {kolik} m", "statKocky": "Noční kočky: {kolik} z {celkem}", "statFotky": "Foto úkoly: {kolik} z {celkem}"
+  },
+  "fotak": {
+    "vyfot": "Vyfotit", "zavri": "Zavřít foťák", "otoc": "Selfie", "zvetsi": "Přiblížit", "ulozeno": "Uloženo do alba", "plno": "Album je plné. Nějakou fotku smaž.", "nejde": "Fotku se nepovedlo uložit.", "docasne": "Prohlížeč nedovolí fotky uložit, po zavření hry zmizí.",
+    "ukoly": "Co vyfotit", "fotky": "Moje fotky", "prazdno": "Zatím tu nic není. Vezmi foťák a jdi ven.", "stahni": "Uložit do mobilu", "smaz": "Smazat", "opravdu": "Opravdu smazat?", "splneno": "Foto úkol: {co} +{kolik} mincí", "vsechny": "Všechny foto úkoly hotové! Bonus +{kolik} mincí", "hotovo": "Hotovo", "usmev": ["Sýýýr!", "Počkej, vlasy!", "Tohle nikam nedávej.", "Z tohohle úhlu radši ne.", "Pošleš mi to?", "Zrovna mi mrkly oči!"],
+    "odmena": 10, "bonus": 50,
+    "seznam": [
+      { "id": "kasna", "text": "Kašna na náměstí", "typ": "bod", "x": 0, "z": 0, "y": 2, "r": 2.5, "dal": 45 },
+      { "id": "vez", "text": "Hodiny na kostelní věži", "typ": "bod", "x": 195.6, "z": 39.9, "vyska": 14.5, "r": 2, "dal": 60 },
+      { "id": "kino", "text": "Nápis KINO", "typ": "bod", "x": -251.1, "z": 123.8, "vyska": 9.6, "r": 1.4, "dal": 40 },
+      { "id": "hasici", "text": "Hasičské auto", "typ": "bod", "x": -168.7, "z": 49.2, "y": 1.4, "r": 3, "dal": 40 },
+      { "id": "koza", "text": "Koza na sudu před hospodou", "typ": "bod", "x": 165.5, "z": 454.65, "y": 1.8, "r": 1, "dal": 25 },
+      { "id": "baron", "text": "Pan Baron, ale nenápadně", "typ": "clovek", "kdo": ["baron"], "dal": 14 },
+      { "id": "dvojice", "text": "Matěj a Michal na jedné fotce", "typ": "clovek", "kdo": ["matej", "michal"], "dal": 14 },
+      { "id": "selfie", "text": "Selfie s někým dalším", "typ": "selfie" },
+      { "id": "blancak", "text": "Selfie na Blančáku", "typ": "selfieMisto", "x": 641, "z": -308, "r": 70 },
+      { "id": "tanec", "text": "Někdo, kdo zrovna tančí", "typ": "tanec", "dal": 16 },
+      { "id": "zapad", "text": "Západ slunce", "typ": "zapad" },
+      { "id": "straznik", "text": "Strážník Klimeš při honičce", "typ": "straznik", "dal": 30 }
+    ]
+  },
+  "micek": {
+    "gol": ["GÓL! {kolik} m", "Síť! {kolik} m", "Tam to patří! {kolik} m"], "rekord": "GÓL a rekord: {kolik} m!", "prvni": "První gól! +{kolik} mincí", "odmena": 10, "voda": "Míček plave. Dostáváš nový.",
+    "trefa": ["Díky za přihrávku!", "Zpátky ti ho dám!", "Hele, jsem ve hře!", "Jé, florbal! Na!"], "skodovka": "Trefa do škodovky! Kdo ji trefí, ten ji umyje.",
+    "fandi": { "blazena": "Tak se to dělá! A ještě jednou.", "hruska": "Hezké! Já dal včera taky gól. Skoro." }
+  },
+  "baterka": {
+    "oslnil": ["Nesviť mi do očí!", "Vidím hvězdy. A teď i mžitky.", "To jsem já, ne kočka!"], "nasel": "Mňau! {jmeno} ({kolik} z {celkem}) +{mince} mincí", "vsechny": "Máš všechny noční kočky! Bonus +{mince} mincí", "mince": 5, "bonus": 40, "zase": "{jmeno} přede.",
+    "kocky": [
+      { "jmeno": "Mourek", "x": -10, "z": 30, "barva": "#7d7a74" },
+      { "jmeno": "Inženýr", "x": -124, "z": 62, "barva": "#33343a" },
+      { "jmeno": "Knedlík", "x": -36, "z": 86, "barva": "#e9e2d2" },
+      { "jmeno": "Paní Drápková", "x": 172, "z": 14, "barva": "#8a5a3a" },
+      { "jmeno": "Buřtík", "x": 160, "z": 476, "barva": "#d98238" },
+      { "jmeno": "Popelka", "x": 44, "z": 168, "barva": "#9a9ea3" },
+      { "jmeno": "Pan domácí", "x": -296, "z": 16, "barva": "#33343a" },
+      { "jmeno": "Ofsajd", "x": 508, "z": 96, "barva": "#d98238" }
+    ]
+  },
+  "megafon": {
+    "hesla": [
+      { "id": "ahoj", "tlacitko": "Dobrý den!", "text": "DOBRÝ DEN, KAPLICE!", "odpoved": ["Dobrý! Slyším dobře, díky.", "Dobrý den! Hlasitě, ale slušně.", "Nazdar!"] },
+      { "id": "tanec", "tlacitko": "Tancujte!", "text": "VŠICHNI TANCUJOU!", "odpoved": ["Konečně rozumný příkaz!", "No když to říká megafon…", "Jen jednu písničku!"] },
+      { "id": "pizza", "tlacitko": "Pizza zdarma!", "text": "PIZZA ZDARMA!", "odpoved": ["Kde?!", "Já tu stojím první!", "Se šunkou?"], "zklamani": ["Tady žádná pizza není.", "To se dalo čekat. Je to vždycky podvod.", "Tak aspoň kousek chleba?"] },
+      { "id": "rozchod", "tlacitko": "Rozchod!", "text": "ROZCHOD!", "odpoved": ["Už jdu, už jdu!", "Ale já tu bydlím!", "Konečně padla!"] }
+    ],
+    "nikdo": "Ozvěna: „…zvěna… věna… na…“",
+    "postavy": {
+      "hajny": "Hezký hlas! Do tělocviku se hodí.", "hruska": "Tohle potřebuje náš trenér. Vlastně ne.", "baron": "Příště to pošli po mně. Šeptem.", "vendelin": "Není to siréna? Není. Dobře.", "matej": "Můžeš to zakřičet ještě jednou a přidat adresu bistra?", "michal": "Matěj tohle nesmí dostat do ruky.", "paruzek": "Pšššt! Pryč je srna. I pařez.", "zvestova": "Tohle jsem věděla dřív než ty.", "kaprik": "Ryby slyšely. Všechny odjely do Budějovic.", "klicnik": "Ve škole se nekřičí! Tedy kromě mě.", "retizek": "Lekl jsem se a dotáhl to moc.", "blazena": "Půjč mi to na trénink!"
+    }
+  }
+}

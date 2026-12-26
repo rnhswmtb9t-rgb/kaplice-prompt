@@ -99,6 +99,12 @@ export class Fyzika {
     return z ? z.timeOfImpact : max;
   }
 
+  // První pevná věc v cestě i s tím, kam se její stěna dívá (pro odraz míčku).
+  paprsek(o: { x: number; y: number; z: number }, smer: { x: number; y: number; z: number }, max: number) {
+    const z = this.svet.castRayAndGetNormal(new RAPIER.Ray(o, smer), max, true, undefined, JEN_SVET, this.kapsle);
+    return z ? { d: z.timeOfImpact, n: z.normal } : null;
+  }
+
   // Je na tomhle místě dost prostoru pro postavu?
   jeVolno(x: number, y: number, z: number) {
     const k = this.svet.intersectionWithShape({ x, y: y + STRED_NAD_ZEMI + 0.25, z }, { x: 0, y: 0, z: 0, w: 1 },

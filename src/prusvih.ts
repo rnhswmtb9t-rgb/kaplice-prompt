@@ -14,17 +14,18 @@ const vyber = <T>(p: T[]) => p[Math.floor(Math.random() * p.length)];
 interface Cil { x: number; y: number; z: number; rychlost: number }
 
 export class Prusvih {
-  kolik = 0; stav: 'klid' | 'honi' | 'odjizdi' = 'klid'; readonly jezdec: Vozidlo; mince = 100;
+  kolik = 0; stav: 'klid' | 'honi' | 'odjizdi' = 'klid'; readonly jezdec: Vozidlo; mince = 100; private hluk = false;
   private klid = 0; private imunita = 0; private postava = new Postava({ ...OBLEK, vrch: '#2f4a78', spodek: '#26314a', boty: '#1c1d22', vlasy: '#7b5a3a', batoh: null, cepice: '#26406e', vesta: '#e6e04a' }); private kolo = modelKola('#f0f0ea');
   private cesta: number[] = []; private hledej = 0; private vzdal = 0; private chyta = 0; private hlasi = 0; private stoji = 0; private odjezd = 0; private honiUz = 0;
-  onHlaska: (text: string, kde: THREE.Vector3) => void = () => {}; onChycen: (kazani: string, pokuta: string) => void = () => {};
+  onHlaska: (text: string, kde: THREE.Vector3) => void = () => {}; onChycen: (kazani: string, pokuta: string, slib: string) => void = () => {};
 
   constructor(private mapa: Mapa, fyzika: Fyzika, private graf: Graf, scena: THREE.Scene) {
     this.jezdec = new Vozidlo('kolo', mapa, fyzika); this.jezdec.p.max = 18; this.postava.pridejDo(scena); scena.add(this.kolo.skupina); this.ukaz(false);
     try { const m = Number(localStorage.getItem(MINCE) ?? 100); if (Number.isFinite(m) && m >= 0) this.mince = Math.floor(m); } catch { /* soukromý režim */ }
   }
   private ukaz(ano: boolean) { this.postava.ukaz(ano); this.kolo.skupina.visible = ano; }
-  pridej(o: number) { if (this.imunita > 0) return; this.kolik = Math.min(100, this.kolik + o); this.klid = 4; }
+  // hluk = průšvih kvůli megafonu, strážník pak mluví o něm
+  pridej(o: number, hluk = false) { this.hluk = hluk; if (this.imunita > 0) return; this.kolik = Math.min(100, this.kolik + o); this.klid = 4; }
   private ulozMince() { try { localStorage.setItem(MINCE, String(this.mince)); } catch { /* soukromý režim */ } }
   vydelej(kolik: number) { this.mince += kolik; this.ulozMince(); }
   konec() { this.kolik = 0; this.stav = 'klid'; this.ukaz(false); }
@@ -56,7 +57,7 @@ export class Prusvih {
   obnov(dt: number, c: Cil, cast: number, oko: THREE.Camera) {
     this.klid -= dt; this.imunita -= dt; const j = this.jezdec, d = Math.hypot(c.x - j.poloha.x, c.z - j.poloha.z);
     if (this.stav !== 'honi' && this.klid < 0) this.kolik = Math.max(0, this.kolik - dt * 5);
-    if (this.stav !== 'honi' && this.kolik >= HONI_OD && this.naskoc(c, oko)) { this.stav = 'honi'; this.vzdal = this.chyta = this.honiUz = 0; this.hlasi = 5; this.onHlaska(vyber(texty.straznik.start), j.kde); }
+    if (this.stav !== 'honi' && this.kolik >= HONI_OD && this.naskoc(c, oko)) { this.stav = 'honi'; this.vzdal = this.chyta = this.honiUz = 0; this.hlasi = 5; this.onHlaska(vyber((this.hluk ? texty.straznik.megafon : texty.straznik).start), j.kde); }
     if (this.stav === 'honi') {
       this.honiUz += dt;
       if (this.stoji > 2.2 || d > 140 || (d > 25 && Math.abs(j.poloha.y - c.y) > 25)) if (d > 25) { if (d < 95) this.naskoc(c, oko); this.stoji = 0; }
@@ -73,7 +74,7 @@ export class Prusvih {
   }
   private chyt() {
     const S = texty.straznik, chtel = 8 + Math.round(this.kolik / 10), kolik = Math.min(chtel, this.mince); this.mince -= kolik; this.ulozMince();
-    this.onChycen(vyber(S.kazani), kolik ? S.pokuta.replace('{kolik}', String(kolik)).replace('{zbyva}', String(this.mince)) : S.bezPenez);
+    const o = this.hluk ? S.megafon : S; this.onChycen(vyber(o.kazani), kolik ? S.pokuta.replace('{kolik}', String(kolik)).replace('{zbyva}', String(this.mince)) : S.bezPenez, o.slib);
     this.kolik = 0; this.imunita = 6; this.stav = 'odjizdi'; this.odjezd = 0; this.chyta = 0;
     // Odjede po ulici pryč.
     const G = this.graf, tady = G.nejblizsi(this.jezdec.poloha.x, this.jezdec.poloha.z), pryc = G.poblizku(this.jezdec.poloha.x, this.jezdec.poloha.z, 80).filter((i) => G.dal[i].length && Math.hypot(G.x[i] - this.jezdec.poloha.x, G.z[i] - this.jezdec.poloha.z) > 60);
