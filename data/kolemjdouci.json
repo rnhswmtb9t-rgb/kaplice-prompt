@@ -1,0 +1,50 @@
+{
+  "popis": "Co říkají obyčejní kolemjdoucí. Vybírá se podle denní doby, místa, oblečení hráče a náhody. Kdo stojí uvnitř kruhu (x, z, r v metrech od kašny), řekne nejdřív něco o tom místě.",
+  "jmena": ["Člověk v zeleném", "Člověk v oranžovém", "Člověk v modrém", "Člověk ve žlutém", "Člověk ve fialovém", "Člověk v béžovém", "Člověk v šedém", "Člověk ve vínovém"],
+  "volby": { "tip": "Kam mám zajít?", "vtip": "Znáš vtip?", "ahoj": "Měj se", "placak": "Dej placáka!", "vezmu": "Ukaž mi cestu", "nechci": "Díky, najdu to" },
+  "pozdrav": {
+    "rano": ["Dobré ráno! Rohlíky ještě mají.", "Ráno bych radši kafe než řeči, ale povídej.", "Dobré ráno. Zatím."],
+    "den": ["Dobrý den!", "Ahoj! Dneska je venku živo.", "Zdravím. Kampak?", "No nazdar!"],
+    "vecer": ["Dobrý večer!", "Už jdu domů. Teda půl hodiny už jdu domů.", "Hezký večer. Nebe je dneska jak z pohlednice."],
+    "noc": ["Pššt, lidi spí. Teda já ne.", "V tuhle hodinu? Taky nemůžeš usnout?", "Dobrou noc! Nebo ráno? Kolik je vlastně?"]
+  },
+  "mista": [
+    { "x": -3, "z": 15, "r": 60, "texty": ["Dáme si sraz u kašny. Jako vždycky. Jako všichni.", "Ta pizza od Oregana voní až k radnici.", "Na náměstí potkáš každého. I ty, kterým se vyhýbáš."] },
+    { "x": 40, "z": 178, "r": 55, "texty": ["Čekám na autobus. Nebo on na mě, to se střídá.", "Ujel mi o minutu. Ale mával.", "Na nádraží je nejlepší jízdní řád. Je to napínavé čtení."] },
+    { "x": -245, "z": 125, "r": 40, "texty": ["Jdu na film. Teda na toast. Film je jen záminka.", "Kdo má lepší toast, Matěj, nebo Michal? Do toho se nepletu.", "V bistru se zase dohadovali o pepř. Bylo to lepší než film."] },
+    { "x": -693, "z": -97, "r": 95, "texty": ["Pan učitel Hajný mi změřil i chůzi. Prý mám rezervy.", "Já tu nesportuju. Já sportovcům fandím vsedě.", "Jedno kolečko? Klidně. Zítra."] },
+    { "x": 516, "z": 125, "r": 80, "texty": ["Hruška dneska trefil břevno. Sousedovo.", "Fandím domácím. Hostům jen trochu, ať jim to není líto.", "Trávník je tak zelený, až to bolí."] },
+    { "x": 735, "z": 180, "r": 90, "texty": ["Voda je teplá! …Teda u brouzdaliště.", "Hodinu trávím bez pohybu. Tomu říkám sport.", "Ten nafukovací polštář je pro děti. Já to jen zkouším. Podesáté."] },
+    { "x": -181, "z": 46, "r": 45, "texty": ["Hasiči mají nejlesklejší auto v okrese. Vendelín ho leští i ve snu.", "Kdyby hořelo, jsme na správném místě."] },
+    { "x": 131, "z": 505, "r": 60, "texty": ["Bacha na míčky, Blažena trénuje.", "Tady se hraje florbal, dokud je vidět. A pak ještě chvíli."] },
+    { "x": 158, "z": 465, "r": 40, "texty": ["U Žíznivé kozy mají dneska guláš. Koza se tváří nezúčastněně."] },
+    { "x": -600, "z": -39, "r": 60, "texty": ["Slyšíš to cinkání? To je školník. Nebo Vánoce.", "Škola je krásná. Hlavně zvenku."] },
+    { "x": 122, "z": 14, "r": 35, "texty": ["Potřebuješ žebřík? Zeptej se Barona.", "Před KANCLem mluv slušně. Baron si pamatuje i kašlání."] },
+    { "x": -140, "z": 75, "r": 45, "texty": ["Na poště je fronta. Ale dneska postupuje. Asi.", "Na plácku za poštou se zase skáče. Já nic neříkám. A ty taky ne."] },
+    { "x": 641, "z": -308, "r": 90, "texty": ["Funíme, ale jdeme. Za ten výhled to stojí.", "Potkali jsme myslivce. Šeptal na pařez."] }
+  ],
+  "cepice": ["Šéfkuchaři! Kdy bude oběd?", "Ta čepice! Za tebou není vidět půl náměstí.", "Jé, máš na hlavě něco od Oregana."],
+  "kolo": ["Pěkné kolo! Vrže přesně jako moje."],
+  "cokoliv": [
+    "Prý se v Kaplici nic neděje. A to se to dneska už dvakrát nedělo.", "Hledám klíče. Mám je v ruce. Teď hledám dveře.", "Jdu jenom pro chleba. Už třetí hodinu.", "Dneska jsem na všechny přívětivý člověk. Cvičím to.",
+    "Nevíš, kolikátého je? Mně to vyšlo na středu.", "Louže si dneska stěžovala, že jí pořád někdo šlape do soukromí.", "Nevím přesně, kam jdu, ale jdu tam rychle.", "Kávu, klid a kousek stínu. Víc od života nechci.",
+    "Hele, holub! Ten tu byl i včera.", "Pes mě vyvenčil a šel domů. Já ještě ne.", "Říkali déšť. Tak nesu deštník. Tak neprší. Není zač.", "Mám krokoměr. Už je na sedmi tisících a domů pořád daleko.",
+    "Kdyby se něco dělo, řekni to paní Zvěstové. Ušetříš letáky.", "Každý den chodím jinudy. Dneska poprvé i zpátky.", "Tahle ulice byla kratší, když byl nákup lehčí.", "Strážník Klimeš mi pochválil parkování. A já žádné auto nemám."
+  ],
+  "vtipy": [
+    "Víš, proč má kašna na náměstí pořád mokro? Protože jí nikdo nepůjčil ručník.", "Jde kolo k Řetízkovi a říká: „Já jsem nějaké unavené.“ „Čemu se divíš,“ povídá Řetízek, „jsi na dvou kolech celý den.“", "Co řekne jedna lampa druhé? „Ty dneska záříš.“",
+    "Proč holubi na náměstí nekupují pizzu? Mají ji s okrajem zadarmo.", "Přijde rohlík k doktorovi a ten povídá: „Vy jste nějaký ohnutý.“ „To mám od narození.“", "Víš, jaký je nejrychlejší dopravní prostředek v Kaplici? Drb.",
+    "Proč šel semafor na dovolenou? Protože už z toho byl celý červený.", "Potkají se dva chodníky. „Kam jdeš?“ „Nikam, já už tam jsem.“", "Kolik lidí je potřeba na výměnu žárovky? Jeden a pět, co mu radí.", "Víš, proč Malše nikdy nebloudí? Má koryto."
+  ],
+  "tip": { "clovek": "{kde} potkáš jednoho člověka: {jmeno}. Stojí za to dát řeč.", "misto": "Zajdi se podívat: {jmeno}. Není to daleko, {kolik}.", "vse": "Ty už znáš víc lidí než já!" },
+  "gesta": {
+    "mavani": ["Ahoj!", "Jé, nazdar!", "Známe se? To nevadí, ahoj!", "Zdravíčko!", "Čauky!"],
+    "placak": ["Plác!", "Tak to bylo čisté!", "Jo! To mi spravilo den.", "Auu. Ale dobré auu.", "Ještě jednou a ruka mi upadne."],
+    "tanec": ["Jdeme do toho!", "Tohle je moje písnička! Jaká písnička?", "Kolena, vydržte!", "Tady je dneska diskotéka?"],
+    "davem": "Tohle je lepší než městský ples!",
+    "nikdoPlacak": ["Vzduch ti dal placáka zpátky.", "Placák do prázdna. Počítá se půlka.", "Nikdo tu není. Tak aspoň sobě."],
+    "nikdoTanec": ["Tančíš jen pro sebe. To je nejlepší publikum.", "Holub to viděl. Kývá hlavou do rytmu."],
+    "hrbitov": "Tady je klidné místo. Tancovat se bude jinde."
+  },
+  "gestaNazvy": { "mavani": "Zamávat", "placak": "Placák", "tanec": "Tanec", "otevri": "Gesta" }
+}

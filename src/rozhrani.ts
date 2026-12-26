@@ -5,7 +5,7 @@ import telefon from '../data/telefon.json';
 import { Vector3, type PerspectiveCamera } from 'three';
 import { ulozVolby, type Volby } from './nastaveni';
 const $ = (id: string) => document.getElementById(id)!;
-const APLIKACE = ['mapa', 'denik', 'batoh', 'odvoz', 'nastaveni', 'ohre'] as const; type Aplikace = (typeof APLIKACE)[number];
+const APLIKACE = ['mapa', 'lide', 'denik', 'batoh', 'odvoz', 'nastaveni', 'ohre'] as const; type Aplikace = (typeof APLIKACE)[number];
 
 export class Rozhrani {
   otevreno = true;                       // když je otevřené menu, hra stojí

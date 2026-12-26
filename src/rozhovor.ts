@@ -14,6 +14,14 @@ function slabika(vyska: number) {
   } catch { /* bez zvuku se hraje taky */ }
 }
 
+// Tlesknutí při placáku: kratičký šum.
+export function plesk() {
+  try {
+    zvuk ??= new AudioContext(); if (zvuk.state === 'suspended') void zvuk.resume(); const n = Math.floor(zvuk.sampleRate * 0.07), b = zvuk.createBuffer(1, n, zvuk.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3; const z = zvuk.createBufferSource(), f = zvuk.createBiquadFilter(), h = zvuk.createGain(); f.type = 'bandpass'; f.frequency.value = 1500; f.Q.value = 0.7; h.gain.value = 0.5; z.buffer = b; z.connect(f).connect(h).connect(zvuk.destination); z.start();
+  } catch { /* bez zvuku se hraje taky */ }
+}
+
 export class Rozhovor {
   otevreny = false; priOtevreni = () => {}; private text = ''; private kolik = 0; private hlas = 200; private volby: Odpoved[] = [];
   constructor(private zvuky: () => boolean, private zmena: (otevreny: boolean) => void) {

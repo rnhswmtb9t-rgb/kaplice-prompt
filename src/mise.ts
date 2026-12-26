@@ -11,6 +11,7 @@ import type { Kamera } from './kamera';
 import type { Mapa } from './mapa';
 import { Rozvoz } from './mise-rozvoz';
 import type { Postava } from './postava';
+import type { Prosba } from './prosba';
 import type { Prusvih } from './prusvih';
 import { Rozhovor } from './rozhovor';
 import type { Rozhrani } from './rozhrani';
@@ -33,6 +34,9 @@ export class Mise {
   readonly rozhovor: Rozhovor; bezi: { zadani: Zadani; beh: Beh } | null = null; postup: Record<string, { hvezd: number; cas: number }> = {}; maCepici = false; nosi = false;
   private lide: { zadani: Zadani; f: Figurka }[]; private vykricnik = new Vykricnik(); private sloupy = new Sloupy(); private trasa: Trasa; private ukaz: Zadani | null = null; private vlastni: VlastniCil | null = null; private pobliz: Zadani | null = null; private cas = 0; private otoc: number | null = null; private cepice = cepice();
 
+  // Propojení s lidmi (lide.ts): komu patří tlačítko Promluvit, když tu není zadavatel mise, a drobná prosba, která právě běží.
+  jinak = () => {}; predMisi = () => {}; naLidi: () => { jmeno: string; x: number; z: number }[] = () => []; prosba: Prosba | null = null;
+
   constructor(private s: Svet) {
     try { const u = JSON.parse(localStorage.getItem(ULOZENI) ?? '{}'); for (const m of data.mise) { const p = u?.postup?.[m.id]; if (p && [p.hvezd, p.cas].every(Number.isFinite)) this.postup[m.id] = { hvezd: Math.min(3, p.hvezd), cas: p.cas }; } this.maCepici = !!u?.cepice; this.nosi = this.maCepici && !!u?.nosi; } catch { /* poškozené uložení */ }
     this.rozhovor = new Rozhovor(s.zvuky, (o) => { s.ui.otevreno = o; document.documentElement.classList.toggle('mluvi-se', o); if (!o) this.otoc = null; });
@@ -45,9 +49,11 @@ export class Mise {
 
   // --- rozhovor ---
   promluv() {
-    const z = this.pobliz; if (!z || this.s.ui.otevreno) return;
+    const z = this.pobliz; if (this.s.ui.otevreno) return; if (!z) { if (!this.bezi) this.jinak(); return; }
     const p = z.postava, { x, z: pz } = this.s.h.poloha; this.otoc = Math.atan2(-(p.x - x), -(p.z - pz)) + 0.45; this.kousek(z, this.postup[z.id] ? 'znovu' : 'zacatek');
   }
+  otocKameru(u: number) { this.otoc = u; }
+  get uZadavatele() { return !!this.pobliz; }
   private kousek(z: Zadani, ktery: string) {
     const k = (z.rozhovor as Record<string, Kousek>)[ktery];
     this.rozhovor.rekni(z.postava.jmeno, k.text, k.volby.map((v) => ({ text: v.text, udelej: () => { if (v.jdi) this.kousek(z, v.jdi); else { this.rozhovor.zavri(); if (v.udelej === 'zacni') this.zacni(z); } } })), z.postava.hlas);
@@ -55,7 +61,7 @@ export class Mise {
 
   // --- průběh ---
   zacni(z: Zadani) {
-    this.konec(); this.ukaz = this.vlastni = null; this.bezi = { zadani: z, beh: BEHY[z.typ](this.s, z) }; const { jizda, h, ui } = this.s, kolo = jizda.vozy.find((v) => v.typ === 'kolo')!.v.poloha;
+    this.konec(); this.predMisi(); this.ukaz = this.vlastni = null; this.bezi = { zadani: z, beh: BEHY[z.typ](this.s, z) }; const { jizda, h, ui } = this.s, kolo = jizda.vozy.find((v) => v.typ === 'kolo')!.v.poloha;
     if (!jizda.aktivni && Math.hypot(kolo.x - h.poloha.x, kolo.z - h.poloha.z) > 40) this.kKolu(z);
     ui.hlaska(jizda.aktivni ? T.najdi : `${T.kolo} ${T.najdi}`, 5);
   }
@@ -83,7 +89,7 @@ export class Mise {
     $('denik-seznam').replaceChildren(...data.mise.map((m) => {
       const d = document.createElement('div'), h = document.createElement('h3'), v = this.postup[m.id], bezi = this.bezi?.zadani === m, hv = document.createElement('span'); d.className = 'mise'; h.textContent = m.nazev; hv.className = 'hvezdy'; hv.setAttribute('aria-label', `${v?.hvezd ?? 0} ze 3 hvězd`);
       hv.append(...[0, 1, 2].map((i) => { const s = document.createElement('i'); s.className = i < (v?.hvezd ?? 0) ? 'je' : ''; return s; })); h.append(hv); d.append(h, p(m.popis), p(bezi ? T.bezi : v ? `Nejlepší čas ${Math.floor(v.cas / 60)}:${String(Math.floor(v.cas % 60)).padStart(2, '0')}` : T.nehrano, 'mala'));
-      d.append(bezi ? tl(T.vzdat, () => { zavri(); this.vzdej(); }) : tl(T.doved, () => { zavri(); if (!this.bezi) { this.ukaz = m; this.vlastni = null; this.s.ui.hlaska(T.najdi, 4); } })); if (!bezi && this.bezi) (d.lastChild as HTMLButtonElement).disabled = true; return d;
+      d.append(bezi ? tl(T.vzdat, () => { zavri(); this.vzdej(); }) : tl(T.doved, () => { zavri(); if (!this.bezi) { this.predMisi(); this.ukaz = m; this.vlastni = null; this.s.ui.hlaska(T.najdi, 4); } })); if (!bezi && this.bezi) (d.lastChild as HTMLButtonElement).disabled = true; return d;
     }), p(T.dalsi, 'mala'));
   }
   // --- čepice v batohu ---
@@ -91,8 +97,8 @@ export class Mise {
   prevlecCepici() { this.nosi = this.cepice.visible = this.maCepici && !this.nosi; this.uloz(); }
 
   // --- cíl vybraný na mapě ---
-  nastavCil(c: { x: number; z: number; jmeno: string; dosah: number } | null) { if (this.bezi) return; this.ukaz = null; this.vlastni = c && { ...c, bod: { x: c.x, z: c.z } }; }
-  cilCesty(): (Cil & { jmeno: string; bod: Cil }) | null { return this.bezi?.beh.cil() ?? this.vlastni ?? (this.ukaz && { x: this.ukaz.postava.x, z: this.ukaz.postava.z, bod: this.ukaz.postava as Cil, jmeno: this.ukaz.postava.jmeno }); }
+  nastavCil(c: { x: number; z: number; jmeno: string; dosah: number } | null) { if (this.bezi) return; if (this.prosba) this.predMisi(); this.ukaz = null; this.vlastni = c && { ...c, bod: { x: c.x, z: c.z } }; }
+  cilCesty(): (Cil & { jmeno: string; bod: Cil; primo?: boolean }) | null { return this.bezi?.beh.cil() ?? this.prosba?.cil() ?? this.vlastni ?? (this.ukaz && { x: this.ukaz.postava.x, z: this.ukaz.postava.z, bod: this.ukaz.postava as Cil, jmeno: this.ukaz.postava.jmeno }); }
   naMapu() { return this.bezi ? [] : data.mise.map((m) => ({ x: m.postava.x, z: m.postava.z, jmeno: `${m.nazev}: ${m.postava.jmeno}` })); }
 
   // Každý snímek. hraje = neběží úvod ani prolet.
@@ -104,11 +110,11 @@ export class Mise {
       f.obnov(dt, k, vuz); if (this.bezi) continue; const d = Math.hypot(f.kde.x - k.x, f.kde.z - k.z); znacka = f.kde; f.mava = d < 25 && d > 5 && !this.rozhovor.otevreny;
       if (d < (vuz ? 5 : 3.4) && h.rychlost < 4 && Math.abs(f.kde.y - k.y) < 2.5) this.pobliz = zadani; if (this.ukaz === zadani && d < 6) this.ukaz = null;
     }
-    this.vykricnik.obnov(hraje && !this.rozhovor.otevreny ? znacka : null, oko.position, this.cas); $('mluv').hidden = !this.pobliz || !!this.bezi;
-    this.bezi?.beh.obnov(stoji ? 0 : dt); this.sloupy.obnov(hraje ? this.bezi?.beh.cile() ?? [] : [], oko.position);
+    this.vykricnik.obnov(hraje && !this.rozhovor.otevreny ? znacka : null, oko.position, this.cas); $('mluv').hidden = !this.pobliz || !!this.bezi; if (this.pobliz && $('mluv').textContent !== T.mluv) $('mluv').textContent = T.mluv;
+    this.bezi?.beh.obnov(stoji ? 0 : dt); this.sloupy.obnov(hraje ? this.bezi?.beh.cile() ?? this.prosba?.sloupy() ?? [] : [], oko.position);
     const m0 = this.vlastni; if (m0 && Math.hypot(m0.x - k.x, m0.z - k.z) < m0.dosah + (vuz ? 5 : 0)) { this.vlastni = null; ui.hlaska(textyMobil.tady.replace('{co}', m0.jmeno), 4); this.s.vibruj(30); }
-    const c = this.cilCesty(); this.trasa.obnov(dt, k, hraje && c ? c.bod : null, jizda.aktivni?.typ === 'auto');
+    const c = this.cilCesty(); this.trasa.obnov(dt, k, hraje && c && !c.primo ? c.bod : null, jizda.aktivni?.typ === 'auto');
     $('ukol').hidden = !this.bezi && !c; document.documentElement.classList.toggle('ukol', !$('ukol').hidden); $('ukol-prubeh').hidden = !this.bezi;
-    if (c) { const s = this.trasa.kSipce ?? c, u = Math.atan2(-(s.x - k.x), -(s.z - k.z)) - kamera.uhel, m = `${Math.round(this.trasa.metru / 10) * 10} m`; $('ukol-sipka').style.transform = `rotate(${(-u).toFixed(2)}rad)`; if ($('ukol-kam').textContent !== c.jmeno) $('ukol-kam').textContent = c.jmeno; if ($('ukol-metru').textContent !== m) $('ukol-metru').textContent = m; }
+    if (c) { const s = this.trasa.kSipce ?? c, u = Math.atan2(-(s.x - k.x), -(s.z - k.z)) - kamera.uhel, metru = c.primo ? Math.hypot(c.x - k.x, c.z - k.z) : this.trasa.metru, m = metru < 40 && c.primo ? `${Math.round(metru)} m` : `${Math.round(metru / 10) * 10} m`; $('ukol-sipka').style.transform = `rotate(${(-u).toFixed(2)}rad)`; if ($('ukol-kam').textContent !== c.jmeno) $('ukol-kam').textContent = c.jmeno; if ($('ukol-metru').textContent !== m) $('ukol-metru').textContent = m; }
   }
 }

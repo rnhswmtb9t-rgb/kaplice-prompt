@@ -1,12 +1,14 @@
 // Panáček složený z jednoduchých tvarů. Chůze, běh i šlapání se počítají, nejsou to hotové animace.
 import * as THREE from 'three';
+import { DOPLNKY } from './doplnky';
+import { TRVA, type Hraje } from './gesta-pohyb';
 import { barva, dil, kvadr, slep } from './tvary';
 
-export const OBLEK = { kuze: '#e8b48f', vrch: '#c8402f', spodek: '#33475f', boty: '#f2efe6', vlasy: '#5a3a26', batoh: '#e0b13f' as string | null, cepice: null as string | null, vesta: null as string | null };
+export const OBLEK = { kuze: '#e8b48f', vrch: '#c8402f', spodek: '#33475f', boty: '#f2efe6', vlasy: '#5a3a26', batoh: '#e0b13f' as string | null, cepice: null as string | null, vesta: null as string | null, doplnky: [] as string[] };
 
 export class Postava {
   readonly telo = new THREE.Group();
-  readonly trup = new THREE.Group(); drzi = false; private nohy: THREE.Mesh[] = []; private ruce: THREE.Mesh[] = [];
+  readonly trup = new THREE.Group(); drzi = false; gesto: Hraje | null = null; private nohy: THREE.Mesh[] = []; private ruce: THREE.Mesh[] = [];
   readonly stin: THREE.Mesh; private faze = 0; private lezi = 0;
 
   constructor(o = OBLEK) {
@@ -15,6 +17,7 @@ export class Postava {
     if (o.batoh) kusy.push(kvadr(0.3, 0.36, 0.16, 0, 0.4, 0.24, o.batoh));
     if (o.vesta) kusy.push(barva(new THREE.CylinderGeometry(0.225, 0.26, 0.4, 7).scale(1, 1, 0.78).translate(0, 0.42, 0), o.vesta), barva(new THREE.CylinderGeometry(0.25, 0.257, 0.07, 7).scale(1, 1, 0.8).translate(0, 0.4, 0), '#f2f2ea'));
     if (o.cepice) kusy.push(barva(new THREE.CylinderGeometry(0.27, 0.23, 0.13, 8).translate(0, 1.08, 0.01), o.cepice), kvadr(0.3, 0.03, 0.16, 0, 1.02, -0.25, '#1d2229'));
+    for (const d of o.doplnky) kusy.push(...DOPLNKY[d]());
     this.trup.add(dil(slep(...kusy)));
     for (const s of [-1, 1]) {
       const noha = dil(slep(kvadr(0.17, 0.74, 0.19, 0, -0.37, 0, o.spodek), kvadr(0.18, 0.1, 0.3, 0, -0.79, -0.05, o.boty))); noha.position.set(0.11 * s, 0.84, 0);
@@ -33,6 +36,7 @@ export class Postava {
   // rychlost v m/s, zeme = výška země pod nohama
   obnov(dt: number, kde: THREE.Vector3, natoceni: number, rychlost: number, naZemi: boolean, zeme: number, plave = false, veVode = false) {
     this.lezi += ((plave && rychlost > 0.35 ? 1 : 0) - this.lezi) * Math.min(1, dt * 5);      // plavání: tělo se položí na hladinu, na místě se jen šlape voda
+    this.trup.rotation.y = 0; this.ruce[1].rotation.z = 0.12;      // zbytky po gestu
     const l = this.lezi, vzad = 0.95 * l;
     this.telo.position.set(kde.x + Math.sin(natoceni) * vzad, kde.y + 0.05 + 0.72 * l, kde.z + Math.cos(natoceni) * vzad); this.telo.rotation.set(-1.3 * l, natoceni, 0, 'YXZ');
     const beh = Math.min(1, rychlost / 7), hyb = Math.min(1, rychlost / 1.6);
@@ -58,6 +62,18 @@ export class Postava {
     this.obnov(dt, kde, natoceni, 0, true, zeme); this.telo.position.y = kde.y + 0.05; const t = performance.now() / 1000;
     if (this.drzi) this.ruce[0].rotation.x = this.ruce[1].rotation.x = 1.15; else if (mava) this.ruce[1].rotation.x = 2.7;
     this.ruce[1].rotation.z = !this.drzi && mava ? 0.35 + Math.sin(t * 9) * 0.35 : 0.12;
+  }
+
+  // Gesto se kreslí přes běžný pohyb: zamávání, placák nebo tanec.
+  zagestikuluj(dt: number) {
+    const g = this.gesto; if (!g) return; g.t += dt; if (g.t < 0) return; if (g.t > TRVA[g.typ]) { this.gesto = null; return; }
+    const [n0, n1] = this.nohy, [r0, r1] = this.ruce;
+    if (g.typ === 'mavani') { r1.rotation.x = 2.7; r1.rotation.z = 0.35 + Math.sin(g.t * 9) * 0.35; }
+    else if (g.typ === 'placak') { r1.rotation.x = 2.3 * Math.min(1, g.t * 6, (TRVA.placak - g.t) * 5); this.trup.rotation.y = 0.25 * Math.min(1, g.t * 6); }
+    else {
+      const b = g.t * 7.5, s = Math.sin(b); this.trup.rotation.y = Math.sin(b / 2) * 0.5; this.trup.position.y += Math.abs(s) * 0.08; this.telo.rotation.y += Math.sin(b / 4) * 0.7;
+      r0.rotation.x = 1.5 + s * 1.2; r1.rotation.x = 1.5 - s * 1.2; n0.rotation.x = Math.max(0, s) * 0.7; n1.rotation.x = Math.max(0, -s) * 0.7;
+    }
   }
 
   // Sedí na kole: tělo drží s kolem, nohy šlapou podle ujeté dráhy.

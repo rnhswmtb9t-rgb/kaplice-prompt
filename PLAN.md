@@ -68,8 +68,15 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] 1. Menu jako mobil v ruce: Mapa, Mise, Batoh, Odvoz, Nastavení, O hře (`src/telefon.ts`, texty a místa v `data/telefon.json`)
 - [x] Mapa celé Kaplice: posun a přiblížení prsty, 30 míst, kolo, auto a mise, klepnutí na místo a navedení žlutými šipkami (`src/mapka.ts`, obrysy vyrábí `nastroje/mapka.mjs`)
 - [x] Síť cest pro šipky je propojená: přibyly polní cesty a konce ulic, takže se dá navést i na Blančák a na motokros
-- [ ] 🛑 Mobil s mapou: schválení autora
-- [ ] 2. Postavy: pokec s kýmkoli, asi 10 hlavních postaviček s pamětí, gesta (zamávat, placák, tanec), drobné prosby na půl minuty
+- [x] 🛑 Mobil s mapou: schválení autora
+- [x] 2. Postavy: 12 hlavních postaviček s pamětí a drobnou prosbou (`src/lide.ts`, `src/prosba.ts`, texty v `data/postavy.json`)
+  - Od autora: pan učitel Hajný (u branky na ovál), fotbalista Zdeněk Hruška (hřiště), pan Baron (u KANCLu, místní šéf, kterému každý dluží laskavost), hasič (jméno Vendelín vymyšlené), Matěj a Michal (majitelé bistra U DVOU M v kině, pořád se o něco hádají), myslivec na Blančáku (jen s dalekohledem). Všichni jsou vymyšlení.
+  - Doplněno: paní Zvěstová (přes den náměstí, večer u kavárny), děda Kapřík u Malše, školník Klíčník, opravář Řetízek, trenérka Blažena
+- [x] Pokec s kýmkoli na ulici: podle denní doby, místa, kola a čepice; umí vtip a poradí cestu (`data/kolemjdouci.json`)
+- [x] Gesta: zamávat, placák, tanec; lidé kolem reagují, na hřbitově se netancuje (`src/gesta.ts`)
+- [x] Aplikace Lidi v mobilu: koho hráč zná, kde stojí, cesta k němu, stav prosby
+- [x] Bistro U DVOU M před kinem místo kavárny (`src/bistro.ts`)
+- [ ] 🛑 Postavy: schválení autora
 - [ ] 3. Nástroje: foťák s albem, florbalka s míčkem, baterka, megafon
 - [ ] 4. Obchod a oblečení za mince
 

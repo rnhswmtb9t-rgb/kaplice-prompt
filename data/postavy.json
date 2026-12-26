@@ -1,0 +1,156 @@
+{
+  "popis": "Hlavní postavy. Všechny jsou vymyšlené. x = metry na východ od kašny, z = metry na jih, u = kam se dívá (0 = sever). „mista“ = kde stojí v jinou denní dobu. Texty jdou měnit přímo tady.",
+  "texty": {
+    "mluv": "Promluvit", "pokec": "Pokecat", "povidej": "Co je nového?", "ahoj": "Tak ahoj", "beru": "Jdu na to", "ne": "Teď ne", "zrus": "Nechat toho",
+    "bezi": "Tak co, jak to vypadá?", "zruseno": "Prosba zrušená. Kdykoli to jde zkusit znovu.", "cas": "Čas vypršel. Zkus to znovu!", "odmena": "+{kolik} mincí", "zpatky": "Zpátky: {kdo}", "pesky": "Tohle se počítá jen pěšky.", "naKole": "Tohle se počítá jen na kole.",
+    "sekund": "{kolik} s", "nej": "Nejlepší čas {kolik} s", "tanciTu": "Tady zatanči", "nikdo": "Nikdo tu není",
+    "poznano": "Poznáno {kolik} z {celkem}", "placaky": "Placáků: {kolik}", "pokecy": "Pokeců s kolemjdoucími: {kolik}", "neznamy": "Zatím neznámý člověk", "doved": "Ukázat cestu", "prosbaHotova": "Prosba splněná", "prosbaCeka": "Má pro tebe drobnou prosbu", "seznamHned": "Přijď blíž a klepni na „Promluvit“."
+  },
+  "lide": [
+    {
+      "id": "hajny", "jmeno": "Pan učitel Hajný", "kde": "U branky na ovál", "x": -654, "z": -67, "u": 0.9, "hlas": 135,
+      "obleceni": { "vrch": "#2f6fa8", "spodek": "#23304a", "vlasy": "#8d8a86", "batoh": null, "doplnky": ["pistalka", "stopky"] },
+      "zacatek": { "text": "Píííp! Teda dobrý den. Hajný, tělocvik. Promiň, píšťalka je zvyk.", "volby": [["Píská se i doma?", "Jenom u večeře. Když někdo běhá kolem stolu, tak mu aspoň změřím čas."], ["Já nic, já jen koukám", "Koukání je rozcvička očí. Výborně, to se počítá."]] },
+      "znovu": ["Tak co, tkaničky zavázané?", "Zdravím! Zrovna měřím, jak dlouho roste tráva.", "Á, posila! Ovál je volný, stopky taky."],
+      "povidky": ["Včera tu někdo zaběhl kolečko pozpátku. Byl rychlejší než popředu. Od té doby přemýšlím.", "Nejlepší sportovec, kterého jsem učil? Holub. Každé ráno je tu první.", "Víš, proč je ovál kulatý? Aby se nikdo neztratil.", "Omluvenku na déšť neberu. Déšť omluvenku taky nenosí."],
+      "kdyz": [["cepice", "V kuchařské čepici se neběhá. Leda pro sůl."], ["kolo", "Kolo opři u branky. Na oválu se šlape bez pedálů."], ["noc", "Noční trénink? Vidím, že z tebe něco bude."], ["prosba", "Hele, náš závodník! Trávník se ještě vzpamatovává."]],
+      "gesta": { "mavani": "Zápěstí uvolnit! Pěkné.", "placak": "Plac! Síla, švih, dopad. Za jedna.", "tanec": "To je rozcvička? Přidám se." },
+      "prosba": { "tlacitko": "Změříš mi kolečko?", "nabidka": "Rád! Jedno kolo po oválu a stopky v ruce. Nic si z toho nedělej, já taky vždycky zadýchám píšťalku.", "cas": 80, "cim": "pesky", "odmena": 25, "zpet": false,
+        "kroky": [{ "typ": "trasa", "text": "Kolečko po oválu", "body": [[-671.1, -61.2], [-649.7, -88.9], [-631.1, -115.3], [-632.4, -149.1], [-659.2, -169.7], [-692.2, -162.5], [-713.0, -137.8], [-737.5, -106.1], [-756.1, -79.7], [-754.8, -45.9], [-728.0, -25.3], [-695.0, -32.5], [-671.1, -61.2]] }],
+        "hotovo": "Píííp! Cíl! Zapisuju si to propiskou, takže už to platí." }
+    },
+    {
+      "id": "hruska", "jmeno": "Zdeněk Hruška", "kde": "Na fotbalovém hřišti", "x": 512, "z": 128, "u": 0.2, "hlas": 170,
+      "obleceni": { "vrch": "#f2f1ec", "spodek": "#1f2126", "boty": "#e0592a", "vlasy": "#3b2a1f", "batoh": null, "doplnky": ["dres"] },
+      "zacatek": { "text": "Nazdar! Hruška, útok. Když se nedaří, tak obrana. A když prší, tak bufet.", "volby": [["Kolik máš gólů?", "Letos čtyři. Z toho dva na správnou branku!"], ["Hruška jako ovoce?", "Přesně. Spoluhráči říkají, že taky vždycky spadnu, jak zafouká."]] },
+      "znovu": ["Čau! Nevidíš tu někde míč? Teda… pět míčů?", "Zdar! Trénuju radost po gólu. Gól doladím později.", "Jé, publikum! Teď se budu víc snažit."],
+      "povidky": ["Trenér říká, že mám čich na branku. Bohužel ne nohu.", "Jednou jsem trefil břevno třikrát za zápas. Tleskali i hosté.", "Před zápasem jím zásadně hrušku. Je to divný pocit.", "Na tribuně sedí nejlepší trenéři světa. Každou neděli."],
+      "kdyz": [["cepice", "Čepice dobrá, ale hlavičkovat v tom nepůjde."], ["auto", "Autem na trávník? Správce omdlí a já budu muset taky."], ["noc", "Potmě trénuju nejradši. Nikdo nevidí, kam to letí."], ["prosba", "Můj sběrač míčů! Od té doby neztrácím. Skoro."]],
+      "gesta": { "mavani": "Zdravím fanoušky!", "placak": "Placák jako po gólu! Aspoň něco.", "tanec": "Jé, oslava gólu! A kdo ho dal?" },
+      "prosba": { "tlacitko": "Můžu nějak pomoct?", "nabidka": "Střílel jsem na branku. Pětkrát. Míče jsou teď… všude kromě branky. Přineseš mi je?", "odmena": 20, "zpet": true,
+        "kroky": [{ "typ": "seber", "co": "mic", "text": "Posbírej míče", "body": [[486, 112], [498, 146], [523, 151], [541, 126], [527, 108]] }],
+        "hotovo": "Všech pět! Ty máš teda oko. Teď je můžu rozkopat znovu." }
+    },
+    {
+      "id": "baron", "jmeno": "Pan Baron", "kde": "Před KANCLem v Kostelní", "x": 119.5, "z": 12.6, "u": 2.9, "hlas": 105,
+      "obleceni": { "vrch": "#33343c", "spodek": "#26272d", "boty": "#1a1a1c", "vlasy": "#2b2523", "batoh": null, "doplnky": ["bryle", "kravata", "knir"] },
+      "zacatek": { "text": "Vítej. Já jsem Baron. Tohle je KANCL. Kdokoli v Kaplici něco potřebuje, dřív nebo později se tady zastaví. Většinou se zeptat na cestu.", "volby": [["Vy tady všechno řídíte?", "Řídit je silné slovo. Já jen vím, kdo má vrtačku, kdo má žebřík a kdo je komu dlužný buchtu."], ["Kde máte okna?", "Okno je tamto. Výhled na ulici, ulice má výhled na mě. Všichni jsou spokojení."]] },
+      "znovu": ["Á. Tebe rád vidím. A nevidím rád každého.", "Pojď blíž. Ne tak blízko. Takhle akorát.", "Zrovna jsem o tobě mluvil. V dobrém. Zatím."],
+      "povidky": ["Včera jsem někomu půjčil žebřík. Dneska mi volal starosta žebříků. To je jedno. Vyřešeno.", "Laskavost je jako rohlík. Nejlepší je čerstvá.", "Fasádu nechávám takhle schválně. Říká se tomu styl.", "V celé Kaplici mi není nic dlužný jen jeden člověk. A toho hledám, protože mám u něj sekačku."],
+      "kdyz": [["cepice", "Pěkná čepice. Znám člověka, co má stejnou. Teď jste dva, to je skoro spolek."], ["auto", "Dobré auto. Před KANCLem stojíš zadarmo. To je moje první laskavost."], ["noc", "V noci mám zavřeno. Ale pro tebe jen přivřeno."], ["bohac", "Slyšel jsem, že ti cinká v kapse. Slyším všechno. Hlavně cinkání."], ["prosba", "Na tebe je spoleh. Mám to napsané na lístečku u srdce. Teda na lednici."]],
+      "gesta": { "mavani": "Baron nemává. Baron kývne.", "placak": "Tohle zůstane mezi námi.", "tanec": "V KANCLu se netancuje. Před KANCLem… no dobře." },
+      "prosba": { "tlacitko": "Nepotřebujete laskavost?", "nabidka": "Tahle otázka se mi líbí. Paní Zvěstové na náměstí vyřiď, že ten žebřík už se vrátil. Ona to pak vyřídí všem ostatním. A pak se stav.", "odmena": 20, "zpet": true,
+        "kroky": [{ "typ": "clovek", "kdo": "zvestova", "text": "Vyřiď vzkaz paní Zvěstové", "hlaska": "„Žebřík se vrátil?! To musím hned říct dál!“" }],
+        "hotovo": "Už to vím. Volali mi tři lidi. Laskavost za laskavost, tady máš." }
+    },
+    {
+      "id": "vendelin", "jmeno": "Hasič Vendelín", "kde": "Před hasičskou zbrojnicí", "x": -176, "z": 46, "u": 0.5, "hlas": 150,
+      "obleceni": { "vrch": "#26324a", "spodek": "#26324a", "boty": "#1a1a1c", "vlasy": "#6d4a2d", "vesta": "#e8a82c", "batoh": null, "doplnky": ["helma"] },
+      "zacatek": { "text": "Ahoj! Vendelín, hasič. Nehoří? Nehoří. Výborně, to je nejlepší část práce.", "volby": [["Jak rychle vyjedete?", "Do pár minut. Když zrovna není guláš, tak ještě rychleji, protože není co dojídat."], ["Můžu si půjčit helmu?", "Helmu ne. Ale můžeš se do ní podívat. Je v ní tma a trochu to tam voní."]] },
+      "znovu": ["Zdravíčko! Hadice smotaná, auto umyté, kafe studené.", "Ahoj! Dneska zatím jen jeden výjezd. Pro rohlíky.", "Čau! Zrovna leštím žebřík. Nahoru už mi dojel hadr."],
+      "povidky": ["Volala paní, že jí svítí v troubě. Byla to žárovka. Ale koláč nám dala.", "Nejtěžší výcvik? Otočit autem před kinem, když tam stojí tři auta a jedna babička.", "Kdybych měl korunu za každou kočku na stromě, koupím stromům zábradlí.", "Siréna se zkouší první středu v měsíci. Můj pes ji zkouší každou noc."],
+      "kdyz": [["cepice", "Kuchař! Hlavně nám tu nic nepřipal."], ["auto", "Parkuj, kde chceš, jen ne před vraty. Tam by tě umylo dvacet metrů kubických vody."], ["noc", "Noční služba. Všechno spí, jenom lednička hučí."], ["prosba", "Náš hrdina! Knedlík od té doby neutekl. Asi týden… teda od rána."]],
+      "gesta": { "mavani": "Ahoj ahoj!", "placak": "Plác! To zahřálo, ale hasit nebudu.", "tanec": "Tomu říkám zásah!" },
+      "prosba": { "tlacitko": "Můžu s něčím píchnout?", "nabidka": "Vlastně jo. Utekl nám kocour Knedlík. My jezdíme pro cizí kočky, a vlastní neuhlídáme. Viděli ho kousek odsud směrem k poště.", "odmena": 20, "zpet": true,
+        "kroky": [{ "typ": "seber", "co": "kocour", "text": "Najdi kocoura Knedlíka", "body": [[-139, 66]] }],
+        "hotovo": "Knedlíku! Kde ses toulal? Díky. A nikomu neříkej, že jsme potřebovali pomoct s kočkou." }
+    },
+    {
+      "id": "matej", "jmeno": "Matěj", "kde": "Bistro U DVOU M v kině", "x": 0, "z": 0, "u": 0, "bistro": [5.6, 2.3], "hlas": 190,
+      "obleceni": { "vrch": "#f1ead8", "spodek": "#33475f", "vlasy": "#6d4a2d", "batoh": null, "doplnky": ["zastera"] },
+      "zacatek": { "text": "Vítej v bistru U DVOU M! Já jsem Matěj, to první M.", "volby": [["A kdo je druhé M?", "Michal. Ale na ceduli jsem první já. Teda podle mě."], ["Co je dneska dobrého?", "Toast! Můj je křupavý. Michalův je taky dobrý, když máš rád kompromisy."]] },
+      "znovu": ["Ahoj! Toast, limonáda, nebo spor, čí je lepší toast?", "Čau! Zrovna začíná film. Nebo končí. Je to umělecké.", "Zdar! Sedni si, židle jsou zadarmo. Zatím."],
+      "povidky": ["Michal chtěl bistro pojmenovat U MICHALA. Hlasovali jsme. Bylo to jedna ku jedné.", "Dali jsme na lístek polévku. Lidi ji chtěli brčkem do kina. Máme polévku s brčkem.", "Včera host plakal. Myslel jsem, že kvůli filmu. Byla to cibule.", "Popcorn se počítá jako zelenina. Je to kukuřice, já to neřeším."],
+      "kdyz": [["cepice", "Hele, kolega! Jenom Oreganovi neříkej, že jsi u nás."], ["noc", "Poslední představení! A po něm poslední toast. A po něm ještě jeden."], ["auto", "Autokino zatím nemáme. Ale zapíšu si to."], ["prosba", "Hvězda večera! Po tobě tu chtěli tančit všichni. Rozlili tři limonády."]],
+      "gesta": { "mavani": "Dvakrát limonáda? Hned to bude!", "placak": "Plác! Bacha, mám ruce od másla.", "tanec": "Jo! Konečně tu to žije!" },
+      "prosba": { "tlacitko": "Jak jde obchod?", "nabidka": "Upřímně? Lidi chodí kolem. Potřebuju něco, co je zastaví. Zatanči tady před bistrem, prosím. Já bych tančil sám, ale mám zástěru.", "odmena": 15, "zpet": false,
+        "kroky": [{ "typ": "gesto", "gesto": "tanec", "text": "Zatanči před bistrem", "bistro": [7.6, 4.2], "dosah": 7 }],
+        "hotovo": "To bylo ono! Dva lidi se zastavili a jeden si dokonce sedl!" }
+    },
+    {
+      "id": "michal", "jmeno": "Michal", "kde": "Bistro U DVOU M v kině", "x": 0, "z": 0, "u": 0, "bistro": [9.4, 2.2], "hlas": 165,
+      "obleceni": { "vrch": "#4a4d57", "spodek": "#54493f", "vlasy": "#1f1c1c", "batoh": null, "doplnky": ["zastera", "brylky"] },
+      "zacatek": { "text": "Dobrý den, Michal, spolumajitel. To druhé M. Abecedně jsme oba pod M, takže je to nerozhodně.", "volby": [["Kdo vaří líp?", "Diplomaticky: Matěj vaří rychleji. Já vařím tak, že to jde jíst."], ["Co je dneska na lístku?", "Toast. Větší toast. A toast pro odvážné, ten dělal Matěj."]] },
+      "znovu": ["Zdravím! Matěj tvrdí, že má dneska víc hostů. Ty jdeš za mnou, že?", "Dobrý! Popcorn je čerstvý, vtipy jsou Matějovy.", "Á, stálý host! To je u nás každý, kdo přijde podruhé."],
+      "povidky": ["Spočítal jsem popcorn. V jednom kelímku je tři sta dvanáct kousků. Byl klidný večer.", "Matěj říká, že jsem puntičkář. Napsal to s chybou, tak jsem mu to opravil.", "Půlka lidí přijde na film a zůstane na toast. Druhá půlka usne. I to je kompliment, máme pohodlné židle.", "Nejlepší filmy mají konec, který nečekáš. Nejlepší toasty taky."],
+      "kdyz": [["cepice", "Tu čepici schvaluju. Je rovná."], ["kolo", "Kolo prosím vedle toho žlutého. Ať to ladí."], ["noc", "Tři minuty po zavíračce. Ale máš štěstí, mně jdou hodinky napřed."], ["prosba", "Hasiči vzkazují, že toast dorazil teplý. Mám to písemně."]],
+      "gesta": { "mavani": "Zdravím. Obsluha je tady, u mě.", "placak": "Přesně do středu dlaně. Oceňuju.", "tanec": "Já netančím. Já se jen… houpu do rytmu." },
+      "prosba": { "tlacitko": "Nepotřebujete pomoct?", "nabidka": "Přesně teď ano. Hasiči si objednali toast. Doneseš ho Vendelínovi, než vystydne? Já musím hlídat Matěje u toustovače.", "odmena": 20, "zpet": true,
+        "kroky": [{ "typ": "clovek", "kdo": "vendelin", "text": "Dones toast hasičům", "hlaska": "„Toast! A teplý! Michal je zlatý. Matěj samozřejmě taky.“" }],
+        "hotovo": "Doručeno a bez jediného drobku. To Matěj nedokázal nikdy." }
+    },
+    {
+      "id": "paruzek", "jmeno": "Myslivec Parůžek", "kde": "Na kopci Blančák", "x": 641, "z": -308, "u": 2.4, "hlas": 115,
+      "obleceni": { "vrch": "#4c5f3a", "spodek": "#5a4a35", "boty": "#3a2c20", "vlasy": "#a9a6a0", "batoh": "#6b5636", "doplnky": ["klobouk", "dalekohled", "vousy"] },
+      "zacatek": { "text": "Pššt. Potichu. Tamhle za stromem je srna. Nebo pařez. Koukám na to už hodinu.", "volby": [["Co tu hlídáte?", "Les. Aby nikam neutekl. Mám jenom dalekohled a svačinu a víc není potřeba."], ["Je to pařez", "Hm. Hodinu jsem se bál pohnout, abych ho nevyplašil."]] },
+      "znovu": ["Pššt! Á, to jsi ty. Tak normálně.", "Vítej na Blančáku. Výhled je zadarmo, vítr taky.", "Zdravím. Dneska jsem napočítal osm srnek a jednoho běžce."],
+      "povidky": ["Liška mi tu vzala chleba se sádlem. Nechala okurku. Vychovaná.", "Houby rostou nejvíc tam, kde nehledáš. Proto hledám jinde.", "Z kopce je vidět celá Kaplice. A z Kaplice je vidět kopec. Je to fér.", "Viděl jsem v noci divné světlo. Mohla to být hvězda. Nebo někdo hledal klíče."],
+      "kdyz": [["cepice", "Bílá čepice! Srny si budou myslet, že napadl sníh."], ["auto", "Auto na kopci? Srna mi teď řekne, že jsem jí to sliboval jinak."], ["kolo", "Na kole až sem nahoru? Klobouk dolů. Obrazně, mně je zima."], ["noc", "V noci je les nejhezčí. Akorát z něj nic není vidět."], ["prosba", "Smaženice byla výborná! Pařez taky dostal."]],
+      "gesta": { "mavani": "Pomalu! Teď si myslí, že jsi strom ve větru.", "placak": "Pššt… plác. Potichoučku.", "tanec": "Tak takhle tokal tetřev. Nádhera." },
+      "prosba": { "tlacitko": "Můžu s něčím pomoct?", "nabidka": "Rostou tu houby a já se nesmím hnout kvůli té srně. Tedy pařezu. Přines mi jich pět, prosím.", "odmena": 20, "zpet": true,
+        "kroky": [{ "typ": "seber", "co": "houba", "text": "Nasbírej hřiby", "body": [[630, -300], [655, -297], [660, -318], [638, -326], [624, -314]] }],
+        "hotovo": "Pět krásných hřibů! Bude smaženice. Parůžkovic pařez dostane taky." }
+    },
+    {
+      "id": "zvestova", "jmeno": "Paní Zvěstová", "kde": "Na náměstí, večer u KAPUČÍNA", "x": -10, "z": 21, "u": 0.4, "hlas": 250,
+      "mista": [{ "od": 17.5, "do": 6, "x": 60, "z": 64, "u": 0.6 }],
+      "obleceni": { "vrch": "#a8527a", "spodek": "#5a4660", "vlasy": "#c9c4bd", "batoh": null, "doplnky": ["taska", "drdol"] },
+      "zacatek": { "text": "Á, nová tvář! Teda o tobě už jsem slyšela. Včera. Od sebe.", "volby": [["Co se tu povídá?", "Že kašna v noci zpívá. Já to nešířím. Říkám to jen každému zvlášť."], ["Vy víte všechno?", "Všechno ne. Ale vím, kdo ví zbytek."]] },
+      "znovu": ["No to je dost, že jdeš! Mám novinky.", "Pojď, pojď, tohle nechceš slyšet od někoho jiného.", "Jé, zrovna jsem o tobě… nic neříkala."],
+      "povidky": ["Pan učitel Hajný prý píská i ve spaní. Soused podle toho vstává.", "Matěj a Michal se zase hádali o toast. Dopadlo to jedna jedna a oba si dali rohlík.", "Na radnici mají novou konvici. Ale to víš jen ty a já. A teď náměstí.", "Strážník Klimeš si koupil nový bloček. Dvakrát tlustší. Tak pozor na lavičky!", "Šéfkuchař Oregano prý přidává do těsta tajnou přísadu. Je to těsto."],
+      "kdyz": [["cepice", "Čepice od Oregana! Já věděla, že ji dostaneš. Říkala jsem to už v pondělí."], ["kolo", "Na kole! Pozor na Klimeše, dneska šlape rychleji."], ["pizza", "Slyšela jsem o těch pizzách. Celé město slyšelo. To já."], ["bohac", "Prý máš tolik mincí, že ti padají kalhoty. Já to jenom opakuju."], ["prosba", "Díky tobě vím, co je nového. A teď to ví celá Kaplice."]],
+      "gesta": { "mavani": "Mávej, mávej, ať tě všichni vidí!", "placak": "Jejda! To musím vyprávět!", "tanec": "Tohle bude dneska večer hlavní zpráva." },
+      "prosba": { "tlacitko": "Chcete něco zjistit?", "nabidka": "Že se ptáš! Nohy mě bolí a novinky nikde. Pokecej se dvěma kolemjdoucími a pak mi to všechno řekni. Do slova!", "odmena": 20, "zpet": true,
+        "kroky": [{ "typ": "pokec", "pocet": 2, "text": "Pokecej s kolemjdoucími" }],
+        "hotovo": "Ne! Vážně? To snad ne! To je úžasné. Hned to jdu nikomu neříct." }
+    },
+    {
+      "id": "kaprik", "jmeno": "Děda Kapřík", "kde": "Na břehu Malše pod městem", "x": 48, "z": -156, "u": 0.79, "hlas": 120,
+      "obleceni": { "vrch": "#5b6b52", "spodek": "#3f4a45", "boty": "#2d3a2f", "vlasy": "#d8d5cf", "batoh": null, "doplnky": ["kloboucek", "vousy", "prut"] },
+      "zacatek": { "text": "Ticho, bere! …Nebere. Ale včera brala! Taková ryba!", "volby": [["Jak velká?", "No takhle! Teda ruce mám krátké, tak si k tomu ještě metr přidej."], ["A kde je teď?", "Utekla. Měla domluvenou schůzku. Říkala to dost přesvědčivě."]] },
+      "znovu": ["Pojď si sednout. Teda postát, židle mi uplavala.", "Dneska jsem chytil botu. Levou. Pravou čekám zítra.", "Zdravím! Ryby zdraví taky, jenom to není slyšet."],
+      "povidky": ["Znám tu jednu štiku od mládí. Zdravíme se. Jíst bych ji nemohl, ví na mě moc věcí.", "Jednou mě ryba táhla až do Budějovic. Zpátky jsem jel autobusem. Ona taky, seděla vepředu.", "Malše má tři druhy ryb: malé, větší a ty moje.", "Nejlepší návnada je knedlík. Ryby ho nechtějí, ale já aspoň nemám hlad."],
+      "kdyz": [["cepice", "Kuchař! Ryby, schovejte se! …Vidíš, a už zase neberou."], ["noc", "V noci berou nejlíp. Hlavně komáři."], ["auto", "Auto nech nahoře. Jednou tu plavalo a kapři si v něm udělali garáž."], ["prosba", "Na ty tvoje žížaly brala! Taková! Utekla, ale brala!"]],
+      "gesta": { "mavani": "Nemávej, myslí si, že jim ukazuju, kudy pryč!", "placak": "Plác jako kapr o hladinu!", "tanec": "Přestaň, já se houpu taky a spadnu tam." },
+      "prosba": { "tlacitko": "Nechybí vám něco?", "nabidka": "Žížaly! Vylezly z krabičky a šly se projít. Jsou čtyři. Na jméno neslyší, ale jsou pomalé.", "odmena": 20, "zpet": true,
+        "kroky": [{ "typ": "seber", "co": "zizala", "text": "Pochytej žížaly", "body": [[41, -149], [55, -146], [63, -140], [48, -139]] }],
+        "hotovo": "Všechny čtyři! Tahle je Božena, ta utíká vždycky první." }
+    },
+    {
+      "id": "klicnik", "jmeno": "Školník Klíčník", "kde": "U školy ve Školní ulici", "x": -586, "z": -43, "u": 1.4, "hlas": 125,
+      "obleceni": { "vrch": "#5b6f8c", "spodek": "#4a4f58", "vlasy": "#6b6460", "batoh": null, "doplnky": ["klice", "knir", "cepiceSkolnik"] },
+      "zacatek": { "text": "Cink cink. Slyšíš? To jsou moje klíče. Mám jich sto dvanáct. Od čeho je polovina, to nikdo neví. Ani já.", "volby": [["Proč je nevyhodíte?", "A co když jednou přijdou ty dveře? No vidíš."], ["Který je nejdůležitější?", "Ten malý. Od skříňky s kávou. Pak dlouho nic a pak škola."]] },
+      "znovu": ["Boty čisté? Tak to je dobře, zrovna je vytřeno. Venku. Já už nevím, kdy přestat.", "Cink! Tedy ahoj.", "Zdravím. Zvonek jde o minutu napřed. Děti to ví, učitelé ještě ne."],
+      "povidky": ["Našel jsem ve sklepě mapu světa. Kaplice na ní byla připsaná propiskou. Uprostřed.", "Jednou jsem se zamkl v kabinetu. Měl jsem u sebe sto dvanáct klíčů. Trvalo to do večera.", "Pod lavicemi je tolik žvýkaček, že drží školu pohromadě.", "Koště se dělí na zimní a letní. Rozdíl je v tom, jak nadávám."],
+      "kdyz": [["cepice", "Do školní kuchyně tudy. A knedlíky dneska hlavně měkké!"], ["kolo", "Kolo do stojanu. Mám klíč i od stojanu. Asi."], ["noc", "V noci je škola tichá. Jen křída občas vrzne."], ["prosba", "Klíče sedí! Teda sedí na kroužku. Do zámku nepasuje ani jeden."]],
+      "gesta": { "mavani": "Cink cink nazpátek!", "placak": "Plác a cink!", "tanec": "Když tančím já, zní to jako Vánoce." },
+      "prosba": { "tlacitko": "Neztratilo se vám něco?", "nabidka": "Ztratilo! Praskl mi kroužek a tři klíče se zakutálely po okolí. Bez nich jich mám jen sto devět a to je ostuda.", "odmena": 20, "zpet": true,
+        "kroky": [{ "typ": "seber", "co": "klic", "text": "Najdi klíče", "body": [[-600, -29], [-575, -32], [-578, -61]] }],
+        "hotovo": "Sto deset, sto jedenáct, sto dvanáct. Zase můžu klidně spát. Cink!" }
+    },
+    {
+      "id": "retizek", "jmeno": "Opravář Řetízek", "kde": "U obchodu KŘÍŽEK", "x": -261, "z": 36, "u": 1.5, "hlas": 145,
+      "obleceni": { "vrch": "#3f6b8a", "spodek": "#2f3a48", "vlasy": "#8c3b22", "batoh": null, "doplnky": ["klicSroub", "kloboucekModry"] },
+      "zacatek": { "text": "Moment, jen dotáhnu… no a teď mi zbyly tři šroubky. To je normální. Kolo je teď lehčí.", "volby": [["Bude to držet?", "Do kopce určitě. Z kopce se to časem usadí."], ["Jak dlouho to opravujete?", "Tohle kolo? Od jara. Kterého, to neřeším."]] },
+      "znovu": ["Nevrže ti něco? Mně vrže všechno, a to tu žádné kolo není.", "Čau! Šroubovák drž, já hledám ten, co držím.", "Zdar! Dneska už jsem spravil dvě kola. Teda jedno, ale dvakrát."],
+      "povidky": ["Zvonek je na kole nejdůležitější. Brzdy se dají zavolat.", "Přivezli mi tandem. Přední chtěl doleva, zadní doprava. To není na mě, to je na poradnu.", "Olej na řetěz, ne na chleba. Tuhle chybu uděláš jen jednou.", "Každé vrzání má svou příčinu. Většinou jsem to já."],
+      "kdyz": [["cepice", "Hezká čepice. Přilba to není, ale měkké to je."], ["kolo", "Á, to je ono! Slyším ho. Zadní kolo říká „vrz“, přední říká „už zase“."], ["noc", "V noci opravuju po hmatu. Výsledek je stejný."], ["auto", "Auto? To je kolo pro lidi, co mají moc šroubků."], ["prosba", "Po tvojí jízdě drží jak přibité. Přibil jsem ho."]],
+      "gesta": { "mavani": "Ahoj! Jé, a šroubek je pryč.", "placak": "Plác! Teď máš olej na ruce. Pardon.", "tanec": "Pozor, tohle vrzám já." },
+      "prosba": { "tlacitko": "Můžu něco vyzkoušet?", "nabidka": "Jo! Spravil jsem tvoje kolo. Myslím. Projeď se na něm kousek nahoru po Nových domovech a zpátky. Kdyby něco upadlo, vezmi to s sebou.", "cim": "kolo", "kolo": [-257, 38, 1.6], "odmena": 25, "zpet": true,
+        "kroky": [{ "typ": "bod", "text": "Zkušební jízda", "x": -311, "z": -8, "dosah": 9, "hlaska": "Vrz. To bylo kolo, nebo chodník?" }, { "typ": "bod", "text": "Zkušební jízda", "x": -300, "z": 60, "dosah": 9, "hlaska": "Zatím nic neupadlo. Podezřelé." }],
+        "hotovo": "A drží! Mám z toho radost i trochu strach. Tady máš, za odvahu." }
+    },
+    {
+      "id": "blazena", "jmeno": "Trenérka Blažena", "kde": "Florbal v Šumavské", "x": 131, "z": 509, "u": 2.8, "hlas": 215,
+      "obleceni": { "vrch": "#e0592a", "spodek": "#22252c", "vlasy": "#c79b56", "batoh": null, "doplnky": ["celenka", "florbalka", "ohon"] },
+      "zacatek": { "text": "Hej hola! Blažena, florbal. Hraje se tady před autama. Kdo trefí škodovku, ten ji umyje.", "volby": [["Kdo vyhrává?", "Vždycky ti, co končí první, protože je volají na večeři."], ["Můžu hrát taky?", "Jasně! Hokejku ti seženeme. Zatím trénuj výraz. Víc zuřivě. Ještě. To je ono!"]] },
+      "znovu": ["Tempo, tempo! A ahoj.", "Hej hola! Kde máš tým? Aha, ty jsi tým.", "Dýcháme! Nosem dovnitř, gólem ven!"],
+      "povidky": ["Včera jsme hráli do tmy. Pak ještě hodinu, protože nikdo nevěděl, kde je míček.", "Taktika je jednoduchá: všichni za míčkem. Říkám tomu včelí roj.", "Náš brankář je nejlepší na světě. Teda stojí tam popelnice, ale chytá.", "Za okno se neplatí. Za okno se omlouvá a pak se platí."],
+      "kdyz": [["cepice", "V kuchařské čepici do brány! Takhle široká čepice nic nepustí."], ["auto", "Bacha na míčky! Teda na auto. Na obojí!"], ["noc", "Noční liga! Míček nesvítí, ale my jo."], ["prosba", "Kapitán placáků! Celá Šumavská o tom mluví."]],
+      "gesta": { "mavani": "Zdravíme tribunu!", "placak": "PLÁC! To bylo slyšet až na Archu!", "tanec": "Rozcvička! Všichni za mnou!" },
+      "prosba": { "tlacitko": "Jak zvednout náladu?", "nabidka": "Týmový duch! Ten se šíří placákem. Dej placáka dvěma lidem v okolí a uvidíš. Fungovalo to i na revizora.", "odmena": 20, "zpet": true,
+        "kroky": [{ "typ": "gesto", "gesto": "placak", "pocet": 2, "text": "Dej lidem placáka" }],
+        "hotovo": "Jo! Cítím to až sem! Teď máme tým. Potřebujeme už jen míček." }
+    }
+  ]
+}

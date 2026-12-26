@@ -193,8 +193,9 @@ attribute vec3 bKuze, bVrch, bSpodek, bVlasy;
 vec3 ohni(vec3 p, float u, float y) { p.y -= y; float s = sin(u), c = cos(u); return vec3(p.x, p.y * c - p.z * s + y, p.y * s + p.z * c); }\n`;
 export const LIDE_BOD = /* glsl */`
   vec3 q = position; float kyv = sin(stav.x) * stav.y;
-  if (udel.x > 2.5) q = ohni(q, (udel.x < 3.5 ? -kyv : kyv) * 0.9 + stav.z * 2.5, 1.42);
-  else if (udel.x > 0.5) q = ohni(q, (udel.x < 1.5 ? kyv : -kyv) + stav.z * (udel.x < 1.5 ? 0.6 : -0.5), 0.84);
+  if (udel.x > 2.5) q = ohni(q, (udel.x < 3.5 ? -kyv : kyv) * 0.9 + (stav.z < 0.0 ? (udel.x > 3.5 ? -stav.z * 2.7 : 0.0) : stav.z * 2.5), 1.42);
+  else if (udel.x > 0.5) q = ohni(q, (udel.x < 1.5 ? kyv : -kyv) + max(0.0, stav.z) * (udel.x < 1.5 ? 0.6 : -0.5), 0.84);
+  if (udel.x > 3.5 && stav.z < -0.9) q.x += (0.5 + sin(stav.x) * 0.5) * max(0.0, q.y - 1.42) * 0.7;      // zamávání jednou rukou
   q.y += abs(cos(stav.x)) * 0.05 * min(1.0, stav.y * 2.0);
   q = ohni(q, stav.w, 0.9) * misto.w; float us = sin(uhel), uc = cos(uhel);
   vec3 transformed = vec3(q.x * uc + q.z * us, q.y, q.z * uc - q.x * us) + misto.xyz;`;

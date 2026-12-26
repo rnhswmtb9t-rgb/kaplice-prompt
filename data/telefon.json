@@ -1,17 +1,18 @@
 {
   "popis": "Mobil ve hře: texty a místa na mapě. x = na východ od kašny, z = na JIH od kašny (metry). d = druh (barva tečky), v = důležitost: 1 je vidět i z dálky, 3 až po přiblížení. Místo přidáš novým řádkem, musí být na chodníku nebo ulici.",
   "texty": {
-    "aplikace": { "mapa": "Mapa", "denik": "Mise", "batoh": "Batoh", "odvoz": "Odvoz", "nastaveni": "Nastavení", "ohre": "O hře" },
+    "aplikace": { "mapa": "Mapa", "lide": "Lidi", "denik": "Mise", "batoh": "Batoh", "odvoz": "Odvoz", "nastaveni": "Nastavení", "ohre": "O hře" },
     "ukaz": "Ukázat cestu", "zrus": "Zrušit cestu", "privolej": "Přivolat ke mně", "tady": "Jsi na místě: {co}", "ty": "Tady jsi ty", "kolo": "Tvoje kolo", "auto": "Tvoje auto", "vjem": "Právě v něm sedíš", "nakole": "Právě na něm jedeš",
     "vydej": "Sleduj žluté šipky. Cíl: {co}", "mise": "Během mise vedou šipky k jejímu cíli.", "okraj": "Tam už hra končí.", "nedojdes": "Tam se nedá dojít.", "bod": "Vybrané místo", "terenem": ", pak {kolik} rovně terénem", "cestou": "{kolik} po ulicích",
     "nenactena": "Mapu se nepovedlo načíst. Zavři ji a zkus to znovu.", "mince": "Mince: {kolik}", "rekord": "Nejdelší skok na plácku za poštou: {kolik} m", "bezRekordu": "Nejdelší skok na plácku za poštou: zatím žádný",
     "bezObleceni": "Zatím tu nic není. Kuchařskou čepici dostaneš za tři hvězdy v Teplé pizze.", "obleceni": "Oblečení", "uspechy": "Mince a rekordy"
   },
-  "druhy": { "mesto": "#a8231f", "sport": "#2f7d4f", "jidlo": "#c9701a", "sluzby": "#2f6f9f", "kultura": "#6b4a2f" },
+  "druhy": { "mesto": "#a8231f", "sport": "#2f7d4f", "jidlo": "#c9701a", "sluzby": "#2f6f9f", "kultura": "#6b4a2f", "lide": "#7a4a8f" },
   "mista": [
     { "jmeno": "Kašna na náměstí", "x": -3, "z": 12, "d": "mesto", "v": 1 },
     { "jmeno": "Radnice", "x": 41, "z": -2, "d": "mesto", "v": 2 },
     { "jmeno": "Stánek s pizzou", "x": 0, "z": 13, "d": "jidlo", "v": 3 },
+    { "jmeno": "Bistro U DVOU M", "x": -243, "z": 129, "d": "jidlo", "v": 3 },
     { "jmeno": "Hostinec U KOTLE", "x": -36, "z": 81, "d": "jidlo", "v": 2 },
     { "jmeno": "KAPUČÍNO", "x": 60, "z": 62, "d": "jidlo", "v": 3 },
     { "jmeno": "Hotel KORUNA", "x": 68, "z": 66, "d": "sluzby", "v": 2 },

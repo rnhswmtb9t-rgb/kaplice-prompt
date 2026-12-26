@@ -41,7 +41,7 @@ export class Telefon {
   // --- mapa ---
   private znacky(): Znacka[] {
     const { jizda, mise } = this.s, vozy = jizda.vozy.map(({ typ, v }): Znacka => ({ druh: typ, jmeno: T[typ], x: v.poloha.x, z: v.poloha.z })).filter((q) => q.druh !== jizda.aktivni?.typ);
-    return [...MISTA, ...mise.naMapu().map((m): Znacka => ({ druh: 'mise', ...m })), ...vozy];
+    return [...MISTA, ...mise.naLidi().map((m): Znacka => ({ druh: 'misto', jmeno: m.jmeno, x: m.x, z: m.z, v: 3, barva: data.druhy.lide })), ...mise.naMapu().map((m): Znacka => ({ druh: 'mise', ...m })), ...vozy];
   }
   private prekresli() {
     const { h, jizda, mise } = this.s, a = jizda.aktivni?.v; this.mapka.ukaz({ hrac: { x: h.poloha.x, z: h.poloha.z, uhel: a ? a.uhel : h.natoceni }, znacky: this.znacky(), cil: this.vyber ?? mise.cilCesty(), cesta: this.cesta });
