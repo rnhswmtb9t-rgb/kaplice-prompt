@@ -101,6 +101,17 @@ Značky aut, loga a jména firem se do hry nepřenášejí, místo nich jen obec
 | 9472 | ZŠ Školní od jihu: blok s modře orámovaným vchodem a vysokým oknem, vpravo blok s oranžovými pruhy. Vlevo bytový dům č. 303 | 116173552, 116172659 |
 | 9473 | Parkoviště u ZŠ Fantova: křídlo s barevnými panely, lavička, zábradlí, smrk a břízy | 116172607 |
 | 9474 | Parkoviště na východ: béžovohnědá bytovka č. 327 s balkony, žlutá č. 325, řada starých garáží s plechovými vraty | 116172319, 116172662, garáže 116172622 až 116172236 |
+| 9475 | Dvůr ZŠ Školní od severu: vlevo blok se žlutými pruhy, uprostřed hlavní vchod (bílý portál, zelená plocha, prosklené dveře, vysoké okno na schodišti), vpravo nízké křídlo a oranžová hala | 116173552, 116172387 |
+| 9476 | Dvůr ZŠ Školní směrem na východ: boční dveře se stříškou, asfaltový plácek s červeným plotem a brankou, dřevěná bouda | 116173552 |
+| 9477 | Vchod do haly ze strany oválu: oranžový portál, pás oken pod střechou, přístřešek s lavičkami a modrými sedačkami, zelený plechový domek, zámková dlažba | 116172387 |
+| 9478 | Ovál na jihozápad: červená dráha s bílými čarami, tráva, branky, vysoké ochranné sítě, dvě kryté střídačky, živý plot, smrkový lesík | 760956433, 760956432, 760956436 |
+| 9479, 9480 | Ovál na sever: rovinka, za brankou hřiště s mobilními basketbalovými koši za sítí, borovice, vzadu obchod s červenou střechou. Drátěný plot u příjezdu | 760956433, 760956434, 116172740 |
+| 9481 | Omlenická na jihozápad: vlevo bílý pneuservis s černou střechou, světle modrý dům s barvami, vpravo živý plot a zelenobéžová bytovka č. 298 | 116172364, 116172701, 116173120 |
+| 9482 | Omlenická u čerpací stanice: vlevo bílá budova s modrým lemem, ceník na sloupu, vpravo obrovský zerav, vrata a budova policie | 116172980, 116172544 |
+| 9483 | Odbočka k obchodům: odstavené kamiony, nízká bílá budova č. 178, velký keř, reklamní plocha | 116173531, parkoviště 829759953 |
+| 9484 | Policie: dlouhá bílá dvoupatrová budova s modrými pruhy, šedý sokl s okénky, prosklený vchod v modrém rámu, parkoviště | 116172544 |
+| 9485, 9486 | Čerpací stanice: modrá střecha se žlutozelenou linkou na sloupech, stojany, ceník na žlutozeleném sloupu. Vzadu žlutý supermarket a cihlová rozestavěná budova, velká borovice s břečťanem | 1227531205, 116172189, 116173398 |
+| 9487 | Tovární hala s červenou střechou, zelený plot, světle zelená vrátnice s rezavou střechou, vpravo druhá vrátnice se závorou | 116173398, 116172914 |
 
 Autor k ulici Kostelní: žlutý oprýskaný dům č. 75 nechat, jak je, a napsat na něj KANCL. Vánoční světýlka zatím ne. Naproti kavárně stojí ve hře vymyšlený hotel KORUNA.
 
@@ -112,7 +123,8 @@ Podlaží v Kostelní podle fotek (mapa je má místy špatně): 3 mají č. 123
 - **Hřbitov** bude poklidné místo, kam se dá jen pěšky: bez aut a bez kol, s úctou. Pomníčky beze jmen, žádné mise ani vtípky.
 - Nové domovy (9452–9459): fotky jdou od hasičů doprava ke školce, po pravé straně je hřbitov. Žirafy jsou na budově 116173695. Žlutá budova téže školky u lékárny (1441572796) má jinou malbu, tam je motiv ve hře pořád vymyšlený.
 - Omlenická a Školní (9460–9474): cesta od kruhového objezdu s ostrůvkem ke škole. Skutečné názvy ze schránek na balíky, haly, plotů a aut do hry nepatří, stejně jako značky aut a člověk na fotce 9471.
-- Ovál: autor fotky ještě pošle.
+- Hlavní vchod ZŠ Školní je ze dvora od severu (9475). Vchody na fotkách 9470 a 9472 jsou další vchody od jihu.
+- Omlenická dál od centra (9481–9487): názvy čerpací stanice, supermarketu, firem a reklam do hry nepatří, stejně tak barevná kombinace a znak čerpací stanice. Pneuservis a policie jsou obecná slova, znak policie ne.
 - Dvůr za průjezdem domu č. 206 **není slepý**, dá se z něj i jinudy `[OVĚŘIT]` kudy. Ve hře je zatím úzký průchod zadním domem do Dlouhé, jen pro pěší a kolo.
 - U nových bytovek má být ve hře **staveniště s jeřábem**.
 - Budova 116187881 u ZŠ Fantova v mapě je, ale na fotce i leteckém snímku už nestojí (je tam štěrkové parkoviště), proto ve hře není.
