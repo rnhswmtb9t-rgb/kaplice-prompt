@@ -6,6 +6,8 @@ import { otvory } from './tunely.mjs';
 
 const b = (h) => B.odstin(h, 0);
 export const BEZ = { W: 1, H: 0, d: [STENA.plocha, 0, 0, 0] };
+// Drobnosti (hrany tenkých lišt, spáry mezi prkny): zdálky a do stínů se nekreslí, telefon tím ušetří desetitisíce trojúhelníků.
+const DROB = { ...BEZ, drob: true };
 const BILA = '#f4f0e6';
 
 // Vyhodí body, které leží skoro na rovné čáře, aby průčelí nebylo rozsekané.
@@ -23,7 +25,8 @@ export function rysovac(P, u, n, nula, ven) {
     // Kvádr přilepený na zeď
     kvadr(s0, s1, z0, z1, o, hex, od = -0.02) {
       const c = b(hex), A = bod(s0, z0, o), Q = bod(s1, z0, o), C = bod(s1, z1, o), D = bod(s0, z1, o), a = bod(s0, z0, od), q = bod(s1, z0, od), e = bod(s1, z1, od), d = bod(s0, z1, od);
-      ctyr(A, Q, C, D, c); ctyr(D, C, e, d, c); ctyr(a, q, Q, A, c); ctyr(a, A, D, d, c); ctyr(Q, q, e, C, c);
+      const tenky = o <= 0.36 && od > -0.1, h = tenky ? DROB : BEZ;
+      ctyr(A, Q, C, D, c, tenky && Math.min(s1 - s0, z1 - z0) < 0.125 ? DROB : BEZ); ctyr(D, C, e, d, c, h); ctyr(a, q, Q, A, c, h); ctyr(a, A, D, d, c, h); ctyr(Q, q, e, C, c, h);
     },
     sklo(s, z, w, v, o, ram = '#5a3626', vyloha = false, zrno = Math.floor(Math.abs(s * 37 + z * 11)) % 200) {
       const co = { W: w, H: v, d: [STENA.sklo, zrno, 0, Number(vyloha)] }, l = s - w / 2;
@@ -72,12 +75,19 @@ const PRIZEMI = {
     const L = 6; R.ctyr(R.bod(l - L, 0, 1.4), R.bod(l, h, 1.4), R.bod(l, h, 0), R.bod(l - L, 0, 0), c); R.ctyr(R.bod(l - L, -0.4, 1.4), R.bod(l, -0.4, 1.4), R.bod(l, h, 1.4), R.bod(l - L, 0, 1.4), b('#857f75'));
     for (let i = 0; i <= 4; i++) { const x = l - L + 0.1 + (L - 0.2) * i / 4, z = h * i / 4; R.kvadr(x - 0.02, x + 0.02, z, z + 0.95, 1.4, '#b4babd', 1.36); if (i < 4) for (const q of [0.5, 0.92]) { const X = x + (L - 0.2) / 4; for (const o of [1.4, 1.36]) { const t = [R.bod(x, z + q, o), R.bod(X, z + h / 4 + q, o), R.bod(X, z + h / 4 + q + 0.045, o), R.bod(x, z + q + 0.045, o)]; if (o < 1.4) t.reverse(); R.ctyr(...t, b('#b4babd')); } } }
   },
+  // Garážová vrata hasičů: tmavý rám, hnědá vrata a pruh skleněných tabulek
+  vrata(R, s, w, v, d) {
+    R.kvadr(s - w / 2 - 0.35, s + w / 2 + 0.35, -0.3, v + 0.35, 0.07, '#77756f'); R.kvadr(s - w / 2, s + w / 2, 0, v, 0.1, d.vrata ?? '#4a3a33'); R.kvadr(s - w / 2 + 0.12, s + w / 2 - 0.12, v * 0.56, v * 0.86, 0.12, '#d7d6cf');
+    for (const z of [0.58, 0.725]) for (let i = 0; i < 4; i++) R.sklo(s - w / 2 + 0.12 + (w - 0.24) * (i + 0.5) / 4, v * z, (w - 0.24) / 4 - 0.08, v * 0.12, 0.13, '#d7d6cf');
+  },
   pas: (R, s, w, v, d) => R.kvadr(s - w / 2, s + w / 2, v, v + 0.55, 0.1, d.pasBarva ?? '#5b6470'),
 };
 
 // Okna, přízemí, barevné plochy a nápisy na jedné stěně
 export function ozdob(R, W, d, n, napisy) {
   for (const [x0, x1, z0, z1, hex, o = 0.03] of d.pole ?? []) R.kvadr(x0 * W, x1 * W, z0, z1, o, hex);
+  // Štíty: libovolný obrys [podíl šířky, výška]. „zada“ = je vidět i zezadu, protože přečnívá nad střechu.
+  for (const { body, hex, o = 0.06, zada } of d.stity ?? []) { const t = body.map(([x, z]) => [x * W, z]), m = [t.reduce((a, p) => a + p[0], 0) / t.length, t.reduce((a, p) => a + p[1], 0) / t.length]; R.obrys(t, o, hex, m); if (zada) { R.obrys([...t].reverse(), -zada, hex, m); t.forEach((p, i) => { const q = t[(i + 1) % t.length]; R.ctyr(R.bod(...p, o), R.bod(...p, -zada), R.bod(...q, -zada), R.bod(...q, o), b(hex)); }); } }
   for (const r of d.okna ?? []) {
     const xs = r.x ?? Array.from({ length: r.pocet }, (_, i) => (i + 0.5) / r.pocet);
     xs.forEach((x, i) => { const w = r.sirky?.[i] ?? r.w ?? 1.05; if (r.slepe?.includes(i)) { R.kvadr(x * W - w / 2 - 0.1, x * W + w / 2 + 0.1, r.z - 0.1, r.z + r.v + 0.1, 0.05, '#f0dda0'); return; } R.okno(x * W, r.z, w, r.v ?? 1.5, { ...d.styl, ...r.styl, kvetiny: r.kvetiny }); });
@@ -102,8 +112,10 @@ export function postavNamesti(dum, d, zem, povrch, ven, jeDum, kUlici, napisy) {
 
   // Střecha: nejnižší z nakloněných rovin (dopředu, dozadu, případně valby po stranách).
   const roviny = d.zdvih ? [[-n[0] * sk, -n[1] * sk, k0 * sk], [n[0] * sk, n[1] * sk, (D - k0) * sk]] : [[0, 0, 0]], pu = P[0] * u[0] + P[1] * u[1], sv = sk * 1.15;
-  if (d.valba?.includes('L')) roviny.push([u[0] * sv, u[1] * sv, (-pu - S0) * sv]);
-  if (d.valba?.includes('P')) roviny.push([-u[0] * sv, -u[1] * sv, (pu + S1) * sv]);
+  // „polovalba“ = zkosená je jen špička štítu, číslo říká, jak vysoko nad okapem začíná
+  const hv = d.polovalba ?? 0;
+  if (d.valba?.includes('L')) roviny.push([u[0] * sv, u[1] * sv, (-pu - S0) * sv + hv]);
+  if (d.valba?.includes('P')) roviny.push([-u[0] * sv, -u[1] * sv, (pu + S1) * sv + hv]);
   const oblasti = roviny.map((r, i) => ({ meze: roviny.filter((_, j) => j !== i).map((q) => [q[0] - r[0], q[1] - r[1], q[2] - r[2] + (roviny.indexOf(q) > i ? 1e-7 : 0)]), vyska: (p) => spodek + r[0] * p[0] + r[1] * p[1] + r[2] }));
   const vyska = (p) => Math.min(...oblasti.map((q) => q.vyska(p)));
   plast({ obrys: predek, oblasti, vyska, spodek, nula, pata: Math.min(...predek.map((p) => zem(...p))) - 0.5, strecha,
@@ -128,7 +140,7 @@ export function postavNamesti(dum, d, zem, povrch, ven, jeDum, kUlici, napisy) {
   if (d.presne) {      // stěny vzadu a po stranách přesně podle půdorysu, i když nejsou kolmé
     for (const [k, N] of [['P', u], ['L', [-u[0], -u[1]]], ['Z', [-n[0], -n[1]]]]) if (d.boky?.[k]) {
       const h = predek.map((p, i) => { const q = predek[(i + 1) % predek.length], L = Math.hypot(q[0] - p[0], q[1] - p[1]), U = [(q[0] - p[0]) / L, (q[1] - p[1]) / L]; return { p, L, U, V: [U[1], -U[0]], s: L * Math.max(0, (U[1] * N[0] - U[0] * N[1]) ** 3) }; }).reduce((a, e) => (e.s > a.s ? e : a));
-      ozdob(rysovac(h.p, h.U, h.V, nula, ven), h.L, { ...T, pole: [], okna: [], prizemi: [], napisy: [], ...d.boky[k] }, h.V, napisy);
+      ozdob(rysovac(h.p, h.U, h.V, nula, ven), h.L, { ...T, pole: [], okna: [], prizemi: [], napisy: [], stity: [], ...d.boky[k] }, h.V, napisy);
     }
   } else if (d.boky?.P) { const Q = [P[0] + u[0] * W, P[1] + u[1] * W]; ozdob(rysovac(Q, [-n[0], -n[1]], u, nula, ven), D, { ...T, ...d.boky.P }, u, napisy); }
   if (d.boky?.L && !d.presne) ozdob(rysovac([P[0] - n[0] * D, P[1] - n[1] * D], n, [-u[0], -u[1]], nula, ven), D, { ...T, ...d.boky.L }, [-u[0], -u[1]], napisy);
@@ -155,14 +167,14 @@ function vikyr(R, [x, t, w, v, g, oken = 1], W, d, sk) {
 }
 
 // Štít s volutami nad okapem (okrový dům č. p. 204)
-function stit(R, P2, { x, w, v }, W, d, sk) {
+function stit(R, P2, { x, w, v, hrana = '#8f6a2a', oram = '#c08f2c', oken = [-0.13, 0.13], sirkaOkna = 0.8, zOkna = 0.2, vOkna = 0.42 }, W, d, sk) {
   const s = x * W, z = d.okap, tvar = [[-0.5, 0], [0.5, 0], [0.5, 0.1], [0.42, 0.18], [0.36, 0.32], [0.33, 0.52], [0.33, 0.7], [0.36, 0.72], [0.36, 0.78], [0.28, 0.84], [0.17, 0.95], [0, 1], [-0.17, 0.95], [-0.28, 0.84], [-0.36, 0.78], [-0.36, 0.72], [-0.33, 0.7], [-0.33, 0.52], [-0.36, 0.32], [-0.42, 0.18], [-0.5, 0.1]].map(([a, h]) => [s + a * w, z + h * v]);
   R.obrys(tvar, 0.12, d.stena, [s, z + v * 0.45]); R.obrys([...tvar].reverse(), -0.2, d.stena, [s, z + v * 0.45]);
-  tvar.forEach((p, i) => { const q = tvar[(i + 1) % tvar.length]; R.ctyr(R.bod(...p, 0.12), R.bod(...p, -0.2), R.bod(...q, -0.2), R.bod(...q, 0.12), b('#8f6a2a')); });
+  tvar.forEach((p, i) => { const q = tvar[(i + 1) % tvar.length]; R.ctyr(R.bod(...p, 0.12), R.bod(...p, -0.2), R.bod(...q, -0.2), R.bod(...q, 0.12), b(hrana)); });
   const l = s - w * 0.33, q = s + w * 0.33, h = z + v * 0.72, g = z + v * 0.98, r = b(d.strecha), c = b(d.stena);
   R.ctyr(R.bod(l, h, -0.1), R.bod(s, g, -0.1), R.bod(s, g, -(g - z) / sk), R.bod(l, h, -(h - z) / sk), r); R.ctyr(R.bod(s, g, -0.1), R.bod(q, h, -0.1), R.bod(q, h, -(h - z) / sk), R.bod(s, g, -(g - z) / sk), r);
   R.ctyr(R.bod(l, h, -(h - z) / sk), R.bod(l, z, 0), R.bod(l, h, 0), R.bod(l, h, 0), c); R.ctyr(R.bod(q, z, 0), R.bod(q, h, -(h - z) / sk), R.bod(q, h, 0), R.bod(q, h, 0), c);
-  for (const k of [-0.13, 0.13]) P2.okno(s + k * w, z + v * 0.2, 0.8, v * 0.42, { oram: '#c08f2c', ram: d.ram, parapet: '#8f6a2a' });
+  for (const k of oken) P2.okno(s + k * w, z + v * zOkna, sirkaOkna, v * vOkna, { oram, ram: d.ram, parapet: hrana });
 }
 
 // Věž radnice. Výšky jsou odečtené z fotky podle šířky průčelí. Ručičky hodin přidá hra.

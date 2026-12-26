@@ -80,12 +80,20 @@ const TVARY: Record<string, () => THREE.BufferGeometry> = {
   cervenyPlot: () => slep(kvadr(0.09, 3.7, 0.09, -1.45, 1.75, 0, '#a5302f'), ...[0.1, 1.22, 2.38, 3.5].map((y) => kvadr(2.9, 0.05, 0.05, 0, y, 0, '#a5302f')), ...[-0.95, -0.45, 0.05, 0.55, 1.05].map((x) => kvadr(0.025, 3.4, 0.025, x, 1.8, 0, '#b04442')), ...[0.65, 1.8, 2.94].map((y) => kvadr(2.9, 0.02, 0.02, 0, y, 0, '#b04442'))),
   cervenaBrana: () => slep(...[-1.7, 1.7].map((x) => kvadr(0.14, 2.6, 0.14, x, 1.3, 0, '#a5302f')), kvadr(3.5, 0.12, 0.12, 0, 2.55, 0, '#a5302f')),
   bouda: () => slep(kvadr(3, 2, 2.4, 0, 1, 0, '#9a6847'), barva(new THREE.CylinderGeometry(1.95, 1.95, 3.3, 3).rotateZ(Math.PI / 2).rotateX(Math.PI).scale(1, 0.36, 0.86).translate(0, 2.2, 0), '#a8764f'), kvadr(1, 1.7, 0.04, 0.4, 0.87, -1.21, '#7d5236')),
+  // Linecká: hasičské auto, vlajka, plot školy na kamenné podezdívce, vrata do dvora
+  hasicskeAuto: () => slep(kvadr(2.4, 1.9, 4.6, 0, 1.75, 1.1, '#c4261f'), kvadr(2.4, 1.75, 1.9, 0, 1.55, -2.2, '#c4261f'), kvadr(2.2, 0.75, 0.05, 0, 1.95, -3.16, '#26323a'), ...[-1.21, 1.21].flatMap((x) => [kvadr(0.04, 0.7, 1.2, x, 1.95, -2.3, '#26323a'), kvadr(0.04, 0.22, 6.4, x, 1.12, 0.1, '#f4f2ec'), kvadr(0.05, 1.1, 1.2, x, 1.95, 0, '#b9bec1'), kvadr(0.05, 1.1, 1.2, x, 1.95, 1.5, '#b9bec1')]),
+    kvadr(2.45, 0.35, 0.3, 0, 0.65, -3.15, '#e9e7e0'), kvadr(2.2, 0.35, 6.3, 0, 0.6, 0.1, '#2b2e30'), ...[-0.75, 0.75].flatMap((x) => [kvadr(0.4, 0.2, 0.4, x, 2.55, -2.2, '#2f7fe0', true), kvadr(0.35, 0.2, 0.05, x, 0.95, -3.17, '#fff3c8', true)]), ...[-0.35, 0.35].map((x) => kvadr(0.07, 0.07, 4.2, x, 2.85, 0.9, '#d3d6d7')), ...[-1, -0.4, 0.2, 0.8, 1.4, 2, 2.6].map((z) => kvadr(0.7, 0.05, 0.06, 0, 2.85, z, '#d3d6d7')),
+    ...[-1.05, 1.05].flatMap((x) => [-2.1, 2.1].map((z) => barva(new THREE.CylinderGeometry(0.5, 0.5, 0.32, 10).rotateZ(Math.PI / 2).translate(x, 0.5, z), '#1c1e20')))),
+  vlajka: () => slep(kvadr(0.05, 0.05, 1.5, 0, 0, -0.75, '#c9ccca').rotateX(0.6), kvadr(0.02, 0.4, 0.85, 0, 0.35, -0.75, '#f4f2ec'), kvadr(0.02, 0.4, 0.85, 0, -0.05, -0.75, '#cf2f2f'), kvadr(0.03, 0.42, 0.28, 0, 0.15, -0.48, '#2458a6')).translate(0, 4.9, 0),
+  plotSkola: () => slep(kvadr(3.02, 1.5, 0.4, 0, 0, 0, '#8a8378'), kvadr(3.02, 0.09, 0.5, 0, 0.78, 0, '#a59e92'), kvadr(0.3, 1.1, 0.3, 1.5, 1.35, 0, '#e4e8ec'), kvadr(2.7, 0.08, 0.05, 0, 1.05, 0.04, '#7a3a24'), kvadr(2.7, 0.08, 0.05, 0, 1.55, 0.04, '#7a3a24'), ...Array.from({ length: 13 }, (_, i) => kvadr(0.15, 0.8, 0.035, -1.26 + i * 0.21, 1.3, 0, i % 3 ? '#a8502f' : '#98452a'))),
+  dvorniVrata: () => slep(kvadr(0.4, 2.2, 0.4, -2.1, 1.1, 0, '#8c8272'), kvadr(0.4, 2.2, 0.4, 2.1, 1.1, 0, '#8c8272'), ...[-1.05, 1].map((x) => kvadr(1.8, 1.9, 0.06, x, 1, 0, '#6b7378')), kvadr(3.8, 0.06, 0.09, 0, 1.75, 0, '#565e63')),
+  tuje: () => slep(barva(new THREE.ConeGeometry(0.75, 4.4, 7).translate(0, 2.3, 0), '#3f5a33'), barva(new THREE.CylinderGeometry(0.72, 0.6, 1.9, 7).translate(0, 1.1, 0), '#3a5430')),
   krytKanalu: () => slep(barva(new THREE.CylinderGeometry(0.34, 0.34, 0.05, 10).translate(0, 0.035, 0), '#4a4744')),
   bilaZerd: zabradli('#eceae2', [0.62], 0.7, [-1.4], 3), zelenePlot: zabradli('#2e7a55', [0.15, 1.02], 1.1, [-1.15, 1.15], 2.4, 12),
   stromek: () => slep(...[-0.4, 0.4].flatMap((x) => [-0.4, 0.4].map((z) => kvadr(0.07, 1.5, 0.07, x, 0.75, z, '#c49a5e'))), tyc([0, 0, 0], [0, 3, 0], 0.05, '#6b4f38'), barva(new THREE.IcosahedronGeometry(0.75, 0).scale(1, 1.35, 1).translate(0, 3.4, 0), '#7da556')),
 };
 // Pevné překážky: šířka, výška, délka
-const PREKAZKY: Record<string, [number, number, number]> = { plotDilec: [3.4, 2.1, 0.15], bunkaModra: [6.1, 2.7, 2.5], bunkaBila: [6.1, 2.7, 2.5], paletaBila: [1.2, 1.2, 1.2], paletaModra: [1.2, 1.6, 1.2], paletaCihel: [1.2, 1.15, 1.2], rezivo: [1.35, 0.85, 4.2], michacka: [1.1, 1.4, 0.9], zavora: [0.45, 1.2, 0.45], cervenyPlot: [2.9, 3.6, 0.12], bouda: [3, 2.6, 2.4], autobus: [2.5, 3, 12], autobusZeleny: [2.5, 3, 12], velkyKvetinac: [1.6, 1.5, 1.6], kosBeton: [0.6, 0.8, 0.6], vitrina: [1.4, 2.3, 0.2], betonLavice: [2.4, 0.46, 0.55], kostka: [0.5, 0.46, 0.5],
+const PREKAZKY: Record<string, [number, number, number]> = { hasicskeAuto: [2.4, 2.9, 6.5], plotSkola: [3.02, 1.7, 0.45], dvorniVrata: [4.6, 2.2, 0.4], tuje: [1, 4, 1], plotDilec: [3.4, 2.1, 0.15], bunkaModra: [6.1, 2.7, 2.5], bunkaBila: [6.1, 2.7, 2.5], paletaBila: [1.2, 1.2, 1.2], paletaModra: [1.2, 1.6, 1.2], paletaCihel: [1.2, 1.15, 1.2], rezivo: [1.35, 0.85, 4.2], michacka: [1.1, 1.4, 0.9], zavora: [0.45, 1.2, 0.45], cervenyPlot: [2.9, 3.6, 0.12], bouda: [3, 2.6, 2.4], autobus: [2.5, 3, 12], autobusZeleny: [2.5, 3, 12], velkyKvetinac: [1.6, 1.5, 1.6], kosBeton: [0.6, 0.8, 0.6], vitrina: [1.4, 2.3, 0.2], betonLavice: [2.4, 0.46, 0.55], kostka: [0.5, 0.46, 0.5],
   pomnik: [1.3, 2, 0.9], sochaPodstavec: [2.2, 1.6, 2.2], sochaSloup: [1, 4, 1], infotabule: [1.4, 2, 0.2], kriz: [0.7, 2.8, 0.5], stromek: [0.9, 1.5, 0.9], zelenePlot: [2.4, 1.1, 0.12], kontejner: [1.4, 1.4, 1.1], zlutaZed: [3.9, 2.6, 0.3], popelniceZluta: [0.6, 1.05, 0.6], popelniceCerna: [0.6, 1.05, 0.6], bilaZerd: [3, 0.7, 0.12] };
 for (const b of ['Bile', 'Stribrne', 'Cerne', 'Modre', 'Cervene', 'Zlute']) PREKAZKY[`auto${b}`] = [1.75, 1.45, 4];
 const DOHLED = 240;
@@ -94,7 +102,7 @@ export class Mista {
   readonly skupina = new THREE.Group(); private kusy: { m: THREE.Mesh; x: number; z: number }[] = [];
   constructor(mapa: Mapa, fyzika: Fyzika) {
     const mat = new THREE.Matrix4(); let c = 0;
-    for (const misto of [veci.nadrazi, veci.kulturak, veci.farske, veci.kostel, veci.pohorska, veci.belidlo, veci.dvur, veci.novohradska, veci.skoly, veci.poliklinika, veci.staveniste]) {
+    for (const misto of [veci.nadrazi, veci.kulturak, veci.farske, veci.kostel, veci.pohorska, veci.belidlo, veci.dvur, veci.novohradska, veci.skoly, veci.poliklinika, veci.staveniste, veci.linecka]) {
       const g: THREE.BufferGeometry[] = [];
       for (const [co, seznam] of Object.entries(misto.kusy)) {
         const tvar = TVARY[co](), P = PREKAZKY[co];

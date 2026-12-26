@@ -5,8 +5,9 @@ import type { Mapa } from './mapa';
 import { ocaruj } from './svetlo';
 
 const DETAIL = 190;       // do téhle vzdálenosti se kreslí i chodníky a bílé čáry
+const DROBNOSTI = 45;     // a do téhle od kraje dlaždice i hrany říms, parapetů a prken
 
-interface Dlazdice { x: number; z: number; zaklad: THREE.Mesh; povrch: THREE.Mesh; jemne: [number, number]; hrube: [number, number]; detail: number; konec: number; celkem: number }
+interface Dlazdice { x: number; z: number; zaklad: THREE.Mesh; povrch: THREE.Mesh; blizke: [number, number]; jemne: [number, number]; hrube: [number, number]; detail: number; konec: number; celkem: number }
 
 export class Mesto {
   dohled = 1500; jemnyTeren = 330;                      // mění se podle kvality
@@ -59,7 +60,9 @@ export class Mesto {
     const P = new Int16Array(celkemBodu * 3), C = new Uint8Array(celkemBodu * 4);
     P.set(body); P.set(domy.body, posun * 3); C.set(barvy); C.set(domy.barvy, posun * 4);
     const I = new Uint32Array(jemny.length + domy.indexy.length + hruby.length);
-    I.set(jemny); for (let i = 0; i < domy.indexy.length; i++) I[jemny.length + i] = domy.indexy[i] + posun; I.set(hruby, jemny.length + domy.indexy.length);
+    // Pořadí: drobnosti domů, jemný terén, domy, hrubý terén. Každá podrobnost je tak jeden souvislý kus.
+    const D = zapis.domy.n, H = domy.indexy.length - D, dJ = D + jemny.length;
+    for (let i = 0; i < D; i++) I[i] = domy.indexy[i] + posun; I.set(jemny, D); for (let i = 0; i < H; i++) I[dJ + i] = domy.indexy[D + i] + posun; I.set(hruby, dJ + H);
 
     const sit = (poloha: Int16Array, barva: Uint8Array, index: Uint16Array | Uint32Array, m: THREE.Material) => {
       const g = new THREE.BufferGeometry();
@@ -79,13 +82,13 @@ export class Mesto {
     zaklad.castShadow = zaklad.receiveShadow = true;
     // Stín vrhají jen domy, ne rovná zem. Telefon tím ušetří desítky tisíc trojúhelníků.
     let rozsah = { start: 0, count: 0 };
-    zaklad.onBeforeShadow = () => { rozsah = { ...zaklad.geometry.drawRange }; zaklad.geometry.setDrawRange(jemny.length, domy.indexy.length); };
+    zaklad.onBeforeShadow = () => { rozsah = { ...zaklad.geometry.drawRange }; zaklad.geometry.setDrawRange(dJ, H); };
     zaklad.onAfterShadow = () => zaklad.geometry.setDrawRange(rozsah.start, rozsah.count);
     const pov = sit(povrch.body, povrch.barvy, povrch.indexy, naZemi);
     pov.renderOrder = 1; pov.receiveShadow = true;
     this.dlazdice.push({
       x: cx, z: cz, zaklad, povrch: pov, detail: zapis.detail, konec: zapis.konec, celkem: povrch.indexy.length,
-      jemne: [0, jemny.length + domy.indexy.length], hrube: [jemny.length, domy.indexy.length + hruby.length],
+      blizke: [0, dJ + H], jemne: [D, jemny.length + H], hrube: [dJ, H + hruby.length],
     });
 
     const metry = new Float32Array(P.length);
@@ -100,7 +103,7 @@ export class Mesto {
       const v = Math.hypot(Math.max(0, Math.abs(kam.x - d.x) - pul), Math.max(0, Math.abs(kam.z - d.z) - pul));
       d.zaklad.visible = v < this.dohled;
       d.povrch.visible = v < this.dohled * 0.8 && d.celkem > 0;
-      const [od, pocet] = v < this.jemnyTeren ? d.jemne : d.hrube;
+      const [od, pocet] = v < DROBNOSTI ? d.blizke : v < this.jemnyTeren ? d.jemne : d.hrube;
       d.zaklad.geometry.setDrawRange(od, pocet);
       if (v < DETAIL) d.povrch.geometry.setDrawRange(0, d.celkem); else d.povrch.geometry.setDrawRange(d.detail, d.konec - d.detail);
     }

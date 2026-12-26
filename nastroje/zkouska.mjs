@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 const cast = process.argv[2];
 if (!cast) {
   // Nejvýš čtyři najednou, další část začne, až se uvolní místo.
-  const fronta = ['jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti', 'mista', 'dvur', 'skoly'], kody = [];
+  const fronta = ['jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti', 'mista', 'dvur', 'skoly', 'linecka'], kody = [];
   const spust = (c) => new Promise((hotovo) => { const od = Date.now(); spawn(process.execPath, [process.argv[1], c], { stdio: 'inherit' }).on('exit', (kod) => { console.log(`  (${c}: ${((Date.now() - od) / 1000).toFixed(0)} s)`); hotovo(kod); }); });
   await Promise.all(Array.from({ length: 4 }, async () => { while (fronta.length) kody.push(await spust(fronta.shift())); }));
   process.exit(kody.some(Boolean) ? 1 : 0);
@@ -198,7 +198,7 @@ if (cast === 'ovladani') {
 } else if (cast === 'mista') {
   await p.evaluate(() => hra.kreslic.setAnimationLoop(null));
   const n = await p.evaluate(async (veci) => {
-    const { h, mapa, fyzika } = hra, v = { schody: 0, rampa: 0, terasa: [], strecha: 0, busy: [], auta: [], veci: 0, propad: 0, zasek: [], metru: 0 };
+    const { h, mapa, fyzika } = hra, v = { schody: 0, rampa: 0, terasa: [], strecha: 0, behu: 0, zdi: [], busy: [], auta: [], veci: 0, propad: 0, zasek: [], metru: 0 };
     const jdi = (x, y, kroku) => { for (let i = 0; i < kroku; i++) h.krok(1 / 60, { x, z: -y }); }, dej = (x, y) => { h.presun(x, -y); jdi(0, 0, 20); };
     // Nádraží: po schodech i po rampě ke dveřím
     dej(-4.7, -182); let y0 = h.poloha.y; jdi(-0.97, -0.246, 150); v.schody = h.poloha.y - y0;
@@ -213,22 +213,29 @@ if (cast === 'ovladani') {
     }
     // Do zaparkovaných aut, pomníku a soch se taky nedá vejít
     const pevne = { pomnik: 0.3, sochaPodstavec: 0.9, sochaSloup: 0.4, kriz: 0.2 };
-    for (const misto of [veci.farske, veci.kostel, veci.pohorska, veci.belidlo, veci.dvur, veci.skoly, veci.poliklinika, veci.staveniste, veci.novohradska]) for (const [co, seznam] of Object.entries(misto.kusy)) {
+    for (const misto of [veci.farske, veci.kostel, veci.pohorska, veci.belidlo, veci.dvur, veci.skoly, veci.poliklinika, veci.staveniste, veci.novohradska, veci.linecka]) for (const [co, seznam] of Object.entries(misto.kusy)) {
       const mez = co.startsWith('auto') ? 1.7 : pevne[co]; if (!mez) continue;
       for (const [x, y, u] of seznam) { const c = -Math.sin(u), s = Math.cos(u); dej(x + c * 3.4, y + s * 3.4); if (!fyzika.jeVolno(h.poloha.x, h.poloha.y, h.poloha.z)) continue; v.veci++; jdi(-c, -s, 80); const d = (h.poloha.x - x) * c + (-h.poloha.z - y) * s; if (d < mez) v.auta.push(`${co} ${x},${y}: ${d.toFixed(1)}`); }
     }
     // Volné běhání po všech místech: nádraží, kulturák, kostely s Farským náměstím, parkoviště s Archou, Bělidlo
     const oblasti = [[-20, 155, 105, 45], [-260, 98, 85, 75], [145, -14, 105, 90], [185, 95, 95, 80], [295, -14, 75, 75]];
+    // Začátek uvnitř domu nebo schodů se nepočítá, chůzí se tam hráč nedostane (na konci běhu se to kontroluje).
+    const NEBE = (o) => Array.from({ length: 64 }, (_, i) => { const a = i * 0.3927, y = [0.2, 0.45, 0.7, 2][i >> 4], d = Math.hypot(1, y); return fyzika.volno(o, { x: Math.cos(a) / d, y: y / d, z: Math.sin(a) / d }, 80); }).some((d) => d >= 79);
+    const venku = () => NEBE({ x: h.poloha.x, y: h.poloha.y + 1, z: h.poloha.z }) && fyzika.volno({ x: h.poloha.x, y: h.poloha.y + 0.15, z: h.poloha.z }, { x: 0, y: 1, z: 0 }, 1.6) > 1.5;
+    // Zaseknutý je hráč jen tehdy, když se nedá odejít žádným směrem (tlačit do rohu nevadí).
+    const past = () => { const z = { ...h.poloha }; for (let k = 0; k < 12; k++) { for (let i = 0; i < 90; i++) { if (i === 30) h.skoc(); h.krok(1 / 60, { x: Math.cos(k * 2.618), z: Math.sin(k * 2.618) }); } if (Math.hypot(h.poloha.x - z.x, h.poloha.z - z.z) > 4) return false; } return true; };
     let sem = 11; const nah = () => (sem = (sem * 16807) % 2147483647) / 2147483647;
     for (let kolo = 0; kolo < 125; kolo++) {
       const [ox, oz, os, od] = oblasti[kolo % 5]; h.presun(ox + nah() * os, oz + nah() * od);
       fyzika.nactiOkoli(h.poloha.x, h.poloha.z, true); if (!fyzika.jeVolno(h.poloha.x, h.poloha.y, h.poloha.z)) continue;
+      if (!venku()) continue; v.behu++;
       let smer = nah() * 7, klid = 0;
       for (let i = 0; i < 700; i++) {
         if (i % 60 === 0) smer += (nah() - 0.5) * 3; if (i % 150 === 0) h.skoc(); if (i % 30 === 0) fyzika.nactiOkoli(h.poloha.x, h.poloha.z);
-        h.krok(1 / 60, { x: Math.cos(smer), z: Math.sin(smer) }); v.metru += h.rychlost / 60; klid = h.rychlost < 0.2 ? klid + 1 : 0; if (klid > 480) { v.zasek.push(`${h.poloha.x.toFixed(0)},${(-h.poloha.z).toFixed(0)}`); break; }
+        h.krok(1 / 60, { x: Math.cos(smer), z: Math.sin(smer) }); v.metru += h.rychlost / 60; klid = h.rychlost < 0.2 ? klid + 1 : 0; if (klid > 480) { if (past()) v.zasek.push(`${h.poloha.x.toFixed(0)},${(-h.poloha.z).toFixed(0)}`); break; }
         if (h.poloha.y < mapa.vyska(h.poloha.x, h.poloha.z) - 0.35) v.propad++;
       }
+      if (!NEBE({ x: h.poloha.x, y: h.poloha.y + 1, z: h.poloha.z })) v.zdi.push(`${h.poloha.x.toFixed(1)},${(-h.poloha.z).toFixed(1)}`);
       await new Promise((r) => setTimeout(r));
     }
     return v;
@@ -238,7 +245,36 @@ if (cast === 'ovladani') {
   over(n.strecha > 45, `pod střechou nástupiště se dá projít (${n.strecha.toFixed(0)} m)`);
   over(!n.busy.length, `autobusy jsou pevné ${n.busy.join(' ')}`);
   over(!n.auta.length && n.veci > 25, `zaparkovaná auta, pomník a sochy jsou pevné (${n.veci} nárazů) ${n.auta.join('; ')}`);
-  over(!n.propad && !n.zasek.length, `volné běhání kolem míst podle fotek: ${(n.metru / 1000).toFixed(1)} km, propadnutí ${n.propad}, zaseknutí ${n.zasek.join(' ') || 0}`);
+  over(!n.propad && !n.zasek.length && !n.zdi.length && n.behu > 60, `volné běhání kolem míst podle fotek (${n.behu}×): ${(n.metru / 1000).toFixed(1)} km, propadnutí ${n.propad}, ve zdi ${n.zdi.join(' ') || 0}, zaseknutí ${n.zasek.join(' ') || 0}`);
+} else if (cast === 'linecka') {
+  await p.evaluate(() => hra.kreslic.setAnimationLoop(null));
+  const n = await p.evaluate(async () => {
+    const { h, mapa, fyzika } = hra, v = { cesty: {}, propad: 0, skrz: [], zasek: [], metru: 0, naraz: 0 };
+    const chod = (body, vyska) => { h.presun(body[0][0], -body[0][1]); fyzika.nactiOkoli(h.poloha.x, h.poloha.z, true);
+      for (const [x, y] of body.slice(1)) { let i = 0; for (; i < 1500; i++) { const dx = x - h.poloha.x, dz = -y - h.poloha.z, d = Math.hypot(dx, dz); if (d < 0.5) break; if (i % 30 === 0) fyzika.nactiOkoli(h.poloha.x, h.poloha.z); h.krok(1 / 60, { x: dx / d, z: dz / d }); if (h.poloha.y < mapa.vyska(h.poloha.x, h.poloha.z) - 0.35) v.propad++; } if (i === 1500) return `uvízl před ${x},${y} na ${h.poloha.x.toFixed(1)},${(-h.poloha.z).toFixed(1)}`; }
+      return vyska !== undefined && Math.abs(h.poloha.y - vyska) > 0.4 ? `výška ${h.poloha.y.toFixed(2)} místo ${vyska}` : ''; };
+    v.cesty = {
+      'po schodech do kavárny v kině': chod([[-229, -128], [-235.9, -135.8], [-238.6, -137.8], [-241.2, -139.8]], 6.95),
+      'k vratům hasičů': chod([[-190, -45], [-179.5, -48.6]]), 'k plakátům u kina': chod([[-248, -114], [-258.5, -122.4]]),
+      'brankou v plotě ke krémové škole': chod([[-411, -158], [-415.4, -161.5], [-421, -165]]), 'k portálu žlutého domu': chod([[-318, -158], [-314.6, -166.6]]), 'ke květinářství': chod([[-12, -112], [-4.4, -113]]),
+    };
+    const NEBE = (o) => Array.from({ length: 24 }, (_, i) => { const a = i * 0.785, y = [0.2, 0.7, 2][i >> 3], d = Math.hypot(1, y); return fyzika.volno(o, { x: Math.cos(a) / d, y: y / d, z: Math.sin(a) / d }, 80); }).some((d) => d >= 79);
+    let sem = 9; const nah = () => (sem = (sem * 16807) % 2147483647) / 2147483647, oblasti = [[-215, 35, 65, 65], [-300, 80, 90, 95], [-400, 135, 110, 85], [-485, 60, 85, 135]];
+    for (let kolo = 0; kolo < 100; kolo++) {
+      const [ox, oz, os, od] = oblasti[kolo % 4]; h.presun(ox + nah() * os, oz + nah() * od); fyzika.nactiOkoli(h.poloha.x, h.poloha.z, true); if (!fyzika.jeVolno(h.poloha.x, h.poloha.y, h.poloha.z) || !NEBE({ x: h.poloha.x, y: h.poloha.y + 1, z: h.poloha.z })) continue;
+      let smer = nah() * 7, klid = 0; v.naraz++;
+      for (let i = 0; i < 900; i++) {
+        if (i % 60 === 0) smer += (nah() - 0.5) * 3; if (i % 150 === 0) h.skoc(); if (i % 30 === 0) fyzika.nactiOkoli(h.poloha.x, h.poloha.z);
+        h.krok(1 / 60, { x: Math.cos(smer), z: Math.sin(smer) }); v.metru += h.rychlost / 60; klid = h.rychlost < 0.2 ? klid + 1 : 0; if (klid > 480) { v.zasek.push(`${h.poloha.x.toFixed(0)},${(-h.poloha.z).toFixed(0)}`); break; }
+        if (h.poloha.y < mapa.vyska(h.poloha.x, h.poloha.z) - 0.35) v.propad++;
+      }
+      const o = { x: h.poloha.x, y: h.poloha.y + 1, z: h.poloha.z }; if (!NEBE(o)) v.skrz.push(`${o.x.toFixed(1)},${(-o.z).toFixed(1)}`);
+      await new Promise((r) => setTimeout(r));
+    }
+    return v;
+  });
+  for (const [co, chyba] of Object.entries(n.cesty)) over(!chyba, `${co} se dojde ${chyba}`);
+  over(!n.skrz.length && !n.propad && !n.zasek.length, `běhání po Linecké a okolí (${n.naraz}×): ${(n.metru / 1000).toFixed(1)} km, propadnutí ${n.propad}, ve zdi ${n.skrz.slice(0, 5).join(' | ') || 0}, zaseknutí ${n.zasek.join(' ') || 0}`);
 } else if (cast === 'skoly') {
   await p.evaluate(() => hra.kreslic.setAnimationLoop(null));
   const n = await p.evaluate(async () => {
