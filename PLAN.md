@@ -116,7 +116,7 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [ ] 🛑 Kostelní a Masná: schválení autora
 - [ ] Vánoční světýlka nad Kostelní: autor je zatím nechce, možná později jako časově omezená novinka
 - [ ] Ruční modely: obchody, park, Blančák, Malše s mostkem
-- [ ] Další mise, vrtulník, vyladění
+- [ ] Další mise, vrtulník, vyladění (autor chce nejdřív dostavět město, pak další mise)
 
 ### Fotky míst mimo náměstí (Wikimedia Commons, prohledáno 26. 12. 2026)
 - Jsou: autobusové nádraží, kulturní dům, kostel sv. Petra a Pavla, kostelík sv. Floriána (hlavně v noci), Archa, starý pivovar, dům označený jako „škola“ na Farském náměstí a jeho okolí, park s rybníkem, kusy ulic Linecká, Horská, Pohorská, Tržní, Novohradská a jedna fotka Šumavské.
