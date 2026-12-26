@@ -62,6 +62,16 @@ Značky aut, loga a jména firem se do hry nepřenášejí, místo nich jen obec
 | 9426 | Šumavská, růžový dům č. 623, vedle žlutý č. 624 | 116178001, 116178948 |
 | 9427 | Šumavská dál na východ, zídka z kamenného obkladu | |
 | 9428 | Šumavská, odbočka doprava, zídky, výhled k Pohorské | |
+| 9429 | Od Farského náměstí pod kostelní zdí do Bělidla: vlevo červený dům s kavárnou, vpravo vzadu růžový dům a cihlový komín | začátek ulice Bělidlo (přesná čísla ověřit při stavbě) |
+| 9430 | Bělidlo na jihovýchod: vlevo růžový a zdobený šedý dům, vpravo béžový dům se štítem, vzadu žlutá budova č. 101 | 116179298 |
+| 9431 | Bělidlo: vpravo šedý dům č. 108 a růžový zdobený dům s balkonem, vlevo rozcestník | 116179486 a soused |
+| 9432 | Žlutá budova č. 101 s barokními štíty, kamenný můstek, stožár, zábradlí mostu | 116179298 |
+| 9433 | Podél žluté budovy č. 101, vpravo bílý dům č. 116, dub a ohrada s kontejnery | 116179298, 116178922 |
+| 9434 | Žlutá budova č. 101 ze dvora: schodiště, vikýře, parkoviště | 116179298 |
+| 9435 | Nízká šedá budova a brána stadionu | 311139276 |
+| 9436, 9437, 9442–9444 | Fotbalové hřiště: tribuna s černobílými sedačkami, žlutá klubovna, bílá nafukovací hala nad tenisem, lavičky, plot | 116178084, tenis 938440513 a 938440512 |
+| 9438, 9439 | Cesta podél hřiště ke koupališti, břízy, svah, kamenná zeď, parkoviště | parkoviště 938879216 |
+| 9440, 9441 | Koupaliště: betonový bazén s šikmými stěnami, modrá plošina, pavilon se zvlněnou střechou, plot, za ním protihluková stěna | 50892375, areál 938847426 |
 
 ## Co k tomu řekl autor
 - Dvůr za průjezdem domu č. 206 **není slepý**, dá se z něj i jinudy `[OVĚŘIT]` kudy. Ve hře je zatím úzký průchod zadním domem do Dlouhé, jen pro pěší a kolo.
@@ -73,3 +83,4 @@ Značky aut, loga a jména firem se do hry nepřenášejí, místo nich jen obec
 - Prázdný pozemek vedle pošty: nechat rozbitý s plotem na pneumatikách, udělat na něm **skákání na kole**. Atmosféra temnějšího místa, možná se později zapojí do příběhu.
 - Bílý dům u hřiště (9416) je **místní hospoda**. Travnatý plácek s brankou u její oprýskané zdi je místo na **fotbal**.
 - **Florbal** (Šumavská liga) patří na asfalt ve dvoře před parkoviště (9414, 9415, 9417).
+- **Koupaliště** je teď vypuštěné, ve hře bude **normálně napuštěné** a v provozu. Časem na něm vzniknou aktivity.
