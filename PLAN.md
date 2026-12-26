@@ -1,6 +1,6 @@
 # Plán
 
-**Stav:** etapy 1, 2 a 4 jsou schválené autorem. Etapa 3 je postavená a čeká na schválení, etapa 5 na pokyn autora (mise jsou vybrané, zatím se nestaví).
+**Stav:** etapy 1 až 4 jsou schválené autorem. Etapa 5 na pokyn autora (mise jsou vybrané, zatím se nestaví).
 
 Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo schválení autora.
 
@@ -45,7 +45,7 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Opravit výšky domů: kde měření ukázalo aspoň o 1,5 m vyšší dům než mapa, platí měření (315 domů)
 - [ ] Přilehlé ulice podle fotek: na Wikimedii k nim fotky nejsou, čeká na fotky od autora
 - [ ] `[OVĚŘIT]` u autora: barvy domů (fotky jsou z let 2011 až 2025), zadní strany domů, druhy obchodů (štíty jsou vymyšlené)
-- [ ] 🛑 Schválení autora
+- [x] Schválení autora
 
 ## Etapa 4: Kolo a auto
 - [x] Kolo a auto: smyk, skoky, nasedání, přivolání z menu, světlomety, kamera za vozidlem
@@ -91,14 +91,18 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [ ] Ruční modely: kulturní dům, kostely, školy, obchody, park, Blančák, Malše s mostkem
 - [ ] Další mise, vrtulník, vyladění
 
+### Fotky míst mimo náměstí (Wikimedia Commons, prohledáno 26. 12. 2026)
+- Jsou: autobusové nádraží, kulturní dům, kostel sv. Petra a Pavla, kostelík sv. Floriána (hlavně v noci), Archa, starý pivovar, dům označený jako „škola“ na Farském náměstí a jeho okolí, park s rybníkem, kusy ulic Linecká, Horská, Pohorská, Tržní, Novohradská a jedna fotka Šumavské.
+- Nejsou: ZŠ Fantova, ZŠ Školní, ovál, gymnázium, poliklinika, obchody u školy, florbalové místo. Potřebují fotky od autora.
+- `[OVĚŘIT]` co je dnes v domě označeném jako „škola“ na Farském náměstí
+
 ## K ověření
 - `[OVĚŘIT]` Historické údaje ze zadání, než se objeví ve hře (datace kašny, radnice, města)
 
 ## Známá omezení
 - Chodníky podél pojmenovaných ulic jsou zjednodušené (stejně široké po obou stranách), OSM je většinou neuvádí.
 - Výškový model je z let 2009–2013; výška novějších domů je odhad podle typu.
-- Šířka Malše je všude 12 m (odhad), střechy na náměstí nemusí mít správný směr. Opraví se v etapě 3 podle fotek.
-- Věž radnice zatím chybí, ve výškovém modelu není vidět.
+- Šířka Malše je všude 12 m (odhad).
 - iPhone obvykle neumí vibrace z webové stránky; tam budou vibrace vypnuté.
 - Okna, dveře, barvy omítek a typy střech jsou vymyšlené podle druhu a velikosti domu, nejsou podle skutečnosti.
 - Stromy jsou z výškového modelu (2009–2013), druh a tvar je náhodný. Lampy jsou až na 16 odhadnuté podél ulic, lavičky a přechody z OSM.
