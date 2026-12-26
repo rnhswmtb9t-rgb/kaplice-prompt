@@ -105,7 +105,7 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Českobudějovická: domy od náměstí po Horskou, bistro, parkoviště se záhony, dům č. 920, oranžové bytovky v Pod Vyhlídkou, trafostanice (`data/ceskobudejovicka-domy.json`, 26. 12. 2026)
 - [x] 🛑 Českobudějovická: autor neměl připomínky a chce pokračovat misemi
 - [ ] Autor chce postavit všechny části, pořadí nechal na Claudovi. Malba na žluté školce pořád čeká na fotku zepředu
-- [ ] Široká s poštou, Pivovarská a Pohorská u Archy: fotky 9403–9406 máme (26. 12. 2026), další autor ještě pošle
+- [ ] Pivovarská a Pohorská u Archy: fotky 9405 a 9406 máme (26. 12. 2026), další autor ještě pošle
 - [x] Nové domovy podle fotek 9452–9459: umělecká škola s mříží, prodejna kol KŘÍŽEK (jméno vymyšlené), zelené a béžové bytovky, školka se dvěma žirafami, parkoviště a kruhový plácek
 - [x] Hřbitov jako klidné místo bez vtipů a úkolů: kamenná zeď, asi 900 hrobů beze jmen, v noci svíčky. Jen pro pěší: auto ani kolo dovnitř nevjede, přivolané vozidlo stojí venku, strážník na hřbitov nejede
 - [x] Výkon: drobné věci na ulicích se kreslí po menších kusech, jen do 170 m, a tenké věci nevrhají stín. Drobnosti na domech se počítají jen blíž u hráče
@@ -137,7 +137,15 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Hospoda U ŽÍZNIVÉ KOZY s terasou, stolky a kozou na sudu, plácek na fotbal s brankami u oprýskané zdi
 - [x] Šumavský dvůr s parkovištěm a místem na florbal, hřiště s lanovou pyramidou, klouzačkou, pískovištěm a houpačkou
 - [x] Úspora pro telefon: jemné hrany domů se na nízké a střední kvalitě kreslí jen zblízka (nejhorší pohled 324 tisíc trojúhelníků, skoro všude do 300 tisíc)
-- [ ] 🛑 Šumavská a Luční: schválení autora
+- [x] 🛑 Šumavská a Luční: schválení autora (26. 12. 2026)
+- [x] Pošta podle fotek 9403 a 9404: betonová budova s lamelami mezi okny, skládanou střechou a rampou, parkoviště, Široká č. 185, 186 a 190, Dlouhá č. 173, 175, 176 a 347, roh č. 219 (`data/siroka-domy.json`)
+- [x] Posilovna v Tržní 736 otočená správně: průčelí do ulice, žlutá zeď s oranžovým spodkem k plácku
+- [x] Plácek za poštou: plot na pneumatikách s dírami, dvojskok, stůl, vlnky a prkno na kole, gauč, vrak, sud s ohněm (hoří jen v noci) a stánek KNEDLÍKY POD RUKOU (`src/plac.ts`)
+- [x] Rekord plácku: hra měří skoky na kole a nejdelší napíše křídou na tabuli (`src/rekord.ts`, texty a místa v `data/plac.json`)
+- [x] Kolo se ze strmého skoku odráží naplno, délka skoku se měří od odrazu
+- [x] Oprava: kolo po poskoku nezůstane viset na černém sloupku (našla ji zkouška u hřbitovní brány)
+- [ ] 🛑 Pošta a Široká: schválení autora
+- Plácek za poštou je podle autora „temnější místo“ a hodí se do příběhu. Ve hře tam jsou jen směšně zakázané věci, žádné drogy ani skutečné nelegální zboží.
 - [x] Kostelní a začátek Masné podle fotek 9445–9451, včetně oprav počtu pater. Oprýskaný dům č. 75 má podle autora nápis KANCL, kavárna v Masné se jmenuje KAPUČÍNO
 - [x] Hotel KORUNA naproti kavárně: vymyslel ho autor (pět podlaží, přízemí jako zrcadlo), skutečný dům na tom místě vypadá jinak
 - [ ] 🛑 Kostelní a Masná: schválení autora
@@ -157,6 +165,7 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - `[OVĚŘIT]` Sochy u kostelů jsou zjednodušené, nevíme, kdo na nich je; místo kamenného kříže je odhad
 - `[OVĚŘIT]` Kam vede druhý východ ze dvora č. 206 a jestli jím jezdí auta (ve hře úzký průchod do Dlouhé, odhad podle fotky a leteckého snímku)
 - `[OVĚŘIT]` Šumavská, Luční, Zahradní a Jabloňová: barvy zdí, okna a ploty domů, které na fotkách nejsou (tvar je z výškového modelu, barva střechy z leteckého snímku, zbytek odhad), zadní strany bytovek a hospody
+- `[OVĚŘIT]` Zadní a boční strany pošty, domů v Široké a Dlouhé, dům č. 173 a bok č. 219 do Široké (na fotkách nejsou). Skoky, harampádí, tabule, stánek a výdejní schránky u pošty jsou vymyšlené.
 - `[OVĚŘIT]` Florbalové branky a čáry ve dvoře jsou přidané kvůli budoucí Šumavské lize, na fotkách nejsou
 - `[OVĚŘIT]` Strany domu č. 206 do Dlouhé a Pivovarské a domy v Novohradské zezadu (bez fotek, jen jednoduché zdi)
 - `[OVĚŘIT]` Zadní strany obou škol, polikliniky, bytovek a obchodů (bez fotek, odhad podle viditelných stran), motiv malby na školce, rozestavěný dům na staveništi je vymyšlený

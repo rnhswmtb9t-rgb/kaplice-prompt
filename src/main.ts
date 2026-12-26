@@ -3,6 +3,8 @@ import * as THREE from 'three';
 import './styl.css';
 import texty from '../data/texty.json';
 import textyJizda from '../data/prusvih.json';
+import dataPlac from '../data/plac.json';
+import { RekordPlacu } from './rekord';
 import { postavSkokanky } from './skokanky';
 import { postavCedule } from './cedule';
 import { Chodci } from './chodci';
@@ -59,6 +61,7 @@ async function spust() {
   const graf = new Graf(mapa), chodci = new Chodci(mapa, fyzika, graf), predmety = new Predmety(mapa, rozsev), prusvih = new Prusvih(mapa, fyzika, graf, scena);
   const kasna = new Kasna(mapa, fyzika), pruceli = new Pruceli(mapa), mista = new Mista(mapa, fyzika), jerab = new Jerab(mapa, fyzika), hrbitov = new Hrbitov(mapa, fyzika); scena.add(hrbitov.skupina, jerab.skupina, kasna.skupina, mista.skupina, pruceli.skupina, postavNamesti(mapa, fyzika));
   scena.add(chodci.sit, predmety.skupina, postavSkokanky(mapa, fyzika));
+  const rekord = new RekordPlacu(mapa); scena.add(rekord.skupina);
   const zrcadlo = new Zrcadlo(scena, mesto.skupina, [mesto.skupina, rozsev.skupina, jerab.skupina, kasna.skupina, pruceli.skupina]);
 
   let hraje = false;                       // false = běží úvod nebo prolet
@@ -153,7 +156,9 @@ async function spust() {
       const a = jizda.aktivni?.v ?? null;
       for (const c of chodci.obnov(dt, h.poloha.x, h.poloha.z, a)) { prusvih.pridej(12); ui.bublina(textyJizda.uskok[Math.floor(Math.random() * textyJizda.uskok.length)], c); }
       predmety.obnov(dt); prusvih.obnov(dt, { x: h.poloha.x, y: h.poloha.y, z: h.poloha.z, rychlost: h.rychlost }, Math.min(1, zbytek / KROK), kamera.oko);
-      if (jizda.nejdelsiSkok > 5) ui.hlaska(textyJizda.skok.replace('{kolik}', jizda.nejdelsiSkok.toFixed(0)), 2); jizda.nejdelsiSkok = 0;
+      // Na plácku za poštou se skoky na kole měří na desetiny a drží se rekord.
+      if (jizda.nejdelsiSkok > 1.5 && jizda.aktivni?.typ === 'kolo' && jmenoMista(h.poloha.x, h.poloha.z) === dataPlac.jmeno) { const r = rekord.skok(jizda.nejdelsiSkok); ui.hlaska(r.text, r.rekord ? 3 : 2); if (r.rekord) vibruj(40); }
+      else if (jizda.nejdelsiSkok > 5) ui.hlaska(textyJizda.skok.replace('{kolik}', jizda.nejdelsiSkok.toFixed(0)), 2); jizda.nejdelsiSkok = 0;
       if (a && a.marne > 2.5) { a.marne = -9; ui.hlaska(a.veVode ? textyJizda.vodaVuz : textyJizda.zaseknuteVuz, 4); }
       klidPo -= dt; if (a?.uBrany) { a.uBrany = false; a.marne = 0; if (klidPo < 0) { klidPo = 6; ui.hlaska(texty.hrbitovJizda, 4); } }
       const u = jizda.aktivni ? null : jizda.pobliz();
@@ -178,11 +183,11 @@ async function spust() {
     if (!hraje) { nastavDohled(); if (prolet.obnov(dt, kamera.oko)) konecProletu(); }
     kamera.oko.updateMatrixWorld();
     obloha.obnov(hraje && ui.otevreno && volby.doba === 'plyne' ? 0 : dt, kamera.oko.position, kde);
-    mesto.obnov(kamera.oko.position); kasna.obnov(kamera.oko.position); mista.obnov(kamera.oko.position); hrbitov.obnov(kamera.oko.position); jerab.obnov(dt, kamera.oko.position); pruceli.obnov(obloha.hodina, kamera.oko.position); rozsev.obnov(kamera.oko); ui.obnov(dt); ui.obnovBublinu(dt, kamera.oko);
+    mesto.obnov(kamera.oko.position); kasna.obnov(kamera.oko.position); mista.obnov(kamera.oko.position); rekord.obnov(kamera.oko.position); hrbitov.obnov(kamera.oko.position); jerab.obnov(dt, kamera.oko.position); pruceli.obnov(obloha.hodina, kamera.oko.position); rozsev.obnov(kamera.oko); ui.obnov(dt); ui.obnovBublinu(dt, kamera.oko);
     kreslic.info.reset(); zrcadlo.obnov(kreslic, kamera.oko, dt, uroven().zrcadlo); kreslic.render(scena, kamera.oko);
     if (ladeni.obnov(kreslic, h.poloha) && !ui.otevreno && !document.hidden) hlidejPlynulost();
   });
-  if (ladeni.zapnuto) Object.assign(window, { hra: { h, kamera, mapa, fyzika, kreslic, ovladani, obloha, prolet, volby, akce, konecProletu, rozsev, jizda, chodci, predmety, prusvih, graf, ui, kasna, pruceli, mise, zrcadlo, postava, hrbitov, naHrbitove } });   // pro automatickou zkoušku
+  if (ladeni.zapnuto) Object.assign(window, { hra: { h, kamera, mapa, fyzika, kreslic, ovladani, obloha, prolet, volby, akce, konecProletu, rozsev, jizda, chodci, predmety, prusvih, graf, ui, kasna, pruceli, mise, zrcadlo, postava, hrbitov, naHrbitove, rekord } });   // pro automatickou zkoušku
   ui.nacteno(1); ui.pripraveno();
   // Uloží hru do telefonu, aby šla otevřít i bez internetu. Až teď, ať se to nepere s načítáním.
   if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => { /* hra funguje i bez toho */ });

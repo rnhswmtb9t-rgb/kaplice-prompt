@@ -1,0 +1,9 @@
+{
+  "popis": "Plácek za poštou: texty a místa tabule s rekordem, cedule stánku a ohně v sudu. x = východ, sever = sever v metrech, vyska = nad zemí, uhel = kam míří předek.",
+  "jmeno": "Plácek za poštou",
+  "tabule": { "x": -129.06, "sever": -50.96, "vyska": 1.75, "uhel": 0.326, "nadpis": "REKORD PLÁCKU", "prazdna": "zatím nikdo" },
+  "stanek": { "x": -124.99, "sever": -49.58, "vyska": 1.75, "uhel": 0.326, "radky": ["KNEDLÍKY POD RUKOU", "bez účtenky"] },
+  "ohen": { "x": -133.2, "sever": -55.2 },
+  "skok": "Skok {kolik} m (rekord {nej} m)",
+  "novyRekord": "Nový rekord plácku: {kolik} m!"
+}

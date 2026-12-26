@@ -66,7 +66,7 @@ export class Vozidlo {
       const k = (i ? 1 : -1) * p.d; this.vy[i] = Math.max(-32, this.vy[i] - TIZE * dt);
       const m = this.fyzika.posunNapravu(p.r, p.pul, n, { x: cx + s * k - n.x, y: this.vy[i] * dt, z: cz + c * k - n.z }, drz && this.vy[i] <= 0);
       n.x += m.x; n.y += m.y; n.z += m.z;
-      const nahoru = this.vy[i] > 2;                          // právě odskočil
+      const nahoru = this.vy[i] > 2 && !(this.typ === 'kolo' && this.v > 6 && m.naZemi && m.y > this.vy[i] * dt + 0.002);      // právě odskočil; rozjeté kolo, které skok ještě tlačí vzhůru, ale pořád nabírá odraz
       this.naKolech[i] = m.naZemi && !nahoru;
       if (this.naKolech[i]) {
         if (this.vy[i] < -7) this.dopad = Math.max(this.dopad, -this.vy[i]);

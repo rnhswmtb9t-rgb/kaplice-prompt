@@ -13,7 +13,7 @@ const ULOZENI = 'kaplice-vozy', DOSAH = { kolo: 2.4, auto: 3.4 };
 export interface Vuz { typ: Typ; v: Vozidlo; model: Model; rid: number }
 
 export class Jizda {
-  readonly vozy: Vuz[]; aktivni: Vuz | null = null; vystupuje = false; nejdelsiSkok = 0; private odskok: THREE.Vector3 | null = null;
+  readonly vozy: Vuz[]; aktivni: Vuz | null = null; vystupuje = false; nejdelsiSkok = 0; private odskok: THREE.Vector3 | null = null; private odraz = new THREE.Vector3();
 
   constructor(private mapa: Mapa, private fyzika: Fyzika, private h: Hrac, scena: THREE.Scene) {
     this.vozy = (['kolo', 'auto'] as const).map((typ) => ({ typ, v: new Vozidlo(typ, mapa, fyzika), model: typ === 'auto' ? modelAuta() : modelKola(), rid: 0 }));
@@ -63,7 +63,7 @@ export class Jizda {
     for (const v of this.vozy) { const p = v.v.poloha, h = this.h.poloha, d = Math.hypot(p.x - h.x, p.z - h.z) / DOSAH[v.typ]; if (d < 1 && Math.abs(p.y - h.y) < 2.2 && d < nejD) { nejD = d; nej = v; } }
     return nej;
   }
-  nasedni(v: Vuz) { this.aktivni = v; this.vystupuje = false; v.v.v = v.v.bok = 0; this.prekazka(v); this.h.nasleduj(v.v); }
+  nasedni(v: Vuz) { this.aktivni = v; this.vystupuje = false; this.odskok = null; v.v.v = v.v.bok = 0; this.prekazka(v); this.h.nasleduj(v.v); }
 
   // Hráč stoupne na volné místo vedle vozidla.
   vystup() {
@@ -79,7 +79,8 @@ export class Jizda {
   krok(dt: number, o: Povely) {
     const a = this.aktivni!; if (this.vystupuje) o = { plyn: Math.abs(a.v.v) > 0.6 ? -Math.sign(a.v.v) : 0, zatacka: o.zatacka, smyk: false, skok: false };
     a.v.krok(dt, o); this.h.nasleduj(a.v);
-    if (a.v.letel > 0.12 && !this.odskok) this.odskok = a.v.poloha.clone();
+    if (a.v.naZemi) this.odraz.copy(a.v.poloha);      // délka skoku se měří od místa, kde kola naposledy stála na zemi
+    if (a.v.letel > 0.12 && !this.odskok) this.odskok = this.odraz.clone();
     if (a.v.naZemi && this.odskok) { this.nejdelsiSkok = Math.hypot(a.v.poloha.x - this.odskok.x, a.v.poloha.z - this.odskok.z); this.odskok = null; }
     if (this.vystupuje && Math.abs(a.v.v) < 0.8 && a.v.naZemi) this.vystup();
   }
