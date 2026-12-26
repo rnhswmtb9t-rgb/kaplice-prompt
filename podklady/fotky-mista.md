@@ -40,6 +40,28 @@ Značky aut, loga a jména firem se do hry nepřenášejí, místo nich jen obec
 | 9399 | Poliklinika od parkoviště v Pod Vyhlídkou | u 1562178271 |
 | 9400 | Kontejnery a oranžová bytovka zblízka | 1562178271 |
 | 9401 | Od domu č. 920 k parkovišti Na Vyhlídce | u 116172379 |
+| 9403 | Široká od Linecké dolů: vlevo bytové domy č. 185, 186, 190, vzadu řada v Dlouhé, vpravo parkoviště a pošta | 116173224, 116178552, 116178522, 116172435, 116172560, 116173069 |
+| 9404 | Prázdný pozemek za plotem na pneumatikách, pošta, vpravo dům č. 736 | pošta při západním okraji parkoviště, 116172981 |
+| 9405 | Pivovarská od Dlouhé k náměstí: vlevo bílý nárožní dům č. 207, vpravo dům č. 206 s cihlovým komínem | 116177974, 116179205 |
+| 9406 | Pohorská směrem k Arše: vlevo žlutý zdobený dům, vpravo bílo-žlutý dům s vraty, nízký dům, oprýskaný štít, Archa | 116179427 a domy před ní (přesná čísla ověřit při stavbě) |
+| 9407 | Rozcestí Pohorská a Luční: val se stromy, vpravo řada garáží, vzadu oranžový bytový dům | garáže kolem 258, −300 |
+| 9408 | Luční: tři staré garáže vlevo | 116178020, 116178858, 116178950 |
+| 9409 | Luční: žlutá garáž vlevo, dlouhý bílý dům č. 152 vpravo, šedý nový dům | 116178625 a sousední garáže, 116178671 |
+| 9410 | Luční do kopce: garáže a dům s balkony vlevo, růžové bytovky v Šumavské vpravo | |
+| 9411 | Růžové bytovky v Šumavské z Luční, bílá garážová vrata | 116178540, 116179265, 116178479 |
+| 9412 | Roh Luční a Šumavské, dům se strmou střechou za smrkem | |
+| 9413 | Šumavská na západ, vchod se stříškou | 116179201, 116178398 |
+| 9414, 9415, 9417 | Dvůr mezi bytovkami v Šumavské (místo pro florbalovou ligu) | 116179193, 116178838, 116178733, 116179237, 116178468, 116178398 |
+| 9416 | Hřiště s lanovou pyramidou, klouzačkou a brankou, bílý dům se střechou z plechu | severně od 116178468 |
+| 9418 | Bílé bytovky se zelenými poli, Šumavská 730 a 731 | 116178964, 116179075 |
+| 9419 | Dva bytové domy s balkony mezi Zahradní a dvorem | |
+| 9420, 9421 | Vchod do domu č. 886 a chodník podél něj | 116179193 |
+| 9422, 9423 | Ohrada s kontejnery, řadovky v Šumavské, růžová bytovka s garážemi | u 116179075 a 116178733 |
+| 9424 | Křižovatka v Šumavské, bílý dům č. 601 s dřevěným štítem, vpravo dům č. 600 | 116178976, 116179245 |
+| 9425 | Šumavská na východ od křižovatky, rodinné domy s ploty | 116179245 a sousedé |
+| 9426 | Šumavská, růžový dům č. 623, vedle žlutý č. 624 | 116178001, 116178948 |
+| 9427 | Šumavská dál na východ, zídka z kamenného obkladu | |
+| 9428 | Šumavská, odbočka doprava, zídky, výhled k Pohorské | |
 
 ## Co k tomu řekl autor
 - Dvůr za průjezdem domu č. 206 **není slepý**, dá se z něj i jinudy `[OVĚŘIT]` kudy. Ve hře je zatím úzký průchod zadním domem do Dlouhé, jen pro pěší a kolo.
