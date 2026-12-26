@@ -16,7 +16,8 @@
     "nadpis": "O hře",
     "odstavce": [
       "Hra pro kamarády z Kaplice. Město vzniklo z veřejných mapových dat, takže ulice i vzdálenosti odpovídají skutečnosti.",
-      "Stromy stojí tam, kde opravdu rostou. Lidé ve hře, auto i strážník jsou vymyšlení."
+      "Stromy stojí tam, kde opravdu rostou.",
+      "Všechny postavy, jejich jména i příhody jsou vymyšlené. Žádná postava není podle skutečného člověka a případná shoda jmen je čistě náhodná."
     ],
     "zdroje": [
       { "text": "Domy, ulice, voda a zeleň: © přispěvatelé OpenStreetMap, licence ODbL", "odkaz": "https://www.openstreetmap.org/copyright" },

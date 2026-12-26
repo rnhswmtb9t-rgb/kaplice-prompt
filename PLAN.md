@@ -11,6 +11,7 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - Kód veřejně na GitHubu, hra zveřejněná přes GitHub Pages; fotky se nenahrávají
 - Místo jednoho dlouhého příběhu budou **samostatné mise** (nahrazuje kapitolu 9 zadání): hráč narazí na postavu nebo místo, zapne misi a za splnění něco dostane. Vybrané mise jsou níže.
 - Strážník se jmenuje **Klimeš**
+- V „O hře“ je věta, že postavy i jména jsou vymyšlené a shoda je náhodná. Až přibudou kamarádi se souhlasem (etapa 7), doplnit o ně výjimku.
 - Nejslabší cílový telefon: běžný, 3–4 roky starý
 
 ## Etapa 1: Procházka hrubým městem
