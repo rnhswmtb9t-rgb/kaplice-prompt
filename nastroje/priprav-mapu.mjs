@@ -1,5 +1,6 @@
 // Převede stažená data na jeden malý soubor data/mesto.mapa, který hra umí rychle načíst.
 // Spuštění: node nastroje/priprav-mapu.mjs
+import { zabal } from './mapa/baleni.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import * as B from './mapa/barvy.mjs';
@@ -369,19 +370,21 @@ const vyskaTeren = (x, y) => naMrizce(teren, x, y);
 
 // ---------- Uložení ----------
 const kusy = []; let delka = 0;
-const uloz = (pole) => {
-  const b = Buffer.from(pole.buffer, pole.byteOffset, pole.byteLength), od = delka;
+const zabaleno = [];      // co se má po stažení rozbalit: [začátek, počet, sloupců, bajtů na číslo]
+const uloz = (pole, sloupcu = 0) => {
+  const od = delka; let b = Buffer.from(pole.buffer, pole.byteOffset, pole.byteLength);
+  if (sloupcu && pole.length) { b = zabal(pole, sloupcu); zabaleno.push([od, pole.length, sloupcu, pole.BYTES_PER_ELEMENT]); }
   const vypln = Buffer.alloc((4 - b.length % 4) % 4); kusy.push(b, vypln); delka += b.length + vypln.length;
   return [od, pole.length];
 };
 const ulozSit = (s, okna) => {
   if (s.body.length / 3 > 65535) throw new Error('Dlaždice má moc bodů');
-  return { b: uloz(Int16Array.from(s.body)), c: uloz(Uint8Array.from(s.barvy)), i: uloz(Uint16Array.from([...s.drobne, ...s.indexy])), n: s.drobne.length, ...(okna ? { o: uloz(Int16Array.from(s.okna)), d: uloz(Uint8Array.from(s.druhy)) } : {}) };
+  return { b: uloz(Int16Array.from(s.body), 3), c: uloz(Uint8Array.from(s.barvy)), i: uloz(Uint16Array.from([...s.drobne, ...s.indexy]), 1), n: s.drobne.length, ...(okna ? { o: uloz(Int16Array.from(s.okna), 2), d: uloz(Uint8Array.from(s.druhy)) } : {}) };
 };
 const hlava = {
   x0: X0, y0: Y0, krok: KROK, nx: NX, ny: NY, dilek: DILEK, sloupcu: SLOUPCU, radku: RADKU, hranice, jmena, cedule, napisy, hodiny, sgrafito, mosty: zpravaMosty.filter((m) => uvnitr(m.stred, hranice)),
   barvyZeme: DRUHY.map((d) => col(B.POVRCHY[d])), dno: DRUHY.indexOf('dno'),
-  teren: uloz(Int16Array.from(teren, (v) => Math.round(v * 100))), druh: uloz(druh), ulice: uloz(Int16Array.from(uliceBody)), strany: uloz(Uint8Array.from(uliceStrany)),
+  teren: uloz(Int16Array.from(teren, (v) => Math.round(v * 100)), 1), druh: uloz(druh), ulice: uloz(Int16Array.from(uliceBody)), strany: uloz(Uint8Array.from(uliceStrany)),
   // stromy: x, y, země (všechno v dm), výška v dm × 2 + 1 pro jehličnan
   stromy: uloz(Int16Array.from(stromy.flatMap((t) => [t.x * 10, t.y * 10, vyskaTeren(t.x, t.y) * 10, (Math.round(t.h * 10) * 2 + (t.jehlicnan ? 1 : 0)) * (t.briza ? -1 : 1)].map(Math.round)))),
   // lampy a lavičky: x, y, země (dm), natočení v setinách radiánu
@@ -389,6 +392,7 @@ const hlava = {
   lavicky: uloz(Int16Array.from(lavicky.flatMap(([x, y, u]) => [x * 10, y * 10, vyskaTeren(x, y) * 10, u * 100].map(Math.round)))),
 };
 hlava.dily = dily.map((d) => ({ domy: ulozSit(d.domy, true), povrch: ulozSit(d.povrch), detail: d.detail, konec: d.konec }));
+hlava.zabaleno = zabaleno;
 let text = Buffer.from(JSON.stringify(hlava)); text = Buffer.concat([text, Buffer.alloc((4 - text.length % 4) % 4, 32)]);
 const zac = Buffer.alloc(4); zac.writeUInt32LE(text.length);
 const vse = gzipSync(Buffer.concat([zac, text, ...kusy]), { level: 9 });

@@ -1,4 +1,5 @@
 import mapaUrl from '../data/mesto.mapa?url';
+import { rozbal, type Zabaleno } from './rozbaleni';
 
 // Načte soubor mesto.mapa a umí odpovědět na otázky: jak vysoko je zem, kde je ulice, kde končí svět.
 type Kus = [zacatek: number, pocet: number];
@@ -11,7 +12,7 @@ interface Hlava {
   x0: number; y0: number; krok: number; nx: number; ny: number; dilek: number; sloupcu: number; radku: number;
   hranice: [number, number][]; jmena: string[]; cedule: Cedule[]; napisy: Napis[]; hodiny: Misto[]; sgrafito: Misto & { s: number; v: number }; barvyZeme: [number, number, number][]; dno: number;
   teren: Kus; druh: Kus; ulice: Kus; strany: Kus; mosty: { od: [number, number]; do: [number, number]; jmeno: string; stred: [number, number] }[]; stromy: Kus; lampy: Kus; lavicky: Kus;
-  dily: { domy: SitZapis; povrch: SitZapis; detail: number; konec: number }[];
+  dily: { domy: SitZapis; povrch: SitZapis; detail: number; konec: number }[]; zabaleno: Zabaleno[];
 }
 export interface Sit { body: Int16Array; barvy: Uint8Array; indexy: Uint16Array; okna: Int16Array; druhy: Uint8Array }
 
@@ -30,7 +31,7 @@ export class Mapa {
   static async nacti(postup: (cast: number) => void): Promise<Mapa> {
     const odpoved = await fetch(mapaUrl);
     if (!odpoved.ok || !odpoved.body) throw new Error('Mapa se nestáhla');
-    const celkem = Number(odpoved.headers.get('content-length')) || 6e6;
+    const celkem = Number(odpoved.headers.get('content-length')) || 4e6;
     let mame = 0;
     const pocitadlo = new TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>({
       transform(kus, dal) { mame += kus.length; postup(Math.min(1, mame / celkem)); dal.enqueue(kus); },
@@ -38,7 +39,9 @@ export class Mapa {
     const rozbaleno = odpoved.body.pipeThrough(pocitadlo).pipeThrough(new DecompressionStream('gzip'));
     const data = await new Response(rozbaleno).arrayBuffer();
     const delka = new DataView(data).getUint32(0, true);
-    return new Mapa(JSON.parse(new TextDecoder().decode(new Uint8Array(data, 4, delka))), data, 4 + delka);
+    const h: Hlava = JSON.parse(new TextDecoder().decode(new Uint8Array(data, 4, delka)));
+    rozbal(data, 4 + delka, h.zabaleno);
+    return new Mapa(h, data, 4 + delka);
   }
 
   sit(s: SitZapis): Sit {
