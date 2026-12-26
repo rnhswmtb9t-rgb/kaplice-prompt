@@ -80,6 +80,8 @@ Značky aut, loga a jména firem se do hry nepřenášejí, místo nich jen obec
 | 9450 | Vlevo krémový č. 76 s klenutými dveřmi, okrový č. 77 s výlohou. Vpravo zelený č. 123 (3 podlaží, plechová střecha) | 116179159, 116179383, 116179358 |
 | 9451 | Roh Kostelní a Pohorské: žlutý č. 120 s růžovými rohy, věž kostela, oprýskaný č. 121 | 116178724, 116178027 |
 
+Autor k ulici Kostelní: žlutý oprýskaný dům č. 75 nechat, jak je, a napsat na něj KANCL. Vánoční světýlka zatím ne. Naproti kavárně stojí ve hře vymyšlený hotel KORUNA.
+
 Podlaží v Kostelní podle fotek (mapa je má místy špatně): 3 mají č. 123 a 201 (201 navíc půdu s okénky), 2 mají č. 120, 124–128, 73–77 (74 má druhé ve štítu). Č. 121 je přízemní s podkrovím.
 
 ## Co k tomu řekl autor

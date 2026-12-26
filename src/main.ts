@@ -30,6 +30,7 @@ import { Prusvih } from './prusvih';
 import { Rozhrani } from './rozhrani';
 import { Rozsev } from './rozsev';
 import { spolecne, upecSvetloLamp } from './svetlo';
+import { Zrcadlo } from './zrcadlo';
 
 const ULOZENI = 'kaplice-poloha', KROK = 1 / 60;
 const $ = (id: string) => document.getElementById(id)!;
@@ -56,6 +57,7 @@ async function spust() {
   const graf = new Graf(mapa), chodci = new Chodci(mapa, fyzika, graf), predmety = new Predmety(mapa, rozsev), prusvih = new Prusvih(mapa, fyzika, graf, scena);
   const kasna = new Kasna(mapa, fyzika), pruceli = new Pruceli(mapa), mista = new Mista(mapa, fyzika), jerab = new Jerab(mapa, fyzika); scena.add(jerab.skupina, kasna.skupina, mista.skupina, pruceli.skupina, postavNamesti(mapa, fyzika));
   scena.add(chodci.sit, predmety.skupina, postavSkokanky(mapa, fyzika));
+  const zrcadlo = new Zrcadlo(scena, mesto.skupina, [mesto.skupina, rozsev.skupina, jerab.skupina, kasna.skupina, pruceli.skupina]);
 
   let hraje = false;                       // false = běží úvod nebo prolet
   // --- uložená pozice: pokračujeme tam, kde hráč minule skončil ---
@@ -174,10 +176,10 @@ async function spust() {
     kamera.oko.updateMatrixWorld();
     obloha.obnov(hraje && ui.otevreno && volby.doba === 'plyne' ? 0 : dt, kamera.oko.position, kde);
     mesto.obnov(kamera.oko.position); kasna.obnov(kamera.oko.position); mista.obnov(kamera.oko.position); jerab.obnov(dt, kamera.oko.position); pruceli.obnov(obloha.hodina, kamera.oko.position); rozsev.obnov(kamera.oko); ui.obnov(dt); ui.obnovBublinu(dt, kamera.oko);
-    kreslic.info.reset(); kreslic.render(scena, kamera.oko);
+    kreslic.info.reset(); zrcadlo.obnov(kreslic, kamera.oko, dt, uroven().zrcadlo); kreslic.render(scena, kamera.oko);
     if (ladeni.obnov(kreslic, h.poloha) && !ui.otevreno && !document.hidden) hlidejPlynulost();
   });
-  if (ladeni.zapnuto) Object.assign(window, { hra: { h, kamera, mapa, fyzika, kreslic, ovladani, obloha, prolet, volby, akce, konecProletu, rozsev, jizda, chodci, predmety, prusvih, graf, ui, kasna, pruceli, mise } });   // pro automatickou zkoušku
+  if (ladeni.zapnuto) Object.assign(window, { hra: { h, kamera, mapa, fyzika, kreslic, ovladani, obloha, prolet, volby, akce, konecProletu, rozsev, jizda, chodci, predmety, prusvih, graf, ui, kasna, pruceli, mise, zrcadlo, postava } });   // pro automatickou zkoušku
   ui.nacteno(1); ui.pripraveno();
   // Uloží hru do telefonu, aby šla otevřít i bez internetu. Až teď, ať se to nepere s načítáním.
   if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => { /* hra funguje i bez toho */ });

@@ -79,6 +79,7 @@ export class Mesto {
     const zaklad = sit(P, C, I, pevny), okna = new Int16Array(celkemBodu * 4), druhy = new Uint8Array(celkemBodu * 4);
     okna.set(domy.okna, posun * 4); druhy.set(domy.druhy, posun * 4);
     zaklad.geometry.setAttribute('okna', new THREE.BufferAttribute(okna, 4)); zaklad.geometry.setAttribute('druhy', new THREE.BufferAttribute(druhy, 4));
+    zaklad.userData.hrubeOd = dJ + H;      // odsud dál je v seznamu jen hrubý terén pro dálku
     zaklad.castShadow = zaklad.receiveShadow = true;
     // Stín vrhají jen domy, ne rovná zem. Telefon tím ušetří desítky tisíc trojúhelníků.
     let rozsah = { start: 0, count: 0 };

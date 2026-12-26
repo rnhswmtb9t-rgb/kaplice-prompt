@@ -37,6 +37,14 @@ export function rysovac(P, u, n, nula, ven) {
       const c = b(hex), m = stred ?? [body.reduce((a, p) => a + p[0], 0) / body.length, body.reduce((a, p) => a + p[1], 0) / body.length];
       body.forEach((p, i) => { const q = body[(i + 1) % body.length]; ven([bod(...m, o), bod(...p, o), bod(...q, o)], c, BEZ); });
     },
+    // Opadaná omítka: roztřepená skvrna, pod kterou jsou vidět cihly
+    cihly(s0, s1, z0, z1, o = 0.055) {
+      const N = 18, m = [(s0 + s1) / 2, (z0 + z1) / 2], c = b('#a5563c'), t = Array.from({ length: N }, (_, i) => {
+        const a = i / N * 2 * Math.PI, k = Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a))), q = Math.sin(i * 12.99 + s0 * 7.1 + z0 * 3.3) * 43758.5, r = (0.84 + 0.2 * (q - Math.floor(q))) / k;
+        return [m[0] + Math.cos(a) * r * (s1 - s0) / 2, m[1] + Math.sin(a) * r * (z1 - z0) / 2];
+      });
+      t.forEach((p, i) => { const q = t[(i + 1) % N]; ven([m, p, q].map(([s, z]) => bod(s, z, o, s, z + 5)), c, { W: 1, H: 0, d: [STENA.cihla, 0, 0, 0] }); });
+    },
     okno(s, z, w, v, k = {}) {
       const r = k.sirkaRamu ?? 0.14;
       if (k.oram) R.kvadr(s - w / 2 - r, s + w / 2 + r, z - (k.rimsa ? 0.32 : r), z + v + r, 0.05, k.oram);
@@ -86,6 +94,7 @@ const PRIZEMI = {
 // Okna, přízemí, barevné plochy a nápisy na jedné stěně
 export function ozdob(R, W, d, n, napisy) {
   for (const [x0, x1, z0, z1, hex, o = 0.03] of d.pole ?? []) R.kvadr(x0 * W, x1 * W, z0, z1, o, hex);
+  for (const [x0, x1, z0, z1] of d.cihly ?? []) R.cihly(x0 * W, x1 * W, z0, z1);
   // Štíty: libovolný obrys [podíl šířky, výška]. „zada“ = je vidět i zezadu, protože přečnívá nad střechu.
   for (const { body, hex, o = 0.06, zada } of d.stity ?? []) { const t = body.map(([x, z]) => [x * W, z]), m = [t.reduce((a, p) => a + p[0], 0) / t.length, t.reduce((a, p) => a + p[1], 0) / t.length]; R.obrys(t, o, hex, m); if (zada) { R.obrys([...t].reverse(), -zada, hex, m); t.forEach((p, i) => { const q = t[(i + 1) % t.length]; R.ctyr(R.bod(...p, o), R.bod(...p, -zada), R.bod(...q, -zada), R.bod(...q, o), b(hex)); }); } }
   for (const r of d.okna ?? []) {

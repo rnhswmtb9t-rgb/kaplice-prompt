@@ -21,7 +21,7 @@ function zmer(obrys, zem, povrch) {
 }
 
 // Druhy stěn. Podle čísla hra na stěnu nakreslí okna, dveře nebo vrata.
-export const STENA = { hladka: 0, dum: 1, panelak: 2, hala: 3, garaz: 4, kostel: 5, sklo: 6, strecha: 9, plocha: 10 };
+export const STENA = { hladka: 0, dum: 1, panelak: 2, hala: 3, garaz: 4, kostel: 5, sklo: 6, cihla: 7, strecha: 9, plocha: 10 };
 
 // Zvětší obrys do všech stran, aby střecha přesahovala stěny.
 function rozsir(b, o) {

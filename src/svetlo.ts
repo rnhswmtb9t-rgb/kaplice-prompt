@@ -66,6 +66,11 @@ const STENY = /* glsl */`
     sklo = mix(sklo, mix(vec3(0.45, 0.2, 0.12), vec3(0.2, 0.35, 0.4), nah(zb + zrno + 9.0)), vyl * step(vDruh.w, 1.5) * step(0.55, vec_) * step(p.y, H * 0.62) * 0.55);
     diffuseColor.rgb = mix(diffuseColor.rgb, sklo, s);
     sviti = s * uNoc * (vyl > 0.5 ? 0.62 * step(0.12, uOkna) : step(nahoda, uOkna) * (0.6 + 0.3 * fract(nahoda * 91.0)));
+  } else if (typ > 6.5 && typ < 7.5) {                       // cihly pod opadanou omítkou
+    vec2 q = vec2(p.x / 0.29, p.y / 0.085); q.x += step(1.0, mod(q.y, 2.0)) * 0.5; vec2 f = fract(q); float k = smoothstep(0.05, 0.012, aa);
+    float spara = max(step(0.94, f.x), step(0.84, f.y));
+    diffuseColor.rgb *= mix(0.95, mix(0.72 + 0.55 * nah(floor(q)), 1.0, spara), k); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.42, 0.36, 0.29), spara * k * 0.75);
+    vyskaNad = p.y - 5.0;
   } else if (typ > 0.5 && typ < 8.5) {
     vec3 omitka = diffuseColor.rgb;
     bool dum = typ < 1.5, panel = typ > 1.5 && typ < 2.5, hala = typ > 2.5 && typ < 3.5, garaz = typ > 3.5 && typ < 4.5, kostel = typ > 4.5;
