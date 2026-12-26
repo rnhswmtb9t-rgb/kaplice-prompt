@@ -5,6 +5,7 @@ import { gzipSync } from 'node:zlib';
 import * as B from './mapa/barvy.mjs';
 import { hranol, postavDum } from './mapa/budovy.mjs';
 import { postavNamesti } from './mapa/pruceli.mjs';
+import { ID_KOSTELY, postavKostely } from './mapa/kostely.mjs';
 import { DLAZBA_TERASY, DLAZBA_U_LINECKE, ID_KNIHOVNA, ID_KULTURAK, ID_STRECHY, postavKulturak, postavNastupiste, srovnejTeren, VYSKA_TERASY } from './mapa/mista.mjs';
 import { mrizkaDomu, najdiStromy, obdelnicek, Okoli, poCare } from './mapa/doplnky.mjs';
 import { nactiOsm, nactiVysky } from './mapa/nacti.mjs';
@@ -16,7 +17,7 @@ const ZAKLAD = 540;            // výška kašny zhruba 541 m; ve hře odečít�
 const HLOUBKA_VODY = 1.2;
 
 const cti = async (co) => JSON.parse(await readFile(new URL(`../data/${co}.json`, import.meta.url)));
-const NAMESTI = { ...await cti('namesti-domy'), ...await cti('mista-domy') }, { stromy: STROMKY, bezLamp, lampy: NOVE_LAMPY, jehlicnany: SMRKY } = await cti('mista-veci');
+const NAMESTI = { ...await cti('namesti-domy'), ...await cti('mista-domy') }, { stromy: STROMKY, bezLamp, lampy: NOVE_LAMPY, jehlicnany: SMRKY, plochy: PLOCHY } = await cti('mista-veci');
 const hranice = JSON.parse(await readFile(new URL('../data/hranice-sveta.json', import.meta.url))).body;
 const { tvary, podleId, relace, body } = await nactiOsm();
 const [dmr, dmp] = await Promise.all([nactiVysky('dmr5g'), nactiVysky('dmp1g')]);
@@ -149,7 +150,7 @@ const barvaCesty = ({ highway: h }) => h === 'path' || h === 'track' ? B.CESTY.p
 const maChodnik = (t) => t.znacky.name && ['residential', 'tertiary', 'living_street'].includes(t.znacky.highway) && t.znacky.sidewalk !== 'no'
   && t.body.some(([x, y]) => druh[Math.round((y - Y0) / KROK) * NX + Math.round((x - X0) / KROK)] === 1);
 
-const TRAVNIKY = new Set([1492334094, 1492334095, 1492334096]);      // malé trávníky u nádraží, na hrubou mřížku terénu jsou moc drobné
+const TRAVNIKY = new Set([1492334094, 1492334095, 1492334096, 938870914, 1546207669]);      // malé trávníky u nádraží a na Farském náměstí, na hrubou mřížku terénu jsou moc drobné
 const VRSTVY = [
   ...plochy.filter((p) => p.znacky.amenity === 'bus_station').map((p) => [p, B.CESTY.sluzebni]),
   ...plochy.filter((p) => p.znacky.leisure === 'pitch' || p.znacky.leisure === 'track').map((p) => [p, B.CESTY.hriste]),
@@ -168,6 +169,7 @@ const ulozCesty = (seznam) => { for (const t of [...seznam].sort((a, b) => dulez
 // Náměstí je podle fotek vydlážděné až k domům.
 const DLAZBA_NAMESTI = [[-48.3, 5], [-47.2, -6], [-45.4, -15.8], [-43.8, -31.3], [-37.6, -31], [-9.5, -26.2], [7.3, -24.3], [27.3, -22.4], [47.7, -20.2], [49, -15.4], [47.3, 15.5], [47.2, 31], [45, 42], [16, 33.2], [-12.8, 28.7], [-27.5, 26.4], [-42, 24.5], [-48.5, 21], [-47.9, 16.4]];
 for (const d of [DLAZBA_NAMESTI, DLAZBA_U_LINECKE]) for (const t of trojuhelniky(d)) poloz(t, B.CESTY.chodnik, teren, 0.03);
+for (const d of PLOCHY.asfalt) for (const t of trojuhelniky(d)) poloz(t, B.CESTY.parkoviste, teren, 0.03);      // parkoviště před domy podle fotek
 for (const t of pozemni.filter(maChodnik)) for (const k of pas(t.body, SIRKY[t.znacky.highway] + 3.2)) poloz(k, B.CESTY.chodnik, teren, 0.03);
 ulozCesty(pozemni.filter((t) => jeDetail(t) && blizko(t)));
 for (const d of dily) d.detail = d.povrch.indexy.length;
@@ -274,15 +276,20 @@ for (const t of trojuhelniky(DLAZBA_TERASY)) poloz(t, B.CESTY.chodnik, VYSKA_TER
 for (const b of budovy) {
   const [x0, y0, x1, y1] = obal(b.obrys), x = (x0 + x1) / 2, y = (y0 + y1) / 2;
   if (x < X0 || y < Y0 || x > X0 + SLOUPCU * DILEK || y > Y0 + RADKU * DILEK) continue;
-  if ([ID_STRECHY, ID_KULTURAK, ID_KNIHOVNA].includes(b.id)) { souhrn.podleFotek++; continue; }
+  if ([ID_STRECHY, ID_KULTURAK, ID_KNIHOVNA, ...ID_KOSTELY].includes(b.id)) { souhrn.podleFotek++; continue; }
   if (NAMESTI[b.id]?.casti) {      // dům do L poskládaný z několika křídel, každé má vlastní střechu
     const { casti, stena, strecha } = NAMESTI[b.id]; casti.forEach((obrys, i) => postavDum({ id: b.id + i, obrys, znacky: { building: 'house', 'building:levels': 1 }, barvy: { stena: col(stena), strecha: col(strecha) } }, zemHry, povrch, doDomu(x, y), (p) => vDome(p, b), kUlici)); souhrn.podleFotek++; continue;
   }
-  if (NAMESTI[b.id]) { const v = postavNamesti(b, NAMESTI[b.id], zemHry, povrch, doDomu(x, y), (p) => vDome(p, b), kUlici, napisy); hodiny ??= v.hodiny; sgrafito ??= v.sgrafito; souhrn.podleFotek++; continue; }
+  if (NAMESTI[b.id]) {      // „obrys“ přepíše půdorys z mapy, „dalsi“ = další křídlo, „zbytek“ = obyčejné přístavby vzadu
+    for (const d of [NAMESTI[b.id], ...NAMESTI[b.id].dalsi ?? []]) { const v = postavNamesti(d.obrys ? { ...b, obrys: d.obrys } : b, d, zemHry, povrch, doDomu(x, y), (p) => vDome(p, b), kUlici, napisy); hodiny ??= v.hodiny; sgrafito ??= v.sgrafito; }
+    (NAMESTI[b.id].zbytek ?? []).forEach((obrys, i) => postavDum({ id: b.id + i, obrys, znacky: { building: 'house', 'building:levels': 2 }, barvy: { stena: col(NAMESTI[b.id].stena), strecha: col(NAMESTI[b.id].strecha) } }, zemHry, povrch, doDomu(x, y), (p) => vDome(p, b), kUlici));
+    souhrn.podleFotek++; continue;
+  }
   const v = postavDum(b, zemHry, povrch, doDomu(x, y), (p) => vDome(p, b), kUlici);
   if (v) souhrn[v.zdroj]++;
   if (process.argv.includes('--vysoke') && v?.zdroj === 'model' && v.vyska > 14) console.log('  vysoké:', Math.round(x), Math.round(y), v.vyska.toFixed(1), 'm', Math.round(x1 - x0), '×', Math.round(y1 - y0), JSON.stringify(b.znacky).slice(0, 160));
 }
+postavKostely(zemHry, doDomu, napisy, hodiny);
 // Záhony s nízkými keři
 for (const k of plochy.filter((p) => p.znacky.natural === 'shrubbery' && plochaSeZnamenkem(p.obrys) !== 0 && uvnitr(p.obrys[0], hranice))) {
   const [x0, y0, x1, y1] = obal(k.obrys), x = (x0 + x1) / 2, y = (y0 + y1) / 2, z = k.obrys.reduce((a, p) => a + zemHry(...p), 0) / k.obrys.length;

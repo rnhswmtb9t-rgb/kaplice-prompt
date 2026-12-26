@@ -21,6 +21,6 @@ export const ulozVolby = (v: Volby) => { try { localStorage.setItem(KLIC, JSON.s
 // Co znamenají jednotlivé úrovně kvality.
 export const KVALITA = {
   nizka: { ostrost: 1, stin: 0, dosahStinu: 0, dohled: 900, stromyBlizko: 70, stromyDaleko: 380, teren: 200, chodci: 8 },
-  stredni: { ostrost: 1.5, stin: 1024, dosahStinu: 60, dohled: 1100, stromyBlizko: 110, stromyDaleko: 600, teren: 260, chodci: 14 },
+  stredni: { ostrost: 1.5, stin: 1024, dosahStinu: 60, dohled: 980, stromyBlizko: 90, stromyDaleko: 560, teren: 220, chodci: 14 },
   vysoka: { ostrost: 2, stin: 2048, dosahStinu: 95, dohled: 1500, stromyBlizko: 170, stromyDaleko: 850, teren: 330, chodci: 20 },
 } as const;

@@ -166,8 +166,11 @@ if (cast === 'ovladani') {
     // Průčelí se štítem: naběhnout do něj a zkontrolovat, že hráč zůstal venku
     for (const s of [...mapa.h.napisy.filter((q) => q.t.length > 1), mapa.h.sgrafito, mapa.h.hodiny[0]]) {
       const nx = Math.cos(s.u), nz = -Math.sin(s.u);
-      for (const bok of [-3, 0, 3]) {
-        h.presun(s.x + nx * 5 - nz * bok, -s.y + nz * 5 + nx * bok); jdi(-nx, -nz, 120, bok === 0); v.domy++;
+      const od = s.z - mapa.vyska(s.x, -s.y) > 9 && s.t ? 14 : 5;      // nápis vysoko na nástavbě: začít až před domem
+      for (const bok of [-3, -1.5, 0, 1.5, 3]) {
+        h.presun(s.x + nx * od - nz * bok, -s.y + nz * od + nx * bok);
+        if (Math.abs(bok) === 3 && fyzika.volno({ x: h.poloha.x, y: h.poloha.y + 1, z: h.poloha.z }, { x: -nx, y: 0, z: -nz }, 12) > od + 1) continue;      // štít u rohu: tady už dům není
+        jdi(-nx, -nz, od > 5 ? 200 : 120, bok === 0); v.domy++;
         const hloubka = (h.poloha.x - s.x) * nx + (h.poloha.z + s.y) * nz; if (hloubka < -0.6) v.skrz.push(`${s.t ?? 'bez štítu'} ${bok}: ${hloubka.toFixed(1)}`);
       }
     }
@@ -195,7 +198,7 @@ if (cast === 'ovladani') {
 } else if (cast === 'mista') {
   await p.evaluate(() => hra.kreslic.setAnimationLoop(null));
   const n = await p.evaluate(async (veci) => {
-    const { h, mapa, fyzika } = hra, v = { schody: 0, rampa: 0, terasa: [], strecha: 0, busy: [], propad: 0, zasek: [], metru: 0 };
+    const { h, mapa, fyzika } = hra, v = { schody: 0, rampa: 0, terasa: [], strecha: 0, busy: [], auta: [], veci: 0, propad: 0, zasek: [], metru: 0 };
     const jdi = (x, y, kroku) => { for (let i = 0; i < kroku; i++) h.krok(1 / 60, { x, z: -y }); }, dej = (x, y) => { h.presun(x, -y); jdi(0, 0, 20); };
     // Nádraží: po schodech i po rampě ke dveřím
     dej(-4.7, -182); let y0 = h.poloha.y; jdi(-0.97, -0.246, 150); v.schody = h.poloha.y - y0;
@@ -208,10 +211,17 @@ if (cast === 'ovladani') {
     for (const [x, y, u] of [...veci.nadrazi.kusy.autobus, ...veci.nadrazi.kusy.autobusZeleny]) for (const k of [-1, 1]) {
       const c = Math.cos(u) * k, s = Math.sin(u) * k; dej(x + c * 2.1, y + s * 2.1); jdi(-c, -s, 90); const d = (h.poloha.x - x) * c + (-h.poloha.z - y) * s; if (d < 1.4) v.busy.push(d.toFixed(1));
     }
-    // Volné běhání po obou místech
+    // Do zaparkovaných aut, pomníku a soch se taky nedá vejít
+    const pevne = { pomnik: 0.3, sochaPodstavec: 0.9, sochaSloup: 0.4, kriz: 0.2 };
+    for (const misto of [veci.farske, veci.kostel, veci.pohorska, veci.belidlo]) for (const [co, seznam] of Object.entries(misto.kusy)) {
+      const mez = co.startsWith('auto') ? 1.7 : pevne[co]; if (!mez) continue;
+      for (const [x, y, u] of seznam) { const c = -Math.sin(u), s = Math.cos(u); dej(x + c * 3.4, y + s * 3.4); if (!fyzika.jeVolno(h.poloha.x, h.poloha.y, h.poloha.z)) continue; v.veci++; jdi(-c, -s, 80); const d = (h.poloha.x - x) * c + (-h.poloha.z - y) * s; if (d < mez) v.auta.push(`${co} ${x},${y}: ${d.toFixed(1)}`); }
+    }
+    // Volné běhání po všech místech: nádraží, kulturák, kostely s Farským náměstím, parkoviště s Archou, Bělidlo
+    const oblasti = [[-20, 155, 105, 45], [-260, 98, 85, 75], [145, -14, 105, 90], [185, 95, 95, 80], [295, -14, 75, 75]];
     let sem = 11; const nah = () => (sem = (sem * 16807) % 2147483647) / 2147483647;
-    for (let kolo = 0; kolo < 60; kolo++) {
-      if (kolo % 2) h.presun(-20 + nah() * 105, 155 + nah() * 45); else h.presun(-260 + nah() * 85, 98 + nah() * 75);
+    for (let kolo = 0; kolo < 125; kolo++) {
+      const [ox, oz, os, od] = oblasti[kolo % 5]; h.presun(ox + nah() * os, oz + nah() * od);
       fyzika.nactiOkoli(h.poloha.x, h.poloha.z, true); if (!fyzika.jeVolno(h.poloha.x, h.poloha.y, h.poloha.z)) continue;
       let smer = nah() * 7, klid = 0;
       for (let i = 0; i < 700; i++) {
@@ -227,7 +237,8 @@ if (cast === 'ovladani') {
   over(n.terasa[0] > 0 && n.terasa[0] < 1 && n.terasa[1] > 5.9, `ke dveřím kulturáku se dojde (${n.terasa[0].toFixed(1)} m od zdi)`);
   over(n.strecha > 45, `pod střechou nástupiště se dá projít (${n.strecha.toFixed(0)} m)`);
   over(!n.busy.length, `autobusy jsou pevné ${n.busy.join(' ')}`);
-  over(!n.propad && !n.zasek.length, `volné běhání u nádraží a kulturáku: ${(n.metru / 1000).toFixed(1)} km, propadnutí ${n.propad}, zaseknutí ${n.zasek.join(' ') || 0}`);
+  over(!n.auta.length && n.veci > 25, `zaparkovaná auta, pomník a sochy jsou pevné (${n.veci} nárazů) ${n.auta.join('; ')}`);
+  over(!n.propad && !n.zasek.length, `volné běhání kolem míst podle fotek: ${(n.metru / 1000).toFixed(1)} km, propadnutí ${n.propad}, zaseknutí ${n.zasek.join(' ') || 0}`);
 } else {
   await p.tap('#preskocit');
   over(await p.isVisible('#skok'), 'po přeskočení se hned hraje');

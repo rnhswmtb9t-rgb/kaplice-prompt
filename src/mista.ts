@@ -1,10 +1,10 @@
-// Věci u autobusového nádraží a kulturního domu: autobusy bez značek, vitríny, velké květináče, lavice. Kde stojí, je v data/mista-veci.json.
+// Věci kolem míst podle fotek: autobusy a auta bez značek, vitríny, květináče, pomník, sochy, zábradlí. Kde stojí, je v data/mista-veci.json.
 import * as THREE from 'three';
 import veci from '../data/mista-veci.json';
 import type { Fyzika } from './fyzika';
 import type { Mapa } from './mapa';
 import { TVARY as NAMESTI, valec } from './namesti';
-import { barva, dil, kvadr, modelKola, slep, vJednom } from './tvary';
+import { barva, dil, kvadr, modelKola, slep, tyc, vJednom } from './tvary';
 
 // Vymyšlený autobus, dlouhý 12 m. Předek míří k −z.
 function autobus(pruh: string) {
@@ -23,6 +23,15 @@ function autobus(pruh: string) {
 }
 const kytky = (r: number, y: number, n: number, v: number) => Array.from({ length: n }, (_, i) => { const a = i * 2.4, d = r * Math.sqrt((i + 0.5) / n); return barva(new THREE.IcosahedronGeometry(v * (0.8 + (i % 3) * 0.2), 0).translate(d * Math.cos(a), y + (1 - d / r) * v, d * Math.sin(a)), ['#5d8c46', '#4d7a3c', '#6f9a4e', '#c94f74'][i % 4]); });
 
+// Zaparkované auto je jednodušší než to, ve kterém se jezdí, aby plné parkoviště telefon nezpomalilo. Předek míří k −z.
+const kabina = (lak: string) => { const g = new THREE.CylinderGeometry(0.86, 1.1, 0.56, 4, 1, true).rotateY(Math.PI / 4).scale(1, 1, 1.75).translate(0, 1.1, 0.25); return [barva(g, '#2c3e4d'), kvadr(1.24, 0.07, 2.16, 0, 1.41, 0.25, lak)]; };
+const auto = (lak: string) => () => slep(kvadr(1.68, 0.44, 4, 0, 0.6, 0, lak), kvadr(1.6, 0.16, 3.9, 0, 0.34, 0, '#33383d'), ...kabina(lak), kvadr(1.5, 0.14, 4.06, 0, 0.7, 0, '#d9d6c8'), kvadr(0.8, 0.16, 4.08, 0, 0.68, 0, '#2b3035'),
+  ...[-1.22, 1.22].map((z) => barva(new THREE.CylinderGeometry(0.33, 0.33, 1.76, 8).rotateZ(Math.PI / 2).translate(0, 0.33, z), '#25272b')));
+const KAMEN = '#b9b2a2';
+// Barokní socha: postava v plášti, zjednodušená
+const socha = (y: number) => [valec(0.34, 0.2, 1.1, y, 7, KAMEN), valec(0.2, 0.24, 0.35, y + 1.1, 7, KAMEN), barva(new THREE.IcosahedronGeometry(0.15, 1).translate(0, y + 1.6, 0), KAMEN), kvadr(0.5, 0.14, 0.2, 0.05, y + 1.2, -0.18, KAMEN)];
+const zabradli = (hex: string, pricle: number[], vyska: number, sloupky: number[], sirka: number, ryb = 0) => () => slep(...sloupky.map((x) => kvadr(0.1, vyska, 0.1, x, vyska / 2, 0, hex)), ...pricle.map((y) => kvadr(sirka, 0.09, 0.07, 0, y, 0, hex)), ...Array.from({ length: ryb }, (_, i) => kvadr(0.03, vyska - 0.25, 0.03, (i + 0.5) / ryb * sirka - sirka / 2, vyska / 2, 0, hex)));
+
 const TVARY: Record<string, () => THREE.BufferGeometry> = {
   autobus: () => autobus('#dfe3e4'), autobusZeleny: () => autobus('#5fae3c'), stojan: NAMESTI.stojan,
   kosBeton: () => slep(valec(0.3, 0.32, 0.8, 0, 9, '#8f8b84'), valec(0.24, 0.24, 0.02, 0.8, 9, '#33363a')),
@@ -32,16 +41,31 @@ const TVARY: Record<string, () => THREE.BufferGeometry> = {
   kostka: () => slep(kvadr(0.5, 0.46, 0.5, 0, 0.23, 0, '#cfcac1')),
   betonLavice: () => slep(kvadr(2.4, 0.46, 0.55, 0, 0.23, 0, '#cfcac1')),
   zluteKolo: () => slep(vJednom(modelKola('#e8bf1e').skupina), ...[[0.72, -0.62], [0.95, 0.5]].flatMap(([y, z]) => [kvadr(0.34, 0.2, 0.3, 0, y, z, '#b5653a'), ...kytky(0.18, y + 0.14, 5, 0.1).map((g) => g.translate(0, 0, z))])),
+  autoBile: auto('#e9e9e4'), autoStribrne: auto('#a9b0b5'), autoCerne: auto('#2f3338'), autoModre: auto('#3f5f86'), autoCervene: auto('#a5342c'), autoZlute: auto('#dcb023'),
+  // Pomník na Farském náměstí: žulový kvádr s tmavou deskou (nápis na desce z fotky nejde přečíst, proto je prázdná)
+  pomnik: () => { const k = new THREE.CylinderGeometry(0.62, 0.86, 2, 4).rotateY(Math.PI / 4).scale(1, 1, 0.55).translate(0, 1, 0); return slep(barva(k.toNonIndexed(), '#a59c8e'), kvadr(0.66, 0.95, 0.06, 0, 1.3, -0.3, '#3a3733')); },
+  ruze: () => slep(...Array.from({ length: 9 }, (_, i) => { const a = i * 2.4, d = 0.75 * Math.sqrt((i + 0.5) / 9); return barva(new THREE.IcosahedronGeometry(0.3 + (i % 3) * 0.05, 0).translate(d * Math.cos(a), 0.28 + (i % 2) * 0.16, d * Math.sin(a)), i % 3 ? '#d8668b' : '#4d7a3c'); })),
+  dlazdeni: () => slep(kvadr(1.7, 0.05, 2.6, 0, 0.02, -0.3, '#8c8a86')),
+  sochaPodstavec: () => slep(valec(1.7, 1.7, 0.18, 0, 12, '#a8a294'), valec(1.25, 1.25, 0.2, 0.16, 12, '#b0aa9c'), kvadr(0.95, 1.15, 0.95, 0, 0.9, 0, KAMEN), kvadr(1.15, 0.16, 1.15, 0, 1.5, 0, KAMEN), ...socha(1.56)),
+  sochaSloup: () => slep(kvadr(0.8, 1.9, 0.8, 0, 0.9, 0, KAMEN), kvadr(1, 0.18, 1, 0, 1.9, 0, KAMEN), ...socha(1.98)),
+  infotabule: () => slep(...[-0.6, 0.6].map((x) => kvadr(0.12, 2, 0.12, x, 1, 0, '#6a4a30')), kvadr(1.2, 1, 0.08, 0, 1.35, 0, '#d8cdb2'), kvadr(1.6, 0.1, 0.6, 0, 2.05, 0, '#5a3c28')),
+  lavicka: () => slep(...[-0.6, 0.6].map((x) => kvadr(0.1, 0.42, 0.4, x, 0.21, 0, '#5b5f60')), kvadr(1.6, 0.07, 0.42, 0, 0.45, 0, '#8a6240')),
+  kriz: () => slep(kvadr(0.7, 1.1, 0.5, 0, 0.55, 0, KAMEN), kvadr(0.18, 1.7, 0.16, 0, 1.9, 0, KAMEN), kvadr(1, 0.18, 0.16, 0, 2.2, 0, KAMEN)),
+  kamenKolik: () => slep(valec(0.1, 0.08, 0.75, 0, 6, '#57534c'), barva(new THREE.IcosahedronGeometry(0.11, 0).translate(0, 0.8, 0), '#57534c')),
+  bilaZerd: zabradli('#eceae2', [0.62], 0.7, [-1.4], 3), zelenePlot: zabradli('#2e7a55', [0.15, 1.02], 1.1, [-1.15, 1.15], 2.4, 12),
+  stromek: () => slep(...[-0.4, 0.4].flatMap((x) => [-0.4, 0.4].map((z) => kvadr(0.07, 1.5, 0.07, x, 0.75, z, '#c49a5e'))), tyc([0, 0, 0], [0, 3, 0], 0.05, '#6b4f38'), barva(new THREE.IcosahedronGeometry(0.75, 0).scale(1, 1.35, 1).translate(0, 3.4, 0), '#7da556')),
 };
 // Pevné překážky: šířka, výška, délka
-const PREKAZKY: Record<string, [number, number, number]> = { autobus: [2.5, 3, 12], autobusZeleny: [2.5, 3, 12], velkyKvetinac: [1.6, 1.5, 1.6], kosBeton: [0.6, 0.8, 0.6], vitrina: [1.4, 2.3, 0.2], betonLavice: [2.4, 0.46, 0.55], kostka: [0.5, 0.46, 0.5] };
+const PREKAZKY: Record<string, [number, number, number]> = { autobus: [2.5, 3, 12], autobusZeleny: [2.5, 3, 12], velkyKvetinac: [1.6, 1.5, 1.6], kosBeton: [0.6, 0.8, 0.6], vitrina: [1.4, 2.3, 0.2], betonLavice: [2.4, 0.46, 0.55], kostka: [0.5, 0.46, 0.5],
+  pomnik: [1.3, 2, 0.9], sochaPodstavec: [2.2, 1.6, 2.2], sochaSloup: [1, 4, 1], infotabule: [1.4, 2, 0.2], kriz: [0.7, 2.8, 0.5], stromek: [0.9, 1.5, 0.9], zelenePlot: [2.4, 1.1, 0.12], bilaZerd: [3, 0.7, 0.12] };
+for (const b of ['Bile', 'Stribrne', 'Cerne', 'Modre', 'Cervene', 'Zlute']) PREKAZKY[`auto${b}`] = [1.75, 1.45, 4];
 const DOHLED = 240;
 
 export class Mista {
   readonly skupina = new THREE.Group(); private kusy: { m: THREE.Mesh; x: number; z: number }[] = [];
   constructor(mapa: Mapa, fyzika: Fyzika) {
     const mat = new THREE.Matrix4(); let c = 0;
-    for (const misto of [veci.nadrazi, veci.kulturak]) {
+    for (const misto of [veci.nadrazi, veci.kulturak, veci.farske, veci.kostel, veci.pohorska, veci.belidlo]) {
       const g: THREE.BufferGeometry[] = [];
       for (const [co, seznam] of Object.entries(misto.kusy)) {
         const tvar = TVARY[co](), P = PREKAZKY[co];

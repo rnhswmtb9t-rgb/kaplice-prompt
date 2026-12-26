@@ -90,8 +90,11 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [ ] 🛑 Fotky míst druhé priority
 - [x] Autobusové nádraží a kulturní dům podle fotek z Wikimedia (předběhnuto na přání autora 26. 12. 2026)
 - [ ] 🛑 Nádraží a kulturní dům: schválení autora
+- [x] Kostel sv. Petra a Pavla, kostelík sv. Floriána, Farské náměstí, část Pohorské, Archa s parkovištěm a Bělidlo podle fotek z Wikimedia (autor poslal poslední fotky 26. 12. 2026)
+- [ ] 🛑 Kostely, Farské náměstí, Archa a Bělidlo: schválení autora
+- [ ] Další na řadě, pokud autor bude chtít: starý pivovar (fotky jsou), školy a ovál (fotky pořídí autor)
 - [ ] ZŠ Fantova, ZŠ Školní a ovál, až autor pošle fotky
-- [ ] Ruční modely: kostely, obchody, park, Blančák, Malše s mostkem
+- [ ] Ruční modely: obchody, park, Blančák, Malše s mostkem
 - [ ] Další mise, vrtulník, vyladění
 
 ### Fotky míst mimo náměstí (Wikimedia Commons, prohledáno 26. 12. 2026)
@@ -100,6 +103,10 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - `[OVĚŘIT]` co je dnes v domě označeném jako „škola“ na Farském náměstí
 
 ## K ověření
+- `[OVĚŘIT]` Strany kostelů, Archy a domů, které fotky neukazují: jižní bok kostela sv. Petra a Pavla, východní konec sv. Floriána, zadní strany domů na Farském náměstí
+- `[OVĚŘIT]` Kde přesně stojí cihlový komín za bílo-červeným domem v Bělidle (z jedné fotky jen odhad) a jestli dům i truhlárna vypadají stejně i dnes (fotka je z roku 2023)
+- `[OVĚŘIT]` Co je dnes ve žlutém rohovém domě č. p. 81 na Farském náměstí (na fotce označený jako škola) a co je napsané na desce pomníku
+- `[OVĚŘIT]` Sochy u kostelů jsou zjednodušené, nevíme, kdo na nich je; místo kamenného kříže je odhad
 - `[OVĚŘIT]` Kulturní dům zboku a zezadu a boky nádraží, které fotky neukazují (ve hře jen jednoduché zdi s pár okny)
 - `[OVĚŘIT]` Čísla stanovišť na nástupišti a velká šedá hala v Tržní naproti nádraží
 - `[OVĚŘIT]` Historické údaje ze zadání, než se objeví ve hře (datace kašny, radnice, města)

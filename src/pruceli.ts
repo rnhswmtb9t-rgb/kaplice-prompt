@@ -1,4 +1,4 @@
-// Doplňky na průčelích náměstí: vývěsní štíty, sgrafita na č. p. 215 a hodiny na věži radnice, které ukazují herní čas.
+// Doplňky na průčelích náměstí: vývěsní štíty, sgrafita na č. p. 215 a hodiny na radnici a na kostele, které ukazují herní čas.
 import * as THREE from 'three';
 import sgrafitoUrl from '../data/sgrafito.webp';
 import type { Mapa, Misto } from './mapa';
@@ -8,7 +8,7 @@ import { ocaruj } from './svetlo';
 const naZed = (m: Misto, posun = 0) => new THREE.Matrix4().makeRotationY(m.u + Math.PI / 2).setPosition(m.x + Math.cos(m.u) * posun, m.z, -(m.y + Math.sin(m.u) * posun));
 
 function stity(mapa: Mapa) {
-  const S = 1024, RADEK = 72, platno = document.createElement('canvas'); platno.width = S; platno.height = 512;
+  const S = 1024, V = 1024, RADEK = 72, platno = document.createElement('canvas'); platno.width = S; platno.height = V;
   const c = platno.getContext('2d')!, body: number[] = [], uv: number[] = []; let x = 4, y = 4;
   c.font = `800 ${RADEK * 0.62}px "Arial Narrow", system-ui, sans-serif`; c.textBaseline = 'middle';
   for (const n of mapa.h.napisy) {
@@ -16,7 +16,7 @@ function stity(mapa: Mapa) {
     c.fillStyle = n.p ?? n.b; if (n.p) c.fillRect(x, y, w, RADEK);
     c.fillStyle = n.b; c.fillText(n.t, x + 17, y + RADEK * 0.54);
     const s = n.v * w / RADEK / 2, v = n.v / 2, m = naZed(n), q = [[-s, -v, x, y + RADEK], [s, -v, x + w, y + RADEK], [s, v, x + w, y], [-s, v, x, y]];
-    for (const i of [0, 1, 2, 0, 2, 3]) { const b = new THREE.Vector3(q[i][0], q[i][1], 0).applyMatrix4(m); body.push(b.x, b.y, b.z); uv.push(q[i][2] / S, 1 - q[i][3] / 512); }
+    for (const i of [0, 1, 2, 0, 2, 3]) { const b = new THREE.Vector3(q[i][0], q[i][1], 0).applyMatrix4(m); body.push(b.x, b.y, b.z); uv.push(q[i][2] / S, 1 - q[i][3] / V); }
     x += w + 6;
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(body, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals();
@@ -31,14 +31,14 @@ function sgrafito(mapa: Mapa) {
 }
 
 export class Pruceli {
-  readonly skupina = new THREE.Group(); private rucicky: THREE.InstancedMesh; private zdi: THREE.Matrix4[]; private minule = -1; private pom = new THREE.Matrix4();
+  readonly skupina = new THREE.Group(); private rucicky: THREE.InstancedMesh; private zdi: THREE.Matrix4[]; private mista: Misto[]; private minule = -1; private pom = new THREE.Matrix4();
   constructor(mapa: Mapa) {
-    this.zdi = mapa.h.hodiny.map((m) => naZed(m, 0.02));
+    this.mista = mapa.h.hodiny; this.zdi = mapa.h.hodiny.map((m) => naZed(m, 0.02));
     this.rucicky = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 0.03).translate(0, 0.42, 0), new THREE.MeshBasicMaterial({ color: '#e8c262' }), this.zdi.length * 2); this.rucicky.frustumCulled = false;
     this.skupina.add(stity(mapa), sgrafito(mapa), this.rucicky);
   }
   obnov(hodina: number, oko: THREE.Vector3) {
-    this.rucicky.visible = Math.hypot(oko.x - 47, oko.z) < 300; if (!this.rucicky.visible || Math.abs(hodina - this.minule) < 0.004) return;
+    this.rucicky.visible = this.mista.some((m) => Math.hypot(oko.x - m.x, oko.z + m.y) < 300); if (!this.rucicky.visible || Math.abs(hodina - this.minule) < 0.004) return;
     this.minule = hodina;
     this.zdi.forEach((z, i) => [[hodina / 12, 0.1, 0.46], [hodina % 1, 0.07, 0.72]].forEach(([k, s, v], j) =>
       this.rucicky.setMatrixAt(i * 2 + j, this.pom.makeRotationZ(-k * 2 * Math.PI).multiply(new THREE.Matrix4().makeScale(s, v, 1)).premultiply(z))));

@@ -47,6 +47,22 @@ Sloužily jen jako předloha pro vlastní modely. Ve hře ani v repozitáři nej
 | Kaplice, Tržní, bus station (2025) 01.jpg | Czeva | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_Tr%C5%BEn%C3%AD,_bus_station_(2025)_01.jpg |
 | Kaplice, Tržní.jpg | Aktron | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_Tr%C5%BEn%C3%AD.jpg |
 | Kaplice, Kulturní dům.jpg | Aktron | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_Kulturn%C3%AD_d%C5%AFm.jpg |
+| Kaplice, Pohorská II.jpg | Aktron | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_Pohorsk%C3%A1_II.jpg |
+| Kaplice, Pohorská III.jpg | Aktron | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_Pohorsk%C3%A1_III.jpg |
+| Kaplice, Pohorská, 2 churches (2025) 01.jpg | Czeva | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_Pohorsk%C3%A1,_2_churches_(2025)_01.jpg |
+| Kaplice, škola II.jpg | Aktron | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_%C5%A1kola_II.jpg |
+| Kaplice, škola.jpg | Aktron | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_%C5%A1kola.jpg |
+| Kaplice, Farské náměstí.jpg | Aktron | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_Farsk%C3%A9_n%C3%A1m%C4%9Bst%C3%AD.jpg |
+| Kaplice, dům na Farském náměstí.jpg | Aktron | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_d%C5%AFm_na_Farsk%C3%A9m_n%C3%A1m%C4%9Bst%C3%AD.jpg |
+| Kaplice, památník na Farském náměstí.jpg | Aktron | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_pam%C3%A1tn%C3%ADk_na_Farsk%C3%A9m_n%C3%A1m%C4%9Bst%C3%AD.jpg |
+| Kaplice, zaslepená ulice na Farském náměstí.jpg | Aktron | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_zaslepen%C3%A1_ulice_na_Farsk%C3%A9m_n%C3%A1m%C4%9Bst%C3%AD.jpg |
+| Kaplice, Archa.jpg | Aktron | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_Archa.jpg |
+| Kaplice - kostel sv. Petra a Pavla (1).jpg | MartinVeselka | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice_-_kostel_sv._Petra_a_Pavla_(1).jpg |
+| Kaplice - kostel sv. Petra a Pavla (2).jpg | MartinVeselka | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice_-_kostel_sv._Petra_a_Pavla_(2).jpg |
+| Kaplice - kostelík sv. Floriána.jpg | MartinVeselka | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice_-_kostel%C3%ADk_sv._Flori%C3%A1na.jpg |
+| Kostel svatého Floriána v Kaplici, jaro 2023.jpg | Chmee2 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kostel_svat%C3%A9ho_Flori%C3%A1na_v_Kaplici,_jaro_2023.jpg |
+| Kaplice in spring 2023 (2).jpg | Chmee2 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice_in_spring_2023_(2).jpg |
+| Kaplice, pohled ke kostelu.jpg | Aktron | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kaplice,_pohled_ke_kostelu.jpg |
 
 ## Knihovny (použité verze)
 
