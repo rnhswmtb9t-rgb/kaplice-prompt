@@ -4,7 +4,7 @@ export class Ovladani {
   pohled = { x: 0, y: 0 }; priblizeni = 0; // kolik se má kamera otočit / přiblížit od minulého snímku
   skok = false; posledniPohled = -10; levak = false;
   plyn = 0; zatacka = 0; drzi = false;      // pro kolo a auto; drzi = držené tlačítko Skok / Smyk
-  akce: { kamera?: () => void; pauza?: () => void; nasednout?: () => void } = {}; private stisk: boolean[] = []; private pad = { x: 0, y: 0, plyn: 0, drzi: false }; private prstSkok = false;
+  akce: { kamera?: () => void; pauza?: () => void; nasednout?: () => void; mluv?: () => void } = {}; private stisk: boolean[] = []; private pad = { x: 0, y: 0, plyn: 0, drzi: false }; private prstSkok = false;
   private klavesy = new Set<string>();
   private palec: { id: number; x: number; y: number } | null = null;
   private prsty = new Map<number, { x: number; y: number }>();
@@ -45,6 +45,7 @@ export class Ovladani {
       if (e.code === 'Space') { if (!e.repeat) this.skok = true; e.preventDefault(); }
       if (e.code === 'KeyC' && !e.repeat) this.akce.kamera?.();
       if (e.code === 'KeyE' && !e.repeat) this.akce.nasednout?.();
+      if (e.code === 'KeyF' && !e.repeat) this.akce.mluv?.();
       if (e.code.startsWith('Arrow')) e.preventDefault();
       this.klavesy.add(e.code);
     });
@@ -66,7 +67,7 @@ export class Ovladani {
   private pustPalec() { this.palec = null; this.packa = { x: 0, y: 0 }; this.zaklad.classList.remove('je'); }
   pust() { this.pustPalec(); this.prsty.clear(); this.klavesy.clear(); this.skok = this.prstSkok = false; }
 
-  // Gamepad: levá páčka chůze, pravá kamera, A skok, X nasednout, spouště plyn a brzda, Y kamera, Start pauza.
+  // Gamepad: levá páčka chůze, pravá kamera, A skok, B promluvit, X nasednout, spouště plyn a brzda, Y kamera, Start pauza.
   gamepad(dt: number) {
     const g = navigator.getGamepads?.().find((q) => q?.connected);
     if (!g) { this.pad = { x: 0, y: 0, plyn: 0, drzi: false }; return; }
@@ -74,7 +75,7 @@ export class Ovladani {
     this.pad.x = osa(0); this.pad.y = -osa(1); this.pad.plyn = (g.buttons[7]?.value ?? 0) - (g.buttons[6]?.value ?? 0); this.pad.drzi = !!g.buttons[0]?.pressed;
     if (osa(2) || osa(3)) { this.pohled.x += osa(2) * dt * 520; this.pohled.y += osa(3) * dt * 360; this.posledniPohled = performance.now() / 1000; }
     const ted = (i: number) => { const s = !!g.buttons[i]?.pressed, novy = s && !this.stisk[i]; this.stisk[i] = s; return novy; };
-    if (ted(0)) this.skok = true; if (ted(2)) this.akce.nasednout?.(); if (ted(3)) this.akce.kamera?.(); if (ted(9)) this.akce.pauza?.();
+    if (ted(0)) this.skok = true; if (ted(2)) this.akce.nasednout?.(); if (ted(1)) this.akce.mluv?.(); if (ted(3)) this.akce.kamera?.(); if (ted(9)) this.akce.pauza?.();
   }
 
   // Zavolá se jednou za snímek a spočítá výsledný směr.

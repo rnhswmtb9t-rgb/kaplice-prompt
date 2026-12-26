@@ -1,8 +1,8 @@
 // Nastavení hráče. Ukládá se v telefonu, nikam se neposílá.
 export type Uroven = 'nizka' | 'stredni' | 'vysoka';
-export interface Volby { kvalita: 'auto' | Uroven; doba: 'plyne' | 'rano' | 'den' | 'vecer' | 'noc'; citlivost: number; levak: boolean; vibrace: boolean; vetsi: boolean }
+export interface Volby { kvalita: 'auto' | Uroven; doba: 'plyne' | 'rano' | 'den' | 'vecer' | 'noc'; citlivost: number; levak: boolean; vibrace: boolean; vetsi: boolean; zvuky: boolean }
 const KLIC = 'kaplice-nastaveni';
-const VYCHOZI: Volby = { kvalita: 'auto', doba: 'plyne', citlivost: 1, levak: false, vibrace: true, vetsi: false };
+const VYCHOZI: Volby = { kvalita: 'auto', doba: 'plyne', citlivost: 1, levak: false, vibrace: true, vetsi: false, zvuky: true };
 export const HODINY = { plyne: null, rano: 6.9, den: 12, vecer: 19, noc: 22.5 } as const;
 
 export function nactiVolby(): Volby {

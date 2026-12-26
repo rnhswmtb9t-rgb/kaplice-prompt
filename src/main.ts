@@ -16,6 +16,7 @@ import { Ladeni } from './ladeni';
 import { Mapa } from './mapa';
 import { Mesto } from './mesto';
 import { Jerab } from './jerab';
+import { Mise } from './mise';
 import { Mista } from './mista';
 import { postavNamesti } from './namesti';
 import { HODINY, KVALITA, nactiVolby, type Uroven } from './nastaveni';
@@ -114,8 +115,10 @@ async function spust() {
     namesti: () => { if (jizda.aktivni) jizda.vystup(); prusvih.konec(); h.presun(START.x, START.z); h.natoceni = kamera.uhel = 0; zbytek = 0; zacniProlet(true); },
     zmena: () => { pouzijVolby(); const k = JSON.stringify(volby.kvalita); if (k !== minulaKvalita) { minulaKvalita = k; auto = 'stredni'; smiZvysit = true; pouzijKvalitu(); } },
   });
+  const mise = new Mise({ mapa, fyzika, graf, h, jizda, prusvih, ui, scena, postava, kamera, vibruj, zvuky: () => volby.zvuky });
+  mise.rozhovor.priOtevreni = () => ovladani.pust();
   prusvih.onHlaska = (t, kde) => ui.bublina(t, kde); prusvih.onChycen = (kazani, pokuta) => { ovladani.pust(); ui.kazani(kazani, pokuta); vibruj(40); };
-  ovladani.akce = { nasednout: () => akce.nasednout(), kamera: () => akce.kamera(), pauza: () => ui.prepniPauzu() };
+  ovladani.akce = { nasednout: () => akce.nasednout(), kamera: () => akce.kamera(), pauza: () => ui.prepniPauzu(), mluv: () => mise.promluv() };
 
   let minule = performance.now(), ulicePo = 0, okrajPo = 0, vodaPo = 0, skokKola = false, zdi = 0;
   const smer = { x: 0, z: 0 };
@@ -135,11 +138,12 @@ async function spust() {
         else {
           jizda.krok(KROK, { plyn: ovladani.plyn, zatacka: ovladani.zatacka, smyk: jizda.aktivni.typ === 'auto' && ovladani.drzi, skok: skokKola }); skokKola = false;
           const a = jizda.aktivni?.v; if (!a) continue;
-          const odletelo = predmety.narazy(a); if (odletelo) { prusvih.pridej(odletelo * 11); vibruj(30); }
-          if (a.naraz > 5 && zdi < 0) { zdi = 0.6; prusvih.pridej(Math.min(14, a.naraz * 0.8)); vibruj(Math.min(70, a.naraz * 5)); }
-          zdi -= KROK; if (a.dopad > 6) vibruj(35); a.dopad = 0;
+          const odletelo = predmety.narazy(a); if (odletelo) { mise.naraz(); prusvih.pridej(odletelo * 11); vibruj(30); }
+          if (a.naraz > 5 && zdi < 0) { zdi = 0.6; mise.naraz(); prusvih.pridej(Math.min(14, a.naraz * 0.8)); vibruj(Math.min(70, a.naraz * 5)); }
+          zdi -= KROK; if (a.dopad > 6) vibruj(35); if (a.dopad > 9.5) mise.naraz(); a.dopad = 0;
           if (Math.abs(a.v) > 17) prusvih.pridej(KROK * 3.5);
         }
+        mise.krok(KROK); if (ui.otevreno) break;
         prusvih.krok(KROK, { x: h.poloha.x, y: h.poloha.y, z: h.poloha.z, rychlost: h.rychlost });
       }
       const a = jizda.aktivni?.v ?? null;
@@ -165,6 +169,7 @@ async function spust() {
     else postava.obnov(dt, kde, h.natoceni, ui.otevreno ? 0 : h.rychlost, h.naZemi, Math.min(kde.y, h.naZemi ? kde.y : mapa.vyska(kde.x, kde.z)));
     if (ui.otevreno) ovladani.smer = { x: 0, y: 0 };
     kamera.obnov(dt, kde, ovladani, vuz && { uhel: vuz.v.uhel, v: vuz.v.v, auto: vuz.typ === 'auto' });
+    mise.obnov(dt, kamera.oko, hraje);
     if (!hraje) { nastavDohled(); if (prolet.obnov(dt, kamera.oko)) konecProletu(); }
     kamera.oko.updateMatrixWorld();
     obloha.obnov(hraje && ui.otevreno && volby.doba === 'plyne' ? 0 : dt, kamera.oko.position, kde);
@@ -172,7 +177,7 @@ async function spust() {
     kreslic.info.reset(); kreslic.render(scena, kamera.oko);
     if (ladeni.obnov(kreslic, h.poloha) && !ui.otevreno && !document.hidden) hlidejPlynulost();
   });
-  if (ladeni.zapnuto) Object.assign(window, { hra: { h, kamera, mapa, fyzika, kreslic, ovladani, obloha, prolet, volby, akce, konecProletu, rozsev, jizda, chodci, predmety, prusvih, graf, ui, kasna, pruceli } });   // pro automatickou zkoušku
+  if (ladeni.zapnuto) Object.assign(window, { hra: { h, kamera, mapa, fyzika, kreslic, ovladani, obloha, prolet, volby, akce, konecProletu, rozsev, jizda, chodci, predmety, prusvih, graf, ui, kasna, pruceli, mise } });   // pro automatickou zkoušku
   ui.nacteno(1); ui.pripraveno();
   // Uloží hru do telefonu, aby šla otevřít i bez internetu. Až teď, ať se to nepere s načítáním.
   if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => { /* hra funguje i bez toho */ });

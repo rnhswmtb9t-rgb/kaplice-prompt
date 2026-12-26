@@ -23,6 +23,12 @@
     <button id="kamera" aria-label="Přepnout kameru"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 7h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
     <button id="skok">Skok</button>
     <button id="nasednout" hidden></button>
+    <button id="mluv" hidden></button>
+    <div id="ukol" hidden>
+      <svg id="ukol-sipka" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 2 21 21 12 16.5 3 21z" fill="#ffc928" stroke="#2b2a33" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <div><div class="radek"><b id="ukol-kam"></b><span id="ukol-metru"></span></div>
+      <div id="ukol-prubeh"><div id="ukol-krabice"></div><div class="radek"><div class="lista"><div id="ukol-teplo"></div></div><span id="ukol-stav"></span></div></div></div>
+    </div>
     <div id="prusvih" hidden><span>Průšvih</span><div class="lista"><div id="prusvih-pruh"></div></div></div>
     <div id="tachometr" hidden></div>
     <div id="bublina" role="status"></div>
@@ -37,6 +43,7 @@
   <div id="menu" class="vrstva" hidden><div class="panel">
     <h2>Pauza</h2>
     <button id="pokracovat" class="hlavni">Pokračovat</button>
+    <button id="denik-tl"></button>
     <button id="zasekl">Zasekl jsem se</button>
     <button id="privolej-kolo">Přivolat kolo</button>
     <button id="privolej-auto">Přivolat auto</button>
@@ -48,12 +55,21 @@
     <h2 id="straznik-jmeno"></h2><p id="straznik-text"></p><p id="straznik-pokuta"></p>
     <button id="straznik-slib" class="hlavni"></button>
   </div></div>
+  <div id="rozhovor" class="vrstva" hidden><div class="panel">
+    <h2 id="rozhovor-jmeno"></h2><div id="rozhovor-hvezdy" class="hvezdy" role="img" hidden></div>
+    <p class="mluvi"><span id="rozhovor-mista" aria-hidden="true"></span><span id="rozhovor-text"></span></p><div id="rozhovor-volby"></div>
+  </div></div>
+  <div id="denik" class="vrstva" hidden><div class="panel">
+    <h2 id="denik-nadpis"></h2><p id="denik-mince"></p><div id="denik-seznam"></div>
+    <button id="denik-zpet" class="hlavni">Zpět</button>
+  </div></div>
   <div id="nastaveni" class="vrstva" hidden><div class="panel">
     <h2>Nastavení</h2>
     <label>Denní doba <select id="v-doba"><option value="plyne">Plyne sama</option><option value="rano">Ráno</option><option value="den">Poledne</option><option value="vecer">Večer</option><option value="noc">Noc</option></select></label>
     <label>Kvalita obrazu <select id="v-kvalita"><option value="auto">Automaticky</option><option value="nizka">Nízká</option><option value="stredni">Střední</option><option value="vysoka">Vysoká</option></select></label>
     <label>Citlivost kamery <input id="v-citlivost" type="range" min="0.4" max="2" step="0.1"></label>
     <label>Ovládání pro leváky <input id="v-levak" type="checkbox"></label>
+    <label>Zvuky <input id="v-zvuky" type="checkbox"></label>
     <label>Vibrace <input id="v-vibrace" type="checkbox"></label>
     <label>Větší písmo <input id="v-vetsi" type="checkbox"></label>
     <button id="nastaveni-zpet" class="hlavni">Hotovo</button>

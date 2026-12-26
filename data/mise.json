@@ -1,0 +1,44 @@
+{
+  "popis": "Mise. Místa jsou v metrech: x = na východ od kašny, z = na JIH od kašny (sever je záporný), u = kam se postava dívá. Texty můžeš měnit, jak chceš. V rozhovoru má každý kousek text a odpovědi; „jdi“ říká, který kousek následuje, „udelej“: „zacni“ spustí misi, „zavri“ rozhovor ukončí.",
+  "spolecne": {
+    "mluv": "Promluvit", "vzdat": "Vzdát misi", "vzdano": "Mise zrušena. Nikdo se nezlobí. Skoro nikdo.", "doved": "Ukázat cestu", "znovu": "Zkusit znovu", "nechat": "Teď ne", "diky": "Paráda",
+    "denik": "Mise", "nehrano": "Ještě nehráno", "dalsi": "Další mise se právě chystají.", "mince": "Mince: {kolik}", "najdi": "Sleduj žluté šipky na zemi.", "bezi": "Právě běží", "kolo": "Kolo stojí vedle.",
+    "cepiceAno": "Nasadit kuchařskou čepici", "cepiceNe": "Sundat kuchařskou čepici"
+  },
+  "mise": [
+    {
+      "id": "pizza", "typ": "rozvoz", "nazev": "Teplá pizza", "popis": "Rozvez pět krabic, než vystydnou. Každý náraz jednu rozmačká.",
+      "postava": { "jmeno": "Šéfkuchař Oregano", "x": 1, "z": 9.5, "u": 3.14, "hlas": 150, "obleceni": { "vrch": "#f4f1e8", "spodek": "#3b3f4a", "vlasy": "#2e2320", "vesta": "#c8402f", "batoh": null } },
+      "start": { "x": 0.2, "z": 12.4, "u": -0.2 }, "kolo": [-2.4, 13, 1.4],
+      "rozhovor": {
+        "zacatek": { "text": "Á, nohy! Teda… zákazník! Ne, nohy. Potřebuju nohy.", "volby": [{ "text": "Na co nohy?", "jdi": "ukol" }, { "text": "Spěchám", "jdi": "odmitl" }] },
+        "znovu": { "text": "Moje nejrychlejší nohy! Lidi mají zase hlad. Já nevím, kam to dávají.", "volby": [{ "text": "Jedu!", "udelej": "zacni" }, { "text": "Teď ne", "jdi": "odmitl" }] },
+        "ukol": { "text": "Pět pizz a pět hladových lidí po celém městě. Můj poslíček šel v úterý na záchod a ještě se nevrátil.", "volby": [{ "text": "Beru to", "jdi": "rada" }, { "text": "Kolik za to?", "jdi": "penize" }] },
+        "penize": { "text": "Dvacet mincí za pizzu. Za rozmačkanou pět. Tu pak vydávám za specialitu podniku.", "volby": [{ "text": "Beru to", "jdi": "rada" }, { "text": "Radši ne", "jdi": "odmitl" }] },
+        "rada": { "text": "Krabice drž rovně! Každý náraz jednu rozmáčkne. Vezmi si kolo nebo auto, pěšky ti vystydnou. A hlavně žádné skákání přes lavičky.", "volby": [{ "text": "Jedu!", "udelej": "zacni" }] },
+        "odmitl": { "text": "Jak myslíš. Vystydnou. A já s nimi.", "volby": [{ "text": "Tak ahoj", "udelej": "zavri" }] }
+      },
+      "zadani": {
+        "cas": 210, "zaCelou": 20, "zaRozmackanou": 5, "teplaOd": 0.25,
+        "stupne": ["Horká", "Teplá", "Vlažná", "Skoro led"],
+        "krup": ["Křup! Jedna krabice je placka.", "Křup. To byla šunková.", "Křach! Olivy jsou všude.", "Křup! Teď je to dvojitá pizza v jedné."],
+        "voda": "Žbluňk! Jedna krabice plave.",
+        "zakaznici": [
+          { "kdo": "Babča z rohu", "kam": "Roh Horské", "x": -126.5, "z": -120.6, "u": -1.2, "cela": "Koláč mám taky. Ale ten je pro hosty.", "mackla": "No co, zuby už stejně nemám.", "obleceni": { "vrch": "#8a5a94", "spodek": "#5b4a68", "vlasy": "#d9d5cc", "batoh": null } },
+          { "kdo": "Soused na dietě", "kam": "Dům č. 920", "x": -333, "z": -163, "u": -1.7, "cela": "Držím dietu. Proto jen jednu.", "mackla": "Placatá má míň kalorií, že jo?", "obleceni": { "vrch": "#3d6da3", "spodek": "#7a7f63", "vlasy": "#6d4a2d", "batoh": null } },
+          { "kdo": "Stavbař s helmou", "kam": "Staveniště", "x": -446, "z": -206, "u": 0.6, "cela": "Výborně, základy jsou tady. Teda oběda.", "mackla": "Tohle uválcoval kolega?", "obleceni": { "vrch": "#53565f", "spodek": "#33475f", "vlasy": "#3b2a1f", "batoh": null, "cepice": "#f2c230", "vesta": "#ee7b22" } },
+          { "kdo": "Kluk s penálem", "kam": "Škola Fantova", "x": -495, "z": -38.4, "u": -1.5, "cela": "Svačinu jsem vyměnil za kartičky.", "mackla": "Ty jo, pizza komiks! Je celá plochá.", "obleceni": { "vrch": "#4f8a6b", "spodek": "#33475f", "vlasy": "#c79b5a", "batoh": "#c8402f" } },
+          { "kdo": "Filmový fanda", "kam": "Kino", "x": -248, "z": 114, "u": 0.9, "cela": "Popcorn byl předkrm.", "mackla": "Viděl jsem to jako trhák. A ono jo.", "obleceni": { "vrch": "#2c2f36", "spodek": "#54493f", "vlasy": "#b5532f", "batoh": null } }
+        ],
+        "konec": [
+          "Lidi se najedli. Nikdo neřekl jak. Ale najedli se!",
+          "Slušný! Dvě stížnosti a jedna z nich byla na počasí.",
+          "Všech pět vcelku a teplých?! Tady máš moji čepici. Zasloužíš si ji víc než já."
+        ],
+        "opakovane": "Zase všech pět vcelku a teplých! Čepici už máš, tak aspoň hluboká poklona.",
+        "vystydly": "Volal mi zákazník, že si o pizzu zlomil lžičku. Vystydly, kamaráde.",
+        "odmena": "Výdělek: {kolik} mincí. Celkem máš {celkem}."
+      }
+    }
+  ]
+}

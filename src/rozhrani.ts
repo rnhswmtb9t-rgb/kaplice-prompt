@@ -45,7 +45,7 @@ export class Rozhrani {
       if (!ohre.hidden) ohre.hidden = true; else if (!nast.hidden) nast.hidden = true; else this.prepniPauzu();
     });
   }
-  prepniPauzu() { if (!$('straznik').hidden) $('straznik-slib').click(); else if (!$('uvod').hidden) { if (!$('hrat').hidden) $('hrat').click(); } else if ($('preskocit').hidden) (this.otevreno ? $('pokracovat') : $('pauza')).click(); }
+  prepniPauzu() { if (!$('rozhovor').hidden) return; if (!$('denik').hidden) { $('denik').hidden = true; return; } if (!$('straznik').hidden) $('straznik-slib').click(); else if (!$('uvod').hidden) { if (!$('hrat').hidden) $('hrat').click(); } else if ($('preskocit').hidden) (this.otevreno ? $('pokracovat') : $('pauza')).click(); }
   // Během proletu je vidět jen tlačítko Přeskočit.
   prolet(bezi: boolean) { $('preskocit').hidden = !bezi; $('hud').hidden = bezi; this.otevreno = bezi; }
   nacteno(cast: number) { $('pruh').style.transform = `scaleX(${cast})`; }
@@ -67,12 +67,12 @@ export class Rozhrani {
   kazani(text: string, pokuta: string) { $('straznik-text').textContent = text; $('straznik-pokuta').textContent = pokuta; $('straznik').hidden = false; this.otevreno = true; }
   // Bublina s textem nad hlavou někoho ve hře.
   private bub: { kde: { x: number; y: number; z: number }; cas: number } | null = null; private b = new Vector3();
-  bublina(text: string, kde: { x: number; y: number; z: number }) { $('bublina').textContent = text; this.bub = { kde, cas: 2.6 }; }
+  bublina(text: string, kde: { x: number; y: number; z: number }, cas = 2.6) { this.casHlasky = Math.min(this.casHlasky, 0.01); $('bublina').textContent = text; this.bub = { kde, cas }; }
   obnovBublinu(dt: number, oko: PerspectiveCamera) {
     const e = $('bublina'); let je = false;
     if (this.bub && (this.bub.cas -= dt) > 0) {
       const { x, y, z } = this.bub.kde; this.b.set(x, y + 2.3, z).project(oko); je = this.b.z < 1 && Math.abs(this.b.x) < 1.1 && Math.abs(this.b.y) < 1.1;
-      if (je) { const w = e.offsetWidth / 2 + 8, px = Math.max(w, Math.min(innerWidth - w, (this.b.x + 1) / 2 * innerWidth)), py = Math.max(70, (1 - this.b.y) / 2 * innerHeight); e.style.transform = `translate(${px.toFixed(0)}px, ${py.toFixed(0)}px) translate(-50%, -100%)`; }
+      if (je) { const w = e.offsetWidth / 2 + 8, px = Math.max(w + (innerWidth > innerHeight && document.documentElement.classList.contains('ukol') ? 264 : 0), Math.min(innerWidth - w, (this.b.x + 1) / 2 * innerWidth)), py = Math.max(70, (1 - this.b.y) / 2 * innerHeight); e.style.transform = `translate(${px.toFixed(0)}px, ${py.toFixed(0)}px) translate(-50%, -100%)`; }
     }
     e.classList.toggle('je', je);
   }

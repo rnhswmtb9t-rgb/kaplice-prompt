@@ -6,7 +6,7 @@ export const OBLEK = { kuze: '#e8b48f', vrch: '#c8402f', spodek: '#33475f', boty
 
 export class Postava {
   readonly telo = new THREE.Group();
-  private trup = new THREE.Group(); private nohy: THREE.Mesh[] = []; private ruce: THREE.Mesh[] = [];
+  readonly trup = new THREE.Group(); drzi = false; private nohy: THREE.Mesh[] = []; private ruce: THREE.Mesh[] = [];
   readonly stin: THREE.Mesh; private faze = 0;
 
   constructor(o = OBLEK) {
@@ -27,6 +27,7 @@ export class Postava {
     this.stin.renderOrder = 2;
   }
   pridejDo(scena: THREE.Scene) { scena.add(this.telo, this.stin); }
+  odeber() { this.telo.removeFromParent(); this.stin.removeFromParent(); this.telo.traverse((m) => { if (m instanceof THREE.Mesh) m.geometry.dispose(); }); this.stin.geometry.dispose(); (this.stin.material as THREE.Material).dispose(); }
   ukaz(ano: boolean) { this.telo.visible = this.stin.visible = ano; }
 
   // rychlost v m/s, zeme = výška země pod nohama
@@ -44,6 +45,13 @@ export class Postava {
     this.trup.position.y = 0.82 + Math.abs(Math.cos(this.faze)) * 0.05 * hyb + Math.sin(performance.now() / 600) * 0.008;
     const nad = Math.max(0, kde.y - zeme);
     this.stin.position.set(kde.x, zeme + 0.06, kde.z); this.stin.scale.setScalar(Math.max(0.35, 1 - nad * 0.25));
+  }
+
+  // Stojí na místě: mává, drží krabici, nebo jen přešlapuje.
+  stoj(dt: number, kde: THREE.Vector3, natoceni: number, mava: boolean, zeme: number) {
+    this.obnov(dt, kde, natoceni, 0, true, zeme); this.telo.position.y = kde.y + 0.05; const t = performance.now() / 1000;
+    if (this.drzi) this.ruce[0].rotation.x = this.ruce[1].rotation.x = 1.15; else if (mava) this.ruce[1].rotation.x = 2.7;
+    this.ruce[1].rotation.z = !this.drzi && mava ? 0.35 + Math.sin(t * 9) * 0.35 : 0.12;
   }
 
   // Sedí na kole: tělo drží s kolem, nohy šlapou podle ujeté dráhy.

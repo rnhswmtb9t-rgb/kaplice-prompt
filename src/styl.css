@@ -49,3 +49,22 @@ button:active { transform: translateY(2px); } button:focus-visible { outline: 3p
 #straznik-pokuta { font-weight: 700; }
 .vetsi #bublina, .vetsi #prusvih, .vetsi #nasednout { font-size: 19px; }
 @media (orientation: landscape) and (max-height: 560px) { #menu .panel { grid-template-columns: 1fr 1fr; width: min(560px, 100%); } #menu h2, #menu .hlavni { grid-column: 1 / -1; } }
+
+/* Mise: tlačítko Promluvit, ukazatel cesty, rozhovor a deník */
+#mluv { left: 50%; translate: -50% 0; bottom: calc(118px + var(--b)); background: #ffc928; border: 2px solid var(--inkoust); }
+#ukol { left: calc(12px + var(--l)); top: calc(76px + var(--t)); display: flex; align-items: center; gap: 10px; padding: 8px 14px 9px 10px; border-radius: 12px; background: var(--papir); pointer-events: none; width: 250px; font-size: 15px; }
+#ukol svg { flex: none; } #ukol > div { flex: 1; min-width: 0; } .radek { display: flex; align-items: center; justify-content: space-between; gap: 8px; } #ukol b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #ukol span { font-variant-numeric: tabular-nums; white-space: nowrap; }
+#ukol .lista { flex: 1; margin: 0; background: #dccfae; } #ukol-teplo { height: 100%; transform-origin: left; } #ukol-stav { font-size: 13px; width: 62px; text-align: right; }
+#ukol-krabice { display: flex; gap: 6px; height: 20px; margin: 4px 0; align-items: center; } #ukol-krabice i { width: 24px; height: 15px; border-radius: 3px; background: #fff; border: 2px solid var(--inkoust); transition: transform .2s; }
+#ukol-krabice .mackla, #ukol-krabice .hotovoMackla { transform: skewX(-24deg) scaleY(.5); background: #d98a1f; } #ukol-krabice .hotovo { background: #5d9a55; } #ukol-krabice .hotovoMackla { background: #a9b27a; }
+.ukol #ulice { top: calc(172px + var(--t)); } .ukol #hlaska { top: calc(222px + var(--t)); }
+#rozhovor { z-index: 5; align-items: end; } #rozhovor .panel { width: min(560px, 100%); padding: 16px 20px 18px; gap: 10px; box-shadow: 0 6px 24px rgb(30 40 55 / .35); } #rozhovor h2 { font-size: 19px; color: var(--cedule); }
+.mluvi { display: grid; font-size: 18px; } .mluvi span { grid-area: 1 / 1; } #rozhovor-mista { visibility: hidden; }
+#rozhovor-volby { display: flex; flex-wrap: wrap; gap: 10px; } #rozhovor-volby button { flex: 1 1 140px; }
+.hvezdy { display: inline-flex; gap: 5px; } .hvezdy i { width: 24px; height: 24px; background: #d5c8a6; clip-path: polygon(50% 2%, 62% 36%, 98% 37%, 69% 58%, 80% 93%, 50% 72%, 20% 93%, 31% 58%, 2% 37%, 38% 36%); } .hvezdy i.je { background: #e5a413; } #rozhovor-hvezdy i { width: 38px; height: 38px; }
+#denik { background: rgb(30 40 55 / .55); z-index: 6; } #denik-seznam { display: grid; gap: 12px; } #denik-mince { font-weight: 700; } .mise { display: grid; gap: 6px; padding: 14px; border-radius: 12px; background: #fffaf0; } .mise h3 { margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; } .mise button { background: #ffc928; margin-top: 4px; } .mise button:disabled { opacity: .45; } .mala { font-size: 15px; }
+.vetsi #ukol, .vetsi #mluv { font-size: 18px; } .vetsi #ukol { width: 290px; }
+/* Na šířku je rozhovor vlevo, aby byly vidět obě postavy. */
+.mluvi-se #skok, .mluvi-se #nasednout, .mluvi-se #mluv, .mluvi-se #ulice, .mluvi-se #kamera, .mluvi-se #pauza { visibility: hidden; }
+@media (orientation: landscape) and (max-height: 560px) { #rozhovor { justify-items: start; } #rozhovor .panel { width: min(400px, 45vw); } }
+@media (orientation: landscape) { .ukol #ulice { top: calc(16px + var(--t)); } .ukol #hlaska { top: calc(72px + var(--t)); max-width: min(320px, calc(100vw - 560px)); } #mluv { bottom: calc(26px + var(--b)); } }

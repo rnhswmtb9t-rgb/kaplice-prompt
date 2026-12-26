@@ -1,6 +1,6 @@
 # Plán
 
-**Stav:** etapy 1 až 4 jsou schválené autorem. Etapa 5 na pokyn autora (mise jsou vybrané, zatím se nestaví).
+**Stav:** etapy 1 až 4 jsou schválené autorem. Etapa 5 běží: autor řekl začít s misemi (26. 12. 2026), staví se po jedné.
 
 Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo schválení autora.
 
@@ -56,10 +56,13 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 
 ## Etapa 5: Živé město a mise
 - [ ] 15–30 chodců podle výkonu, 10–15 hlavních postav s režimem dne a pamětí
-- [ ] Dialogy s volbou a žvatláním, deník misí
-- [ ] Systém misí: vykřičník nad postavou nebo místem, přijmout nebo odmítnout, 2–5 minut, při nezdaru hned znovu, odměna
-- [ ] Průběžné ukládání postupu
-- [ ] 🛑 Mise stavět postupně, až autor řekne. Autor vymyslí i vlastní.
+- [x] Dialogy s volbou a žvatláním, deník misí v menu
+- [x] Systém misí: vykřičník nad postavou nebo místem, přijmout nebo odmítnout, 2–5 minut, při nezdaru hned znovu, odměna
+- [x] Ukládání postupu: nejlepší hvězdy, čas, mince a čepice (rozehraná mise se po zavření hry neuloží)
+- [x] Navigace: žluté šipky po ulicích, vyhnou se plotům a domům (`nastroje/pruchodnost.mjs`, po změně mapy spustit znovu)
+- [x] Mise 1: Teplá pizza (`data/mise.json`, `src/mise-rozvoz.ts`)
+- [ ] 🛑 Teplá pizza: schválení autora a výběr další mise
+- [ ] Autor vymyslí i vlastní mise
 
 ### Mise vybrané autorem
 | Mise | O co jde |
@@ -100,8 +103,8 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Linecká: hasiči, kino s kavárnou, velký žlutý dům se štítem, krémová škola s dřevěným plotem, celá severní řada domů, posilovna a květinářství (`data/linecka-domy.json`, 26. 12. 2026)
 - [x] 🛑 Linecká: autor neměl připomínky a poslal fotky k další části
 - [x] Českobudějovická: domy od náměstí po Horskou, bistro, parkoviště se záhony, dům č. 920, oranžové bytovky v Pod Vyhlídkou, trafostanice (`data/ceskobudejovicka-domy.json`, 26. 12. 2026)
-- [ ] 🛑 Českobudějovická: schválení autora
-- [ ] Autor chce postavit všechny části, pořadí nechal na Claudovi. Zbývá ovál s hřištěm, hlavní vchod ZŠ Školní a malba na žluté školce; všechno čeká na fotky
+- [x] 🛑 Českobudějovická: autor neměl připomínky a chce pokračovat misemi
+- [ ] Autor chce postavit všechny části, pořadí nechal na Claudovi. Zbývá ovál s hřištěm, hlavní vchod ZŠ Školní a malba na žluté školce; všechno čeká na fotky (autor je pošle později)
 - [ ] Ruční modely: obchody, park, Blančák, Malše s mostkem
 - [ ] Další mise, vrtulník, vyladění
 
@@ -133,6 +136,7 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - Stromy jsou z výškového modelu (2009–2013), druh a tvar je náhodný. Lampy jsou až na 16 odhadnuté podél ulic, lavičky a přechody z OSM.
 - Na Vysokou kvalitu může být na náměstí a v proletu víc než 300 tisíc trojúhelníků (až asi 400 tisíc); automatika na ni přejde jen na rychlém telefonu.
 - Popelnice a skokánky jsou vymyšlené, stojí na volných místech. Tři skokánky jsou v motokrosovém areálu podle OSM.
-- Mince zatím nejde vydělat (přijde v etapě 6), hráč začíná se stem a pokuta nikdy nejde do mínusu.
+- Mince se vydělávají misemi, ale zatím je není za co utratit (obchod přijde v etapě 6). Hráč začíná se stem a pokuta nikdy nejde do mínusu.
+- Stánek s pizzou na náměstí je vymyšlený.
 - Zvuky motoru, zvonku a klaksonu přijdou v etapě 7.
 - Kaplice-nádraží je zatím mimo hru, data půjdou později rozšířit.

@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",
     "mapa": "node nastroje/stahni-data.mjs && node nastroje/priprav-mapu.mjs",
+    "pruchodnost": "node nastroje/pruchodnost.mjs",
     "test": "node nastroje/zkouska.mjs"
   },
   "dependencies": {

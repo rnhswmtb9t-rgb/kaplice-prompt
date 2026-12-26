@@ -24,6 +24,8 @@ export class Prusvih {
   }
   private ukaz(ano: boolean) { this.postava.ukaz(ano); this.kolo.skupina.visible = ano; }
   pridej(o: number) { if (this.imunita > 0) return; this.kolik = Math.min(100, this.kolik + o); this.klid = 4; }
+  private ulozMince() { try { localStorage.setItem(MINCE, String(this.mince)); } catch { /* soukromý režim */ } }
+  vydelej(kolik: number) { this.mince += kolik; this.ulozMince(); }
   konec() { this.kolik = 0; this.stav = 'klid'; this.ukaz(false); }
 
   // Postaví strážníka na ulici kousek od hráče, nejlíp mimo záběr.
@@ -69,8 +71,7 @@ export class Prusvih {
     }
   }
   private chyt() {
-    const S = texty.straznik, chtel = 8 + Math.round(this.kolik / 10), kolik = Math.min(chtel, this.mince); this.mince -= kolik;
-    try { localStorage.setItem(MINCE, String(this.mince)); } catch { /* soukromý režim */ }
+    const S = texty.straznik, chtel = 8 + Math.round(this.kolik / 10), kolik = Math.min(chtel, this.mince); this.mince -= kolik; this.ulozMince();
     this.onChycen(vyber(S.kazani), kolik ? S.pokuta.replace('{kolik}', String(kolik)).replace('{zbyva}', String(this.mince)) : S.bezPenez);
     this.kolik = 0; this.imunita = 6; this.stav = 'odjizdi'; this.odjezd = 0; this.chyta = 0;
     // Odjede po ulici pryč.
