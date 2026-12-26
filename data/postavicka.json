@@ -1,0 +1,43 @@
+{
+  "popis": "Úprava postavičky: záložky, možnosti a barvy. koupit = věc z obchodu (id z obchody.json), která možnost odemkne. Barvy jsou v zápisu #rrggbb.",
+  "texty": { "nadpis": "Postavička", "nahoda": "Náhoda", "hotovo": "Hotovo", "barva": "Barva", "barva2": "Doplňková barva", "zamceno": "Prodává ALFRÉD za {kolik} mincí.", "otevri": "Upravit postavičku", "kuchar": "Tu má na starost šéfkuchař Oregano. Dává ji za tři hvězdy v Teplé pizze.", "bez": "bez barvy",
+    "hlasky": ["Sluší!", "Tohle na náměstí ještě nikdo neměl.", "Odvážné. Líbí se mi to.", "Zrcadlo kývlo.", "Teď už jen cestu na červený koberec.", "Módní policie bere dovolenou."] },
+  "barvy": {
+    "kuze": ["#f6d3b5", "#e8b48f", "#d69a70", "#b97a50", "#8f5a3a", "#64402b", "#f3c6c0", "#8fc28a"],
+    "vlasy": ["#2a211d", "#5a3a26", "#8f5a30", "#c98f4a", "#ecd28a", "#b5532f", "#a7a39b", "#f0eee6", "#d8607c", "#3f7fb5", "#3f9d6b", "#7a4fae"],
+    "latka": ["#c8402f", "#e0862f", "#f0c545", "#5d9a55", "#2f7d6b", "#3f7fb5", "#33475f", "#6b3fa0", "#d8607c", "#8a5a38", "#f1ead8", "#8d9296", "#26272d"]
+  },
+  "zalozky": [
+    { "id": "telo", "jmeno": "Tělo", "pohled": "cela", "radky": [
+      { "klic": "kuze", "jmeno": "Pleť", "barvy": "kuze" },
+      { "klic": "vyska", "jmeno": "Výška", "volby": [[0.88, "Malá"], [0.95, "Nižší"], [1, "Střední"], [1.06, "Vyšší"], [1.13, "Velká"]] },
+      { "klic": "sirka", "jmeno": "Postava", "volby": [[0.88, "Štíhlá"], [1, "Střední"], [1.12, "Pevná"], [1.25, "Medvědí"]] }
+    ] },
+    { "id": "vlasy", "jmeno": "Vlasy", "pohled": "hlava", "radky": [
+      { "klic": "strih", "jmeno": "Účes", "obrazky": "hlava", "volby": [["kratke", "Krátké"], ["patka", "Patka"], ["jezek", "Ježek"], ["kudrny", "Kudrny"], ["mikado", "Mikádo"], ["dlouhe", "Dlouhé"], ["culik", "Culík"], ["culiky", "Dva culíky"], ["drdol", "Drdol"], ["afro", "Afro"], ["ciro", "Číro"], ["plesata", "Koleno"]] },
+      { "klic": "vlasy", "jmeno": "Barva vlasů", "barvy": "vlasy" }
+    ] },
+    { "id": "oblicej", "jmeno": "Obličej", "pohled": "hlava", "radky": [
+      { "klic": "pusa", "jmeno": "Výraz", "obrazky": "hlava", "volby": [["usmev", "Úsměv"], ["zuby", "Zuby"], ["vazna", "Vážně"], ["uzas", "Úžas"], ["jazyk", "Jazyk"]] },
+      { "klic": "vous", "jmeno": "Vousy", "obrazky": "hlava", "volby": [["zadny", "Žádné"], ["knir", "Knír"], ["bradka", "Bradka"], ["plnovous", "Plnovous"]] },
+      { "klic": "bryle", "jmeno": "Brýle", "obrazky": "hlava", "volby": [["zadne", "Žádné"], ["dioptricke", "Na čtení"], ["slunecni", "FRAJER", "slunBryle"]] },
+      { "klic": "pihy", "jmeno": "Pihy", "volby": [[false, "Bez pih"], [true, "S pihami"]] }
+    ] },
+    { "id": "vrsek", "jmeno": "Vršek", "pohled": "cela", "radky": [
+      { "klic": "triko", "jmeno": "Co nahoru", "obrazky": "trup", "volby": [["svetr", "Svetr"], ["triko", "Tričko"], ["mikina", "Mikina"], ["pruhy", "Pruhy"], ["kosile", "Košile"], ["bunda", "Bunda"], ["saty", "Šaty"]] },
+      { "klic": "vrch", "jmeno": "Barva", "barvy": "latka" },
+      { "klic": "barva2", "jmeno": "Doplňková barva", "barvy": "latka" }
+    ] },
+    { "id": "spodek", "jmeno": "Spodek", "pohled": "cela", "radky": [
+      { "klic": "kalhoty", "jmeno": "Co dolů", "volby": [["kalhoty", "Kalhoty"], ["teplaky", "Tepláky"], ["kratasy", "Kraťasy"], ["sukne", "Sukně"]] },
+      { "klic": "spodek", "jmeno": "Barva", "barvy": "latka" },
+      { "klic": "obuv", "jmeno": "Boty", "volby": [["tenisky", "Tenisky"], ["holinky", "Holínky"], ["bosky", "Naboso"]] },
+      { "klic": "boty", "jmeno": "Barva bot", "barvy": "latka" }
+    ] },
+    { "id": "doplnky", "jmeno": "Doplňky", "pohled": "cela", "radky": [
+      { "klic": "pokryvka", "jmeno": "Na hlavu", "obrazky": "hlava", "volby": [["zadna", "Nic"], ["ksiltovka", "Kšiltovka"], ["celenka", "Čelenka"], ["prilba", "Přilba"], ["kulich", "BAMBULA", "kulich"], ["slamak", "CHALUPÁŘ", "slamak"], ["kuchar", "Kuchařská", "kuchar"]] },
+      { "klic": "krk", "jmeno": "Na krk", "obrazky": "trup", "volby": [["zadny", "Nic"], ["sala", "Šála"], ["kravata", "Kravata"], ["motylek", "Motýlek", "motylek"]] },
+      { "klic": "batoh", "jmeno": "Batoh", "barvy": "latka", "bez": true }
+    ] }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "popis": "Obchody: zboží, ceny v mincích, texty a prodavači. Všechno zboží i názvy jsou vymyšlené. dvere = místo před obchodem (x na východ, z na JIH od kašny, u = kam se člověk dívá, když vychází). ucinek: rychlost = po snědení se chvíli běhá rychleji (vteřiny). obleceni = věc, kterou pak najdeš v úpravě postavičky.",
+  "texty": {
+    "vejit": "Vejít: {kam}", "odejit": "Odejít", "vzitKosik": "Vzít košík", "vratitKosik": "Vrátit košík", "regal": "Podívat se: {co}", "zaplatit": "Zaplatit", "doKosiku": "Do košíku", "zpatky": "Vrátit", "mam": "v košíku {kolik}", "cena": "{kolik} min.", "kosik": "{kusu} ks · {cena} mincí", "prazdny": "prázdný košík", "promluvit": "Pozdravit",
+    "bezKosiku": ["Nejdřív košík. V náručí se toho moc neunese.", "Košíky jsou u dveří. Kapsy se nepočítají."], "plny": "Košík je plný. Ruce taky.", "mise": "Teď na nákup není čas. Nejdřív dokonči misi.",
+    "nezaplaceno": "Pííííp! Košík s nákupem zůstává v obchodě.", "nezaplacenoKdo": "Dveře", "nezaplacenoText": "Pííííp! Pokladna je na druhé straně. Zboží bez účtenky neumí chodit ven.", "jdeKPokladne": "Tak já zaplatím", "vsechnoVratit": "Všechno vrátit a jít", 
+    "prazdnaPokladna": "Prázdný košík? Za vzduch nic nechceme. Zatím.", "ucet": "Tak máme: {seznam}. Dohromady {kolik} mincí.", "ucetDal": "a ještě {kolik} dalších věcí", "zaplat": "Zaplatit {kolik} mincí", "jeste": "Ještě něco vezmu", "chudy": "To je {kolik} mincí a v peněžence jich je {mince}. Matematika je krutá.", "chudyTl": "Něco vrátím",
+    "zaplaceno": "Zaplaceno! Nákup máš v batohu.", "straznik": "Strážník Klimeš čeká venku. Dovnitř prý smí jen s nákupní taškou.",
+    "batoh": "Nákup", "batohPrazdny": "Prázdno. Nakupuje se v ALFRÉDU nebo v potravinách na náměstí.", "snist": "Sníst", "vypit": "Vypít", "pouzit": "Použít", "schovat": "Na úpravu postavičky", "rychlost": "Nohy samy běží! ({kolik} s)"
+  },
+  "zbozi": {
+    "rohlik": { "jmeno": "Rohlík", "cena": 2, "tvar": "rohlik", "barva": "#d9a252", "co": "snist", "text": ["Křup. Včerejší, ale poctivý.", "Rohlík zmizel. Drobky zůstaly.", "Klasika. Bez rohlíku není svačina."] },
+    "chleba": { "jmeno": "Chleba PECEN", "cena": 6, "tvar": "bochnik", "barva": "#a8672f", "co": "snist", "text": ["Patka je nejlepší. O tom se nediskutuje.", "Celý bochník? Respekt."] },
+    "kolac": { "jmeno": "Koláč s mákem", "cena": 5, "tvar": "kolac", "barva": "#d59a4a", "barva2": "#2c2a33", "co": "snist", "text": ["Mák bude v zubech do čtvrtka.", "Chutná jako od babičky. Od cizí, ale hodné."] },
+    "zeli": { "jmeno": "Zelí HLAVÁČ", "cena": 7, "tvar": "koule", "barva": "#8fbf6a", "co": "pouzit", "text": ["Zelí je tvrdé jako pondělí. Koza by měla větší radost."] },
+    "mrkev": { "jmeno": "Mrkev", "cena": 3, "tvar": "mrkev", "barva": "#e58230", "barva2": "#4f8f45", "co": "snist", "ucinek": { "rychlost": 8 }, "text": ["Prý je dobrá na oči. Teď je líp vidět na regál s čokoládou."] },
+    "jablko": { "jmeno": "Jablko", "cena": 2, "tvar": "koule", "barva": "#c9382f", "co": "snist", "text": ["Křup! Zdravě a s červíkem zdarma.", "Jedno denně. Dnes splněno."] },
+    "mleko": { "jmeno": "Mléko BUČILKA", "cena": 4, "tvar": "krabice", "barva": "#f3f4f2", "barva2": "#3f7fb5", "co": "vypit", "text": ["Knírek od mléka ti sluší.", "Bučilka by byla pyšná."] },
+    "jogurt": { "jmeno": "Jogurt LŽIČKA", "cena": 3, "tvar": "kelimek", "barva": "#f6eef2", "barva2": "#c94f7c", "co": "snist", "text": ["Lžička chybí. Pije se to tedy na ex."] },
+    "syr": { "jmeno": "Sýr PAN DÍRA", "cena": 8, "tvar": "klin", "barva": "#f0c545", "co": "snist", "text": ["Polovina ceny byla za díry.", "Dobrý. Ale ty díry byly suché."] },
+    "malinovka": { "jmeno": "Malinovka BUBLA", "cena": 4, "tvar": "lahev", "barva": "#d8405a", "barva2": "#f4f1e6", "co": "vypit", "text": ["Bublinky až v nose!", "Jazyk je červený ještě v úterý."] },
+    "bzuc": { "jmeno": "BZUČ, nápoj na nohy", "cena": 12, "tvar": "plechovka", "barva": "#f2c52e", "barva2": "#26272d", "co": "vypit", "ucinek": { "rychlost": 30 }, "text": ["Bzzz! Kdo zastaví, prohrál."] },
+    "voda": { "jmeno": "Voda MOKRÁ", "cena": 2, "tvar": "lahev", "barva": "#8fc7e2", "barva2": "#ffffff", "co": "vypit", "text": ["Mokrá. Přesně jak slibuje etiketa."] },
+    "cokolada": { "jmeno": "Čokoláda KOSTKA", "cena": 6, "tvar": "tabulka", "barva": "#6b3fa0", "barva2": "#f0d58a", "co": "snist", "text": ["Měla být na dva dny. Vydržela dvě vteřiny.", "Kostka? Celá tabulka."] },
+    "brambury": { "jmeno": "Brambůrky CHROUP", "cena": 5, "tvar": "pytlik", "barva": "#e0862f", "barva2": "#fff1c9", "co": "snist", "text": ["Chroup! Slyšeli to až na radnici.", "Půl pytlíku byl vzduch. Ale kvalitní."] },
+    "zvejkacka": { "jmeno": "Žvýkačka TAHOUN", "cena": 3, "tvar": "tabulka", "barva": "#e0608f", "barva2": "#ffffff", "co": "snist", "text": ["Bublina větší než hlava! A prásk."] },
+    "zmrzlina": { "jmeno": "Zmrzlina MRZOUT", "cena": 7, "tvar": "kornout", "barva": "#f4d9e2", "barva2": "#c98a45", "co": "snist", "text": ["Mozek zamrzl. Chvilku strpení."] },
+    "pizza": { "jmeno": "Mražená pizza ŠUTR", "cena": 9, "tvar": "plochaKrabice", "barva": "#3f7fb5", "barva2": "#f0c545", "co": "snist", "text": ["Šéfkuchař Oregano o tom nesmí vědět.", "Zmrzlá. Ale jde to olizovat."] },
+    "toaletak": { "jmeno": "Papír MRÁČEK", "cena": 10, "tvar": "role", "barva": "#fbfaf4", "co": "pouzit", "text": ["Zásoba na horší časy. Hned je klidněji.", "Role mráčku. Pocit bezpečí se nedá koupit. Tenhle ano."] },
+    "mydlo": { "jmeno": "Mýdlo PĚNA", "cena": 4, "tvar": "tabulka", "barva": "#7cc4b0", "barva2": "#ffffff", "co": "pouzit", "text": ["Voníš jako louka. Ta nad Kaplicí, ne ta u čističky."] },
+    "slunBryle": { "jmeno": "Brýle FRAJER", "cena": 25, "tvar": "bryle", "barva": "#17181c", "co": "obleceni", "text": [] },
+    "kulich": { "jmeno": "Kulich BAMBULA", "cena": 30, "tvar": "kulich", "barva": "#2f7d6b", "barva2": "#f4efe2", "co": "obleceni", "text": [] },
+    "slamak": { "jmeno": "Slamák CHALUPÁŘ", "cena": 35, "tvar": "slamak", "barva": "#e2c06a", "barva2": "#a8342c", "co": "obleceni", "text": [] },
+    "motylek": { "jmeno": "Motýlek ALFRÉD", "cena": 20, "tvar": "motylek", "barva": "#a8231f", "co": "obleceni", "text": [] }
+  },
+  "regaly": {
+    "pecivo": { "jmeno": "Pečivo", "barva": "#b9772f", "zbozi": ["rohlik", "chleba", "kolac"] },
+    "zelenina": { "jmeno": "Ovoce a zelenina", "barva": "#3f8a4a", "zbozi": ["zeli", "mrkev", "jablko"] },
+    "mlecne": { "jmeno": "Mléčné", "barva": "#3f7fb5", "zbozi": ["mleko", "jogurt", "syr"] },
+    "piti": { "jmeno": "Pití", "barva": "#a8344a", "zbozi": ["malinovka", "bzuc", "voda"] },
+    "sladke": { "jmeno": "Sladké a slané", "barva": "#6b3fa0", "zbozi": ["cokolada", "brambury", "zvejkacka"] },
+    "mrazene": { "jmeno": "Mražené", "barva": "#2f6f9f", "zbozi": ["zmrzlina", "pizza"] },
+    "domacnost": { "jmeno": "Do domácnosti", "barva": "#4a8d80", "zbozi": ["toaletak", "mydlo"] },
+    "moda": { "jmeno": "Móda u pokladny", "barva": "#c9501f", "zbozi": ["slunBryle", "kulich", "slamak", "motylek"] }
+  },
+  "obchody": {
+    "alfred": {
+      "jmeno": "ALFRÉD", "dvere": { "x": -727.3, "z": 435.8, "u": 0.9 },
+      "pokladni": { "jmeno": "Paní Drobná", "hlas": 240, "obleceni": { "vrch": "#1f5a48", "vlasy": "#b5532f", "doplnky": ["motylek", "brylky"] }, "hlasky": ["Kartičku máte? Nemáte. To nevadí, taky ji nemám.", "Nemáte drobné? Já jsem Drobná.", "Akce! Dva rohlíky za cenu dvou rohlíků."] },
+      "diky": ["Děkuju, nashle! Účtenku si nechte jako záložku.", "Nashle! A pozdravujte motýlka na ceduli.", "Hezký den! Kdyby něco nechutnalo, tak to nejsem já."],
+      "noc": "Máme od sedmi do dvaceti. Ale dveře to nevědí, tak co s tím nadělám.",
+      "lide": [
+        { "jmeno": "Pán v uličce", "hlas": 150, "obleceni": { "vrch": "#6d7f96", "vlasy": "#c9c4bd", "doplnky": ["kloboucek"] }, "hlasky": ["Stojím tu od deseti. Manželka řekla „počkej u sýrů“.", "Tohle zlevnili. O dva haléře. Haléře už nejsou.", "Nevíte, kde mají kvasnice? Já taky ne. Už třetí rok."] },
+        { "jmeno": "Paní se seznamem", "hlas": 260, "obleceni": { "vrch": "#c97f95", "vlasy": "#5a3a26", "doplnky": ["taska"] }, "hlasky": ["Přišla jsem pro mouku. Mám všechno, jen ne mouku.", "Nikdy nenakupujte s hladem. Já mám v košíku tři dorty.", "Kdo tu přerovnal koření?! Teď abych četla."] }
+      ]
+    },
+    "potraviny": {
+      "jmeno": "POTRAVINY", "dvere": { "x": -22.1, "z": -25.4, "u": 3.29 },
+      "pokladni": { "jmeno": "Pan Špachta", "hlas": 160, "obleceni": { "vrch": "#f1eee4", "vlasy": "#8a8580", "doplnky": ["zastera", "knir"] }, "hlasky": ["U nás je všechno čerstvé. I ty ceny.", "Rohlíky jsou ranní. Které ráno, to se neptejte.", "Znám tu každého. Tebe už taky."] },
+      "diky": ["Tak na shledanou a pozdravuj doma!", "Děkuju pěkně. Zítra budou koláče. Možná.", "Nashle! Zvonek nad dveřmi zní zadarmo."],
+      "noc": "Už mám zavřeno. Jen tu rovnám konzervy podle abecedy. No dobře, pojďte.",
+      "lide": [
+        { "jmeno": "Paní u konzerv", "hlas": 230, "obleceni": { "vrch": "#7a6aa0", "vlasy": "#d9d5cc", "doplnky": ["drdol", "taska"] }, "hlasky": ["Já tu nenakupuju, já se tu informuju.", "Říkala mi to sousedka, a té to říkal pan Špachta. Takže je to ověřené.", "Vzala jsem si číslo. Oni tu žádná čísla nemají. Ale já ho mám."] }
+      ]
+    }
+  }
+}

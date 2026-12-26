@@ -31,6 +31,10 @@ export const tuk = (sila = 1) => hraj((z, t) => ton(z, t, 'triangle', 950, 420, 
 export const gol = () => hraj((z, t) => [523, 659, 784, 1047].forEach((f, i) => ton(z, t + i * 0.11, 'triangle', f, f, i === 3 ? 0.5 : 0.16, 0.16)));
 export const mnau = () => hraj((z, t) => { ton(z, t, 'sawtooth', 520, 860, 0.16, 0.05); ton(z, t + 0.15, 'sawtooth', 860, 430, 0.34, 0.05); });
 export const cink = () => hraj((z, t) => { ton(z, t, 'triangle', 988, 988, 0.09, 0.13); ton(z, t + 0.09, 'triangle', 1319, 1319, 0.32, 0.13); });
+export const pip = (za = 0) => hraj((z, t) => ton(z, t + za, 'square', 1480, 1480, 0.07, 0.05));      // čtečka u pokladny
+export const krup = () => hraj((z, t) => { for (let i = 0; i < 3; i++) ton(z, t + i * 0.12, 'sawtooth', 300 - i * 30, 90, 0.06, 0.12); });
+export const srk = () => hraj((z, t) => { ton(z, t, 'sine', 240, 520, 0.28, 0.07); ton(z, t + 0.02, 'triangle', 700, 1200, 0.24, 0.02); });
+export const zvonek = () => hraj((z, t) => { ton(z, t, 'sine', 1568, 1568, 0.4, 0.12); ton(z, t + 0.12, 'sine', 1319, 1319, 0.5, 0.1); });
 // Megafon: zapraskání a pár plechových slabik.
 export const megafon = (slabik: number) => hraj((z, t) => {
   const f = z.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1300; f.Q.value = 1.6; f.connect(z.destination); ton(z, t, 'square', 2400, 2300, 0.07, 0.1, f);

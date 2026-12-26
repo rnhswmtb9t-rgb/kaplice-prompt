@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 const cast = process.argv[2];
 if (!cast) {
   // Nejvýš čtyři najednou, další část začne, až se uvolní místo.
-  const fronta = ['mise', 'lide', 'nastroje', 'mobil', 'chodci', 'jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti', 'mista', 'dvur', 'skoly', 'linecka', 'budejovicka', 'kostelni', 'domovy', 'skolni', 'oval', 'pumpa', 'belidlo', 'sumavska', 'siroka', 'pivovarska'], kody = [];
+  const fronta = ['vnitrky', 'satnik', 'mise', 'lide', 'nastroje', 'mobil', 'chodci', 'jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti', 'mista', 'dvur', 'skoly', 'linecka', 'budejovicka', 'kostelni', 'domovy', 'skolni', 'oval', 'pumpa', 'belidlo', 'sumavska', 'siroka', 'pivovarska'], kody = [];
   const spust = (c) => new Promise((hotovo) => { const od = Date.now(); spawn(process.execPath, [process.argv[1], c], { stdio: 'inherit' }).on('exit', (kod) => { console.log(`  (${c}: ${((Date.now() - od) / 1000).toFixed(0)} s)`); hotovo(kod); }); });
   await Promise.all(Array.from({ length: 4 }, async () => { while (fronta.length) kody.push(await spust(fronta.shift())); }));
   process.exit(kody.some(Boolean) ? 1 : 0);
@@ -25,7 +25,53 @@ await p.goto(`${adresa}?ladeni`);
 await p.waitForSelector('#hrat:not([hidden])', { timeout: 60_000 });
 await p.tap('#hrat');
 
-if (cast === 'ovladani') {
+if (cast === 'vnitrky') {
+  await p.tap('#preskocit');
+  const cekej = (ms) => p.waitForTimeout(ms), stav = () => p.evaluate(() => { const v = hra.vnitrky; return { kde: v.kde?.id ?? null, mince: hra.prusvih.mince, veci: { ...v.nakup.veci }, y: hra.h.poloha.y }; }), kousek = (id, ms = 3000) => p.waitForSelector(id, { timeout: ms }).then(() => true, () => false);
+  const jdi = (x, z, u = 0) => p.evaluate(([x, z, u]) => { const q = hra.vnitrky.uvnitr.pokoj.stred; hra.ovladani.pust(); hra.h.postav(q.x + x, 400.05, q.z + z); hra.h.natoceni = u; }, [x, z, u]);
+  const keDverim = async () => { const [x, z] = await p.evaluate(() => { const q = hra.vnitrky.uvnitr.pokoj; return [q.dvere, q.h / 2 - 0.6]; }); await jdi(x, z); };
+  p.setDefaultTimeout(8000); const napis = (re) => p.waitForFunction((t) => { const e = document.getElementById('dvere-tl'); return !e.hidden && new RegExp(t).test(e.textContent); }, re, { timeout: 3000 }).then(() => true, () => false);
+  const DVERE = await p.evaluate(() => hra.vnitrky.constructor && [['alfred', -727.3, 435.8], ['potraviny', -22.1, -25.4], ['kavarna', 58.2, 61.7]]);
+  for (const [id, x, z] of DVERE) {
+    // Ke dveřím se dá dojít z ulice pěšky
+    const doslo = await p.evaluate(([x, z]) => { const { h, fyzika, mapa } = hra; fyzika.nactiOkoli(x, z, true); let nej = 99; for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, sx = x + Math.sin(a) * 5, sz = z + Math.cos(a) * 5; if (!fyzika.jeVolno(sx, mapa.vyska(sx, sz) + 0.1, sz)) continue; h.presun(sx, sz); for (let k = 0; k < 120; k++) { const d = Math.hypot(x - h.poloha.x, z - h.poloha.z); if (d < 0.5) break; h.krok(1 / 60, { x: (x - h.poloha.x) / d, z: (z - h.poloha.z) / d }); } nej = Math.min(nej, Math.hypot(x - h.poloha.x, z - h.poloha.z)); } h.presun(x, z); hra.kamera.skoc(h.poloha); return nej; }, [x, z]);
+    over(doslo < 1.2, `${id}: ke dveřím se dá dojít (zbývá ${doslo.toFixed(1)} m)`);
+    over(await napis('Vejít'), `${id}: u dveří je tlačítko Vejít`); await p.tap('#dvere-tl'); await cekej(700); over((await stav()).kde === id, `${id}: vešlo se dovnitř`);
+    const r = await p.evaluate(() => {      // robot chodí náhodně po místnosti
+      const { h, vnitrky } = hra, p = vnitrky.uvnitr.pokoj, v = { ven: 0, zasekl: [], pole: new Set() };
+      for (let s0 = 3; s0 < 11; s0++) { vnitrky.keDverim(); let s = s0, stoji = 0; const nah = () => (s = (s * 16807) % 2147483647) / 2147483647;
+        for (let i = 0; i < 250; i++) { const u = nah() * 6.28, ox = h.poloha.x, oz = h.poloha.z; for (let k = 0; k < 40; k++) h.krok(1 / 60, { x: Math.sin(u) * 0.62, z: Math.cos(u) * 0.62 }); const q = p.uvnitr(h.poloha); if (Math.abs(q.x) > p.s / 2 || Math.abs(q.z) > p.h / 2 || h.poloha.y < 399.8) v.ven++; stoji = Math.hypot(h.poloha.x - ox, h.poloha.z - oz) < 0.05 ? stoji + 1 : 0; if (stoji > 14) { v.zasekl.push(`${q.x.toFixed(1)},${q.z.toFixed(1)}`); break; } v.pole.add(`${Math.round(q.x / 2)},${Math.round(q.z / 2)}`); } }
+      return { ven: v.ven, poli: v.pole.size, zasekl: v.zasekl.join(' ') };
+    });
+    over(!r.ven && !r.zasekl && r.poli > 6, `${id}: robot uvnitř nepropadl, nezasekl se a prošel ${r.poli} míst ${r.zasekl}`);
+    const kresli = await p.evaluate(() => new Promise((h) => requestAnimationFrame(() => requestAnimationFrame(() => { const r = hra.kreslic.info.render; h({ c: r.calls, t: r.triangles }); })))); over(kresli.c <= 150 && kresli.t < 250_000, `${id}: uvnitř se kreslí málo (${kresli.c} volání, ${(kresli.t / 1000).toFixed(0)} tis. trojúhelníků)`);
+    await keDverim(); over(await napis('Odejít'), `${id}: u dveří je tlačítko Odejít`); await p.tap('#dvere-tl'); await cekej(700); const po = await stav(); over(po.kde === null && po.y < 200, `${id}: vyšlo se zpátky ven`);
+  }
+  // --- nákup v supermarketu ---
+  await p.evaluate(() => { hra.prusvih.mince = 60; hra.vnitrky.vejdiHned('alfred'); }); await jdi(-6.6, 2.2); await napis('Ovoce'); await p.tap('#dvere-tl'); over(await p.isHidden('#regal'), 'bez košíku se z regálu nebere');
+  await jdi(-2.6, 4.7); await napis('Vzít košík'); await p.tap('#dvere-tl'); over(await p.isVisible('#kosik'), 'košík je v ruce');
+  await jdi(-6.6, 2.2); await napis('Ovoce'); await p.tap('#dvere-tl'); await kousek('#regal'); const plus = (id) => p.tap(`.zbozi[data-id=${id}] button:last-child`), minus = (id) => p.tap(`.zbozi[data-id=${id}] button:first-child`); await plus('zeli'); await plus('jablko'); await plus('jablko'); await minus('jablko'); over(/2 ks · 9/.test(await p.textContent('#kosik')), `košík počítá (${await p.textContent('#kosik')})`);
+  const sirka = await p.evaluate(() => [...document.querySelectorAll('.zbozi')].every((e) => e.scrollWidth <= e.clientWidth + 1 && [...e.querySelectorAll('button')].every((b) => b.offsetHeight >= 40 && b.offsetWidth >= 40))); over(sirka, 'zboží v nabídce nepřetéká a tlačítka jsou dost velká'); await p.tap('#regal-zavri');
+  await keDverim(); await napis('Odejít'); await p.tap('#dvere-tl'); over(await kousek('#rozhovor:not([hidden])'), 'bez zaplacení dveře zapípají'); await p.tap('#rozhovor-volby button'); over((await stav()).kde === 'alfred', 'k pokladně se dá vrátit');
+  await jdi(1.7, 4.4); await napis('Zaplatit'); await p.tap('#dvere-tl'); await kousek('#rozhovor:not([hidden])'); await p.tap('#rozhovor-volby button'); await cekej(200); let s = await stav(); over(s.mince === 51 && s.veci.zeli === 1 && s.veci.jablko === 1, `zaplaceno 9 mincí a nákup je v batohu (${JSON.stringify(s.veci)}, ${s.mince})`); await p.tap('#rozhovor-volby button');
+  await p.evaluate(() => hra.ui.otevriMobil('batoh')); await p.tap('.vec[data-id=jablko] button'); s = await stav(); over(!s.veci.jablko && await p.isVisible('.snedeno'), 'jablko se dá v batohu sníst'); await p.evaluate(() => hra.ui.zavriMobil());
+  over(await p.evaluate(() => JSON.parse(localStorage.getItem('kaplice-nakup')).zeli === 1), 'nákup se ukládá'); await p.evaluate(() => { hra.vnitrky.venHned(); hra.prusvih.mince = 3; hra.vnitrky.vejdiHned('alfred'); hra.vnitrky.uvnitr.kosik = ['slamak']; }); await jdi(1.7, 4.4); await napis('Zaplatit'); await p.tap('#dvere-tl'); await kousek('#rozhovor:not([hidden])'); await p.tap('#rozhovor-volby button'); s = await stav(); over(s.mince === 3 && !s.veci.slamak, 'bez mincí se nenakoupí');
+  // --- kavárna ---
+  await p.evaluate(() => { hra.vnitrky.venHned(); hra.prusvih.mince = 20; hra.vnitrky.vejdiHned('kavarna'); }); await jdi(-2.3, -1.5); await napis('Objednat'); await p.tap('#dvere-tl'); await kousek('#regal'); await p.tap('.zbozi[data-id=espreso] button'); s = await stav(); over(s.mince === 14, 'káva je zaplacená');
+  await jdi(-0.7, 1.2); await napis('Posadit'); await p.tap('#dvere-tl'); over(await napis('Upít'), 'v kavárně se dá posadit'); await p.tap('#dvere-tl'); await cekej(1500); await p.tap('#dvere-tl'); await cekej(300); over(await p.evaluate(() => !hra.vnitrky.uvnitr.ma && hra.h.bonus > 20), 'káva je dopitá a nohy běží rychleji'); await p.tap('#vstat-tl'); await cekej(300);
+  over(await p.evaluate(() => { const { h, vnitrky, fyzika } = hra; return !vnitrky.uvnitr.sedi && fyzika.jeVolno(h.poloha.x, h.poloha.y + 0.05, h.poloha.z); }), 'ze židle se dá vstát na volné místo');
+  const vstavani = await p.evaluate(() => { const v = hra.vnitrky.uvnitr, { h, fyzika } = hra; return v.pokoj.mista.filter((m) => m.r === 0.95).map((m) => { m.udelej(); v.vstan(); return fyzika.jeVolno(h.poloha.x, h.poloha.y + 0.05, h.poloha.z); }); }); over(vstavani.length === 4 && vstavani.every(Boolean), `vstát jde ze všech ${vstavani.length} míst`);
+  const ulozeno = await p.evaluate(() => { dispatchEvent(new Event('pagehide')); return JSON.parse(localStorage.getItem('kaplice-poloha')); }); over(Math.hypot(ulozeno.x - 58.2, ulozeno.z - 61.7) < 0.1, 'po zavření hry uvnitř se příště začne před dveřmi');
+} else if (cast === 'satnik') {
+  p.setDefaultTimeout(8000); await p.tap('#preskocit'); const uloz = () => p.evaluate(() => JSON.parse(localStorage.getItem('kaplice-postava') ?? '{}')), v = (klic) => p.evaluate((k) => hra.satnik.vzhled[k], klic), dej = async (z, klic, h) => { await p.tap(`#satnik-zalozky [data-id=${z}]`); await p.tap(`[data-v="${klic}:${h}"]`); };
+  await p.tap('#pauza'); await p.tap('#postava-tl'); over(await p.isVisible('#satnik-panel'), 'úprava postavičky se otevře z mobilu');
+  await dej('vlasy', 'strih', 'afro'); await dej('vrsek', 'triko', 'pruhy'); await dej('vrsek', 'vrch', '#3f7fb5'); await dej('telo', 'vyska', '1.13'); over(await v('strih') === 'afro' && await v('triko') === 'pruhy' && await v('vrch') === '#3f7fb5' && await v('vyska') === 1.13, 'účes, oblečení, barva i výška jdou změnit');
+  await dej('doplnky', 'pokryvka', 'slamak'); over(await v('pokryvka') === 'zadna' && /CHALUPÁŘ.*35/.test(await p.textContent('#satnik-rada')), 'slamák je zamčený a hra řekne, kde ho koupit'); await p.evaluate(() => hra.vnitrky.nakup.pridej('slamak')); await dej('doplnky', 'pokryvka', 'slamak'); over(await v('pokryvka') === 'slamak', 'koupený slamák jde nasadit');
+  await p.evaluate(() => { hra.mise.maCepici = true; }); await dej('doplnky', 'pokryvka', 'kuchar'); over(await p.evaluate(() => hra.mise.nosi), 'kuchařská čepice jde nasadit'); await dej('doplnky', 'pokryvka', 'zadna'); over(await p.evaluate(() => !hra.mise.nosi), 'a zase sundat');
+  const vse = await p.evaluate(() => { const s = hra.satnik, chyby = []; let n = 0; for (const b of [...document.querySelectorAll('#satnik-zalozky button')]) { b.click(); for (const q of [...document.querySelectorAll('#satnik-volby [data-v]')].map((e) => e.dataset.v)) { try { document.querySelector(`[data-v="${q}"]`).click(); n++; const g = s.s.postava.trup.children[0].geometry.getAttribute('position'); if (!g || !g.count || g.array.some((x) => !Number.isFinite(x))) chyby.push(q); } catch (e) { chyby.push(q + e.message); } } } return { n, chyby }; }); over(vse.n > 80 && !vse.chyby.length, `všech ${vse.n} možností se nakreslí ${vse.chyby.join(' ')}`);
+  for (let i = 0; i < 6; i++) await p.tap('#satnik-nahoda'); const roz = await p.evaluate(() => { const r = (q) => document.querySelector(q).getBoundingClientRect(), a = r('#satnik-panel'), h = r('#satnik-hotovo'); return { vejde: h.bottom <= innerHeight && h.right <= innerWidth && a.top > innerHeight * 0.3, vyska: h.height }; }); over(roz.vejde && roz.vyska >= 44, 'tlačítka se vejdou na obrazovku');
+  const pred = await uloz(); await p.tap('#satnik-hotovo'); over(await p.isHidden('#satnik') && await p.isVisible('#skok'), 'Hotovo vrátí do hry'); await p.reload(); await p.waitForSelector('#hrat:not([hidden])', { timeout: 60_000 }); over(await p.evaluate((q) => Object.entries(q).every(([k, h]) => hra.satnik.vzhled[k] === h), pred), 'vzhled zůstane i po novém spuštění');
+} else if (cast === 'ovladani') {
   // --- úvodní prolet: nesmí narazit do domu a musí skončit přesně u postavy ---
   over(await p.isVisible('#preskocit'), 'prolet začal a jde přeskočit');
   const let_ = await p.evaluate(() => {
@@ -187,7 +233,7 @@ if (cast === 'ovladani') {
   over(!n.prosby.length, `všechny prosby jdou splnit a zaplatí se jednou (sekundy: ${n.casy.join(', ')}) ${n.prosby.join('; ')}`); over(n.nej > 30 && n.nej < 75, `kolečko po oválu za ${n.nej} s`);
   const c = await p.evaluate(async () => {
     const { lide, h, fyzika, chodci, kamera, mise, ui, postava, obloha, naHrbitove, jizda, prusvih, mapa } = hra, dt = 1 / 60, v = {}, snimek = (kolik = 1) => { for (let i = 0; i < kolik; i++) { mise.obnov(dt, kamera.oko, true); lide.obnov(dt, kamera.oko, true); if (!ui.otevreno) chodci.obnov(dt, h.poloha.x, h.poloha.z, null); postava.zagestikuluj(ui.otevreno ? 0 : dt); } }, tl = () => [...document.querySelectorAll('#rozhovor-volby button')], text = () => document.querySelector('#rozhovor-mista').textContent;
-    h.presun(-6, 16); h.rychlost = 0; fyzika.nactiOkoli(-6, 16, true); snimek(120); const k = chodci.kolem(-6, 16, 90).find((q) => !lide.osoby.some((o) => Math.hypot(o.f.kde.x - q.x, o.f.kde.z - q.z) < 6)); h.presun(k.x + 1.2, k.z); fyzika.nactiOkoli(k.x, k.z, true); snimek(2);
+    h.presun(-6, 16); h.rychlost = 0; fyzika.nactiOkoli(-6, 16, true); snimek(120); const k = chodci.kolem(-6, 16, 90).find((q) => ![...lide.osoby, ...mise.lide].some((o) => Math.hypot(o.f.kde.x - q.x, o.f.kde.z - q.z) < 6)); h.presun(k.x + 1.2, k.z); fyzika.nactiOkoli(k.x, k.z, true); snimek(2);
     v.tlacitko = document.querySelector('#mluv').textContent; const pokecy = lide.pamet.pokecy; lide.promluv(); v.pokec = ui.otevreno && lide.pamet.pokecy === pokecy + 1 && text().length > 5; const x0 = k.x, z0 = k.z; snimek(90); v.stoji = Math.hypot(k.x - x0, k.z - z0) < 0.05; tl()[1].click(); v.vtip = text().length > 20 && tl().length === 2; tl()[0].click(); snimek(30);
     v.placak = !ui.otevreno && lide.pamet.placaky > 0 && k.gesto?.typ === 'placak' && Math.hypot(k.x - h.poloha.x, k.z - h.poloha.z) < 1.3; snimek(200); v.jdeDal = k.stoji <= 0 && !k.gesto;
     lide.pamet.potkal = {}; h.presun(k.x + 1.2, k.z); fyzika.nactiOkoli(k.x, k.z, true); snimek(2); lide.promluv(); tl()[0].click(); v.tip = tl().length; if (v.tip === 2) tl()[0].click(); else mise.rozhovor.zavri(); v.cil = !!mise.cilCesty(); mise.nastavCil(null);

@@ -73,7 +73,7 @@ export class Mise {
     this.kKolu(z); h.presun(z.start.x, z.start.z); h.natoceni = kamera.uhel = z.start.u; kamera.skoc(h.poloha); this.rozhovor.zavri(); this.zacni(z);
   }
   private vyhodnot(z: Zadani, v: Vysledek) {
-    this.konec(); const stare = this.postup[z.id], novaCepice = v.hvezd === 3 && !this.maCepici; if (novaCepice) { this.maCepici = this.nosi = this.cepice.visible = true; }
+    this.konec(); const stare = this.postup[z.id], novaCepice = v.hvezd === 3 && !this.maCepici; if (novaCepice) { this.maCepici = this.nosi = this.cepice.visible = true; this.zmenaCepice(); }
     if (v.hvezd) { this.postup[z.id] = { hvezd: Math.max(v.hvezd, stare?.hvezd ?? 0), cas: stare && stare.hvezd >= v.hvezd ? Math.min(stare.cas, v.cas) || v.cas : v.cas }; } this.uloz();
     const text = (v.hvezd === 3 && !novaCepice && v.opakovane) || v.text, penize = v.vydelek ? ` ${z.zadani.odmena.replace('{kolik}', String(v.vydelek)).replace('{celkem}', String(this.s.prusvih.mince))}` : '';
     const zavri = { text: v.hvezd ? T.diky : T.nechat, udelej: () => this.rozhovor.zavri() }, znovu = { text: T.znovu, udelej: () => this.znovu(z) };
@@ -94,7 +94,8 @@ export class Mise {
   }
   // --- čepice v batohu ---
   textCepice() { return this.nosi ? T.cepiceNe : T.cepiceAno; }
-  prevlecCepici() { this.nosi = this.cepice.visible = this.maCepici && !this.nosi; this.uloz(); }
+  zmenaCepice = () => {}; tvarCepice() { return this.cepice.geometry.clone(); }
+  prevlecCepici() { this.nosi = this.cepice.visible = this.maCepici && !this.nosi; this.uloz(); this.zmenaCepice(); }
 
   // --- cíl vybraný na mapě ---
   nastavCil(c: { x: number; z: number; jmeno: string; dosah: number } | null) { if (this.bezi) return; if (this.prosba) this.predMisi(); this.ukaz = null; this.vlastni = c && { ...c, bod: { x: c.x, z: c.z } }; }

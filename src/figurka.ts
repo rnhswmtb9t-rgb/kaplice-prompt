@@ -6,7 +6,7 @@ import { OBLEK, Postava } from './postava';
 import type { Vozidlo } from './vozidlo';
 
 export class Figurka {
-  readonly postava: Postava; readonly kde: THREE.Vector3; mava = false; private uhel: number; private odskok = 0; private smer = { x: 0, z: 0 }; private bok = 0; private vidi = true; private krok = { x: 0, z: 0, cas: 0, k: 0 };
+  readonly postava: Postava; readonly kde: THREE.Vector3; mava = false; sedi = false; private uhel: number; private odskok = 0; private smer = { x: 0, z: 0 }; private bok = 0; private vidi = true; private krok = { x: 0, z: 0, cas: 0, k: 0 };
   constructor(scena: THREE.Scene, private mapa: Mapa, public doma: { x: number; z: number; u: number }, obleceni: Partial<typeof OBLEK>, private dohled = 110) {
     this.postava = new Postava({ ...OBLEK, ...obleceni }); this.postava.pridejDo(scena); this.uhel = doma.u; this.kde = new THREE.Vector3(doma.x, mapa.vyska(doma.x, doma.z), doma.z);
   }
@@ -30,6 +30,7 @@ export class Figurka {
     kde.x = doma.x + this.smer.x * this.bok + this.krok.x * this.krok.k; kde.z = doma.z + this.smer.z * this.bok + this.krok.z * this.krok.k;
     const vzduch = this.odskok ? Math.max(0, Math.sin(Math.min(1, this.odskok / 0.6) * Math.PI)) * 0.8 : 0, zem = this.mapa.vyska(kde.x, kde.z); kde.y = zem + vzduch;
     const cil = d < 16 ? Math.atan2(-(hrac.x - kde.x), -(hrac.z - kde.z)) : doma.u, r = cil - this.uhel; this.uhel += Math.atan2(Math.sin(r), Math.cos(r)) * Math.min(1, dt * 6);
+    if (this.sedi) { this.postava.sedni(dt, kde, doma.u, 0); return; }
     this.postava.stoj(dt, kde, this.uhel, (this.mava && !this.gesto) || vzduch > 0, zem); this.postava.zagestikuluj(dt);
   }
 }

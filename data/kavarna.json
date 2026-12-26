@@ -1,0 +1,27 @@
+{
+  "popis": "Kavárna KAPUČÍNO v Masné: nabídka, hosté a drby. Vnitřek i lidé jsou vymyšlení. dousek = co se děje při jednotlivých doušcích nebo soustech, konec = po dojedení. ucinek rychlost = kolik vteřin se pak běhá rychleji.",
+  "jmeno": "KAPUČÍNO", "dvere": { "x": 58.2, "z": 61.7, "u": -1.4 },
+  "texty": { "objednat": "Objednat", "nabidka": "Co to bude?", "dat": "Dát si", "cena": "{kolik} min.", "sednout": "Posadit se", "vstat": "Vstát", "upit": "Upít", "kousnout": "Kousnout", "mam": "Nejdřív dopij, co už máš.", "chudy": "Na tohle chybí mince. Voda z kohoutku je zdarma a taky mokrá.", "nesu": "Najdi si místo a posaď se.", "bezKavy": "Sedí se pěkně. S kávou by se sedělo ještě líp.", "nedopito": "Hrníček zůstává v kavárně. Mimochodem je jich tu už jen pět.", "rychlost": "Kofein! Nohy samy běží. ({kolik} s)", "odpocinek": "Paráda. Chvilka klidu." },
+  "nabidka": [
+    { "id": "kapucino", "jmeno": "Kapučíno s obláčkem", "cena": 8, "druh": "hrnek", "barva": "#c99a6b", "pena": true, "rychlost": 25, "dousek": ["Pěna až na nose.", "Ten obláček vypadá jako Blančák.", "Teplo jde až do palců.", "Svět je najednou o trochu hezčí."], "konec": "Na dně zbylo srdíčko. Nebo skvrna. Srdíčko." },
+    { "id": "espreso", "jmeno": "Espreso KAPKA TMY", "cena": 6, "druh": "hrnicek", "barva": "#3a2218", "rychlost": 40, "dousek": ["Oči se otevřely samy.", "Slyším barvy!"], "konec": "Dva doušky a srdce hraje techno." },
+    { "id": "kakao", "jmeno": "Kakao HUŇÁČ", "cena": 7, "druh": "hrnek", "barva": "#7a4a30", "pena": true, "dousek": ["Marshmallow plave jako kachna.", "Tohle je objetí v hrnku.", "Knírek od kakaa: nasazen.", "Ještě jeden doušek dětství."], "konec": "Kakao došlo. Dětství zůstává." },
+    { "id": "limonada", "jmeno": "Limonáda OKURKA", "cena": 6, "druh": "sklenice", "barva": "#a9d06a", "dousek": ["Okurka v pití. Kdo to vymyslel? Génius.", "Brčko dělá chrrr.", "Led cinká jako mince."], "konec": "Zbyla okurka. A otázky." },
+    { "id": "vetrnik", "jmeno": "Větrník VICHŘICE", "cena": 9, "druh": "talir", "barva": "#c98a45", "dousek": ["Karamel lepí jako sousedčiny drby.", "Šlehačka utíká na druhou stranu.", "Vidlička? Ruce jsou taky vidlička.", "Tohle byl půlkilový kus."], "konec": "Talíř je čistý. Ruce ne." },
+    { "id": "bublanina", "jmeno": "Bublanina od Květy", "cena": 7, "druh": "talir", "barva": "#e2b566", "dousek": ["Třešeň! S peckou. Pozor.", "Chutná jako neděle.", "Drobky na tričku se počítají jako druhá porce."], "konec": "Pecek bylo sedm. To prý nosí štěstí." }
+  ],
+  "obsluha": { "jmeno": "Květa", "hlas": 250, "obleceni": { "vrch": "#f1eee4", "vlasy": "#6d3f28", "doplnky": ["zastera", "drdol"] }, "hlasky": ["Vítej v KAPUČÍNU! Sedni si, kam chceš. Kromě toho kocoura.", "Dneska peču bublaninu. Včera taky. Zítra taky.", "Kávu, kakao, nebo klid? Klid je zdarma."] },
+  "noc": "Už zavírám. Ale kávovar ještě neusnul, tak pojď.",
+  "hoste": [
+    { "jmeno": "Paní Libuše", "hlas": 240, "obleceni": { "vrch": "#7f5a92", "vlasy": "#d9d5cc", "doplnky": ["brylky"] } },
+    { "jmeno": "Pan Otakar", "hlas": 145, "obleceni": { "vrch": "#5b6f4a", "vlasy": "#a09a90", "doplnky": ["knir"] } },
+    { "jmeno": "Slečna s knížkou", "hlas": 255, "obleceni": { "vrch": "#c9883c", "vlasy": "#2c2320", "doplnky": ["ohon"] }, "hlasky": ["Psst. Zrovna se to začíná zamotávat.", "Vrah je zahradník. Teda myslím. Jsem na straně čtyři.", "Tuhle stránku čtu potřetí. Je tu moc dobrá bublanina."] }
+  ],
+  "drby": [
+    ["Slyšel jsi, že na náměstí viděli kozu?", "To byl starosta v kabátě.", "Starosta nejí zelí z truhlíku!"],
+    ["Prý na Blančáku v noci něco svítí.", "To je měsíc, Libuško.", "Měsíc nebliká třikrát krátce!"],
+    ["Strážník Klimeš dal včera pokutu holubovi.", "Za co?", "Za parkování na přechodu."],
+    ["Pan Kapřík prý chytil rybu. Tááákhle velkou.", "Tu, co má na fotce?", "Ne, tu, co má v povídání."],
+    ["Dáme si ještě jednu bublaninu?", "Už jsme měli čtyři.", "To byla ale včerejší čtyřka."]
+  ]
+}

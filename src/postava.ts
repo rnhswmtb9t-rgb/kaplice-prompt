@@ -1,12 +1,12 @@
 // Panáček složený z jednoduchých tvarů. Chůze, běh i šlapání se počítají, nejsou to hotové animace.
 import * as THREE from 'three';
-import { DOPLNKY } from './doplnky';
 import { TRVA, type Hraje } from './gesta-pohyb';
-import { barva, dil, kvadr, slep } from './tvary';
+import { OBLEK, tvarHlavy, tvarNohy, tvarRuky, tvarTrupu, type Vzhled } from './postava-tvary';
+import { dil, slep } from './tvary';
 
-export const OBLEK = { kuze: '#e8b48f', vrch: '#c8402f', spodek: '#33475f', boty: '#f2efe6', vlasy: '#5a3a26', batoh: '#e0b13f' as string | null, cepice: null as string | null, vesta: null as string | null, doplnky: [] as string[] };
+export { OBLEK, type Vzhled };
 
-export type Naradi = 'florbalka' | 'baterka' | 'megafon' | 'selfie';
+export type Naradi = 'florbalka' | 'baterka' | 'megafon' | 'selfie' | 'kosik' | 'salek';
 
 export class Postava {
   readonly telo = new THREE.Group();
@@ -15,26 +15,25 @@ export class Postava {
   readonly drzak = new THREE.Group(); readonly hul = new THREE.Group(); naradi: Naradi | null = null; svih = 0; zvednuto = 0;
   readonly stin: THREE.Mesh; private faze = 0; private lezi = 0;
 
-  constructor(o = OBLEK) {
-    const kusy = [barva(new THREE.CylinderGeometry(0.2, 0.25, 0.62, 7).scale(1, 1, 0.75).translate(0, 0.36, 0), o.vrch), barva(new THREE.IcosahedronGeometry(0.2, 1).translate(0, 0.88, 0), o.kuze),
-      barva(new THREE.SphereGeometry(0.225, 8, 5, 0, Math.PI * 2, 0, 1.75).rotateX(0.25).translate(0, 0.92, 0.03), o.vlasy)];
-    for (const x of [-0.075, 0.075]) kusy.push(kvadr(0.034, 0.05, 0.02, x, 0.9, -0.186, '#2b2a33'));      // oči a pusa
-    kusy.push(kvadr(0.066, 0.016, 0.02, 0, 0.8, -0.178, '#8a4a3c'), ...[-1, 1].map((s) => kvadr(0.02, 0.018, 0.02, s * 0.039, 0.811, -0.177, '#8a4a3c')));
-    if (o.batoh) kusy.push(kvadr(0.3, 0.36, 0.16, 0, 0.4, 0.24, o.batoh));
-    if (o.vesta) kusy.push(barva(new THREE.CylinderGeometry(0.225, 0.26, 0.4, 7).scale(1, 1, 0.78).translate(0, 0.42, 0), o.vesta), barva(new THREE.CylinderGeometry(0.25, 0.257, 0.07, 7).scale(1, 1, 0.8).translate(0, 0.4, 0), '#f2f2ea'));
-    if (o.cepice) kusy.push(barva(new THREE.CylinderGeometry(0.27, 0.23, 0.13, 8).translate(0, 1.08, 0.01), o.cepice), kvadr(0.3, 0.03, 0.16, 0, 1.02, -0.25, '#1d2229'));
-    for (const d of o.doplnky) kusy.push(...DOPLNKY[d]());
-    this.trup.add(dil(slep(...kusy)));
+  private hlavni = dil(new THREE.BufferGeometry());
+
+  constructor(o: Vzhled = OBLEK) {
+    this.trup.add(this.hlavni);
     for (const s of [-1, 1]) {
-      const noha = dil(slep(kvadr(0.17, 0.74, 0.19, 0, -0.37, 0, o.spodek), kvadr(0.18, 0.1, 0.3, 0, -0.79, -0.05, o.boty))); noha.position.set(0.11 * s, 0.84, 0);
-      const ruka = dil(slep(kvadr(0.12, 0.44, 0.14, 0, -0.22, 0, o.vrch), kvadr(0.11, 0.14, 0.12, 0, -0.5, 0, o.kuze))); ruka.position.set(0.28 * s, 0.6, 0); ruka.rotation.z = 0.12 * s;
+      const noha = dil(new THREE.BufferGeometry()), ruka = dil(new THREE.BufferGeometry()); noha.position.set(0.11 * s, 0.84, 0); ruka.position.set(0.28 * s, 0.6, 0); ruka.rotation.z = 0.12 * s;
       this.nohy.push(noha); this.ruce.push(ruka); this.telo.add(noha); this.trup.add(ruka);
     }
+    this.oblec(o);
     this.drzak.position.y = -0.52; this.ruce[1].add(this.drzak); this.trup.add(this.hul);
     this.trup.position.y = 0.82; this.telo.add(this.trup);
     this.stin = new THREE.Mesh(new THREE.CircleGeometry(0.42, 16).rotateX(-Math.PI / 2),
       new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: 0.15, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
     this.stin.renderOrder = 2;
+  }
+  // Převlékne postavu: tvary se vymění, pohyb a věci v rukou zůstanou.
+  oblec(o: Vzhled) {
+    const [n, r] = [tvarNohy(o), tvarRuky(o)]; for (const m of [this.hlavni, ...this.nohy, ...this.ruce]) m.geometry.dispose();
+    this.hlavni.geometry = slep(...tvarTrupu(o), ...tvarHlavy(o)); for (const m of this.nohy) m.geometry = n; for (const m of this.ruce) m.geometry = r; this.telo.scale.set(o.sirka * o.vyska, o.vyska, o.sirka * o.vyska);
   }
   pridejDo(scena: THREE.Scene) { scena.add(this.telo, this.stin); }
   odeber() { this.telo.removeFromParent(); this.stin.removeFromParent(); this.telo.traverse((m) => { if (m instanceof THREE.Mesh) m.geometry.dispose(); }); this.stin.geometry.dispose(); (this.stin.material as THREE.Material).dispose(); }
@@ -71,12 +70,18 @@ export class Postava {
     this.ruce[1].rotation.z = !this.drzi && mava ? 0.35 + Math.sin(t * 9) * 0.35 : 0.12;
   }
 
+  // Sedí na židli. zvedni = pravá ruka jde s hrnkem k puse (0 až 1).
+  sedni(dt: number, kde: THREE.Vector3, natoceni: number, zvedni: number) {
+    this.obnov(dt, kde, natoceni, 0, true, kde.y); const t = performance.now() / 1000; this.telo.position.y = kde.y - 0.27; this.trup.rotation.x = -0.06 - 0.1 * zvedni; this.nohy[0].rotation.x = 1.42; this.nohy[1].rotation.x = 1.36 + Math.sin(t * 1.3) * 0.05;
+    this.ruce[0].rotation.x = 0.75; this.ruce[1].rotation.x = 0.75 + 1.35 * zvedni; this.ruce[1].rotation.z = 0.12 - 0.5 * zvedni; this.stin.visible = false;
+  }
+
   // Ruce s nástrojem se kreslí přes běžnou chůzi, ale pod gestem.
   drzNastroj(dt: number) {
     const [r0, r1] = this.ruce, n = this.naradi; if (!n) return;
     if (n === 'florbalka') { this.svih = Math.max(0, this.svih - dt * 3.2); const s = this.svih; r0.rotation.x = 0.95; r0.rotation.z = 0.35; r1.rotation.x = 0.7; this.hul.rotation.y = this.zvednuto * -1.1 + Math.sin(Math.min(1, s * 1.3) * Math.PI) * 0.9; this.trup.rotation.y = this.hul.rotation.y * 0.45; return; }
     r0.rotation.z = -0.12;
-    if (n === 'baterka') r1.rotation.x = 1.15; else if (n === 'selfie') { r1.rotation.x = 1.62; r1.rotation.z = -0.1; } else { const k = this.zvednuto; r1.rotation.x = 0.35 + 1.85 * k; r1.rotation.z = 0.12 - 0.6 * k; }
+    if (n === 'kosik') { r1.rotation.x *= 0.25; r1.rotation.z = 0.3; } else if (n === 'baterka' || n === 'salek') r1.rotation.x = 1.15; else if (n === 'selfie') { r1.rotation.x = 1.62; r1.rotation.z = -0.1; } else { const k = this.zvednuto; r1.rotation.x = 0.35 + 1.85 * k; r1.rotation.z = 0.12 - 0.6 * k; }
     this.drzak.quaternion.copy(r1.quaternion).invert();
   }
 
