@@ -21,9 +21,9 @@ function rastr(R, r, styl) {
   if (r.pilire) for (let i = 0; i <= r.n; i++) { const s = r.od + k * i; R.kvadr(s - (k - w) / 2 * 0.8, s + (k - w) / 2 * 0.8, r.pilire[0], r.pilire[1], 0.2, r.pilire[2]); }
 }
 // Balkon: betonová deska se skleněným zábradlím
-function balkon(R, s0, s1, z, h = 1.5, sklo = '#a7c3c4', deska = '#8d8f8e') {
+function balkon(R, s0, s1, z, h = 1.5, sklo = '#a7c3c4', deska = '#8d8f8e', tl = 0.2) {
   const d = b(deska), c = b(sklo);
-  R.kvadr(s0, s1, z - 0.2, z, h, deska); R.ctyr(R.bod(s0, z - 0.2, 0), R.bod(s1, z - 0.2, 0), R.bod(s1, z - 0.2, h), R.bod(s0, z - 0.2, h), d);
+  R.kvadr(s0, s1, z - tl, z, h, deska); R.ctyr(R.bod(s0, z - tl, 0), R.bod(s1, z - tl, 0), R.bod(s1, z - tl, h), R.bod(s0, z - tl, h), d);
   R.kvadr(s0, s1, z, z + 1, h, sklo, h - 0.06); R.ctyr(R.bod(s1, z, h - 0.06), R.bod(s0, z, h - 0.06), R.bod(s0, z + 1, h - 0.06), R.bod(s1, z + 1, h - 0.06), c);
   for (const s of [s0, s1]) { const a = [R.bod(s, z, 0), R.bod(s, z, h), R.bod(s, z + 1, h), R.bod(s, z + 1, 0)]; R.ctyr(...a, c); R.ctyr(...a.reverse(), c); }
 }
@@ -96,11 +96,13 @@ export function postavSkoly(data, zem, doDomu, napisy) {
     const hlavni = { stena: '#ece8d2', strecha: '#8f9190', ...x };
     if (x.skelet) skelet(x.skelet, x.skelet.nula ?? zem(...x.skelet.roh), ven);
     for (const k of x.bloky ?? []) {
-      const d = { ...hlavni, steny: null, ...k }, o = nahoru(k.obrys), v = d.nula + d.v, pata = Math.min(d.nula, ...o.map((p) => zem(...p))) - 0.6;
+      const d = { ...hlavni, steny: null, ...k }, o = nahoru(k.obrys), v = d.nula + d.v, pata = d.nastavba ? d.nula - 0.05 : Math.min(d.nula, ...o.map((p) => zem(...p))) - 0.6;
+      // „sikma“ = pultová střecha, která od dané čáry klesá; „nastavba“ = blok stojí na jiném bloku, ne na zemi
+      const S = d.sikma, vyska = S ? (p) => v - S.sklon * Math.max(0, (p[0] - S.od[0]) * S.smer[0] + (p[1] - S.od[1]) * S.smer[1]) : () => v;
       // Stěna rozdělená na různobarevné svislé pruhy (panelák)
       const barvy = new Map(), obrys = []; o.forEach((p, i) => { const q = o[(i + 1) % o.length], pruhy = d.pruhy?.[i % d.pruhy.length]; if (!pruhy) { obrys.push(p); return; } let od = 0; for (const [kam, hex] of pruhy) { const a = [p[0] + (q[0] - p[0]) * od, p[1] + (q[1] - p[1]) * od]; obrys.push(a); barvy.set(a, hex); od = kam; } });
-      plast({ obrys, oblasti: [{ meze: [], vyska: () => v }], vyska: () => v, spodek: v, nula: d.nula, pata, strecha: b(d.strecha), plocha: true, zrno: x.zrno ?? 9, stena: (p) => b(barvy.get(p) ?? d.stena), druhSteny: () => [d.druh ? STENA[d.druh] : STENA.plocha, 0] }, ven);
-      o.forEach((p, i) => { const q = o[(i + 1) % o.length], { L, u, n } = smer(p, q), R = rysovac(p, u, n, d.nula, ven); if (d.sokl !== null) R.kvadr(-0.04, L + 0.04, pata - d.nula, d.vyskaSoklu ?? 0.3, 0.05, d.sokl ?? '#8f8f8b'); R.kvadr(-0.08, L + 0.08, d.v - 0.12, d.v + 0.07, 0.1, d.lem ?? '#55575a'); });
+      plast({ obrys, oblasti: [{ meze: [], vyska }], vyska, spodek: S ? Math.min(...o.map(vyska)) : v, nula: d.nula, pata, strecha: b(d.strecha), plocha: !S, presah: 0, zrno: x.zrno ?? 9, stena: (p) => b(barvy.get(p) ?? d.stena), druhSteny: () => [d.druh ? STENA[d.druh] : STENA.plocha, 0] }, ven);
+      o.forEach((p, i) => { const q = o[(i + 1) % o.length], { L, u, n } = smer(p, q), R = rysovac(p, u, n, d.nula, ven); if (d.sokl !== null) R.kvadr(-0.04, L + 0.04, pata - d.nula, d.vyskaSoklu ?? 0.3, 0.05, d.sokl ?? '#8f8f8b'); const lem = d.lem ?? '#55575a'; if (!S) { R.kvadr(-0.08, L + 0.08, d.v - 0.12, d.v + 0.07, 0.1, lem); return; } const a = vyska(p) - d.nula, c = vyska(q) - d.nula; R.ctyr(R.bod(-0.08, a - 0.14, 0.12), R.bod(L + 0.08, c - 0.14, 0.12), R.bod(L + 0.08, c + 0.08, 0.12), R.bod(-0.08, a + 0.08, 0.12), b(lem)); R.ctyr(R.bod(-0.08, a + 0.08, 0.12), R.bod(L + 0.08, c + 0.08, 0.12), R.bod(L + 0.08, c + 0.08, -0.1), R.bod(-0.08, a + 0.08, -0.1), b(lem)); });
       for (const w of k.steny ?? []) stenaBudovy(w, d.nula, ven, napisy, d);
     }
     for (const k of x.valce ?? []) valec(k, x.nula, Math.min(x.nula, zem(...k.stred)) - 0.6, ven);

@@ -7,14 +7,14 @@
 | Výšky terénu DMR 5G a povrchu DMP 1G, stínování v `hranice-sveta.jpg` (převzorkováno na mřížku asi 2 m) | ČÚZK, 2026 | CC BY 4.0 | https://atom.cuzk.gov.cz/ |
 | Poloha a výška stromů (rozdíl DMP 1G a DMR 5G, zjednodušeno) | ČÚZK, 2026 | CC BY 4.0 | https://atom.cuzk.gov.cz/ |
 | Sgrafita na domě č. p. 215 (`data/sgrafito.webp`), upraveno: narovnáno, zmenšeno, převedeno na dvě barvy, okna vynechána. Úprava je pod stejnou licencí | Sandik | CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Kaplice,_d%C5%AFm_%C4%8Dp_215,_pr%C5%AF%C4%8Del%C3%AD.jpg |
-| Letecký snímek (ortofoto), jen jako předloha pro tvary dvora č. 206, Novohradské, škol, polikliniky, staveniště a Linecké; ve hře ani v repozitáři není | ČÚZK, 2026 | CC BY 4.0 | https://geoportal.cuzk.gov.cz/ |
+| Letecký snímek (ortofoto), jen jako předloha pro tvary dvora č. 206, Novohradské, škol, polikliniky, staveniště, Linecké a Českobudějovické; ve hře ani v repozitáři není | ČÚZK, 2026 | CC BY 4.0 | https://geoportal.cuzk.gov.cz/ |
 | Modely, ikona hry a textury | vlastní, vytvořené kódem | – | – |
 
 ČÚZK požaduje uvedení zdroje ve tvaru „ČÚZK, rok“ a popis úprav.
 
 ## Fotky, podle kterých je postavené náměstí
 
-Průjezd, dvůr č. 206, Novohradská, školy, poliklinika, staveniště a Linecká vznikly podle vlastních fotek autora hry (26. 12. 2026), ty nejsou zveřejněné.
+Průjezd, dvůr č. 206, Novohradská, školy, poliklinika, staveniště, Linecká a Českobudějovická vznikly podle vlastních fotek autora hry (26. 12. 2026), ty nejsou zveřejněné.
 
 Sloužily jen jako předloha pro vlastní modely. Ve hře ani v repozitáři nejsou (kromě sgrafit uvedených výše).
 

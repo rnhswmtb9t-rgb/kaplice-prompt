@@ -28,13 +28,18 @@ Značky aut, loga a jména firem se do hry nepřenášejí, místo nich jen obec
 | 9381 | Náměstí: růžový dům a zelená lékárna, dnešní stav | 116178844, 116178570 |
 | 9382–9387 | Průjezd a dvůr domu č. 206 na náměstí | 116179205 |
 | 9388 | Českobudějovická z náměstí dolů: růžovošedý bytový dům vlevo, zdobený žlutý dům č. 41 vpravo | 116179164, 116178503, 116179500 |
-| 9389 | Roh Českobudějovické a Horské: růžový dům s bistrem, žlutý dům se štítem a vázami | 116173624, 116172798 |
+| 9389 | Roh Českobudějovické a Horské: růžový dům s bistrem, žlutý dům se štítem a vázami (poloha dopočítaná z úhlů na fotce) | 116173624, 116172499 |
 | 9389, 9390 | Bílý domek s vikýřem, trafostanice a parkoviště u parku | 116172589, 116173040 |
 | 9391 | Nízký světlý dům za kamennou zdí, vpravo park | 116172379 |
 | 9391, 9392 | Růžový bytový dům č. 920, Pod Vyhlídkou | 116173018 |
 | 9393, 9396 | Parkoviště mezi Českobudějovickou a Pod Vyhlídkou, záhony s trávami, zídka s červeným plotem, naproti park | u 116172379 |
 | 9394 | Pěšina do kopce od parkoviště ke školce, vpravo vzadu poliklinika | mezi 116172379 a 116173695 |
 | 9395 | Růžový bytový dům č. 920 z boku, garáže | 116173018 |
+| 9397 | Pod Vyhlídkou: oranžové bytovky z parkoviště | 1562178271, 1562178272 |
+| 9398 | Růžový bytový dům č. 920 od západu | 116173018 |
+| 9399 | Poliklinika od parkoviště v Pod Vyhlídkou | u 1562178271 |
+| 9400 | Kontejnery a oranžová bytovka zblízka | 1562178271 |
+| 9401 | Od domu č. 920 k parkovišti Na Vyhlídce | u 116172379 |
 
 ## Co k tomu řekl autor
 - Dvůr za průjezdem domu č. 206 **není slepý**, dá se z něj i jinudy `[OVĚŘIT]` kudy. Ve hře je zatím úzký průchod zadním domem do Dlouhé, jen pro pěší a kolo.

@@ -4,8 +4,8 @@ import type { Mapa } from './mapa';
 
 import { ocaruj } from './svetlo';
 
-const DETAIL = 190;       // do téhle vzdálenosti se kreslí i chodníky a bílé čáry
-const DROBNOSTI = 45;     // a do téhle od kraje dlaždice i hrany říms, parapetů a prken
+const DETAIL = 130;       // do téhle vzdálenosti se kreslí i chodníky a bílé čáry
+const DROBNOSTI = 25;     // a do téhle od kraje dlaždice i hrany říms, parapetů a prken
 
 interface Dlazdice { x: number; z: number; zaklad: THREE.Mesh; povrch: THREE.Mesh; blizke: [number, number]; jemne: [number, number]; hrube: [number, number]; detail: number; konec: number; celkem: number }
 

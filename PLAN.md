@@ -98,8 +98,10 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] ZŠ Fantova, ZŠ Školní, poliklinika, lékárna, školka, obchody Na Vyhlídce, panelák s anténami, nové bytovky a staveniště s otáčecím jeřábem podle autorových fotek (`data/skoly-domy.json`, 26. 12. 2026)
 - [x] Školy, poliklinika a staveniště: autor pokračuje dál bez připomínek
 - [x] Linecká: hasiči, kino s kavárnou, velký žlutý dům se štítem, krémová škola s dřevěným plotem, celá severní řada domů, posilovna a květinářství (`data/linecka-domy.json`, 26. 12. 2026)
-- [ ] 🛑 Linecká: schválení autora
-- [ ] Autor chce postavit všechny části, pořadí nechal na Claudovi. Zbývá: D) Českobudějovická s parkovištěm a domem č. 920; ovál čeká na fotky
+- [x] 🛑 Linecká: autor neměl připomínky a poslal fotky k další části
+- [x] Českobudějovická: domy od náměstí po Horskou, bistro, parkoviště se záhony, dům č. 920, oranžové bytovky v Pod Vyhlídkou, trafostanice (`data/ceskobudejovicka-domy.json`, 26. 12. 2026)
+- [ ] 🛑 Českobudějovická: schválení autora
+- [ ] Autor chce postavit všechny části, pořadí nechal na Claudovi. Zbývá ovál s hřištěm, hlavní vchod ZŠ Školní a malba na žluté školce; všechno čeká na fotky
 - [ ] Ruční modely: obchody, park, Blančák, Malše s mostkem
 - [ ] Další mise, vrtulník, vyladění
 
@@ -116,6 +118,7 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - `[OVĚŘIT]` Kam vede druhý východ ze dvora č. 206 a jestli jím jezdí auta (ve hře úzký průchod do Dlouhé, odhad podle fotky a leteckého snímku)
 - `[OVĚŘIT]` Strany domu č. 206 do Dlouhé a Pivovarské a domy v Novohradské zezadu (bez fotek, jen jednoduché zdi)
 - `[OVĚŘIT]` Zadní strany obou škol, polikliniky, bytovek a obchodů (bez fotek, odhad podle viditelných stran), motiv malby na školce, rozestavěný dům na staveništi je vymyšlený
+- `[OVĚŘIT]` Českobudějovická: nárožní dům 116178674, průčelí velkého žlutého domu 116172798 a zadní strany domů jsou odhad
 - `[OVĚŘIT]` Linecká: domy č. 390 a 414 jsou odhad (na fotkách nejsou vidět), zadní strany také; hasičské auto před hasiči je přidané navíc
 - `[OVĚŘIT]` Kulturní dům zboku a zezadu a boky nádraží, které fotky neukazují (ve hře jen jednoduché zdi s pár okny)
 - `[OVĚŘIT]` Čísla stanovišť na nástupišti a velká šedá hala v Tržní naproti nádraží
