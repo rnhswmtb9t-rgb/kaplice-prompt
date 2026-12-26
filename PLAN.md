@@ -1,6 +1,6 @@
 # Plán
 
-**Stav:** etapy 1, 2 a 4 jsou schválené autorem. Etapa 3 čeká na fotky náměstí, etapa 5 na výběr příběhu.
+**Stav:** etapy 1, 2 a 4 jsou schválené autorem. Etapa 3 čeká na fotky náměstí, etapa 5 na pokyn autora (mise jsou vybrané, zatím se nestaví).
 
 Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo schválení autora.
 
@@ -9,6 +9,8 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - Blančák = Suchý vrch, 591 m (48.74166, 14.50227), asi 710 m od kašny, součást hlavní mapy
 - Florbal: silniční smyčka mezi bytovkami u Šumavské (přibližně 48.73433, 14.49533), „A?“ v `podklady/mapy/sumavska.png`
 - Kód veřejně na GitHubu, hra zveřejněná přes GitHub Pages; fotky se nenahrávají
+- Místo jednoho dlouhého příběhu budou **samostatné mise** (nahrazuje kapitolu 9 zadání): hráč narazí na postavu nebo místo, zapne misi a za splnění něco dostane. Vybrané mise jsou níže.
+- Strážník se jmenuje **Klimeš**
 - Nejslabší cílový telefon: běžný, 3–4 roky starý
 
 ## Etapa 1: Procházka hrubým městem
@@ -46,11 +48,25 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Dřevěné skokánky (9 ks, místa v `data/skokanky.json`)
 - [x] Schválení autora (jízda autem i na kole vyhovuje)
 
-## Etapa 5: Živé město
-- [ ] 🛑 Před začátkem: rozepsat příběhy A–D (3 dějství, asi 10 úkolů), autor vybere
+## Etapa 5: Živé město a mise
 - [ ] 15–30 chodců podle výkonu, 10–15 hlavních postav s režimem dne a pamětí
-- [ ] Dialogy s volbou a žvatláním, deník, první dějství
-- [ ] Průběžné ukládání příběhu
+- [ ] Dialogy s volbou a žvatláním, deník misí
+- [ ] Systém misí: vykřičník nad postavou nebo místem, přijmout nebo odmítnout, 2–5 minut, při nezdaru hned znovu, odměna
+- [ ] Průběžné ukládání postupu
+- [ ] 🛑 Mise stavět postupně, až autor řekne. Autor vymyslí i vlastní.
+
+### Mise vybrané autorem
+| Mise | O co jde |
+|---|---|
+| Teplá pizza | Rozvézt pět krabic, než vystydnou. Každý náraz jednu rozmačká. |
+| Svatba nestíhá | Ženich zaspal. Dovézt ho přes celé město a nezmuchlat mu oblek. |
+| Král motokrosu | Nasbírat na skokáncích 100 metrů ve vzduchu. |
+| Koza na náměstí | Odchytit ji a odvést domů. Jí všechno, co potká. |
+| Strážník na jeden den | Hráč si půjčí kolo a čepici a pokuty rozdává sám. |
+| Co svítí na Blančáku? | V noci tam bliká světlo a nikdo neví proč. |
+| Kašna zmizela | Kašna chodí po městě a hráč ji hledá (nejlepší kus z příběhu A). |
+| Šumavská liga | Nájezdy na florbal, občas projede auto (minihra Florbal z etapy 6). |
+| Večerní běh | Závod o nejlepší čas (minihra z etapy 6, trasu schvaluje autor). |
 
 ## Etapa 6: Zábava
 - [ ] 🛑 Trasa Večerního běhu ke schválení na mapě
@@ -67,7 +83,7 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 ## Etapa 8: Velké finále
 - [ ] 🛑 Fotky míst druhé priority
 - [ ] Ruční modely: kulturní dům, kostely, školy, obchody, park, Blančák, Malše s mostkem
-- [ ] Zbytek příběhu, vrtulník, vyladění
+- [ ] Další mise, vrtulník, vyladění
 
 ## K ověření
 - `[OVĚŘIT]` Historické údaje ze zadání, než se objeví ve hře (datace kašny, radnice, města)

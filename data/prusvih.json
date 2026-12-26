@@ -1,7 +1,7 @@
 {
   "uskok": ["Jejda!", "Kam se řítíš?!", "Hop!", "Tady je chodník, ne závodiště!", "Já jdu jen pro rohlíky!", "To bylo o fous!", "Zvonek nemáš?!", "Uff. Ještěže cvičím.", "To řeknu tvojí mámě!", "Příště jdu radši kolem."],
   "straznik": {
-    "jmeno": "Strážník Dopisnil",
+    "jmeno": "Strážník Klimeš",
     "start": ["Stát! Teda… prosím, stát!", "Vidím vás! A mám to zapsané!", "Zastavte, mám nový bloček!"],
     "honi": ["Blikám levou! Já totiž blikám!", "Přilba! Kde máte přilbu?!", "Šlapu, co mi předpisy dovolí!", "Zpomalte, nestíhám psát!", "Tohle je v rozporu s paragrafem!"],
     "vzdal": ["Já si vás najdu! Úřední hodiny mám v pondělí.", "Dobře. Ale mrzí mě to.", "Spadl mi řetěz. Máte štěstí."],

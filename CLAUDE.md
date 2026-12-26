@@ -1,7 +1,7 @@
 # KAPLICE: můj hood – pravidla projektu
 
 Webová low-poly 3D hra z města Kaplice, hlavně pro mobil, otevře se odkazem.
-Úplné zadání je v `ZADANI.md`, stav prací v `PLAN.md`. Když se shrnutí a zadání liší, platí zadání.
+Úplné zadání je v `ZADANI.md`, stav prací v `PLAN.md`. Když se shrnutí a zadání liší, platí zadání, kromě pozdějších rozhodnutí autora v `PLAN.md`.
 
 ## Spolupráce
 - Česky, bez žargonu; nový pojem vysvětlit jednou větou. Autor je úplný začátečník.
