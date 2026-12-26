@@ -51,3 +51,8 @@ export const motor = (ktery: number, vyska: number, sila: number) => hraj((z, t)
   const m = motory[ktery] ??= (() => { const o = z.createOscillator(), p = z.createOscillator(), h = z.createGain(), f = z.createBiquadFilter(); o.type = 'sawtooth'; p.type = 'square'; f.type = 'lowpass'; f.frequency.value = 900; h.gain.value = 0; o.connect(f); p.connect(f); f.connect(h).connect(z.destination); o.start(); p.start(); return { o, p, h }; })();
   m.o.frequency.setTargetAtTime(vyska, t, 0.05); m.p.frequency.setTargetAtTime(vyska * 0.502, t, 0.05); m.h.gain.cancelScheduledValues(t); m.h.gain.setTargetAtTime(sila, t, 0.06); m.h.gain.setTargetAtTime(0, t + 0.3, 0.08);
 });
+// Klavír v hotelu: n = o kolik půltónů výš než střední C.
+export const tonKlaviru = (n: number, za = 0) => hraj((z, t) => { const f = 261.63 * 2 ** (n / 12); ton(z, t + za, 'triangle', f, f, 0.7, 0.14); ton(z, t + za, 'sine', f * 2, f * 2, 0.35, 0.05); });
+export const fanfara = () => hraj((z, t) => [[523, 0], [659, 0.12], [784, 0.24], [1047, 0.4]].forEach(([f, d]) => ton(z, t + d, 'square', f, f, 0.22, 0.05)));
+// Svist hodu: krátký šum přes filtr.
+export const svist = () => hraj((z, t) => { ton(z, t, 'sine', 300, 900, 0.18, 0.05); ton(z, t, 'triangle', 500, 1400, 0.14, 0.02); });

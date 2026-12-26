@@ -133,7 +133,7 @@ async function spust() {
   let minulaKvalita = JSON.stringify(volby.kvalita);
   Object.assign(akce, {
     zaseknuti: () => { if (vnitrky.uvnitr) vnitrky.keDverim(); else if (jizda.aktivni) jizda.zaseknuti(); else h.naUlici(); },
-    nasednout: () => { if (ui.otevreno || vnitrky.uvnitr) return; if (jizda.aktivni) jizda.vystupuje = true; else { const v = jizda.pobliz(); if (v) jizda.nasedni(v); } },
+    nasednout: () => { if (ui.otevreno || vnitrky.uvnitr) return; if (jizda.aktivni) jizda.vystupuje = true; else { const v = jizda.pobliz(); if (v && h.pivo > 0) ui.hlaska(`Po alkoholu se neřídí. Ani na kole. Procházka ještě ${Math.ceil(h.pivo)} vteřin.`, 4); else if (v) jizda.nasedni(v); } },
     privolej: (t: Typ) => { if (vnitrky.uvnitr) vnitrky.venHned(); jizda.privolej(t); }, kamera: () => { if (!ui.otevreno && !kamera.foto && !vnitrky.uvnitr) kamera.prepni(); }, preskocit: konecProletu, start: () => zacniProlet(poprve),
     namesti: () => { if (vnitrky.uvnitr) vnitrky.venHned(); if (jizda.aktivni) jizda.vystup(); prusvih.konec(); h.presun(START.x, START.z); h.natoceni = kamera.uhel = 0; zbytek = 0; zacniProlet(true); },
     zmena: () => { pouzijVolby(); const k = JSON.stringify(volby.kvalita); if (k !== minulaKvalita) { minulaKvalita = k; auto = 'stredni'; smiZvysit = true; pouzijKvalitu(); } },
@@ -216,7 +216,7 @@ async function spust() {
     kreslic.info.reset(); zrcadlo.obnov(kreslic, kamera.oko, dt, uroven().zrcadlo); kreslic.render(scena, kamera.oko); nastroje.fotak.poRenderu(platno);
     if (ladeni.obnov(kreslic, h.poloha) && !ui.otevreno && !document.hidden) hlidejPlynulost();
   });
-  if (ladeni.zapnuto) Object.assign(window, { hra: { scena, chodniky, h, kamera, mapa, fyzika, kreslic, ovladani, obloha, prolet, volby, akce, konecProletu, rozsev, jizda, chodci, predmety, prusvih, graf, ui, kasna, pruceli, mise, zrcadlo, postava, hrbitov, naHrbitove, rekord, telefon, lide, nastroje, vnitrky, satnik, kotlina } });   // pro automatickou zkoušku
+  if (ladeni.zapnuto) Object.assign(window, { hra: { THREE: { ShaderMaterial: THREE.ShaderMaterial, DataTexture: THREE.DataTexture, OrthographicCamera: THREE.OrthographicCamera, WebGLRenderTarget: THREE.WebGLRenderTarget, Vector2: THREE.Vector2, DoubleSide: THREE.DoubleSide, RGBAFormat: THREE.RGBAFormat, FloatType: THREE.FloatType }, mesto, scena, chodniky, h, kamera, mapa, fyzika, kreslic, ovladani, obloha, prolet, volby, akce, konecProletu, rozsev, jizda, chodci, predmety, prusvih, graf, ui, kasna, pruceli, mise, zrcadlo, postava, hrbitov, naHrbitove, rekord, telefon, lide, nastroje, vnitrky, satnik, kotlina } });   // pro automatickou zkoušku
   ui.nacteno(1); ui.pripraveno();
   // Uloží hru do telefonu, aby šla otevřít i bez internetu. Až teď, ať se to nepere s načítáním.
   if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => { /* hra funguje i bez toho */ });

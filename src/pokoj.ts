@@ -10,6 +10,8 @@ export type Tvar = THREE.BufferGeometry;
 export interface Misto { x: number; z: number; r: number; text: () => string | null; udelej: () => void; w?: number; otoc?: number }      // w = jak je místo široké (třeba podél regálu)
 export interface Nekdo { f: Figurka; jmeno: string; hlas: number; hlasky: string[]; dal: number }
 export const PATRO = 400, VYSKA_STEN = 3.1;
+// vyska = jak vysoké jsou stěny, odstup = jak daleko stojí kamera, svetla = [slunce, nebe], když má být uvnitř jiné světlo
+export interface Nastaveni { dlazdice?: number; vyska?: number; odstup?: number; bezDveri?: boolean; svetla?: [string, number, string, string, number] }
 
 // Cedulka s textem na obrázku
 export function cedulka(text: string, w: number, v: number, pozadi: string, pismo: string) {
@@ -18,13 +20,14 @@ export function cedulka(text: string, w: number, v: number, pozadi: string, pism
     const t = new THREE.CanvasTexture(p); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return new THREE.Mesh(new THREE.PlaneGeometry(w, v), new THREE.MeshLambertMaterial({ map: t }));
 }
 export class Pokoj {
-  readonly scena = new THREE.Scene(); readonly skupina = new THREE.Group(); readonly mista: Misto[] = []; readonly lide: Nekdo[] = [];
+  readonly scena = new THREE.Scene(); readonly skupina = new THREE.Group(); readonly mista: Misto[] = []; readonly prichody: Record<string, { x: number; z: number; u: number }> = {}; readonly odstup: number; readonly lide: Nekdo[] = [];
   private kusy: Tvar[] = []; private pevne: Tvar[] = []; private zem = { vyska: () => PATRO } as unknown as Mapa;
 
   // stred = kam se místnost na mapě „pověsí“, s × h = šířka a hloubka. Dveře jsou v přední stěně (k +z) v místě dvere.
-  constructor(readonly stred: { x: number; z: number }, readonly s: number, readonly h: number, readonly dvere: number, barvy: { podlaha: string; spara: string; stena: string; pas: string; pozadi: string }, dlazdice = 1) {
+  constructor(readonly stred: { x: number; z: number }, readonly s: number, readonly h: number, readonly dvere: number, barvy: { podlaha: string; spara: string; stena: string; pas: string; pozadi: string }, nast: Nastaveni | number = {}) {
+    const n0: Nastaveni = typeof nast === 'number' ? { dlazdice: nast } : nast, dlazdice = n0.dlazdice ?? 1, VS = n0.vyska ?? VYSKA_STEN, [sb, ss, nb, nz, ns] = n0.svetla ?? ['#fff1dc', 1.55, '#fff8ee', '#cdb79c', 2.1]; this.odstup = n0.odstup ?? 8.5;
     this.scena.background = new THREE.Color(barvy.pozadi); this.scena.fog = new THREE.Fog('#fff', 900, 1500);
-    const slunce = new THREE.DirectionalLight('#fff1dc', 1.55), nebe = new THREE.HemisphereLight('#fff8ee', '#cdb79c', 2.1), k = Math.max(s, h) / 2 + 2, c = slunce.shadow;
+    const slunce = new THREE.DirectionalLight(sb, ss), nebe = new THREE.HemisphereLight(nb, nz, ns), k = Math.max(s, h) / 2 + 2, c = slunce.shadow;
     slunce.position.set(stred.x + 5, PATRO + 17, stred.z + 8); slunce.target.position.set(stred.x, PATRO, stred.z); slunce.castShadow = true; c.mapSize.set(1024, 1024); c.bias = -0.0013; Object.assign(c.camera, { left: -k, right: k, top: k, bottom: -k, near: 2, far: 45 }); c.camera.updateProjectionMatrix();
     this.skupina.position.set(stred.x, PATRO, stred.z); this.scena.add(slunce, slunce.target, nebe, this.skupina);
     // Podlaha z dlaždic nebo prken, kolem tenký sokl
@@ -33,8 +36,8 @@ export class Pokoj {
     if (dlazdice >= 1) for (let i = 1; i < h; i++) zem.push(barva(new THREE.PlaneGeometry(s, 0.03).rotateX(-Math.PI / 2).translate(0, 0.004, -h / 2 + i), barvy.spara));
     // Stěny jsou vidět jen zevnitř. Kamera tak kouká dovnitř i přes přední stěnu, jako do domečku pro panenky.
     const steny: Tvar[] = [];
-    for (const [u, w, d] of [[0, s, h / 2], [Math.PI, s, h / 2], [Math.PI / 2, h, s / 2], [-Math.PI / 2, h, s / 2]]) for (const [y, v, hex, o] of [[VYSKA_STEN / 2, VYSKA_STEN, barvy.stena, 0], [0.5, 1, barvy.pas, 0.01], [0.06, 0.12, barvy.spara, 0.02], [1.02, 0.05, barvy.spara, 0.02]] as const) steny.push(barva(new THREE.PlaneGeometry(w, v).translate(0, y, -d + o).rotateY(u), hex));
-    for (const [x, w, v, y, hex, o] of [[dvere, 1.7, 2.4, 1.2, '#4c4740', 0.03], [dvere, 1.5, 2.25, 1.13, '#bfe0ea', 0.04], [dvere, 0.06, 2.25, 1.13, '#4c4740', 0.05]] as const) steny.push(barva(new THREE.PlaneGeometry(w, v).rotateY(Math.PI).translate(x, y, h / 2 - o), hex));
+    for (const [u, w, d] of [[0, s, h / 2], [Math.PI, s, h / 2], [Math.PI / 2, h, s / 2], [-Math.PI / 2, h, s / 2]]) for (const [y, v, hex, o] of [[VS / 2, VS, barvy.stena, 0], [0.5, 1, barvy.pas, 0.01], [0.06, 0.12, barvy.spara, 0.02], [1.02, 0.05, barvy.spara, 0.02]] as const) steny.push(barva(new THREE.PlaneGeometry(w, v).translate(0, y, -d + o).rotateY(u), hex));
+    if (!n0.bezDveri) for (const [x, w, v, y, hex, o] of [[dvere, 1.7, 2.4, 1.2, '#4c4740', 0.03], [dvere, 1.5, 2.25, 1.13, '#bfe0ea', 0.04], [dvere, 0.06, 2.25, 1.13, '#4c4740', 0.05]] as const) steny.push(barva(new THREE.PlaneGeometry(w, v).rotateY(Math.PI).translate(x, y, h / 2 - o), hex));
     const m = dil(slep(...zem)), n = dil(slep(...steny)); m.castShadow = n.castShadow = false; this.skupina.add(m, n);
     this.dej(slep(barva(new THREE.BoxGeometry(1.7, 0.025, 1).translate(0, 0.012, 0), '#5b4a3a'), barva(new THREE.BoxGeometry(1.5, 0.03, 0.8).translate(0, 0.012, 0), '#8a7458')), dvere, h / 2 - 0.7);
     this.pevne.push(new THREE.BoxGeometry(s + 6, 1, h + 6).translate(0, -0.5, 0)); for (const [x, z, a, b] of [[-s / 2 - 0.5, 0, 1, h + 2], [s / 2 + 0.5, 0, 1, h + 2], [0, -h / 2 - 0.5, s + 2, 1], [0, h / 2 + 0.5, s + 2, 1]]) this.pevne.push(new THREE.BoxGeometry(a, 5, b).translate(x, 2.5, z));
@@ -50,7 +53,9 @@ export class Pokoj {
   clovek(kdo: { jmeno: string; hlas?: number; hlasky: string[]; obleceni: object; dal?: number }, x: number, z: number, u: number) {
     const n: Nekdo = { f: new Figurka(this.scena, this.zem, { x: this.stred.x + x, z: this.stred.z + z, u }, { batoh: null, ...kdo.obleceni }), jmeno: kdo.jmeno, hlas: kdo.hlas ?? 200, hlasky: kdo.hlasky, dal: kdo.dal ?? 0 }; this.lide.push(n); this.pevne.push(new THREE.BoxGeometry(0.5, 1.8, 0.5).translate(x, 0.9, z)); return n;
   }
-  misto(x: number, z: number, r: number, text: string | (() => string | null), udelej: () => void) { this.mista.push({ x, z, r, text: typeof text === 'string' ? () => text : text, udelej }); }
+  misto(x: number, z: number, r: number, text: string | (() => string | null), udelej: () => void, w = 0, otoc = 0) { this.mista.push({ x, z, r, text: typeof text === 'string' ? () => text : text, udelej, w, otoc }); }
+  // Překážka bez vzhledu, třeba schod nebo postel. y = od jaké výšky.
+  zed(x: number, z: number, a: number, v: number, b: number, y = 0) { this.pevne.push(new THREE.BoxGeometry(a, v, b).translate(x, y + v / 2, z)); }
   // Všechno slepí do jednoho kusu a řekne fyzice, kudy se neprojde.
   hotovo(fyzika?: Fyzika) {
     this.skupina.add(dil(slep(...this.kusy))); const b: number[] = [], n: number[] = [];

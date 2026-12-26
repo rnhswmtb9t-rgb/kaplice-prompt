@@ -164,6 +164,7 @@ const PESI = new Set(['footway', 'path', 'cycleway', 'steps', 'pedestrian']);
 const jeMost = (t) => t.znacky.bridge && t.znacky.bridge !== 'no';
 const cesty = tvary.filter((t) => SIRKY[t.znacky.highway] && t.znacky.area !== 'yes' && vMape(t.body));
 const pozemni = cesty.filter((t) => !jeMost(t) && !(t.znacky.tunnel && t.znacky.tunnel !== 'building_passage'));
+if (process.env.VYPIS_CESTY) await writeFile(process.env.VYPIS_CESTY, JSON.stringify(cesty.map((t) => ({ id: t.id, druh: t.znacky.highway, jmeno: t.znacky.name ?? '', sirka: SIRKY[t.znacky.highway], most: jeMost(t), tunel: !!t.znacky.tunnel, body: t.body.map((b) => b.map((v) => +v.toFixed(2))), uzly: t.uzly }))));      // pro kontrolu města
 const barvaCesty = ({ highway: h, barva }) => barva ? barva : h === 'path' || h === 'track' ? B.CESTY.pesina : PESI.has(h) ? B.CESTY.chodnik
   : ['service', 'raceway', 'construction'].includes(h) ? B.CESTY.sluzebni : ['residential', 'living_street'].includes(h) ? B.CESTY.obytna : B.CESTY.silnice;
 // Zjednodušení: ulice se jménem ve městě mají po stranách úzký chodník, i když ho OSM neuvádí.

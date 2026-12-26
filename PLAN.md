@@ -98,15 +98,22 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 
 ### Velká várka (zadal autor 26. 12. 2026)
 - [x] 1. KOTLINA: motokrosová dráha podle mapy a leteckého snímku, skoky, tribuna u rovinky (domek pod startem), jezdci, volná motorka a ježdění s nimi; do budoucna závody
-- [ ] 2. Vnitřek hotelu KORUNA s lobby
-- [ ] 3. Vnitřek čerpací stanice KAPKA
-- [ ] 4. Tělocvična, vchod z oválu: po celé delší straně u oválu tribuna se třemi řadami, basketbalové koše a hřiště, háže se míčem
+- [x] 2. Vnitřek hotelu KORUNA s lobby
+- [x] 3. Vnitřek čerpací stanice KAPKA
+- [x] 4. Tělocvična, vchod z oválu: po celé delší straně u oválu tribuna se třemi řadami, basketbalové koše a hřiště, háže se míčem
 - [ ] 5. Bar DŽUNGLE v podzemí (jméno vybral autor), vchod v průjezdu na náměstí vedle nápisu BAR: tmavý moderní noční bar, DJ, stěna z rostlin
 - [ ] 6. Požár: vznikne, vyjedou hasiči (auto a pět hasičů), hadice, voda, uhašení. Kdy a kde má hořet, se s autorem ještě doladí
 - [ ] 7. Závod na 100 metrů na oválu: běh podle rychlosti klepání, náhodný start, předčasný start je neplatný pokus
 - [ ] 8. Minigolf na koupališti: pět jamek na odrazy, pohled shora
 - [ ] 9. Bistro U DVOU M uvnitř kulturního domu (pivo, drinky, káva, polévka, tortilla), z něj vchod do kina, sezení a film o vzniku hry (autor je ve filmu jen „autor“)
 - [ ] 🛑 Velká várka: schválení autora
+
+### Velký úklid města (zadal autor 26. 12. 2026 večer, má přednost před zbytkem várky)
+- [ ] Zkouška, která sama projde celé město: díry a schody v silnicích, nenavazující silnice, překážky ve vozovce, věci trčící do silnice nebo z domů
+- [ ] Opravit nalezené chyby na silnicích a chodnících
+- [ ] Opravit věci, které visí ve vzduchu, jsou v zemi nebo v domech
+- [ ] Projít město pohledem shora i z ulice a zkontrolovat obrázky
+- [ ] 🛑 Úklid města: schválení autora
 
 ### Mise vybrané autorem
 | Mise | O co jde |

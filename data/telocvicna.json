@@ -1,0 +1,10 @@
+{
+  "popis": "Tělocvična u oválu: vchod prosklenými dveřmi pod přístřeškem, tribuna po celé delší straně u oválu (podle autora), basketbalové hřiště a koše. Zbytek vnitřku a lidé jsou vymyšlení.",
+  "jmeno": "TĚLOCVIČNA", "dvere": { "x": -671.6, "z": -41.6, "u": 0.578 },
+  "texty": { "sednout": "Sednout na tribunu", "vstat": "Vstát", "vzit": "Vzít míč", "mirit": "Mířit na koš", "hodit": "Hodit!", "pustit": "Pustit míč", "daleko": "Odsud by to nedal ani jeřáb. Popojdi ke koši.", "smec": "Smeč z trampolíny!", "zebriny": "Lézt na žebřiny", "navod": "Klepni na „Mířit“ a pak na „Hodit!“, až bude čárka v zeleném.", "skore": "{body} bodů · série {serie}", "rekord": "Nejdelší série {serie}! Hala šílí.",
+    "dal": ["Čistě do síťky!", "ŠVUM! Ani se to nedotklo obroučky.", "Dva body a jeden obdiv.", "Košíkář roku!"], "trojka": ["TROJKA! Z druhého konce vesmíru.", "Tři body! Trenér si sedl."], "vedle": ["O chlup!", "Obroučka řekla ne.", "Koš se uhnul. Určitě.", "Míč měl jiný názor."], "smecDal": ["SMEČ! Koš se ještě houpe.", "Bum! Tohle bude ve zprávách."] },
+  "lide": [
+    { "jmeno": "Trenérka Dvojtaktová", "hlas": 235, "obleceni": { "vrch": "#ec9440", "spodek": "#26425f", "vlasy": "#3a2a22", "strih": "culik", "krk": "pistalka" }, "hlasky": ["Kolena pokrčit, oči na koš, svačinu dolů z hřiště!", "Tři kroky jsou tři kroky. Ne pět a výmluva.", "Kdo nedá koš, dá deset dřepů. Kdo dá, dá jich dvacet, z radosti."] }
+  ],
+  "divaci": [ [0, -9, { "vrch": "#3f7fb5" }, ["My jsme přišli jen kvůli bufetu. Bufet není.", "Hoď! Hoď! Hoooď!"]], [1, -3.3, { "vrch": "#c8402f", "strih": "mikado" }, ["Hezký hod! To byl hod?", "Ze třetí řady je nejlepší vidět na strop."]], [1, 6.6, { "vrch": "#6fae5a", "strih": "plesata", "vous": "plnovous" }, ["Za nás byl koš výš. A míč hranatý.", "Rozhodčí! Žádný tu není? Škoda."]], [2, 2.2, { "vrch": "#8a4fa3", "pokryvka": "ksiltovka", "barva2": "#f0c23a" }, ["Mexickou vlnu! Já začnu. A taky skončím."]] ]
+}

@@ -1,0 +1,25 @@
+{
+  "popis": "Hotel KORUNA v Masné: recepce, bar v hale a pokoj ve čtvrtém patře. Hotel, jména i vnitřek jsou vymyšlené, skutečný dům vypadá jinak.",
+  "jmeno": "HOTEL KORUNA", "dvere": { "x": 65.4, "z": 65.9, "u": 1.822 }, "cenaPokoje": 12,
+  "texty": { "objednat": "Objednat", "nabidka": "Bar v hale", "dat": "Dát si", "cena": "{kolik} min.", "sednout": "Posadit se", "vstat": "Vstát", "upit": "Upít", "kousnout": "Kousnout", "mam": "Nejdřív dopij, co už máš.", "chudy": "Na tohle chybí mince. Pohled na lustr je zdarma.", "nesu": "Tady to je. Pohovka už čeká.", "odpocinek": "Pohoda jako na dovolené. Ve vlastním městě!", "rychlost": "Energie! Nohy poběží rychleji ({kolik} s).", "nedopito": "Číšník sklenici odnesl. Se smutným pohledem.", "alko": "Teď chvíli bez řízení. Výtah se nepočítá.",
+    "recepce": "Promluvit s recepcí", "zvonek": "Zacinkat zvonečkem", "vytah": "Vyjet do 4. patra", "bezKlice": "Výtah chce kartičku od pokoje. Tu má recepce.", "klavir": "Zahrát na klavír", "pokoj": "Pokoj 401", "dolu": "Sjet do haly", "postel": "Vyspat se", "skakat": "Skákat na posteli", "neskakat": "Přestat skákat", "telka": "Pustit televizi", "okno": "Podívat se z okna", "sprcha": "Pustit sprchu", "minibar": "Minibar", "minibarTl": "Otevřít minibar", "rano": "Dobré ráno! Je sedm a postel byla měkká jako obláček.", "sen": "Zdálo se ti, že koza je starostka. Možná to nebyl sen." },
+  "nabidka": [
+    { "id": "dzus", "jmeno": "Džus KRÁLOVSKÝ", "cena": 6, "druh": "sklenice", "barva": "#f0a63a", "dousek": ["Pomeranč s korunkou.", "Brčko je zlaté. Skoro."], "konec": "Šlechta by plakala dojetím." },
+    { "id": "caj", "jmeno": "Čaj o páté (kdykoli)", "cena": 5, "druh": "hrnek", "barva": "#b8763a", "dousek": ["Malíček nahoru!", "Ještě sušenku? Žádná není."], "konec": "Teď bys mohl vládnout menšímu státu. Nebo aspoň hale." },
+    { "id": "dort", "jmeno": "Dortík KORUNKA", "cena": 9, "druh": "talir", "barva": "#d8a7b8", "dousek": ["Marcipánová korunka patří na závěr.", "Kdo to vydržel? Nikdo.", "Vidlička zvoní o porcelán."], "konec": "Korunovace žaludku proběhla úspěšně." }
+  ],
+  "minibar": [
+    { "id": "minivoda", "jmeno": "Voda za cenu studny", "cena": 14, "druh": "sklenice", "barva": "#bfe0ea", "dousek": ["Tohle je nejdražší voda v kraji."], "konec": "Kohoutek vedle byl zadarmo. Pozdě." },
+    { "id": "oriskyPokoj", "jmeno": "Tři oříšky pro kohokoliv", "cena": 11, "druh": "talir", "barva": "#a8672f", "dousek": ["První oříšek. Šaty v něm nejsou.", "Druhý. Taky nic."], "konec": "Třetí byl prázdný. Klasika." }
+  ],
+  "recepcni": { "jmeno": "Pan Livrej", "hlas": 165, "obleceni": { "vrch": "#6b1f2c", "spodek": "#23262b", "vlasy": "#2c2320", "doplnky": ["motylek"], "vous": "knir" }, "hlasky": ["Vítejte v hotelu KORUNA. Tady je králem každý. I s blátem na botách.", "Dobrý den! Zrcadlo venku je zdarma, pokoj už ne.", "Prosím neskákat na posteli. Říkám to každému a nikdo neposlouchá."] },
+  "rozhovor": {
+    "nabidka": "Volný je pokoj 401 s výhledem na celou Kaplici. Za {cena} mincí je váš, dokud se nevyspíte.", "vzit": "Beru! ({cena} mincí)", "ne": "Jen se rozhlížím", "chudy": "Obávám se, že na pokoj to nestačí. Ale na pohovce v hale se sedí taky královsky.", "mate": "Kartičku už máte. Výtah je hned vzadu, pokoj 401. Snídaně je kdykoli se vzbudíte.", "klic": "Tady je kartička od pokoje 401. Výtah je vzadu vpravo. Dobrou noc, i kdyby byl den!", "dobre": "Děkuju"
+  },
+  "hoste": [
+    { "jmeno": "Paní s kufrem", "hlas": 235, "obleceni": { "vrch": "#c9883c", "vlasy": "#e5d5b0", "strih": "mikado", "bryle": "slunecni" }, "hlasky": ["Přijela jsem na víkend. To bylo v březnu.", "Koukala jsem do zrcadla venku a skoro jsem se neubytovala. Taková fronta na sebe!", "Hledám moře. Prý je tu koupaliště. To beru."] },
+    { "jmeno": "Pan obchodní cestující", "hlas": 150, "obleceni": { "vrch": "#33475f", "vlasy": "#7a6a5a", "doplnky": ["brylky"] }, "hlasky": ["Prodávám odšťavňovače. Dnes jsem prodal nula. Včera taky.", "Psst. Dortík KORUNKA. Věřte mi.", "Tenhle klavír je rozladěný jen na dvou klávesách. Těch prostředních."] }
+  ],
+  "telka": ["ZPRÁVY: Koza viděna na náměstí. Zelí v pohotovosti.", "POČASÍ: Nad Blančákem jasno, místy světýlko.", "SPORT: V Kotlině padl rekord. A Bláťa taky.", "SERIÁL: Vražda v průjezdu, díl 847. Vrahem je opět zahradník.", "REKLAMA: Kupte si to. Už ani nevíme co.", "VAŘENÍ: Dnes si ukážeme, jak nespálit vodu."],
+  "okno": ["Odsud je vidět kostel, náměstí a jeden holub, co kouká zpátky.", "Vypadá to jako hra. Low-poly.", "Dole někdo stojí u zrcadla a češe se. Už deset minut.", "Blančák! A za ním Kotlina. Slyšíš ty motorky?"]
+}

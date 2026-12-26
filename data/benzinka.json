@@ -1,0 +1,19 @@
+{
+  "popis": "Čerpací stanice KAPKA v Omlenické: pult s občerstvením, lednice a sladkosti do batohu. Jméno, lidé, zboží i vnitřek jsou vymyšlené.",
+  "jmeno": "KAPKA", "dvere": { "x": -761.2, "z": 373.7, "u": 1.997 },
+  "texty": { "objednat": "Objednat u pultu", "nabidka": "Občerstvení", "dat": "Dát si", "cena": "{kolik} min.", "sednout": "Sednout si k oknu", "vstat": "Vstát", "upit": "Upít", "kousnout": "Kousnout", "mam": "Nejdřív dojez a dopij, co už máš.", "chudy": "Na tohle chybí mince. Vzduch do pneumatik je zdarma.", "nesu": "Tady to je. Ubrousky jsou u okna.", "odpocinek": "Doplněno. Žaludek hlásí plnou nádrž.", "rychlost": "Natankováno! Nohy poběží rychleji ({kolik} s).", "nedopito": "Zbytek zůstal na pultu. Pan Litr ho dojí.", "zabaleno": "{co} je v batohu.",
+    "lednice": "Otevřít lednici", "ledniceNazev": "Vychlazené", "sladke": "Vybrat něco k mlsání", "sladkeNazev": "Na cestu", "wc": "Vzít klíč od WC", "kapaliny": "Prohlédnout kapaliny", "noviny": "Listovat v časopisech", "vzduch": "Kopnout do pneumatiky" },
+  "nabidka": [
+    { "id": "parek", "jmeno": "Párek v rohlíku DLOUHÁN", "cena": 6, "druh": "parek", "barva": "#c9583a", "dousek": ["Hořčice hlásí příchod na tričko.", "Párek je delší než rohlík. Vesmír je spravedlivý.", "Ještě tři sousta a šest ubrousků."], "konec": "Tohle byla nejlepší část cesty. Každé cesty." },
+    { "id": "kafe", "jmeno": "Kafe do ruky OKTAN 95", "cena": 5, "druh": "kelimek", "barva": "#5a3a26", "teply": true, "rychlost": 30, "dousek": ["Pálí! Ale probouzí.", "Chutná trochu jako dobrodružství.", "Víčko teče jen u brady."], "konec": "Motor běží na všechny válce." },
+    { "id": "bageta", "jmeno": "Bageta PŘES PŮL AUTA", "cena": 8, "druh": "tortilla", "barva": "#f0c23a", "dousek": ["Majonéza míří na volant.", "Šunka! Našla se až uprostřed.", "Salát vypadl. Nikdo ho nehledá."], "konec": "Drobky pod sedačkou budou do příštího léta." },
+    { "id": "tristo", "jmeno": "Ledová tříšť MODRÁ", "cena": 5, "druh": "sklenice", "barva": "#3f9fd8", "dousek": ["Příchuť: modrá.", "Mozek hlásí mráz.", "Jazyk už je taky modrý."], "konec": "Z čeho to bylo? To neví ani pan Litr." }
+  ],
+  "lednice": ["malinovka", "bzuc", "voda", "zmrzlina"], "mlsani": ["cokolada", "brambury", "zvejkacka", "slunBryle"],
+  "obsluha": { "jmeno": "Pan Litr", "hlas": 155, "obleceni": { "vrch": "#e8642c", "spodek": "#33475f", "vlasy": "#5a4a3a", "pokryvka": "ksiltovka", "barva2": "#5a2a5e", "vous": "knir" }, "hlasky": ["Dobrý den! Stojan číslo dvě? Vy jste přišel pěšky? Taky dobře.", "Párky se točí od rána. Já taky.", "Do ostřikovačů, nebo do žaludku?", "Slevovou kartičku? Kapku slevy? Ne? Tak nic."] },
+  "noc": "Noční směna. Jen já, párky a hučení lednice. Vítejte.",
+  "hoste": [ { "jmeno": "Řidič kamionu", "hlas": 130, "obleceni": { "vrch": "#4f6a4a", "vlasy": "#3a2a22", "vous": "plnovous", "sirka": 1.15, "pokryvka": "ksiltovka", "barva2": "#c8402f" }, "hlasky": ["Navigace řekla „za dvě stě metrů odbočte“. To bylo v úterý.", "Vezu osm tun polštářů. Jede se to měkce.", "Nejlepší párek mezi mořem a Kaplicí."] } ],
+  "wc": ["Klíč je přivázaný ke kládě. Krást ho by znamenalo posilovat.", "Obsazeno. Už od pondělí. Asi se tam někdo nastěhoval.", "Pan Litr: Klíč? Ten má ten pán, co má klíč."],
+  "kapaliny": ["Zimní směs MRAZÍK do minus třiceti. Venku je teplo. Je smutná.", "Olej KLOUZEK. Pozor, etiketa nelže.", "Voda do ostřikovačů s vůní citronu. Nepít. Někdo to zkusil."],
+  "noviny": ["Časopis TRAKTOR A ŽENA. Číslo o orbě.", "Křížovky pro řidiče. Luštit jen na červenou.", "Motokros dnes: Bláťa zase v blátě, strana 4."]
+}

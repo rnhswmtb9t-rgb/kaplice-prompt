@@ -104,3 +104,7 @@ button:active { transform: translateY(2px); } button:focus-visible { outline: 3p
 @media (orientation: landscape) { #satnik-panel { left: auto; top: 0; height: auto; width: min(480px, 54%); border-radius: 20px 0 0 20px; padding-right: var(--r); } #satnik footer { padding: 8px 14px; } #satnik footer button { min-height: 44px; padding: 8px; } #satnik-rada { left: 23%; max-width: 42vw; } }
 .i-postava i { background: #2f8f8a; }
 #ukol-prubeh .radek[hidden] { display: none; } #ukol-krabice.male { gap: 4px; } #ukol-krabice.male i { width: 17px; height: 17px; border-radius: 50%; } #ukol-krabice.male .mackla { transform: none; background: #c9bfa6; }
+/* Měřák síly hodu: zelený střed a čárka, která jezdí sem a tam */
+#merak { position: fixed; z-index: 2; left: 50%; translate: -50% 0; bottom: calc(186px + var(--b)); width: min(280px, 70vw); height: 22px; border-radius: 11px; border: 2px solid var(--inkoust); background: linear-gradient(90deg, #d8452e, #ffc928 38%, #ffc928 62%, #d8452e); pointer-events: none; }
+#merak b { position: absolute; inset: 0 38.5%; background: #3f9a4a; } #merak i { position: absolute; top: -7px; bottom: -7px; width: 6px; margin-left: -3px; border-radius: 3px; background: var(--inkoust); }
+@media (orientation: landscape) and (max-height: 500px) { #merak { bottom: calc(86px + var(--b)); } }

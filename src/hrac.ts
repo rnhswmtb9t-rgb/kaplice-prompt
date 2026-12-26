@@ -7,7 +7,7 @@ import { naPolstari } from './areal';
 const BEH = 7.2, SKOK = 6.4, TIZE = 19, PONOR = 1.22;      // ponor = jak hluboko jsou při plavání nohy
 
 export class Hrac {
-  readonly poloha = new THREE.Vector3(); natoceni = 0; rychlost = 0; naZemi = true; veVode = false; vBazenu = false; plave = false; zaOkrajem = 0; marne = 0; dopad = 0; bonus = 0;      // bonus = kolik vteřin ještě běhá rychleji (nápoj BZUČ)
+  readonly poloha = new THREE.Vector3(); natoceni = 0; rychlost = 0; naZemi = true; veVode = false; vBazenu = false; plave = false; zaOkrajem = 0; marne = 0; dopad = 0; bonus = 0; pivo = 0;      // bonus = kolik vteřin ještě běhá rychleji (nápoj BZUČ), pivo = kolik vteřin se po alkoholu neřídí
   private v = new THREE.Vector3(); private minula = new THREE.Vector3(); readonly kresleni = new THREE.Vector3();
   private odZeme = 0; private chceSkok = 0;
 
@@ -44,7 +44,7 @@ export class Hrac {
     const hladina = this.mapa.hladina(this.poloha.x, this.poloha.z), dno = this.mapa.vyska(this.poloha.x, this.poloha.z);
     this.vBazenu = hladina !== null && this.poloha.y < hladina - 0.25; this.plave = hladina !== null && dno < hladina - PONOR - 0.05 && this.poloha.y < hladina - PONOR + 0.3;
     this.veVode = this.vBazenu || (hladina === null && this.mapa.jeVoda(this.poloha.x, this.poloha.z) && this.poloha.y < dno + 0.8);
-    this.bonus = Math.max(0, this.bonus - dt); const sila = Math.hypot(smer.x, smer.z), max = BEH * (this.bonus > 0 ? 1.4 : 1) * (this.plave ? 0.36 : this.vBazenu ? 1 - 0.55 * Math.min(1, (hladina! - this.poloha.y) / 0.9) : this.veVode ? 0.4 : 1);
+    this.bonus = Math.max(0, this.bonus - dt); this.pivo = Math.max(0, this.pivo - dt); const sila = Math.hypot(smer.x, smer.z), max = BEH * (this.bonus > 0 ? 1.4 : 1) * (this.plave ? 0.36 : this.vBazenu ? 1 - 0.55 * Math.min(1, (hladina! - this.poloha.y) / 0.9) : this.veVode ? 0.4 : 1);
     let cx = smer.x * max, cz = smer.z * max;
 
     // Za okrajem světa jde krok ven čím dál hůř, zpátky vždy normálně.
