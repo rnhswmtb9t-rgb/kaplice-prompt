@@ -119,15 +119,20 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Ovál podle fotek 9477–9480 a čar na leteckém snímku: čtyři dráhy dokola, šest na cílové rovince s čísly, tráva s brankami, hřiště s koši, vysoké sítě, skok daleký, střídačky, živý plot, smrkový lesík (`data/oval-domy.json`, předměty v `src/sport.ts`)
 - [x] Dvůr ZŠ Školní podle fotek 9475–9477: hlavní vchod, žlutozelené pruhy mezi okny, hala s oranžovým vchodem a přístřeškem s modrými sedačkami, plácek, ploty a brány
 - [x] Cedule se jménem i pro místa bez ulice: Ovál, Školní dvůr (`data/pojmenovana-mista.json`)
-- [ ] Obchod s červenou střechou za hřištěm má podle fotky jen zadní stranu, asfaltová plocha severně od oválu je jen naznačená, zadní a jižní strana haly jsou odhad [OVĚŘIT]
+- [ ] Obchod s červenou střechou za hřištěm má podle fotky jen zadní stranu, asfaltová plocha severně od oválu je jen naznačená (podle OSM dopravní hřiště), zadní a jižní strana haly jsou odhad [OVĚŘIT]
 - [x] 🛑 Ovál a školní dvůr: autor neměl připomínky a pokračuje dál (26. 12. 2026)
 - [x] Omlenická dál od centra podle fotek 9481–9487 a leteckého snímku: pneuservis, modrý dům, bytovky č. 298 a 316, čerpací stanice KAPKA, policie, supermarket ALFRÉD s parkovištěm, dílny, červená hala s vrátnicí, sběrný dvůr (`data/omlenicka-dal-domy.json`, předměty v `src/pumpa.ts`)
 - [x] Mapa se stahuje v poloviční velikosti (4,1 MB místo 8,4 MB): ukládají se rozdíly mezi čísly (`nastroje/mapa/baleni.mjs`, `src/rozbaleni.ts`)
 - [x] Obrázek s nápisy se zvětšuje podle potřeby, nápisy se už nemůžou ztratit
 - [ ] Vymyšlené nápisy k potvrzení autorem: reklama KAPKY, „ÚSMĚV 0,00“ na ceníku, VYRÁBÍME VĚCI na hale, červený motýlek u ALFRÉDA
 - [ ] Odhad z leteckého snímku [OVĚŘIT]: zadní strany domů, dům č. 174 vedle pneuservisu, vnitřek sběrného dvora, vchod do myčky, nedostavěná budova za supermarketem
-- [ ] 🛑 Omlenická dál od centra: schválení autora
-- [ ] Bělidlo od Farského náměstí, fotbalové hřiště a koupaliště (napuštěné, později aktivity): fotky 9429–9444 máme
+- [x] 🛑 Omlenická dál od centra: autor neměl připomínky a pokračuje dál (26. 12. 2026)
+- [x] Bělidlo od Farského náměstí podle fotek 9429–9444 a leteckého snímku: domy č. 97, 98, 101, 107 až 110 a 116, žlutý dům se dvěma barokními štíty, lávka (`data/belidlo-domy.json`, předměty v `src/areal.ts`)
+- [x] Stadion SPARŤÁK KAPLICE: tribuna, na kterou se dá vylézt, klubovna s terasou, hřiště s čarami a brankami, zábradlí, hromady štěrku k přejíždění, nafukovací hala, tenisové kurty, basket a skejt
+- [x] Napuštěné koupaliště: rovná hladina, v hloubce postava plave, písečná pláž, plošina, občerstvení, brouzdaliště, volejbal a skákací polštář, který opravdu vyhazuje
+- [ ] Odhad z leteckého snímku [OVĚŘIT]: co je žlutobíle pruhovaný obdélník na koupališti (ve hře skákací polštář), vnitřek areálu a pavilon zepředu, zadní strany domů, hřiště za tribunou. Kachny, lehátka a plavci jsou přidaní navíc
+- [ ] Aktivity na koupališti a na hřišti: vymyslet s autorem
+- [ ] 🛑 Bělidlo, stadion a koupaliště: schválení autora
 - [x] Kostelní a začátek Masné podle fotek 9445–9451, včetně oprav počtu pater. Oprýskaný dům č. 75 má podle autora nápis KANCL, kavárna v Masné se jmenuje KAPUČÍNO
 - [x] Hotel KORUNA naproti kavárně: vymyslel ho autor (pět podlaží, přízemí jako zrcadlo), skutečný dům na tom místě vypadá jinak
 - [ ] 🛑 Kostelní a Masná: schválení autora

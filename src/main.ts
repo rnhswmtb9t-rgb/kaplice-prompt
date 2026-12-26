@@ -165,13 +165,13 @@ async function spust() {
       }
       okrajPo -= dt; vodaPo -= dt;
       if (h.zaOkrajem > 4 && okrajPo < 0) { okrajPo = 7; ui.hlaska(texty.okraj[Math.floor(Math.random() * texty.okraj.length)], 4); }
-      if (h.veVode && vodaPo < 0) { vodaPo = 40; ui.hlaska(texty.voda); vibruj(25); }
+      if (h.veVode && vodaPo < 0) { vodaPo = 40; ui.hlaska(h.vBazenu ? texty.bazen : texty.voda); vibruj(25); }
       if (h.marne > 3) { h.marne = -8; ui.hlaska(texty.napovedaZasek, 4); }
     } else ovladani.skok = false;
     const cast = Math.min(1, zbytek / KROK), vKde = jizda.obnov(ui.otevreno ? 0 : dt, cast, ovladani.zatacka), kde = vKde ?? h.dopocti(cast), vuz = jizda.aktivni;
     postava.ukaz(vuz?.typ !== 'auto');
     if (vuz) { if (vuz.typ === 'kolo') postava.naKole(vuz.model.skupina, vuz.v.draha, ovladani.plyn > 0 && vuz.v.naZemi, Math.min(kde.y, mapa.vyska(kde.x, kde.z) + 0.05)); }
-    else postava.obnov(dt, kde, h.natoceni, ui.otevreno ? 0 : h.rychlost, h.naZemi, Math.min(kde.y, h.naZemi ? kde.y : mapa.vyska(kde.x, kde.z)));
+    else postava.obnov(dt, kde, h.natoceni, ui.otevreno ? 0 : h.rychlost, h.naZemi, Math.min(kde.y, h.naZemi ? kde.y : mapa.vyska(kde.x, kde.z)), h.plave, h.vBazenu);
     if (ui.otevreno) ovladani.smer = { x: 0, y: 0 };
     kamera.obnov(dt, kde, ovladani, vuz && { uhel: vuz.v.uhel, v: vuz.v.v, auto: vuz.typ === 'auto' });
     mise.obnov(dt, kamera.oko, hraje);

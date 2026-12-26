@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 const cast = process.argv[2];
 if (!cast) {
   // Nejvýš čtyři najednou, další část začne, až se uvolní místo.
-  const fronta = ['mise', 'jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti', 'mista', 'dvur', 'skoly', 'linecka', 'budejovicka', 'kostelni', 'domovy', 'skolni', 'oval', 'pumpa'], kody = [];
+  const fronta = ['mise', 'jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti', 'mista', 'dvur', 'skoly', 'linecka', 'budejovicka', 'kostelni', 'domovy', 'skolni', 'oval', 'pumpa', 'belidlo'], kody = [];
   const spust = (c) => new Promise((hotovo) => { const od = Date.now(); spawn(process.execPath, [process.argv[1], c], { stdio: 'inherit' }).on('exit', (kod) => { console.log(`  (${c}: ${((Date.now() - od) / 1000).toFixed(0)} s)`); hotovo(kod); }); });
   await Promise.all(Array.from({ length: 4 }, async () => { while (fronta.length) kody.push(await spust(fronta.shift())); }));
   process.exit(kody.some(Boolean) ? 1 : 0);
@@ -246,8 +246,8 @@ if (cast === 'ovladani') {
   over(!n.busy.length, `autobusy jsou pevné ${n.busy.join(' ')}`);
   over(!n.auta.length && n.veci > 25, `zaparkovaná auta, pomník a sochy jsou pevné (${n.veci} nárazů) ${n.auta.join('; ')}`);
   over(!n.propad && !n.zasek.length && !n.zdi.length && n.behu > 60, `volné běhání kolem míst podle fotek (${n.behu}×): ${(n.metru / 1000).toFixed(1)} km, propadnutí ${n.propad}, ve zdi ${n.zdi.join(' ') || 0}, zaseknutí ${n.zasek.join(' ') || 0}`);
-} else if (cast === 'linecka' || cast === 'budejovicka' || cast === 'kostelni' || cast === 'domovy' || cast === 'skolni' || cast === 'oval' || cast === 'pumpa') {
-  const CESTY = cast === 'pumpa' ? {
+} else if (cast === 'linecka' || cast === 'budejovicka' || cast === 'kostelni' || cast === 'domovy' || cast === 'skolni' || cast === 'oval' || cast === 'pumpa' || cast === 'belidlo') {
+  const CESTY = cast === 'belidlo' ? {'Bělidlem od Farského náměstí až k bráně stadionu': [[[255, -12], [271, -30], [290, -52], [302, -84], [307, -110], [312, -134], [322, -142], [352, -160], [394, -187], [424, -184], [432, -176], [441, -167], [446, -163], [451, -150]]], 'přes lávku ke žlutému domu': [[[307, -101], [316, -110], [322, -114], [329, -119], [332.5, -121], [338.5, -126]]], 'po schodech ke dveřím žlutého domu u parkoviště': [[[424, -184], [407.7, -180.1], [405.8, -178.7], [408.1, -175.1]], -5.49], 'přes hřiště na horní řadu tribuny Sparťáku': [[[451, -150], [458, -115], [456.3, -138.5], [461.2, -139.4], [498.2, -115.7], [521.0, -99.6], [521.6, -96.6], [522.6, -91.0]], -6.93], 'na terasu klubovny': [[[463, -90], [471.0, -86.2], [471.8, -81.3]], -8.09], 'z parkoviště na koupaliště a po pláži': [[[661, -215], [670, -203], [678, -195], [684, -193.6], [706, -192.4], [708.2, -181], [743, -176.8], [746, -178.4], [808, -174.4]]], 'horním vchodem kolem občerstvení k brouzdališti': [[[705, -116.5], [705.2, -123], [706.5, -146], [709, -149], [728, -150], [728.6, -158]]], 'po schodech na plošinu u bazénu': [[[704, -213], [705.7, -213.7], [711.3, -213.3]], -5.91], 'na vrchol hromady štěrku': [[[453, -104], [446, -111.5]]], 'kolem tenisu, basketu a skejtu': [[[463, -90], [438, -81], [464, -83], [468, -60], [476, -50], [500, -60], [513.6, -60], [531, -66], [546, -84]]]} : cast === 'pumpa' ? {
     'Omlenickou od pneuservisu až k vrátnici': [[[-600, -262], [-640, -291], [-685, -318.5], [-728, -345], [-762, -363], [-798, -381.5], [-812, -388], [-809, -395], [-805.5, -403], [-807, -404.2]]], 'ke dveřím pneuservisu': [[[-634, -289], [-637.5, -298.5]]], 'ke dveřím v modrém domě': [[[-668, -308], [-669.5, -312.2]]],
     'mezi stojany KAPKA a pod obloukem do obchodu': [[[-792, -386], [-786, -391], [-775, -397.5], [-771.8, -389], [-768.5, -383], [-765, -378], [-761.3, -376.6], [-762.5, -374.5]]], 'přes parkoviště ke vchodu ALFRÉDA': [[[-738, -404], [-722, -417], [-719, -424], [-727.4, -434.9]]],
     'k prosklenému vchodu policie': [[[-764, -361], [-768, -354.5], [-768.3, -349.2]]], 'bránou za policii': [[[-742, -347], [-747.6, -339], [-750.5, -330], [-752, -320], [-775, -326]]], 'bránou k hale a podél ní za supermarket': [[[-809, -395], [-805.5, -403], [-797, -409], [-775, -424], [-762, -434.5], [-748, -443], [-725, -459], [-705, -475]]],
@@ -275,7 +275,7 @@ if (cast === 'ovladani') {
     'do kopce ke školce': [[[-314, 148], [-311.6, 130], [-307, 100]]], 'k bistru na rohu Horské': [[[-122, 127], [-126, 121], [-130.2, 121]]], 'k portálu domu se štítem': [[[-108, 126], [-98, 126.4], [-97, 128.2]]],
     'z náměstí Českobudějovickou dolů': [[[-47, 18], [-53, 50], [-58.5, 85], [-62, 110], [-80, 121], [-120, 131], [-134, 137]]],
   };
-  const OBLASTI = cast === 'pumpa' ? [[-720, 280, 110, 90], [-810, 330, 90, 75], [-770, 385, 95, 75], [-815, 390, 90, 65]] : cast === 'oval' ? [[-690, -60, 75, 60], [-690, -130, 90, 60], [-760, -80, 60, 60], [-655, -100, 60, 70]] : cast === 'skolni' ? [[-480, 185, 70, 35], [-530, 185, 60, 50], [-600, 185, 75, 50], [-600, 40, 100, 130]] : cast === 'domovy' ? [[-300, -100, 95, 95], [-345, -75, 80, 100], [-225, -10, 40, 30], [-395, -60, 60, 85]] : cast === 'kostelni' ? [[48, 8, 60, 20], [105, 2, 65, 24], [44, 20, 28, 45], [44, 60, 45, 45]] : cast === 'linecka' ? [[-215, 35, 65, 65], [-300, 80, 90, 95], [-400, 135, 110, 85], [-485, 60, 85, 135]] : [[-405, -185, 85, 67], [-325, -205, 110, 70], [-160, -150, 70, 45], [-75, -110, 50, 95]];
+  const OBLASTI = cast === 'belidlo' ? [[255, 20, 110, 120], [400, 50, 140, 130], [680, 115, 60, 80], [700, 180, 130, 55]] : cast === 'pumpa' ? [[-720, 280, 110, 90], [-810, 330, 90, 75], [-770, 385, 95, 75], [-815, 390, 90, 65]] : cast === 'oval' ? [[-690, -60, 75, 60], [-690, -130, 90, 60], [-760, -80, 60, 60], [-655, -100, 60, 70]] : cast === 'skolni' ? [[-480, 185, 70, 35], [-530, 185, 60, 50], [-600, 185, 75, 50], [-600, 40, 100, 130]] : cast === 'domovy' ? [[-300, -100, 95, 95], [-345, -75, 80, 100], [-225, -10, 40, 30], [-395, -60, 60, 85]] : cast === 'kostelni' ? [[48, 8, 60, 20], [105, 2, 65, 24], [44, 20, 28, 45], [44, 60, 45, 45]] : cast === 'linecka' ? [[-215, 35, 65, 65], [-300, 80, 90, 95], [-400, 135, 110, 85], [-485, 60, 85, 135]] : [[-405, -185, 85, 67], [-325, -205, 110, 70], [-160, -150, 70, 45], [-75, -110, 50, 95]];
   await p.evaluate(() => hra.kreslic.setAnimationLoop(null));
   const n = await p.evaluate(async ([CESTY, oblasti]) => {
     const { h, mapa, fyzika } = hra, v = { cesty: {}, propad: 0, skrz: [], zasek: [], metru: 0, naraz: 0 };
@@ -300,7 +300,7 @@ if (cast === 'ovladani') {
     return v;
   }, [CESTY, OBLASTI]);
   for (const [co, chyba] of Object.entries(n.cesty)) over(!chyba, `${co} se dojde ${chyba}`);
-  over(!n.skrz.length && !n.propad && !n.zasek.length, `běhání ${{ linecka: 'po Linecké', budejovicka: 'po Českobudějovické', kostelni: 'po Kostelní a Masné', domovy: 'po Nových domovech a hřbitově', skolni: 'po Omlenické a Školní', oval: 'po oválu a školním dvoře', pumpa: 'kolem KAPKY, policie a ALFRÉDA' }[cast]} a okolí (${n.naraz}×): ${(n.metru / 1000).toFixed(1)} km, propadnutí ${n.propad}, ve zdi ${n.skrz.slice(0, 5).join(' | ') || 0}, zaseknutí ${n.zasek.join(' ') || 0}`);
+  over(!n.skrz.length && !n.propad && !n.zasek.length, `běhání ${{ linecka: 'po Linecké', budejovicka: 'po Českobudějovické', kostelni: 'po Kostelní a Masné', domovy: 'po Nových domovech a hřbitově', skolni: 'po Omlenické a Školní', oval: 'po oválu a školním dvoře', pumpa: 'kolem KAPKY, policie a ALFRÉDA', belidlo: 'po Bělidle, stadionu a koupališti' }[cast]} a okolí (${n.naraz}×): ${(n.metru / 1000).toFixed(1)} km, propadnutí ${n.propad}, ve zdi ${n.skrz.slice(0, 5).join(' | ') || 0}, zaseknutí ${n.zasek.join(' ') || 0}`);
   // Na hřbitov se nejezdí: auto ani kolo bránou neprojede, couvne pryč a přivolané vozidlo stojí venku.
   if (cast === 'domovy') {
     const o = await p.evaluate(() => {
@@ -318,6 +318,23 @@ if (cast === 'ovladani') {
       h.presun(-237.7, -49.7); fyzika.nactiOkoli(h.poloha.x, h.poloha.z, true); S.kolik = 80; for (let i = 0; i < 60 * 14; i++) { const c = { x: h.poloha.x, y: h.poloha.y, z: h.poloha.z, rychlost: 0 }; S.krok(1 / 60, c); S.obnov(1 / 60, c, 1, kamera.oko); if (S.stav === 'honi' && naHrbitove(S.jezdec.poloha.x, S.jezdec.poloha.z)) v.straznik++; } v.konec = S.stav; return v;
     });
     over(!o.uvnitr && o.kolo === 10 && o.bezSloupku >= 7 && o.couvl === o.kolo + o.auto + o.bezSloupku && !o.privolano.length && !o.straznik && o.konec === 'klid', `na hřbitov se autem ani na kole nedostaneš (${JSON.stringify(o)})`);
+  }
+  // Koupaliště: v hloubce se plave s hlavou nad vodou, ven se dostaneš na kteroukoli stranu, auto i kolo se neutopí. Polštář hází do výšky.
+  if (cast === 'belidlo') {
+    const o = await p.evaluate(() => {
+      const { h, mapa, fyzika, jizda: J } = hra, v = { ven: 0, utopen: 0, plaval: 0, vozy: 0, nevyplaval: [] }, u = 1 / 60, H = mapa.h.bazeny[0].hladina, sucho = () => mapa.hladina(h.poloha.x, h.poloha.z) === null || h.poloha.y > H;
+      for (const [x, z] of [[760, 208], [835, 160]]) for (let k = 0; k < 16; k++) {
+        const a = k * Math.PI / 8; h.presun(x, z); fyzika.nactiOkoli(x, z, true); let i = 0;
+        for (; i < 60 * 60 && !(i > 60 && sucho()); i++) { if (i % 40 === 0) fyzika.nactiOkoli(h.poloha.x, h.poloha.z); h.krok(u, { x: Math.cos(a), z: Math.sin(a) }); if (h.plave) { v.plaval++; if (h.poloha.y + 1.7 < H) v.utopen++; } }
+        if (sucho()) v.ven++; else v.nevyplaval.push([x, z, k, +h.poloha.x.toFixed(1), +h.poloha.z.toFixed(1)]);
+      }
+      for (const typ of ['auto', 'kolo']) for (const [x, z, s] of [[760, 205, 0], [775, 215, 0.3], [735, 205, -0.2]]) { const V = J.vozy.find((q) => q.typ === typ); J.nasedni(V); fyzika.nactiOkoli(x, z, true); V.v.presun(x, z, s); h.nasleduj(V.v); for (let i = 0; i < 60 * 25 && mapa.hladina(V.v.poloha.x, V.v.poloha.z) !== null; i++) { if (i % 40 === 0) fyzika.nactiOkoli(V.v.poloha.x, V.v.poloha.z); J.krok(u, { plyn: 1, zatacka: 0, smyk: false, skok: false }); } if (mapa.hladina(V.v.poloha.x, V.v.poloha.z) === null) v.vozy++; J.vystup(); }
+      h.presun(690, 170); fyzika.nactiOkoli(690, 170, true); h.postav(695.4, mapa.vyska(695.4, 176) + 2, 176); const zem = mapa.vyska(695.4, 176); v.vyskok = 0; let bez = 0;
+      for (let i = 0; i < 60 * 12; i++) { if (i < 300) h.skoc(); h.krok(u, { x: 0, z: 0 }); v.vyskok = Math.max(v.vyskok, h.poloha.y - zem); if (i > 660) bez = Math.max(bez, h.poloha.y - zem); } v.vyskok = +v.vyskok.toFixed(2); v.klid = +bez.toFixed(2);
+      return v;
+    });
+    over(o.ven === 32 && !o.utopen && o.plaval > 2000 && o.vozy === 6, `v bazénu se plave a ven se dá na všechny strany (${JSON.stringify(o)})`);
+    over(o.vyskok > 2.8 && o.vyskok < 5 && o.klid < 1.4, `skákací polštář vyhodí do ${o.vyskok} m a pak se uklidní`);
   }
   // Zrcadlo hotelu: zblízka musí být v odrazu vidět hráč, zdálky se nesmí kreslit.
   if (cast === 'kostelni') {

@@ -7,7 +7,7 @@ export const OBLEK = { kuze: '#e8b48f', vrch: '#c8402f', spodek: '#33475f', boty
 export class Postava {
   readonly telo = new THREE.Group();
   readonly trup = new THREE.Group(); drzi = false; private nohy: THREE.Mesh[] = []; private ruce: THREE.Mesh[] = [];
-  readonly stin: THREE.Mesh; private faze = 0;
+  readonly stin: THREE.Mesh; private faze = 0; private lezi = 0;
 
   constructor(o = OBLEK) {
     const kusy = [barva(new THREE.CylinderGeometry(0.2, 0.25, 0.62, 7).scale(1, 1, 0.75).translate(0, 0.36, 0), o.vrch), barva(new THREE.IcosahedronGeometry(0.2, 1).translate(0, 0.88, 0), o.kuze),
@@ -31,18 +31,24 @@ export class Postava {
   ukaz(ano: boolean) { this.telo.visible = this.stin.visible = ano; }
 
   // rychlost v m/s, zeme = výška země pod nohama
-  obnov(dt: number, kde: THREE.Vector3, natoceni: number, rychlost: number, naZemi: boolean, zeme: number) {
-    this.telo.position.copy(kde); this.telo.position.y += 0.05; this.telo.rotation.set(0, natoceni, 0);
+  obnov(dt: number, kde: THREE.Vector3, natoceni: number, rychlost: number, naZemi: boolean, zeme: number, plave = false, veVode = false) {
+    this.lezi += ((plave && rychlost > 0.35 ? 1 : 0) - this.lezi) * Math.min(1, dt * 5);      // plavání: tělo se položí na hladinu, na místě se jen šlape voda
+    const l = this.lezi, vzad = 0.95 * l;
+    this.telo.position.set(kde.x + Math.sin(natoceni) * vzad, kde.y + 0.05 + 0.72 * l, kde.z + Math.cos(natoceni) * vzad); this.telo.rotation.set(-1.3 * l, natoceni, 0, 'YXZ');
     const beh = Math.min(1, rychlost / 7), hyb = Math.min(1, rychlost / 1.6);
     this.faze += dt * (rychlost > 0.1 ? 4.5 + rychlost * 1.25 : 0);
     const cil = (o: THREE.Object3D, x: number) => { o.rotation.x += (x - o.rotation.x) * Math.min(1, dt * 18); };
     const kyv = Math.sin(this.faze) * hyb * (0.45 + beh * 0.5);
-    if (naZemi) {
+    if (plave) {
+      const t = performance.now() / 1000, kop = Math.sin(t * 11) * (0.15 + 0.15 * l); this.nohy[0].rotation.x = kop; this.nohy[1].rotation.x = -kop;
+      const zaber = t * 4.2 % (Math.PI * 2); this.ruce[0].rotation.x = l * zaber + (1 - l) * (1.1 + Math.sin(t * 4) * 0.4); this.ruce[1].rotation.x = l * ((zaber + Math.PI) % (Math.PI * 2)) + (1 - l) * (1.1 - Math.sin(t * 4) * 0.4);
+    } else if (naZemi) {
       cil(this.nohy[0], kyv); cil(this.nohy[1], -kyv);
       cil(this.ruce[0], -kyv * 0.9 + beh * 0.3); cil(this.ruce[1], kyv * 0.9 + beh * 0.3);
     } else { cil(this.nohy[0], 0.7); cil(this.nohy[1], -0.35); cil(this.ruce[0], 2.3); cil(this.ruce[1], 2.3); }
-    this.trup.rotation.x = -beh * 0.2;
+    this.trup.rotation.x = -beh * 0.2 * (1 - l);
     this.trup.position.y = 0.82 + Math.abs(Math.cos(this.faze)) * 0.05 * hyb + Math.sin(performance.now() / 600) * 0.008;
+    if (veVode) this.stin.visible = false;      // pod hladinou stín na zemi není vidět
     const nad = Math.max(0, kde.y - zeme);
     this.stin.position.set(kde.x, zeme + 0.06, kde.z); this.stin.scale.setScalar(Math.max(0.35, 1 - nad * 0.25));
   }

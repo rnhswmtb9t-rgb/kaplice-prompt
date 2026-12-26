@@ -143,3 +143,4 @@ Podlaží v Kostelní podle fotek (mapa je má místy špatně): 3 mají č. 123
 - Žlutá budova č. 101 v Bělidle jsou jen **městské byty**, žádný úřad ani instituce.
 - Nápis na tribuně fotbalového hřiště: **SPARŤÁK KAPLICE** (parodie, schválil autor), bez skutečného znaku.
 - **Hromady štěrku** za brankou ve hře zůstanou, dá se z nich skákat na kole. Za nimi je vidět bílá **nafukovací hala na tenis**.
+- Bělidlo, stadion a koupaliště (9429–9444): název firmy na bílém domě č. 116, reklama na kavárně, značky na ukazatelích a znak klubu do hry nepatří. Nápis na tribuně je SPARŤÁK KAPLICE, autor ho schválil. Koupaliště je na fotkách vypuštěné, ve hře je podle přání autora napuštěné.

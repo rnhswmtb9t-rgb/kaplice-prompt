@@ -2,11 +2,12 @@
 import * as THREE from 'three';
 import type { Fyzika } from './fyzika';
 import type { Mapa } from './mapa';
+import { naPolstari } from './areal';
 
-const BEH = 7.2, SKOK = 6.4, TIZE = 19;
+const BEH = 7.2, SKOK = 6.4, TIZE = 19, PONOR = 1.22;      // ponor = jak hluboko jsou při plavání nohy
 
 export class Hrac {
-  readonly poloha = new THREE.Vector3(); natoceni = 0; rychlost = 0; naZemi = true; veVode = false; zaOkrajem = 0; marne = 0; dopad = 0;
+  readonly poloha = new THREE.Vector3(); natoceni = 0; rychlost = 0; naZemi = true; veVode = false; vBazenu = false; plave = false; zaOkrajem = 0; marne = 0; dopad = 0;
   private v = new THREE.Vector3(); private minula = new THREE.Vector3(); readonly kresleni = new THREE.Vector3();
   private odZeme = 0; private chceSkok = 0;
 
@@ -21,7 +22,7 @@ export class Hrac {
   postav(x: number, y: number, z: number) { this.poloha.set(x, y, z); this.minula.copy(this.poloha); this.v.set(0, 0, 0); this.marne = this.rychlost = 0; this.naZemi = true; }
   // Když hráč jede, jeho poloha je poloha vozidla.
   nasleduj(a: { poloha: THREE.Vector3; uhel: number; v: number; zaOkrajem: number; veVode: boolean }) {
-    this.minula.copy(this.poloha); this.poloha.copy(a.poloha); this.natoceni = a.uhel; this.rychlost = Math.abs(a.v); this.zaOkrajem = a.zaOkrajem; this.veVode = a.veVode; this.v.set(0, 0, 0); this.marne = 0;
+    this.minula.copy(this.poloha); this.poloha.copy(a.poloha); this.natoceni = a.uhel; this.rychlost = Math.abs(a.v); this.zaOkrajem = a.zaOkrajem; this.veVode = a.veVode; this.vBazenu = this.plave = false; this.v.set(0, 0, 0); this.marne = 0;
   }
 
   // Vrátí hráče na nejbližší volné místo na ulici.
@@ -35,13 +36,15 @@ export class Hrac {
     this.presun(0, 18);
   }
 
-  skoc() { this.chceSkok = 0.14; }    // skok si chvilku pamatujeme, i když hráč klepne těsně před dopadem
+  skoc() { this.chceSkok = naPolstari(this.poloha.x, this.poloha.z) ? 0.5 : 0.14; }    // skok si chvilku pamatujeme, i když hráč klepne těsně před dopadem
 
   // Jeden pevný krok fyziky. smer je ve světových osách, délka 0 až 1.
   krok(dt: number, smer: { x: number; z: number }) {
     this.minula.copy(this.poloha);
-    this.veVode = this.mapa.jeVoda(this.poloha.x, this.poloha.z) && this.poloha.y < this.mapa.vyska(this.poloha.x, this.poloha.z) + 0.8;
-    const sila = Math.hypot(smer.x, smer.z), max = BEH * (this.veVode ? 0.4 : 1);
+    const hladina = this.mapa.hladina(this.poloha.x, this.poloha.z), dno = this.mapa.vyska(this.poloha.x, this.poloha.z);
+    this.vBazenu = hladina !== null && this.poloha.y < hladina - 0.25; this.plave = hladina !== null && dno < hladina - PONOR - 0.05 && this.poloha.y < hladina - PONOR + 0.3;
+    this.veVode = this.vBazenu || (hladina === null && this.mapa.jeVoda(this.poloha.x, this.poloha.z) && this.poloha.y < dno + 0.8);
+    const sila = Math.hypot(smer.x, smer.z), max = BEH * (this.plave ? 0.36 : this.vBazenu ? 1 - 0.55 * Math.min(1, (hladina! - this.poloha.y) / 0.9) : this.veVode ? 0.4 : 1);
     let cx = smer.x * max, cz = smer.z * max;
 
     // Za okrajem světa jde krok ven čím dál hůř, zpátky vždy normálně.
@@ -56,14 +59,19 @@ export class Hrac {
     this.odZeme = this.naZemi ? 0 : this.odZeme + dt; this.chceSkok -= dt;
     if (this.chceSkok > 0 && this.odZeme < 0.12) { this.v.y = this.veVode ? SKOK * 0.75 : SKOK; this.chceSkok = 0; this.odZeme = 1; }
     this.v.y = Math.max(-35, this.v.y - TIZE * dt);
+    if (this.plave && this.v.y < 2) {      // voda nadnáší: tělo se samo srovná k hladině a lehce se pohupuje
+      const kam = hladina! - PONOR + Math.sin(performance.now() / 520) * 0.04 - this.poloha.y; this.v.y += (Math.max(-3, Math.min(2.2, kam * 5)) - this.v.y) * Math.min(1, dt * 9) + TIZE * dt;
+    }
 
     const p = this.fyzika.posun(this.poloha, { x: this.v.x * dt, y: this.v.y * dt, z: this.v.z * dt });
     if (this.v.y > 0 && p.dy < this.v.y * dt * 0.5) this.v.y = 0;       // hlavou do stropu
     this.poloha.set(p.x, p.y, p.z);
     const letel = !this.naZemi, pad = -this.v.y;
-    this.naZemi = p.naZemi && this.v.y <= 0;
-    if (letel && this.naZemi && pad > 4) this.dopad = pad;      // hra na to odpoví zavibrováním
-    if (this.naZemi) this.v.y = -1;
+    this.naZemi = (p.naZemi || this.plave) && this.v.y <= (this.plave ? 1 : 0);
+    if (letel && this.naZemi && pad > 4 && !this.plave) this.dopad = pad;      // hra na to odpoví zavibrováním
+    if (letel && this.naZemi && pad > 3.4 && naPolstari(p.x, p.z) && p.y > this.mapa.vyska(p.x, p.z) + 0.5) {      // skákací polštář: s dalším skokem výš a výš, bez něj se odrazy uklidní
+      this.v.y = this.chceSkok > 0 ? Math.min(10.8, pad * 0.9 + 2.6) : pad * 0.8; this.chceSkok = 0; this.naZemi = false; this.odZeme = 1; this.dopad = 0;
+    } else if (this.naZemi && !this.plave) this.v.y = -1;
 
     // Pojistka: kdyby se cokoliv pokazilo a hráč byl pod zemí, vrátíme ho nahoru.
     const zeme = this.mapa.vyska(this.poloha.x, this.poloha.z);

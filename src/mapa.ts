@@ -10,7 +10,7 @@ export interface Misto { x: number; y: number; z: number; u: number }
 export interface Napis extends Misto { t: string; v: number; b: string; p: string | null }
 interface Hlava {
   x0: number; y0: number; krok: number; nx: number; ny: number; dilek: number; sloupcu: number; radku: number;
-  hranice: [number, number][]; jmena: string[]; cedule: Cedule[]; napisy: Napis[]; hodiny: Misto[]; sgrafito: Misto & { s: number; v: number }; barvyZeme: [number, number, number][]; dno: number;
+  hranice: [number, number][]; jmena: string[]; cedule: Cedule[]; napisy: Napis[]; hodiny: Misto[]; sgrafito: Misto & { s: number; v: number }; barvyZeme: [number, number, number][]; dno: number; bazeny: { obrys: [number, number][]; hladina: number }[];
   teren: Kus; druh: Kus; ulice: Kus; strany: Kus; mosty: { od: [number, number]; do: [number, number]; jmeno: string; stred: [number, number] }[]; stromy: Kus; lampy: Kus; lavicky: Kus;
   dily: { domy: SitZapis; povrch: SitZapis; detail: number; konec: number }[]; zabaleno: Zabaleno[];
 }
@@ -70,6 +70,15 @@ export class Mapa {
   jeVoda(x: number, z: number): boolean {
     const { k, a, b } = this.bunka(x, z);
     return this.druh[k + (a > 0.5 ? 1 : 0) + (b > 0.5 ? this.h.nx : 0)] === this.h.dno;
+  }
+
+  // Výška hladiny na koupališti. Mimo bazén vrací null (Malše je mělká, ta se jen brodí).
+  hladina(x: number, z: number): number | null {
+    for (const { obrys: o, hladina } of this.h.bazeny) {
+      let uvnitr = false; for (let i = 0, j = o.length - 1; i < o.length; j = i++) { const [ax, ay] = o[i], [bx, by] = o[j]; if (ay > -z !== by > -z && x < (bx - ax) * (-z - ay) / (by - ay) + ax) uvnitr = !uvnitr; }
+      if (uvnitr) return this.vyska(x, z) < hladina ? hladina : null;
+    }
+    return null;
   }
 
   // Nejbližší bod na ulici. Se jmennou = true hledá jen pojmenované ulice.
