@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 const cast = process.argv[2];
 if (!cast) {
   // Nejvýš čtyři najednou, další část začne, až se uvolní místo.
-  const fronta = ['jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti', 'mista'], kody = [];
+  const fronta = ['jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti', 'mista', 'dvur'], kody = [];
   const spust = (c) => new Promise((hotovo) => { const od = Date.now(); spawn(process.execPath, [process.argv[1], c], { stdio: 'inherit' }).on('exit', (kod) => { console.log(`  (${c}: ${((Date.now() - od) / 1000).toFixed(0)} s)`); hotovo(kod); }); });
   await Promise.all(Array.from({ length: 4 }, async () => { while (fronta.length) kody.push(await spust(fronta.shift())); }));
   process.exit(kody.some(Boolean) ? 1 : 0);
@@ -164,7 +164,7 @@ if (cast === 'ovladani') {
       h.postav(K.x + 1.15 * x, K.y + 1.4, K.z + 1.15 * z); jdi(0, 0, 40); jdi(x, z, 150, true); if (Math.hypot(h.poloha.x - K.x, h.poloha.z - K.z) < 3.2) v.uvizl.push(k);
     }
     // Průčelí se štítem: naběhnout do něj a zkontrolovat, že hráč zůstal venku
-    for (const s of [...mapa.h.napisy.filter((q) => q.t.length > 1), mapa.h.sgrafito, mapa.h.hodiny[0]]) {
+    for (const s of [...mapa.h.napisy.filter((q) => q.t.length > 1 && !q.uvnitr), mapa.h.sgrafito, mapa.h.hodiny[0]]) {
       const nx = Math.cos(s.u), nz = -Math.sin(s.u);
       const od = s.z - mapa.vyska(s.x, -s.y) > 9 && s.t ? 14 : 5;      // nápis vysoko na nástavbě: začít až před domem
       for (const bok of [-3, -1.5, 0, 1.5, 3]) {
@@ -239,6 +239,46 @@ if (cast === 'ovladani') {
   over(!n.busy.length, `autobusy jsou pevné ${n.busy.join(' ')}`);
   over(!n.auta.length && n.veci > 25, `zaparkovaná auta, pomník a sochy jsou pevné (${n.veci} nárazů) ${n.auta.join('; ')}`);
   over(!n.propad && !n.zasek.length, `volné běhání kolem míst podle fotek: ${(n.metru / 1000).toFixed(1)} km, propadnutí ${n.propad}, zaseknutí ${n.zasek.join(' ') || 0}`);
+} else if (cast === 'dvur') {
+  await p.evaluate(() => hra.kreslic.setAnimationLoop(null));
+  const n = await p.evaluate(async () => {
+    const { h, mapa, fyzika, jizda: J } = hra, v = { pesky: [], kolo: [], auto: [], uzkym: 0, skrz: [], naraz: 0, propad: 0, zasek: [], metru: 0 };
+    // Cesty [východ, sever]: z náměstí průjezdem do dvora, ze dvora úzkým průchodem do Dlouhé
+    const DVORA = [[-25, -20], [-23.4, -29.2], [-20.7, -42], [-18.9, -47], [-17, -62], [-14.5, -71]], DLOUHA = [[-14.5, -71], [-15.95, -75.5], [-15.9, -78], [-14.4, -97], [-14.1, -102]], TAM = [...DVORA, ...DLOUHA.slice(1)], ZPET = [...TAM].reverse();
+    const chod = (body) => { h.presun(body[0][0], -body[0][1]); fyzika.nactiOkoli(h.poloha.x, h.poloha.z, true);
+      for (const [x, y] of body.slice(1)) { let i = 0; for (; i < 1500; i++) { const dx = x - h.poloha.x, dz = -y - h.poloha.z, d = Math.hypot(dx, dz); if (d < 0.5) break; if (i % 30 === 0) fyzika.nactiOkoli(h.poloha.x, h.poloha.z); h.krok(1 / 60, { x: dx / d, z: dz / d }); if (h.poloha.y < mapa.vyska(h.poloha.x, h.poloha.z) - 0.35) v.propad++; } if (i === 1500) return `uvízl před ${x},${y} na ${h.poloha.x.toFixed(1)},${(-h.poloha.z).toFixed(1)}`; } return ''; };
+    const jed = (typ, body, plyn) => { const a = J.vozy.find((q) => q.typ === typ), [[x0, y0], [x1, y1]] = body; fyzika.nactiOkoli(x0, -y0, true); J.nasedni(a); a.v.presun(x0, -y0, Math.atan2(x0 - x1, y1 - y0)); h.nasleduj(a.v); let ven = '';
+      for (const [x, y] of body.slice(1)) { let i = 0; for (; i < 1800; i++) { const q = a.v.poloha, dx = x - q.x, dz = -y - q.z; if (Math.hypot(dx, dz) < 1.6) break; if (i % 20 === 0) fyzika.nactiOkoli(q.x, q.z); const r = Math.atan2(-dx, -dz) - a.v.uhel, o = Math.atan2(Math.sin(r), Math.cos(r)); J.krok(1 / 60, { plyn: a.v.v < plyn ? 0.6 : 0, zatacka: Math.max(-1, Math.min(1, -o * 3)), smyk: false, skok: false }); if (q.y < mapa.vyska(q.x, q.z) - 0.45) v.propad++; } if (i === 1800) { ven = `uvízl před ${x},${y} na ${a.v.poloha.x.toFixed(1)},${(-a.v.poloha.z).toFixed(1)}`; break; } } J.vystup(); return ven; };
+    v.pesky = [chod(TAM), chod(ZPET)]; v.kolo = [jed('kolo', TAM, 5), jed('kolo', ZPET, 5)]; v.auto = [jed('auto', DVORA, 4), jed('auto', [...DVORA].reverse(), 4)];
+    v.uzkym = jed('auto', DLOUHA, 4); J.pristav(J.vozy.find((q) => q.typ === 'auto'), -13, 22.2);
+    // Ve dvoře a v průjezdu naběhnout do zdí všemi směry: hráč musí zůstat na volném místě, odkud je vidět ven
+    const NEBE = (o) => Array.from({ length: 24 }, (_, i) => { const a = i * 0.785, y = [0.2, 0.7, 2][i >> 3], d = Math.hypot(1, y); return fyzika.volno(o, { x: Math.cos(a) / d, y: y / d, z: Math.sin(a) / d }, 80); }).some((d) => d >= 79);
+    const uvnitr = (x, y) => { const s = (x + 23.5) * 0.2057 - (y + 28.65) * 0.9786, a = (x + 23.5) * 0.9786 + (y + 28.65) * 0.2057, q = (x + 16) * 0.0797 - (y + 76.85) * 0.9968, c = (x + 16) * 0.9968 + (y + 76.85) * 0.0797; return (s > -1.5 && s < 16 && a > -2.2 && a < 4.6) || (q > -4 && q < 22.5 && Math.abs(c) < 1.2) || (x > -23.6 && x < -19 && y < -42.5 && y > -47.7); };
+    for (const [x, y] of [[-23, -31], [-22, -36], [-20.9, -41], [-18, -41.5], [-21.8, -45.2], [-18.5, -48], [-16, -55], [-15, -68], [-9, -70], [-9, -74], [-9.5, -43.5], [-15.6, -82], [-14.8, -92]]) for (let k = 0; k < 16; k++) {
+      h.presun(x, -y); if (!fyzika.jeVolno(h.poloha.x, h.poloha.y, h.poloha.z)) continue; const a = k * 0.3927; h.skoc(); for (let i = 0; i < 260; i++) h.krok(1 / 60, { x: Math.cos(a), z: Math.sin(a) }); v.naraz++;
+      const o = { x: h.poloha.x, y: h.poloha.y + 1, z: h.poloha.z }; if (h.poloha.y < mapa.vyska(o.x, o.z) - 0.35) v.propad++; if (!NEBE(o) && !uvnitr(o.x, -o.z)) v.skrz.push(`z ${x},${y} do ${o.x.toFixed(1)},${(-o.z).toFixed(1)}`);
+    }
+    // Volné běhání po dvoře a po Novohradské
+    let sem = 7; const nah = () => (sem = (sem * 16807) % 2147483647) / 2147483647, oblasti = [[-23, 41, 17, 36], [70, -50, 80, 25], [-45, 15, 60, 95]];
+    for (let kolo = 0; kolo < 60; kolo++) {
+      const [ox, oz, os, od] = oblasti[kolo % 3]; h.presun(ox + nah() * os, oz + nah() * od); fyzika.nactiOkoli(h.poloha.x, h.poloha.z, true); if (!fyzika.jeVolno(h.poloha.x, h.poloha.y, h.poloha.z) || !NEBE({ x: h.poloha.x, y: h.poloha.y + 1, z: h.poloha.z })) continue;
+      let smer = nah() * 7, klid = 0;
+      for (let i = 0; i < 900; i++) {
+        if (i % 60 === 0) smer += (nah() - 0.5) * 3; if (i % 150 === 0) h.skoc(); if (i % 30 === 0) fyzika.nactiOkoli(h.poloha.x, h.poloha.z);
+        h.krok(1 / 60, { x: Math.cos(smer), z: Math.sin(smer) }); v.metru += h.rychlost / 60; klid = h.rychlost < 0.2 ? klid + 1 : 0; if (klid > 480) { v.zasek.push(`${h.poloha.x.toFixed(0)},${(-h.poloha.z).toFixed(0)}`); break; }
+        if (h.poloha.y < mapa.vyska(h.poloha.x, h.poloha.z) - 0.35) v.propad++;
+      }
+      const o = { x: h.poloha.x, y: h.poloha.y + 1, z: h.poloha.z }; if (!NEBE(o) && !uvnitr(o.x, -o.z)) v.skrz.push(`běh ${o.x.toFixed(1)},${(-o.z).toFixed(1)}`);
+      await new Promise((r) => setTimeout(r));
+    }
+    return v;
+  });
+  over(!n.pesky.some(Boolean), `z náměstí se dojde přes dvůr do Dlouhé i zpátky ${n.pesky.join(' ')}`);
+  over(!n.kolo.some(Boolean), `stejnou cestou se projede i na kole ${n.kolo.join(' ')}`);
+  over(!n.auto.some(Boolean), `autem se dá zajet do dvora a zase ven ${n.auto.join(' ')}`);
+  over(!!n.uzkym, 'do úzkého průchodu se auto nevejde');
+  over(!n.skrz.length, `zdi dvora a průjezdu drží (${n.naraz} naběhnutí) ${n.skrz.slice(0, 6).join(' | ')}`);
+  over(!n.propad && !n.zasek.length, `volné běhání po dvoře a Novohradské: ${(n.metru / 1000).toFixed(1)} km, propadnutí ${n.propad}, zaseknutí ${n.zasek.join(' ') || 0}`);
 } else {
   await p.tap('#preskocit');
   over(await p.isVisible('#skok'), 'po přeskočení se hned hraje');

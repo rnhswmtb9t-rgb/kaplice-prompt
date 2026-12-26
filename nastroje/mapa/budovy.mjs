@@ -1,5 +1,6 @@
 // Z půdorysu udělá dům: stěny a střechu z trojúhelníků.
 import * as B from './barvy.mjs';
+import { otvory } from './tunely.mjs';
 import { obdelnik, orizni, plochaSeZnamenkem, trojuhelniky, uvnitr, obal } from './tvary.mjs';
 
 const PLOCHE_TYPY = new Set(['industrial', 'warehouse', 'commercial', 'retail', 'supermarket', 'garage', 'garages', 'roof', 'service', 'transportation', 'construction']);
@@ -45,15 +46,19 @@ export function plast({ obrys, diry = [], oblasti, vyska, spodek, nula, pata, st
       const hp = m[0] * p[0] + m[1] * p[1] + m[2], hq = m[0] * q[0] + m[1] * q[1] + m[2];
       if (hp * hq < 0) rezy.push(hp / (hp - hq));
     }
-    rezy.sort((x, y) => x - y);
+    const pruchody = otvory(p, q); rezy.sort((x, y) => x - y);
     // Třetí číslo: jak vysoký je štít nad okapem (v dm), aby se do něj vešlo půdní okno.
     if (rezy.length > 2) ok.d[2] = Math.min(255, Math.max(0, Math.round((Math.max(...rezy.map((t) => vyska([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]))) - spodek) * 10)));
+    for (const [a, c] of pruchody) rezy.push(a, c); rezy.sort((x, y) => x - y);
+    const barvaSteny = typeof stena === 'function' ? stena(p, q) : stena;
     for (let k = 0; k + 1 < rezy.length; k++) {
       if (rezy[k + 1] - rezy[k] < 1e-4) continue;
+      const stredem = (rezy[k] + rezy[k + 1]) / 2, dira = pruchody.find(([a, c]) => stredem > a && stredem < c);
       const [m, n] = [rezy[k], rezy[k + 1]].map((t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]);
       const um = W * rezy[k], un = W * rezy[k + 1], hm = vyska(m), hn = vyska(n);
-      const m0 = [...m, pata, um, pata - nula], n0 = [...n, pata, un, pata - nula], m1 = [...m, hm, um, hm - nula], n1 = [...n, hn, un, hn - nula];
-      ven([m0, n0, n1], stena, ok); ven([m0, n1, m1], stena, ok);
+      const dm = dira ? dira[2](m) : pata, dn = dira ? dira[2](n) : pata;      // nad průjezdem stěna začíná až u stropu
+      const m0 = [...m, dm, um, dm - nula], n0 = [...n, dn, un, dn - nula], m1 = [...m, hm, um, hm - nula], n1 = [...n, hn, un, hn - nula];
+      ven([m0, n0, n1], barvaSteny, ok); ven([m0, n1, m1], barvaSteny, ok);
     }
   }
   const strechaObrys = presah ? rozsir(obrys, presah) : obrys, tasky = { W: 0, H: 0, d: [plocha ? STENA.plocha : STENA.strecha, zrno, 0, 0] };

@@ -2,6 +2,7 @@
 import * as B from './barvy.mjs';
 import { plast, postavDum, STENA } from './budovy.mjs';
 import { orizni, plochaSeZnamenkem } from './tvary.mjs';
+import { otvory } from './tunely.mjs';
 
 const b = (h) => B.odstin(h, 0);
 export const BEZ = { W: 1, H: 0, d: [STENA.plocha, 0, 0, 0] };
@@ -85,6 +86,7 @@ function ozdob(R, W, d, n, napisy) {
   for (const [text, x, z, v, barva, pozadi] of d.napisy ?? []) { const q = R.bod(x * W, z, 0.16); napisy.push({ t: text, x: +q[0].toFixed(2), y: +q[1].toFixed(2), z: +q[2].toFixed(2), u: +Math.atan2(n[1], n[0]).toFixed(3), v, b: barva, p: pozadi ?? null }); }
 }
 
+const c0 = (P, u, W) => [P[0] + u[0] * W, P[1] + u[1] * W];
 export function postavNamesti(dum, d, zem, povrch, ven, jeDum, kUlici, napisy) {
   let o = plochaSeZnamenkem(dum.obrys) < 0 ? [...dum.obrys].reverse() : [...dum.obrys]; o = narovnej(o);
   // Průčelí = dlouhá stěna, která se dívá ke kašně. „smer“ to u rohových domů upřesní.
@@ -104,7 +106,10 @@ export function postavNamesti(dum, d, zem, povrch, ven, jeDum, kUlici, napisy) {
   if (d.valba?.includes('P')) roviny.push([-u[0] * sv, -u[1] * sv, (pu + S1) * sv]);
   const oblasti = roviny.map((r, i) => ({ meze: roviny.filter((_, j) => j !== i).map((q) => [q[0] - r[0], q[1] - r[1], q[2] - r[2] + (roviny.indexOf(q) > i ? 1e-7 : 0)]), vyska: (p) => spodek + r[0] * p[0] + r[1] * p[1] + r[2] }));
   const vyska = (p) => Math.min(...oblasti.map((q) => q.vyska(p)));
-  plast({ obrys: predek, oblasti, vyska, spodek, nula, pata: Math.min(...predek.map((p) => zem(...p))) - 0.5, stena, strecha, plocha: !d.zdvih, presah: 0, zrno,
+  plast({ obrys: predek, oblasti, vyska, spodek, nula, pata: Math.min(...predek.map((p) => zem(...p))) - 0.5, strecha,
+    // Boční stěna může mít jinou barvu než průčelí (P = vpravo, L = vlevo, Z = vzadu).
+    stena: !d.stenaBoku ? stena : (p, q) => { const N = [q[1] - p[1], p[0] - q[0]], L = Math.hypot(...N), po = (N[0] * u[0] + N[1] * u[1]) / L, h = d.stenaBoku[po > 0.7 ? 'P' : po < -0.7 ? 'L' : N[0] * n[0] + N[1] * n[1] < 0 ? 'Z' : 'X']; return h ? b(h) : stena; },
+ plocha: !d.zdvih, presah: 0, zrno,
     druhSteny: (p, q) => {
       const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], L = Math.hypot(q[0] - p[0], q[1] - p[1]), N = [(q[1] - p[1]) / L, -(q[0] - p[0]) / L];
       return d.boky || Math.abs(doHloubky(m)) < 0.2 || doHloubky(m) > D - 0.1 && zadek.length > 2 ? [STENA.plocha, 0] : jeDum([m[0] + N[0] * 0.5, m[1] + N[1] * 0.5]) ? [STENA.plocha, 0] : [STENA.dum, 0];
@@ -113,15 +118,20 @@ export function postavNamesti(dum, d, zem, povrch, ven, jeDum, kUlici, napisy) {
 
   const R = rysovac(P, u, n, nula, ven), styl = { oram: d.oram, ram: d.ram, rimsa: d.nadokenni, parapet: d.parapet };
   const T = { ...d, styl };
-  R.kvadr(0, W, -0.6, 0.45, 0.06, d.sokl ?? '#a39a8a');
-  if (d.dole) R.kvadr(0.02, W - 0.02, 0.4, d.dole[1], 0.03, d.dole[0]);
+  // Sokl a barevný spodek se u průjezdu přeruší.
+  let od = 0; for (const [a, c] of [...otvory(P, c0(P, u, W)).sort((e, f) => e[0] - f[0]), [1, 1]]) { if (a - od > 0.001) { R.kvadr(od * W, a * W, -0.6, 0.45, 0.06, d.sokl ?? '#a39a8a'); if (d.dole) R.kvadr(od * W + 0.02, a * W - 0.02, 0.4, d.dole[1], 0.03, d.dole[0]); } od = c; }
   R.kvadr(-0.05, W + 0.05, d.okap - 0.42, d.okap - 0.1, 0.22, d.rimsa ?? BILA); R.kvadr(-0.08, W + 0.08, d.okap - 0.12, d.okap + 0.04, 0.42, '#5b5048');
   for (const [z, hex, v = 0.16] of d.pasy ?? []) R.kvadr(0, W, z, z + v, 0.1, hex);
   for (const [x, w, hex] of d.pilastry ?? []) R.kvadr(x * W - w / 2, x * W + w / 2, 0.4, d.okap - 0.4, 0.07, hex ?? BILA);
   ozdob(R, W, T, n, napisy);
   // Boční stěny s vlastními okny a nápisy: P = vpravo od průčelí, L = vlevo
-  if (d.boky?.P) { const Q = [P[0] + u[0] * W, P[1] + u[1] * W]; ozdob(rysovac(Q, [-n[0], -n[1]], u, nula, ven), D, { ...T, ...d.boky.P }, u, napisy); }
-  if (d.boky?.L) ozdob(rysovac([P[0] - n[0] * D, P[1] - n[1] * D], n, [-u[0], -u[1]], nula, ven), D, { ...T, ...d.boky.L }, [-u[0], -u[1]], napisy);
+  if (d.presne) {      // stěny vzadu a po stranách přesně podle půdorysu, i když nejsou kolmé
+    for (const [k, N] of [['P', u], ['L', [-u[0], -u[1]]], ['Z', [-n[0], -n[1]]]]) if (d.boky?.[k]) {
+      const h = predek.map((p, i) => { const q = predek[(i + 1) % predek.length], L = Math.hypot(q[0] - p[0], q[1] - p[1]), U = [(q[0] - p[0]) / L, (q[1] - p[1]) / L]; return { p, L, U, V: [U[1], -U[0]], s: L * Math.max(0, (U[1] * N[0] - U[0] * N[1]) ** 3) }; }).reduce((a, e) => (e.s > a.s ? e : a));
+      ozdob(rysovac(h.p, h.U, h.V, nula, ven), h.L, { ...T, pole: [], okna: [], prizemi: [], napisy: [], ...d.boky[k] }, h.V, napisy);
+    }
+  } else if (d.boky?.P) { const Q = [P[0] + u[0] * W, P[1] + u[1] * W]; ozdob(rysovac(Q, [-n[0], -n[1]], u, nula, ven), D, { ...T, ...d.boky.P }, u, napisy); }
+  if (d.boky?.L && !d.presne) ozdob(rysovac([P[0] - n[0] * D, P[1] - n[1] * D], n, [-u[0], -u[1]], nula, ven), D, { ...T, ...d.boky.L }, [-u[0], -u[1]], napisy);
   (d.vikyre ?? []).forEach((v) => vikyr(R, v, W, d, sk));
   if (d.volutovyStit) stit(R, rysovac([P[0] + n[0] * 0.13, P[1] + n[1] * 0.13], u, n, nula, ven), d.volutovyStit, W, d, sk);
   for (const [x, t, v = 1.3, w = 0.7] of d.kominy ?? []) { const z0 = d.okap + Math.min(t, D - t) * sk - 0.4; R.kvadr(x * W - w / 2, x * W + w / 2, z0, z0 + v + 0.4, -t + 0.35, d.kominBarva ?? '#a5684f', -t - 0.35); R.kvadr(x * W - w / 2 - 0.08, x * W + w / 2 + 0.08, z0 + v + 0.4, z0 + v + 0.52, -t + 0.43, '#d9d2c4', -t - 0.43); }

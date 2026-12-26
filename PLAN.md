@@ -93,7 +93,9 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Kostel sv. Petra a Pavla, kostelík sv. Floriána, Farské náměstí, část Pohorské, Archa s parkovištěm a Bělidlo podle fotek z Wikimedia (autor poslal poslední fotky 26. 12. 2026)
 - [ ] 🛑 Kostely, Farské náměstí, Archa a Bělidlo: schválení autora
 - [ ] Další na řadě, pokud autor bude chtít: starý pivovar (fotky jsou), školy a ovál (fotky pořídí autor)
-- [ ] ZŠ Fantova, ZŠ Školní, poliklinika, Linecká, Novohradská a průjezd do dvora č. 206 podle autorových fotek (seznam v `podklady/fotky-mista.md`); ovál čeká na fotky
+- [x] Průjezd domem č. 206, dvůr s druhým východem a Novohradská ulice podle autorových fotek (26. 12. 2026)
+- [ ] 🛑 Průjezd, dvůr a Novohradská: schválení autora
+- [ ] Další části podle autorových fotek, pořadí vybírá autor (seznam v `podklady/fotky-mista.md`): B) ZŠ Fantova, ZŠ Školní, poliklinika a staveniště s jeřábem, C) Linecká, hasiči a kino, D) Českobudějovická s parkovištěm a domem č. 920; ovál čeká na fotky
 - [ ] Ruční modely: obchody, park, Blančák, Malše s mostkem
 - [ ] Další mise, vrtulník, vyladění
 
@@ -107,6 +109,8 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - `[OVĚŘIT]` Kde přesně stojí cihlový komín za bílo-červeným domem v Bělidle (z jedné fotky jen odhad) a jestli dům i truhlárna vypadají stejně i dnes (fotka je z roku 2023)
 - `[OVĚŘIT]` Co je dnes ve žlutém rohovém domě č. p. 81 na Farském náměstí (na fotce označený jako škola) a co je napsané na desce pomníku
 - `[OVĚŘIT]` Sochy u kostelů jsou zjednodušené, nevíme, kdo na nich je; místo kamenného kříže je odhad
+- `[OVĚŘIT]` Kam vede druhý východ ze dvora č. 206 a jestli jím jezdí auta (ve hře úzký průchod do Dlouhé, odhad podle fotky a leteckého snímku)
+- `[OVĚŘIT]` Strany domu č. 206 do Dlouhé a Pivovarské a domy v Novohradské zezadu (bez fotek, jen jednoduché zdi)
 - `[OVĚŘIT]` Kulturní dům zboku a zezadu a boky nádraží, které fotky neukazují (ve hře jen jednoduché zdi s pár okny)
 - `[OVĚŘIT]` Čísla stanovišť na nástupišti a velká šedá hala v Tržní naproti nádraží
 - `[OVĚŘIT]` Historické údaje ze zadání, než se objeví ve hře (datace kašny, radnice, města)

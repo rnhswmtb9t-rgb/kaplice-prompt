@@ -7,6 +7,7 @@ import { hranol, postavDum } from './mapa/budovy.mjs';
 import { postavNamesti } from './mapa/pruceli.mjs';
 import { ID_KOSTELY, postavKostely } from './mapa/kostely.mjs';
 import { DLAZBA_TERASY, DLAZBA_U_LINECKE, ID_KNIHOVNA, ID_KULTURAK, ID_STRECHY, postavKulturak, postavNastupiste, srovnejTeren, VYSKA_TERASY } from './mapa/mista.mjs';
+import { DLAZBA_PRUJEZDU, postavDvur, vyrizniPrujezdy } from './mapa/dvur.mjs';
 import { mrizkaDomu, najdiStromy, obdelnicek, Okoli, poCare } from './mapa/doplnky.mjs';
 import { nactiOsm, nactiVysky } from './mapa/nacti.mjs';
 import { bezPosledniho, obal, orizni, pas, plochaSeZnamenkem, trojuhelniky, uvnitr } from './mapa/tvary.mjs';
@@ -17,7 +18,7 @@ const ZAKLAD = 540;            // výška kašny zhruba 541 m; ve hře odečít�
 const HLOUBKA_VODY = 1.2;
 
 const cti = async (co) => JSON.parse(await readFile(new URL(`../data/${co}.json`, import.meta.url)));
-const NAMESTI = { ...await cti('namesti-domy'), ...await cti('mista-domy') }, { stromy: STROMKY, bezLamp, lampy: NOVE_LAMPY, jehlicnany: SMRKY, plochy: PLOCHY } = await cti('mista-veci');
+const NAMESTI = { ...await cti('namesti-domy'), ...await cti('mista-domy'), ...await cti('novohradska-domy') }, { stromy: STROMKY, bezLamp, lampy: NOVE_LAMPY, jehlicnany: SMRKY, plochy: PLOCHY } = await cti('mista-veci');
 const hranice = JSON.parse(await readFile(new URL('../data/hranice-sveta.json', import.meta.url))).body;
 const { tvary, podleId, relace, body } = await nactiOsm();
 const [dmr, dmp] = await Promise.all([nactiVysky('dmr5g'), nactiVysky('dmp1g')]);
@@ -170,6 +171,9 @@ const ulozCesty = (seznam) => { for (const t of [...seznam].sort((a, b) => dulez
 const DLAZBA_NAMESTI = [[-48.3, 5], [-47.2, -6], [-45.4, -15.8], [-43.8, -31.3], [-37.6, -31], [-9.5, -26.2], [7.3, -24.3], [27.3, -22.4], [47.7, -20.2], [49, -15.4], [47.3, 15.5], [47.2, 31], [45, 42], [16, 33.2], [-12.8, 28.7], [-27.5, 26.4], [-42, 24.5], [-48.5, 21], [-47.9, 16.4]];
 for (const d of [DLAZBA_NAMESTI, DLAZBA_U_LINECKE]) for (const t of trojuhelniky(d)) poloz(t, B.CESTY.chodnik, teren, 0.03);
 for (const d of PLOCHY.asfalt) for (const t of trojuhelniky(d)) poloz(t, B.CESTY.parkoviste, teren, 0.03);      // parkoviště před domy podle fotek
+for (const d of PLOCHY.sterk) for (const t of trojuhelniky(d)) poloz(t, '#b3ab9d', teren, 0.03);
+for (const d of PLOCHY.chodnik) for (const t of trojuhelniky(d)) poloz(t, B.CESTY.chodnik, teren, 0.03);
+for (const [d, barva] of DLAZBA_PRUJEZDU) for (const t of trojuhelniky(d)) poloz(t, barva, teren, 0.03);
 for (const t of pozemni.filter(maChodnik)) for (const k of pas(t.body, SIRKY[t.znacky.highway] + 3.2)) poloz(k, B.CESTY.chodnik, teren, 0.03);
 ulozCesty(pozemni.filter((t) => jeDetail(t) && blizko(t)));
 for (const d of dily) d.detail = d.povrch.indexy.length;
@@ -194,6 +198,7 @@ for (const t of autem) t.uzly.forEach((u, i) => {
 });
 for (const t of autem) if (['primary', 'secondary', 'tertiary'].includes(t.znacky.highway) && !t.znacky.junction && !t.znacky.oneway && blizko(t))
   for (const b of poCare(t.body, 7, 3)) if (!naKrizeni.jeBliz(b.x, b.y, 8)) poloz(obdelnicek(b.x, b.y, b.ux, b.uy, 3, 0.14), BILA, teren, 0.03);
+for (const [barva, w, x0, y0, x1, y1] of PLOCHY.cary) { const d = Math.hypot(x1 - x0, y1 - y0); poloz(obdelnicek((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / d, (y1 - y0) / d, d, w), barva, teren, 0.03); }      // čáry na parkovištích
 
 // ---------- Mosty: rovná deska mezi břehy ----------
 const mosty = cesty.filter(jeMost);
@@ -270,6 +275,7 @@ const kUlici = ([x, y]) => { let n = 99; for (const q of uliceOkoli.kolem(x, y))
 // ---------- Domy ----------
 const souhrn = { patra: 0, opraveno: 0, model: 0, odhad: 0, podleFotek: 0 }, napisy = []; let hodiny = null, sgrafito = null;
 const zemHry = (x, y) => naMrizce(puvodni, x, y);
+vyrizniPrujezdy(zemHry); postavDvur(zemHry, doDomu(-15, -60), napisy);
 postavNastupiste(zemHry, doDomu(52, -164), napisy);
 postavKulturak(budovy.find((b) => b.id === ID_KULTURAK), budovy.find((b) => b.id === ID_KNIHOVNA), zemHry, doDomu(-205, -140), napisy);
 for (const t of trojuhelniky(DLAZBA_TERASY)) poloz(t, B.CESTY.chodnik, VYSKA_TERASY, 0.03);
@@ -282,7 +288,7 @@ for (const b of budovy) {
   }
   if (NAMESTI[b.id]) {      // „obrys“ přepíše půdorys z mapy, „dalsi“ = další křídlo, „zbytek“ = obyčejné přístavby vzadu
     for (const d of [NAMESTI[b.id], ...NAMESTI[b.id].dalsi ?? []]) { const v = postavNamesti(d.obrys ? { ...b, obrys: d.obrys } : b, d, zemHry, povrch, doDomu(x, y), (p) => vDome(p, b), kUlici, napisy); hodiny ??= v.hodiny; sgrafito ??= v.sgrafito; }
-    (NAMESTI[b.id].zbytek ?? []).forEach((obrys, i) => postavDum({ id: b.id + i, obrys, znacky: { building: 'house', 'building:levels': 2 }, barvy: { stena: col(NAMESTI[b.id].stena), strecha: col(NAMESTI[b.id].strecha) } }, zemHry, povrch, doDomu(x, y), (p) => vDome(p, b), kUlici));
+    (NAMESTI[b.id].zbytek ?? []).forEach((z, i) => { const { obrys = z, patra = 2, stena = NAMESTI[b.id].stena } = z; postavDum({ id: b.id + i, obrys, znacky: { building: 'house', 'building:levels': patra }, barvy: { stena: col(stena), strecha: col(NAMESTI[b.id].strecha) } }, zemHry, povrch, doDomu(x, y), (p) => vDome(p, b), kUlici); });
     souhrn.podleFotek++; continue;
   }
   const v = postavDum(b, zemHry, povrch, doDomu(x, y), (p) => vDome(p, b), kUlici);

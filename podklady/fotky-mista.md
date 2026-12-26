@@ -37,7 +37,7 @@ Značky aut, loga a jména firem se do hry nepřenášejí, místo nich jen obec
 | 9395 | Růžový bytový dům č. 920 z boku, garáže | 116173018 |
 
 ## Co k tomu řekl autor
-- Dvůr za průjezdem domu č. 206 **není slepý**, dá se z něj i jinudy `[OVĚŘIT]` kudy.
+- Dvůr za průjezdem domu č. 206 **není slepý**, dá se z něj i jinudy `[OVĚŘIT]` kudy. Ve hře je zatím úzký průchod zadním domem do Dlouhé, jen pro pěší a kolo.
 - U nových bytovek má být ve hře **staveniště s jeřábem**.
 - Dveře se žlutým schodištěm v ZŠ Školní (9357) jsou **školní družina**.
 - V jednom z domů 9348 / 9347 je škola, autor zjistí jaká `[OVĚŘIT]`.
