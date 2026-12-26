@@ -106,6 +106,7 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] 🛑 Českobudějovická: autor neměl připomínky a chce pokračovat misemi
 - [ ] Autor chce postavit všechny části, pořadí nechal na Claudovi. Zbývá ovál s hřištěm, hlavní vchod ZŠ Školní a malba na žluté školce; všechno čeká na fotky (autor je pošle později)
 - [ ] Šumavská a okolí, Luční, Široká s poštou, Pivovarská a Pohorská u Archy: fotky 9403–9428 máme (26. 12. 2026), další autor ještě pošle
+- [ ] Nové domovy od hasičů ke školce se žirafami, vpravo hřbitov s kamennou zdí: fotky 9452–9459 máme
 - [ ] Bělidlo od Farského náměstí, fotbalové hřiště a koupaliště (napuštěné, později aktivity): fotky 9429–9444 máme
 - [x] Kostelní a začátek Masné podle fotek 9445–9451, včetně oprav počtu pater. Oprýskaný dům č. 75 má podle autora nápis KANCL, kavárna v Masné se jmenuje KAPUČÍNO
 - [x] Hotel KORUNA naproti kavárně: vymyslel ho autor (pět podlaží, přízemí jako zrcadlo), skutečný dům na tom místě vypadá jinak

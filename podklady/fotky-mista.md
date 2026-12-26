@@ -79,12 +79,21 @@ Značky aut, loga a jména firem se do hry nepřenášejí, místo nich jen obec
 | 9449 | Vlevo oprýskaný žlutý č. 75 s odkrytými cihlami. Vpravo bílý č. 125, růžovočervený č. 124 s ozdobnými okny a portálem | 116179450, 116179047, 116179017 |
 | 9450 | Vlevo krémový č. 76 s klenutými dveřmi, okrový č. 77 s výlohou. Vpravo zelený č. 123 (3 podlaží, plechová střecha) | 116179159, 116179383, 116179358 |
 | 9451 | Roh Kostelní a Pohorské: žlutý č. 120 s růžovými rohy, věž kostela, oprýskaný č. 121 | 116178724, 116178027 |
+| 9452 | Od Linecké u hasičů do ulice Nové domovy: vpravo žlutooranžový dům č. 334 se zdí, mříží a vývěskou, vlevo šedý dům č. 432 za plotem, rovně č. 353 se třemi vikýři a bílý č. 336 | 116172088, 116173191, 116173827, 116173092 |
+| 9453 | Nové domovy na severozápad: vlevo modrá strana č. 336, za ní krémový dům s obchodem a balkonem, vpravo č. 332 s cihlovými rohy a žlutý dům s oranžovými vraty | 116173092, 116173123, 116173701, 116172431 |
+| 9454 | Podél parkoviště: vlevo zelený dům č. 440–442, vzadu školka se žirafami | 116173016, 116172480, 116173139, 116173695 |
+| 9455 | Zelený dům zblízka, vchod č. 441 | 116172480 |
+| 9456 | Kruhové otočení s ostrůvkem, za ním školka, vpravo vysoké borovice a smrky | 116173695 |
+| 9457 | Školka se dvěma malovanými žirafami, přízemní křídlo, zelený plot se žlutými sloupky a branka | 116173695 |
+| 9458 | Bytovka č. 492–493 a za ní č. 444–445, vpředu ohrada na popelnice, vpravo plot školky | 116172587, 116172260, 116172425, 116173044 |
+| 9459 | Parkoviště u hřbitova: kamenná zeď s cihlovým obloukem, klepadlo, bříza. Vzadu věžička kaple a růžový dům č. 898 | 232067765, 1532977488, 116172922, 218163465 |
 
 Autor k ulici Kostelní: žlutý oprýskaný dům č. 75 nechat, jak je, a napsat na něj KANCL. Vánoční světýlka zatím ne. Naproti kavárně stojí ve hře vymyšlený hotel KORUNA.
 
 Podlaží v Kostelní podle fotek (mapa je má místy špatně): 3 mají č. 123 a 201 (201 navíc půdu s okénky), 2 mají č. 120, 124–128, 73–77 (74 má druhé ve štítu). Č. 121 je přízemní s podkrovím.
 
 ## Co k tomu řekl autor
+- Nové domovy (9452–9459): fotky jdou od hasičů doprava ke školce, po pravé straně je hřbitov. Žirafy jsou na budově 116173695. Žlutá budova téže školky u lékárny (1441572796) má jinou malbu, tam je motiv ve hře pořád vymyšlený.
 - Dvůr za průjezdem domu č. 206 **není slepý**, dá se z něj i jinudy `[OVĚŘIT]` kudy. Ve hře je zatím úzký průchod zadním domem do Dlouhé, jen pro pěší a kolo.
 - U nových bytovek má být ve hře **staveniště s jeřábem**.
 - Budova 116187881 u ZŠ Fantova v mapě je, ale na fotce i leteckém snímku už nestojí (je tam štěrkové parkoviště), proto ve hře není.
