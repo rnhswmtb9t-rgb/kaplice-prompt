@@ -9,6 +9,7 @@
     "preview": "vite preview --host",
     "mapa": "node nastroje/stahni-data.mjs && node nastroje/priprav-mapu.mjs && node nastroje/mapka.mjs",
     "pruchodnost": "node nastroje/pruchodnost.mjs",
+    "chodniky": "node nastroje/chodniky.mjs",
     "test": "node nastroje/zkouska.mjs"
   },
   "dependencies": {

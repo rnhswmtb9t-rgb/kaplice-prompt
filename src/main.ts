@@ -10,6 +10,7 @@ import { postavSkokanky } from './skokanky';
 import { postavCedule } from './cedule';
 import { Bistro } from './bistro';
 import { Chodci } from './chodci';
+import { Chodniky } from './chodniky';
 import { Fyzika } from './fyzika';
 import { Graf } from './graf';
 import { Hrac } from './hrac';
@@ -58,12 +59,12 @@ async function spust() {
   kreslic.info.autoReset = false;         // počítáme dohromady obraz i stíny
   const scena = new THREE.Scene(), obloha = new Obloha(scena);
 
-  const mapa = await Mapa.nacti((c) => ui.nacteno(c * 0.75));
+  const [mapa, chodniky] = await Promise.all([Mapa.nacti((c) => ui.nacteno(c * 0.75)), Chodniky.nacti()]);
   upecSvetloLamp(mapa);
   const mesto = new Mesto(mapa), rozsev = new Rozsev(mapa); scena.add(mesto.skupina, rozsev.skupina, postavCedule(mapa)); ui.nacteno(0.85);
   const fyzika = new Fyzika(mapa, mesto.tvary); await fyzika.spust();
   const h = new Hrac(mapa, fyzika), kamera = new Kamera(fyzika, mapa), postava = new Postava(), prolet = new Prolet(); postava.pridejDo(scena);
-  const graf = new Graf(mapa), chodci = new Chodci(mapa, fyzika, graf), predmety = new Predmety(mapa, rozsev), prusvih = new Prusvih(mapa, fyzika, graf, scena);
+  const graf = new Graf(mapa), chodci = new Chodci(mapa, fyzika, chodniky), predmety = new Predmety(mapa, rozsev), prusvih = new Prusvih(mapa, fyzika, graf, scena);
   const kasna = new Kasna(mapa, fyzika), pruceli = new Pruceli(mapa), mista = new Mista(mapa, fyzika), jerab = new Jerab(mapa, fyzika), hrbitov = new Hrbitov(mapa, fyzika); scena.add(hrbitov.skupina, jerab.skupina, kasna.skupina, mista.skupina, pruceli.skupina, postavNamesti(mapa, fyzika));
   scena.add(chodci.sit, predmety.skupina, postavSkokanky(mapa, fyzika));
   const rekord = new RekordPlacu(mapa), bistro = new Bistro(mapa, fyzika); scena.add(rekord.skupina, bistro.skupina);
@@ -197,7 +198,7 @@ async function spust() {
     kreslic.info.reset(); zrcadlo.obnov(kreslic, kamera.oko, dt, uroven().zrcadlo); kreslic.render(scena, kamera.oko); nastroje.fotak.poRenderu(platno);
     if (ladeni.obnov(kreslic, h.poloha) && !ui.otevreno && !document.hidden) hlidejPlynulost();
   });
-  if (ladeni.zapnuto) Object.assign(window, { hra: { h, kamera, mapa, fyzika, kreslic, ovladani, obloha, prolet, volby, akce, konecProletu, rozsev, jizda, chodci, predmety, prusvih, graf, ui, kasna, pruceli, mise, zrcadlo, postava, hrbitov, naHrbitove, rekord, telefon, lide, nastroje } });   // pro automatickou zkoušku
+  if (ladeni.zapnuto) Object.assign(window, { hra: { scena, chodniky, h, kamera, mapa, fyzika, kreslic, ovladani, obloha, prolet, volby, akce, konecProletu, rozsev, jizda, chodci, predmety, prusvih, graf, ui, kasna, pruceli, mise, zrcadlo, postava, hrbitov, naHrbitove, rekord, telefon, lide, nastroje } });   // pro automatickou zkoušku
   ui.nacteno(1); ui.pripraveno();
   // Uloží hru do telefonu, aby šla otevřít i bez internetu. Až teď, ať se to nepere s načítáním.
   if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => { /* hra funguje i bez toho */ });

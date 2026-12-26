@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 const cast = process.argv[2];
 if (!cast) {
   // Nejvýš čtyři najednou, další část začne, až se uvolní místo.
-  const fronta = ['mise', 'lide', 'nastroje', 'mobil', 'jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti', 'mista', 'dvur', 'skoly', 'linecka', 'budejovicka', 'kostelni', 'domovy', 'skolni', 'oval', 'pumpa', 'belidlo', 'sumavska', 'siroka', 'pivovarska'], kody = [];
+  const fronta = ['mise', 'lide', 'nastroje', 'mobil', 'chodci', 'jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti', 'mista', 'dvur', 'skoly', 'linecka', 'budejovicka', 'kostelni', 'domovy', 'skolni', 'oval', 'pumpa', 'belidlo', 'sumavska', 'siroka', 'pivovarska'], kody = [];
   const spust = (c) => new Promise((hotovo) => { const od = Date.now(); spawn(process.execPath, [process.argv[1], c], { stdio: 'inherit' }).on('exit', (kod) => { console.log(`  (${c}: ${((Date.now() - od) / 1000).toFixed(0)} s)`); hotovo(kod); }); });
   await Promise.all(Array.from({ length: 4 }, async () => { while (fronta.length) kody.push(await spust(fronta.shift())); }));
   process.exit(kody.some(Boolean) ? 1 : 0);
@@ -204,6 +204,20 @@ if (cast === 'ovladani') {
   over(c.mava && c.tanci && c.konecTance, `na zamávání i tanec okolí reaguje, chůze tanec ukončí (${c.mava}, ${c.tanci}, ${c.konecTance})`); over(c.hrbitov === true, `na hřbitově se netancuje ${c.hrbitov}`); over(c.vecer && c.rano, 'paní Zvěstová je večer u kavárny a ráno zpátky'); over(c.lezi === 5 && c.uklizeno && c.mise, `zrušená prosba po sobě uklidí a mise ji ukončí (${c.lezi}, ${c.uklizeno}, ${c.mise})`);
   await p.reload(); await p.waitForSelector('#hrat:not([hidden])', { timeout: 60_000 }); over(await p.evaluate(() => Object.keys(hra.lide.pamet.prosby).length === hra.lide.osoby.length && hra.lide.pamet.placaky > 0), 'po novém otevření si postavy hráče pamatují');
   await p.click('#hrat'); await p.tap('#preskocit'); await p.tap('#gesta-tl'); await p.tap('#gesto-mavani'); over(await p.evaluate(() => hra.postava.gesto?.typ === 'mavani' && document.querySelector('#gesta').hidden), 'gesto jde vybrat prstem'); await p.tap('#pauza'); await p.tap('#lide-tl'); over(await p.evaluate(() => document.querySelectorAll('#lide-seznam .clovek').length === hra.lide.osoby.length), 'aplikace Lidi ukazuje všechny');
+} else if (cast === 'chodci') {
+  // Lidé chodí po chodnících: silnici jen přejdou, nezaseknou se a nejsou ve zdi.
+  const v = await p.evaluate(() => {
+    hra.kreslic.setAnimationLoop(null); const { chodci: C, chodniky: S, fyzika: f, mapa, kreslic } = hra, ven = []; void kreslic; C.pocet = 24;
+    for (const [n, x, z] of [['náměstí', -3, 19], ['Linecká', -150, 40], ['Šumavská', 131, 480], ['nádraží', -300, 60], ['škola', -560, 60], ['Omlenická', 200, -30]]) {
+      f.nactiOkoli(x, z, true); let nasilnici = 0, celkem = 0, dlouho = 0, zed = 0, nejdelsi = 0; const od = new Map(), stoji = new Map(); for (let i = 0; i < 90 * 20; i++) {
+        const t = performance.now(); C.obnov(1 / 20, x, z, null); nejdelsi = Math.max(nejdelsi, performance.now() - t);
+        for (const c of C.lide) { if (!c.zije) continue; const s = S.co(c.x, c.z) === 3; od.set(c.i, s ? (od.get(c.i) ?? 0) + 0.05 : 0); dlouho = Math.max(dlouho, od.get(c.i)); if (i % 10) continue; celkem++; if (s) nasilnici++; const m = stoji.get(c.i), d = m ? Math.hypot(c.x - m.x, c.z - m.z) : 9; stoji.set(c.i, d > 1 ? { x: c.x, z: c.z, t: 0 } : { ...m, t: m.t + 0.5 }); if (stoji.get(c.i).t > 15) zed++; }
+      }
+      ven.push({ n, zije: C.lide.filter((c) => c.zije).length, podil: Math.round(nasilnici / celkem * 100), dlouho, zed, nejdelsi });
+    }
+    void mapa; return ven;
+  });
+  for (const m of v) over(m.zije === 24 && m.podil <= 16 && !m.zed, `${m.n}: na silnici jen přecházejí (${m.podil} % času, nejdéle ${m.dlouho.toFixed(0)} s), nikdo se nezasekl (${m.zed}), výpočet nejvýš ${m.nejdelsi.toFixed(0)} ms`);
 } else if (cast === 'nastroje') {
   // Nástroje: foťák s úkoly a albem, florbalka s míčkem, baterka s kočkami, megafon se strážníkem.
   await p.tap('#preskocit'); await p.evaluate(() => { hra.obloha.stoji = 11; hra.obloha.hodina = 11; hra.h.presun(-3, 19); hra.h.natoceni = hra.kamera.uhel = 0; }); await p.waitForTimeout(300);

@@ -84,7 +84,17 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
   - Megafon: čtyři hesla, lidé reagují, strážník taky (`src/megafon.ts`)
 - [x] Postavy a chodci mají oči a pusu, aby byly na fotkách vidět výrazy
 - [ ] 🛑 Nástroje: schválení autora
-- [ ] 4. Obchod a oblečení za mince
+
+### Noční várka (zadal autor 26. 12. 2026, vzhled a vtipy nechal na nás)
+- [x] Plynulejší náměstí: dlaždice kolem hráče se kreslí po čtvrtkách (na střední kvalitu 287 místo 326 tisíc trojúhelníků)
+- [x] Lidé chodí po chodnících a silnici jen přejdou (`src/chodniky.ts`, mapu vyrábí `npm run chodniky`, po změně mapy spustit znovu)
+- [ ] Vnitřek supermarketu ALFRÉD a potravin na náměstí, nakupování s košíkem a pokladnou
+- [ ] Vnitřek kavárny KAPUČÍNO: posadit se a dát si kávu
+- [ ] Úprava postavičky jako v simulátoru života
+- [ ] Mise Koza na náměstí: zadá ji někdo slovem, koza se objeví až potom a odvede se do hospody U ŽÍZNIVÉ KOZY na Šumavské, kde má zahrádku plnou zelí
+- [ ] Mise Šumavská liga
+- [ ] Mise Co svítí na Blančáku?
+- [ ] 🛑 Noční várka: schválení autora
 
 ### Mise vybrané autorem
 | Mise | O co jde |

@@ -38,7 +38,7 @@ export class Zrcadlo {
     this.deska = new THREE.Mesh(new THREE.PlaneGeometry(W, V), latka); this.deska.position.copy(this.bod); this.deska.rotation.y = u; this.deska.updateMatrixWorld(); this.deska.matrixAutoUpdate = false;
     scena.add(this.deska); this.oko.layers.set(VRSTVA); this.oko.matrixAutoUpdate = false;
     this.rohy = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => new THREE.Vector3(a * W / 2, b * V / 2, 0).applyMatrix4(this.deska.matrixWorld));
-    for (const o of [...mesto.children]) if (o instanceof THREE.Mesh) this.vystrihni(o, mesto);
+    for (const o of [...mesto.children]) if (o instanceof THREE.Mesh && !o.userData.ctvrtka) this.vystrihni(o, mesto);
   }
 
   // Z velké dlaždice města vybere jen trojúhelníky kolem hotelu. Body sdílí s původní dlaždicí, přibude jen krátký seznam.

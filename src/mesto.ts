@@ -4,9 +4,11 @@ import type { Mapa } from './mapa';
 
 import { ocaruj } from './svetlo';
 
+const CTVRTKY = 40;       // dlaždice do téhle vzdálenosti se kreslí po čtvrtkách, ať se nepočítá i to, co je hráči za zády
 const DETAIL = 130;       // do téhle vzdálenosti se kreslí i chodníky a bílé čáry
 
-interface Dlazdice { x: number; z: number; zaklad: THREE.Mesh; povrch: THREE.Mesh; blizke: [number, number]; jemne: [number, number]; hrube: [number, number]; detail: number; konec: number; celkem: number }
+interface Ctvrtka { x: number; z: number; sit: THREE.Mesh; od: number; drobne: number; konec: number }
+interface Dlazdice { x: number; z: number; zaklad: THREE.Mesh; povrch: THREE.Mesh; ctvrtky: Ctvrtka[]; jemne: [number, number]; hrube: [number, number]; detail: number; konec: number; celkem: number }
 
 export class Mesto {
   drobnosti = 25;   // do téhle vzdálenosti od kraje dlaždice se kreslí i hrany říms, parapetů a prken
@@ -63,6 +65,11 @@ export class Mesto {
     // Pořadí: drobnosti domů, jemný terén, domy, hrubý terén. Každá podrobnost je tak jeden souvislý kus.
     const D = zapis.domy.n, H = domy.indexy.length - D, dJ = D + jemny.length;
     for (let i = 0; i < D; i++) I[i] = domy.indexy[i] + posun; I.set(jemny, D); for (let i = 0; i < H; i++) I[dJ + i] = domy.indexy[D + i] + posun; I.set(hruby, dJ + H);
+    // Totéž ještě jednou roztříděné do čtyř čtvrtek (každá: drobnosti, terén, domy), pro dlaždice těsně u hráče.
+    const Q = new Uint32Array(dJ + H), kusy: { drobne: number; teren: number; konec: number; od: number }[] = []; let q = 0;
+    const patri = (i: number) => (P[I[i] * 3] + P[I[i + 1] * 3] + P[I[i + 2] * 3] > 0 ? 1 : 0) + (P[I[i] * 3 + 2] + P[I[i + 1] * 3 + 2] + P[I[i + 2] * 3 + 2] > 0 ? 2 : 0);
+    const kam = new Uint8Array((dJ + H) / 3); for (let i = 0; i < dJ + H; i += 3) kam[i / 3] = patri(i);
+    for (let c = 0; c < 4; c++) { const k = { od: q, drobne: 0, teren: 0, konec: 0 }, dej = (a: number, b: number) => { for (let i = a; i < b; i += 3) if (kam[i / 3] === c) { Q[q++] = I[i]; Q[q++] = I[i + 1]; Q[q++] = I[i + 2]; } }; dej(0, D); k.drobne = q; dej(D, dJ); k.teren = q; dej(dJ, dJ + H); k.konec = q; kusy.push(k); }
 
     const sit = (poloha: Int16Array, barva: Uint8Array, index: Uint16Array | Uint32Array, m: THREE.Material) => {
       const g = new THREE.BufferGeometry();
@@ -85,11 +92,18 @@ export class Mesto {
     let rozsah = { start: 0, count: 0 };
     zaklad.onBeforeShadow = () => { rozsah = { ...zaklad.geometry.drawRange }; zaklad.geometry.setDrawRange(dJ, H); };
     zaklad.onAfterShadow = () => zaklad.geometry.setDrawRange(rozsah.start, rozsah.count);
+    const ctvrtky = kusy.map((k, c): Ctvrtka => {
+      const g = new THREE.BufferGeometry(); for (const [n, a] of Object.entries(zaklad.geometry.attributes)) g.setAttribute(n, a); g.setIndex(this.ctvrtkovy(zaklad, Q));
+      const kvadr = new THREE.Box3(), v = new THREE.Vector3(); for (let i = k.od; i < k.konec; i++) kvadr.expandByPoint(v.fromArray(P, Q[i] * 3)); g.boundingSphere = kvadr.getBoundingSphere(new THREE.Sphere());
+      const o = new THREE.Mesh(g, pevny); o.position.copy(zaklad.position); o.scale.copy(zaklad.scale); o.updateMatrixWorld(); o.matrixAutoUpdate = false; o.castShadow = o.receiveShadow = true; o.visible = false; o.userData.ctvrtka = true; this.skupina.add(o); let r = { start: 0, count: 0 };
+      o.onBeforeShadow = () => { r = { ...g.drawRange }; g.setDrawRange(k.teren, k.konec - k.teren); }; o.onAfterShadow = () => g.setDrawRange(r.start, r.count);
+      return { x: cx + (c & 1 ? 1 : -1) * h.dilek / 4, z: cz + (c & 2 ? 1 : -1) * h.dilek / 4, sit: o, od: k.od, drobne: k.drobne, konec: k.konec };
+    });
     const pov = sit(povrch.body, povrch.barvy, povrch.indexy, naZemi);
     pov.renderOrder = 1; pov.receiveShadow = true;
     this.dlazdice.push({
-      x: cx, z: cz, zaklad, povrch: pov, detail: zapis.detail, konec: zapis.konec, celkem: povrch.indexy.length,
-      blizke: [0, dJ + H], jemne: [D, jemny.length + H], hrube: [dJ, H + hruby.length],
+      x: cx, z: cz, zaklad, povrch: pov, ctvrtky, detail: zapis.detail, konec: zapis.konec, celkem: povrch.indexy.length,
+      jemne: [D, jemny.length + H], hrube: [dJ, H + hruby.length],
     });
 
     const metry = new Float32Array(P.length);
@@ -97,14 +111,21 @@ export class Mesto {
     this.tvary.push({ body: metry, indexy: I.subarray(0, jemny.length + domy.indexy.length) });
   }
 
+  private indexy = new Map<THREE.Mesh, THREE.BufferAttribute>();
+  private ctvrtkovy(m: THREE.Mesh, q: Uint32Array) { let a = this.indexy.get(m); if (!a) this.indexy.set(m, a = new THREE.BufferAttribute(q, 1)); return a; }      // jeden společný seznam pro všechny čtyři čtvrtky
+
   // Podle vzdálenosti od kamery vybere, co a jak podrobně kreslit.
   obnov(kam: THREE.Vector3) {
     const pul = this.mapa.h.dilek / 2;
     for (const d of this.dlazdice) {
       const v = Math.hypot(Math.max(0, Math.abs(kam.x - d.x) - pul), Math.max(0, Math.abs(kam.z - d.z) - pul));
-      d.zaklad.visible = v < this.dohled;
+      const blizko = v < Math.min(CTVRTKY, this.jemnyTeren); d.zaklad.visible = v < this.dohled && !blizko;
+      for (const c of d.ctvrtky) {
+        c.sit.visible = blizko && c.konec > c.od; if (!blizko) continue;
+        const w = Math.hypot(Math.max(0, Math.abs(kam.x - c.x) - pul / 2), Math.max(0, Math.abs(kam.z - c.z) - pul / 2)), od = w < this.drobnosti ? c.od : c.drobne; c.sit.geometry.setDrawRange(od, c.konec - od);
+      }
       d.povrch.visible = v < this.dohled * 0.6 && d.celkem > 0;
-      const [od, pocet] = v < this.drobnosti ? d.blizke : v < this.jemnyTeren ? d.jemne : d.hrube;
+      const [od, pocet] = v < this.jemnyTeren ? d.jemne : d.hrube;
       d.zaklad.geometry.setDrawRange(od, pocet);
       if (v < DETAIL) d.povrch.geometry.setDrawRange(0, d.celkem); else d.povrch.geometry.setDrawRange(d.detail, d.konec - d.detail);
     }

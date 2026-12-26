@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import type { Fyzika } from './fyzika';
 import { TRVA, type Hraje } from './gesta-pohyb';
-import type { Graf } from './graf';
+import type { Bod, Chodniky } from './chodniky';
 import type { Mapa } from './mapa';
 import { LIDE_BOD, LIDE_V, ocaruj } from './svetlo';
 import { kvadr, slep } from './tvary';
@@ -11,14 +11,14 @@ import type { Vozidlo } from './vozidlo';
 const NEJVIC = 24, BLIZKO = 28, DALEKO = 95;
 const PLET = ['#f0c3a0', '#e3ae88', '#c98f68', '#8d5f43'], VRCHY = ['#4f8a6b', '#c65d3b', '#3d6da3', '#e0b549', '#8a5a94', '#d9d3c4', '#53565f', '#b8475c'], SPODKY = ['#33475f', '#54493f', '#2c2f36', '#7a7f63', '#8b6f55'], VLASY = ['#3b2a1f', '#6d4a2d', '#c79b56', '#a9a6a0', '#1f1c1c', '#8c3b22'];
 
-export interface Chodec { i: number; gesto: Hraje | null; stoji: number; k: { x: number; z: number } | null; jde: { x: number; z: number; cas: number; pak: number } | null; zije: boolean; x: number; y: number; z: number; uhel: number; z0: number; kam: number; strana: number; cx: number; cz: number; rychlost: number; faze: number; velikost: number; roste: number;
+export interface Chodec { i: number; gesto: Hraje | null; stoji: number; k: { x: number; z: number } | null; jde: { x: number; z: number; cas: number; pak: number } | null; zije: boolean; x: number; y: number; z: number; uhel: number; trasa: Bod[]; ceka: number; marne: number; rychlost: number; faze: number; velikost: number; roste: number;
   vx: number; vy: number; vz: number; let: number; premet: number; hrozi: number; klid: number }
 
 export class Chodci {
-  readonly sit: THREE.Mesh<THREE.InstancedBufferGeometry>; pocet = 14; readonly lide: Chodec[]; bodyPobliz: number[] = [];
+  readonly sit: THREE.Mesh<THREE.InstancedBufferGeometry>; pocet = 14; readonly lide: Chodec[]; private hledano = false;
   private misto = new Float32Array(NEJVIC * 4); private uhel = new Float32Array(NEJVIC); private stav = new Float32Array(NEJVIC * 4); private bufery: THREE.InstancedBufferAttribute[]; private hledej = 0; private stred = { x: 1e9, z: 0 };
 
-  constructor(private mapa: Mapa, private fyzika: Fyzika, private graf: Graf) {
+  constructor(private mapa: Mapa, private fyzika: Fyzika, private chodniky: Chodniky) {
     // Panáček: ke každému kusu si pamatujeme, která je to končetina a kterou barvu má dostat.
     const kus = (g: THREE.BufferGeometry, co: number, barva: number) => { const n = g.getAttribute('position').count, a = new Float32Array(n * 2); for (let i = 0; i < n; i++) a.set([co, barva], i * 2); g.setAttribute('udel', new THREE.BufferAttribute(a, 2)); return g; };
     const k = (s: number, v: number, h: number, x: number, y: number, z: number) => kvadr(s, v, h, x, y, z, '#ffffff');
@@ -34,29 +34,21 @@ export class Chodci {
     const m = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }); ocaruj(m, 'lide');
     this.sit = new THREE.Mesh(g, m); this.sit.frustumCulled = false; this.sit.castShadow = this.sit.receiveShadow = true;
     const d = new THREE.MeshDepthMaterial(); d.onBeforeCompile = (s) => { s.vertexShader = LIDE_V + s.vertexShader.replace('#include <begin_vertex>', LIDE_BOD); }; this.sit.customDepthMaterial = d;
-    this.lide = Array.from({ length: NEJVIC }, (_, i) => ({ i, gesto: null, stoji: 0, k: null, jde: null, zije: false, x: 0, y: 0, z: 0, uhel: 0, z0: 0, kam: 0, strana: 1, cx: 0, cz: 0, rychlost: 1.1 + (i * 7 % 6) * 0.12, faze: i, velikost: 0.9 + (i * 5 % 7) * 0.025, roste: 0, vx: 0, vy: 0, vz: 0, let: 0, premet: 0, hrozi: 0, klid: 0 }));
+    this.lide = Array.from({ length: NEJVIC }, (_, i) => ({ i, gesto: null, stoji: 0, k: null, jde: null, zije: false, x: 0, y: 0, z: 0, uhel: 0, trasa: [], ceka: 0, marne: 0, rychlost: 1.1 + (i * 7 % 6) * 0.12, faze: i, velikost: 0.9 + (i * 5 % 7) * 0.025, roste: 0, vx: 0, vy: 0, vz: 0, let: 0, premet: 0, hrozi: 0, klid: 0 }));
   }
 
   // Výška země včetně mostů.
   private zem(x: number, y: number, z: number) { return Math.max(this.mapa.vyska(x, z), y + 1.6 - this.fyzika.volno({ x, y: y + 1.6, z }, { x: 0, y: -1, z: 0 }, 5)); }
 
+  // Vybere další cíl na chodníku a cestu k němu. Hledá se nejvýš pro jednoho člověka za snímek, aby hra neškubla.
   private dalsi(c: Chodec) {
-    const G = this.graf, moznosti = G.dal[c.kam].filter((i) => i !== c.z0), novy = moznosti.length ? moznosti[Math.floor(Math.random() * moznosti.length)] : c.z0;
-    c.z0 = c.kam; c.kam = novy; this.cil(c);
-  }
-  // Místo na chodníku: vedle středu ulice, podle toho, jak je široká.
-  private cil(c: Chodec) {
-    const G = this.graf, dx = G.x[c.kam] - G.x[c.z0], dz = G.z[c.kam] - G.z[c.z0], d = Math.hypot(dx, dz) || 1, s = G.strana[c.kam] || 0.4;
-    for (const k of [s, s * 0.7, s * 0.3]) { c.cx = G.x[c.kam] - dz / d * k * c.strana; c.cz = G.z[c.kam] + dx / d * k * c.strana; if (this.fyzika.jeVolno(c.cx, this.mapa.vyska(c.cx, c.cz), c.cz)) return; }
-    c.cx = G.x[c.kam]; c.cz = G.z[c.kam];
+    if (this.hledano) return; this.hledano = true; const s = this.stred, daleko = Math.hypot(c.x - s.x, c.z - s.z) > DALEKO * 0.7, kam = daleko ? this.chodniky.nahodne(s.x, s.z, 8, 60) : this.chodniky.nahodne(c.x, c.z, 22, 62); if (!kam) { c.ceka = 1; return; }
+    c.trasa = this.chodniky.cesta(c, kam); c.trasa.shift(); if (c.trasa.length) { c.marne = 0; return; }
+    c.ceka = 0.4 + Math.random(); if (++c.marne > 3 && Math.hypot(c.x - s.x, c.z - s.z) > BLIZKO) c.zije = false;      // z malého ostrůvku chodníku se nikam nedostane, objeví se jinde
   }
   private naskoc(c: Chodec, x: number, z: number, poprve: boolean) {
-    for (let k = 0; k < 6; k++) {
-      const i = this.bodyPobliz[Math.floor(Math.random() * this.bodyPobliz.length)]; if (i === undefined) return;
-      const d = Math.hypot(this.graf.x[i] - x, this.graf.z[i] - z); if (d < (poprve ? 10 : BLIZKO) || d > DALEKO - 15 || !this.graf.dal[i].length) continue;
-      c.z0 = i; c.kam = this.graf.dal[i][Math.floor(Math.random() * this.graf.dal[i].length)]; c.strana = Math.random() < 0.5 ? -1 : 1;
-      this.cil(c); c.x = c.cx; c.z = c.cz; c.y = this.zem(c.x, this.mapa.vyska(c.x, c.z), c.z); this.dalsi(c); c.zije = true; c.roste = c.let = c.hrozi = c.klid = c.premet = 0; c.gesto = c.k = c.jde = null; c.stoji = 0; return;
-    }
+    const m = this.chodniky.nahodne(x, z, poprve ? 8 : BLIZKO, DALEKO - 15, 40); if (!m) return;
+    c.x = m.x; c.z = m.z; c.y = this.zem(c.x, this.mapa.vyska(c.x, c.z), c.z); c.trasa = []; c.zije = true; c.roste = c.let = c.hrozi = c.klid = c.premet = c.ceka = c.marne = 0; c.gesto = c.k = c.jde = null; c.stoji = 0;
   }
 
   // Lidé kolem místa, nejbližší první.
@@ -72,9 +64,9 @@ export class Chodci {
 
   // Vrací chodce, kteří právě uskočili.
   obnov(dt: number, x: number, z: number, vuz: Vozidlo | null) {
-    const uskocili: Chodec[] = []; let n = 0;
+    const uskocili: Chodec[] = []; let n = 0; this.hledano = false;
     if ((this.hledej -= dt) < 0) {
-      const skok = Math.hypot(x - this.stred.x, z - this.stred.z) > 60; this.hledej = 1; this.bodyPobliz = this.graf.poblizku(x, z, DALEKO); this.stred = { x, z };
+      const skok = Math.hypot(x - this.stred.x, z - this.stred.z) > 60; this.hledej = 1; this.stred = { x, z };
       this.lide.forEach((c, i) => { if (i >= this.pocet || Math.hypot(c.x - x, c.z - z) > DALEKO + 12) c.zije = false; if (i < this.pocet && !c.zije) this.naskoc(c, x, z, skok); });
     }
     for (const c of this.lide) {
@@ -84,11 +76,11 @@ export class Chodci {
       if (vuz && !c.let && this.hrozi(c, vuz)) { this.uskoc(c, vuz); if (c.klid < 0) uskocili.push(c); c.klid = 4; }
       if (c.let) {
         c.let += dt; c.vy -= 14 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.z += c.vz * dt; c.premet += (c.vy > -9 ? 9.2 : 0) * dt * (c.hrozi > 2.5 ? 1 : 0); ruce = 1;
-        const zem = this.zem(c.x, c.y, c.z); if (c.y <= zem && c.vy < 0) { c.y = zem; c.let = 0; c.premet = 0; c.hrozi = 1.6; }
+        const zem = this.zem(c.x, c.y, c.z); if (c.y <= zem && c.vy < 0) { c.y = zem; c.let = 0; c.premet = 0; c.hrozi = 1.6; c.trasa = []; }
       } else if (c.hrozi > 0) { c.hrozi -= dt; ruce = 0.75 + 0.25 * Math.sin(c.hrozi * 22); if (vuz) this.otoc(c, vuz.poloha.x - c.x, vuz.poloha.z - c.z, dt * 8); }
       else if (c.jde) {
         const j = c.jde, dx = j.x - c.x, dz = j.z - c.z, d = Math.hypot(dx, dz); j.cas -= dt;
-        if (d < 0.4 || j.cas < 0 || this.fyzika.volno({ x: c.x, y: c.y + 0.7, z: c.z }, { x: dx / d, y: 0, z: dz / d }, 0.8) < 0.75) { c.jde = null; c.stoji = j.pak; }
+        if (d < 0.4 || j.cas < 0 || this.fyzika.volno({ x: c.x, y: c.y + 0.7, z: c.z }, { x: dx / d, y: 0, z: dz / d }, 0.8) < 0.75) { c.jde = null; c.stoji = j.pak; c.trasa = []; }
         else { const k = Math.min(1, 3.6 * dt / d); c.x += dx * k; c.z += dz * k; this.otoc(c, dx, dz, dt * 9); c.faze += dt * 13; rozkyv = 0.8; ruce = 0.12; }
         c.y += (this.zem(c.x, c.y, c.z) - c.y) * Math.min(1, dt * 12);
       } else if (c.stoji > 0) {      // povídá si nebo gestikuluje
@@ -99,8 +91,9 @@ export class Chodci {
         }
         c.y += (this.zem(c.x, c.y, c.z) - c.y) * Math.min(1, dt * 12);
       } else {
-        const dx = c.cx - c.x, dz = c.cz - c.z, d = Math.hypot(dx, dz);
-        if (d < 0.5) this.dalsi(c);
+        const b = c.trasa[0], dx = b ? b.x - c.x : 0, dz = b ? b.z - c.z : 0, d = Math.hypot(dx, dz);
+        if (c.ceka > 0) c.ceka -= dt; else if (!b) this.dalsi(c);
+        else if (d < 0.25) { c.trasa.shift(); if (!c.trasa.length && Math.random() < 0.4) c.ceka = 1.5 + Math.random() * 4; }      // u cíle se někdy zastaví a rozhlédne
         else { const k = c.rychlost * dt / d; c.x += dx * k; c.z += dz * k; this.otoc(c, dx, dz, dt * 6); c.faze += dt * c.rychlost * 4.6; rozkyv = 0.5; }
         c.y += (this.zem(c.x, c.y, c.z) - c.y) * Math.min(1, dt * 12);
       }
