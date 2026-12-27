@@ -114,7 +114,7 @@ Značky aut, loga a jména firem se do hry nepřenášejí, místo nich jen obec
 | 9487 | Tovární hala s červenou střechou, zelený plot, světle zelená vrátnice s rezavou střechou, vpravo druhá vrátnice se závorou | 116173398, 116172914 |
 | 9488 | Českobudějovická za odbočkou Na Vyhlídce, směr na sever: vlevo bílý oprýskaný dům s dvojími hnědými vraty, vpravo oranžový dům se štítem, zelený plot, obrovský dub, stupňovité světlé lampy | č. 265 (116173640), č. 264 (116172063) |
 | 9489 | O kus dál: vlevo řada přízemních domů (žlutý s vikýřem a rampouchy, oranžový s dřevěným zádveřím, bílý), vpravo světle zelený dům s kamennou zdí a šedým plaňkovým plotem, lampy s červenou patkou | č. 281 (116172268), č. 282 (116172597), č. 283 (116172704), č. 284 (116172248), č. 287 (116173658) |
-| 9490 | Zatáčka u parku: vlevo svah s břízami a zrcadlo, přechod, vpravo šrafovaná odbočka do Malšského údolí, vpředu krémový dům a dům se slunečními panely | č. 846 (116172185), č. 300 (116172835) [OVĚŘIT] |
+| 9490 | Zatáčka u parku: vlevo svah s břízami a zrcadlo, přechod, vpravo šrafovaná odbočka do Malšského údolí, vpředu krémový dům a dům se slunečními panely | č. 269 (116172410), č. 300 (116172835) |
 | 9491, 9492 | Odbočka do Malšského údolí: šrafy a přechod, cedule ZÓNA 30, zelené zábradlí mostku přes potok; vlevo pokračuje Českobudějovická na sídliště k vysokým panelákům | křižovatka (-304, 382) |
 | 9493 | Krémový dům s červenou střechou a dřevěnou bránou, bílé zábradlí lávky přes potok | č. 271 (116172959) |
 | 9494 | Hořčicová budova s pultovou střechou, šedé dveře, naproti živý plot parku | č. 288 (116172516) |
@@ -140,6 +140,21 @@ Značky aut, loga a jména firem se do hry nepřenášejí, místo nich jen obec
 | 9517 | Okrovohnědý panelák se žlutým pruhem ve štítu, za ním dva krémové, vpravo žlutolososový panelák, vysoká jedle | č. 764, 765, 766; vpravo č. 760 |
 | 9518 | Bílý panelák s velkým šedým trojúhelníkem a číslem pod sebou, za ním žlutý s cihlovým vrškem, přechod, kontejnery | č. 761, č. 762 |
 | 9519 | Žlutookrový panelák s lososovými poli a zaoblenými balkony, vlevo krémový s modrými poli u oken a zeleným okrajem, kouřovod kotelny | č. 763, vlevo č. 767 až 769 [OVĚŘIT] |
+| 9520 | Výjezd mezi paneláky: vpravo štít v oranžové, lososové a žluté, na konci krémový panelák s korálovými poli a balkony, vzadu oranžovohnědý | č. 774 a 773 vpravo, č. 775 na konci, č. 772 vzadu |
+| 9521 | Ulice Míru na západ: vpravo šedý panelák se zelenými poli a tmavým pruhem, břízy, příčný práh | č. 745 a 744 (116172107, 116172759) |
+| 9522 | Panelák z cihlových pásků v okrové a žluté, tmavočervené balkony, zakulacená stříška nahoře | č. 772 (116173142) |
+| 9523 | Konec ulice Míru: třípatrová budova dole bílá a nahoře tmavě šedá, vedle bílá se stříškami nad okny, betonové sloupky u brány, dva stožáry | č. 366 (116172124), k čemu slouží [OVĚŘIT] |
+| 9524 | Českobudějovická od severu: tlusté stříbrné potrubí na sloupech přes silnici, zaparkovaný zájezdový autobus, plechový plot, žlutá buňka, dílna | potrubí 1383633585, č. 667 (116172675) |
+| 9525 | Vlevo šedý neomítnutý dům s kamennou zdí a brankou, oranžový, barevné garáže, růžový dům; vpravo tmavý laťkový plot a za ním vraky aut | č. 317 (116172799), 374, 329, 326; vpravo sběrný dvůr |
+| 9526 | Vpravo starý pivovar s dřevěným štítem a oprýskanou zdí, žlutý dům s bílými rohy a červenou střechou; vlevo řada malých garáží a les | č. 409 (116172574), č. 268 (116172221) |
+| 9527 | Za žlutým domem: silnice do lesa se svodidlem, odbočka dolů k domům, dva cihlové komíny, vzadu barevné paneláky | č. 268, 267 (116172668), komíny u č. 79 |
+| 9528 | Vlevo nízký šedý domek a krémový patrový dům, balvany u silnice, vpravo stromořadí a potok | č. 313, č. 269 (116172410) |
+| 9529 | Most s kamennou zdí, žlutá vila s břidlicovým patrem a zelenými okny, skleník, dlážděná cesta se zábradlím do kopce k panelákům | č. 396, most 939082538 |
+| 9530 | Silnice u supermarketu: vlevo dlouhá bílá hala nad opěrnou zdí, stavební plot, vpravo žlutý panelák za keři | č. 924 (1268830656), č. 496 |
+| 9531 | Žlutobéžový čtyřpatrový panelák, okrové pruhy s balkony, obloukové stříšky, šedé přízemí, čísla nad vchody | č. 496 a 497 (116172692, 116173575) |
+| 9532 | Šedobéžový panelák s červenými poli a balkony, vzadu modrošedá garáž a obchod s potravinami | č. 498 a 499 (116173132, 1207842255) |
+| 9533 | Nízká budova s nápisy POTRAVINY a RESTAURACE, polepená výloha, parkoviště se stromky, vpravo vysoký panelák s červenými balkony | č. 512 a 513 (116172830), č. 511 (116172925) |
+| 9534, 9535 | Točna s modrošedými garážemi a hnědými vraty, schody dolů, za garážemi bílý dům s tmavou střechou a dřevěným přístřeškem, zadní strana obchodu | garáže u (-375, 280), č. 925 (844157966) |
 
 Autor k ulici Kostelní: žlutý oprýskaný dům č. 75 nechat, jak je, a napsat na něj KANCL. Vánoční světýlka zatím ne. Naproti kavárně stojí ve hře vymyšlený hotel KORUNA.
 
@@ -177,3 +192,4 @@ Podlaží v Kostelní podle fotek (mapa je má místy špatně): 3 mají č. 123
 - Sídliště (9504–9519): jízda od garáží nahoru k ulici Míru, kolem zastávky a přes 1. máje zpátky. Nápisy na autech, telefon na taxíku, poznávací značky a znaky firem na trafostanici do hry nepatří.
 - Velká budova s oranžovou střechou za řekou (č. 102) je **neobydlené sídlo pod Blančákem**. Autor tam chce do budoucna udělat **lázně**.
 - Světle zelený dům v Malšském údolí (č. 113) byl dřív **úřad**, teď jsou v něm **obyčejné byty**.
+- Fotky 9520–9535: konec sídliště, potom Českobudějovická kolem sběrného dvora a pivovaru, od supermarketu na starou Vyhlídku. Skutečné názvy supermarketu, pivovaru, restaurace, autobusu, optiky a dílen do hry nepatří. Vymyšlená jména pro supermarket (č. 924), pivovar (č. 409) a restauraci (č. 512) vybere autor `[OVĚŘIT]`.

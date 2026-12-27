@@ -113,6 +113,9 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [ ] Cesta podél řeky lesem a řada garáží (9500–9504)
 - [ ] Nové šedé domky s garážemi a stoupání na sídliště (9505, 9506)
 - [ ] Sídliště: ulice Míru a 1. máje, paneláky podle čísel (9507–9519)
+- [ ] Konec ulice Míru: šedozelený a cihlový panelák, č. 366 (9520–9523)
+- [ ] Českobudějovická od severu: potrubí přes silnici, sběrný dvůr s vraky, pivovar, komíny, vila u mostu (9524–9529)
+- [ ] Stará Vyhlídka: supermarket č. 924, paneláky 496 až 499, potraviny s restaurací, garáže (9530–9535)
 - [ ] 🛑 Cesta kolem řeky a sídliště: schválení autora
 - [ ] Do budoucna: z neobydleného sídla pod Blančákem (č. 102) udělat lázně
 
