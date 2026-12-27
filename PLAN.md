@@ -123,6 +123,10 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [ ] 🛑 Cesta kolem řeky a sídliště: schválení autora
 - [x] Lázně v neobydleném sídle pod Blančákem (č. 102), rovnou celé a bez předběžné tabule (rozhodl autor): venku teplý bazén, sudové sauny a lehátka, uvnitř bazén, vířivka, sauna, ledová káď, masáž, pramen a lázeňská karta na šest razítek
 - [ ] Potvrdit vymyšlené jméno LÁZNĚ POD BLANČÁKEM a postavy v lázních
+- [x] E55 na jih od Omlenické: plné krajní čáry, šrafy, směrové sloupky, betonárna, dlouhá hala, dílny u bříz, žlutá hala, čerpací stanice a borovice (9555 až 9559)
+- [x] Velký kruhový objezd s kopcem, šipkami, svodidly a lampami, obchvat na východ se zeleným mostem a značkami (9560 až 9563)
+- [x] Druhý kruhový objezd, rozvodna, domy kolem a hala s červenými střechami (9564 až 9567), vedení vysokého napětí podle otevřené mapy
+- [ ] Potvrdit vymyšlená jména TERMOSKA, KREDENC, KANYSTR, DÍLNY U BŘÍZ a GREJP
 
 ### Velký úklid města (zadal autor 26. 12. 2026 večer, má přednost před zbytkem várky)
 - [x] Zkouška, která sama projde celé město: díry a schody v silnicích, nenavazující silnice, překážky ve vozovce, věci trčící do silnice nebo z domů

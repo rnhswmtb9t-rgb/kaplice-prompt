@@ -24,7 +24,7 @@ const HLOUBKA_VODY = 1.2;
 
 const cti = async (co) => JSON.parse(await readFile(new URL(`../data/${co}.json`, import.meta.url)));
 const NAMESTI = { ...await cti('namesti-domy'), ...await cti('mista-domy'), ...await cti('novohradska-domy') }, { stromy: STROMKY, bezLamp, lampy: NOVE_LAMPY, jehlicnany: SMRKY, plochy: PLOCHY } = await cti('mista-veci');
-PLOCHY.barevne = []; PLOCHY.bezPruhu = []; const BAZENY = []; const SKOLY = await cti('skoly-domy'); for (const co of ['linecka-domy', 'ceskobudejovicka-domy', 'kostelni-domy', 'nove-domovy-domy', 'omlenicka-domy', 'oval-domy', 'omlenicka-dal-domy', 'belidlo-domy', 'sumavska-domy', 'siroka-domy', 'pivovarska-domy', 'udoli-domy', 'sidliste-domy', 'habadej-domy', 'stara-domy', 'lazne-domy']) { const d = await cti(co); SKOLY.budovy.push(...d.bloky); SKOLY.bezStromu.push(...d.bezStromu); Object.assign(NAMESTI, d.domy); STROMKY.push(...d.stromy ?? []); BAZENY.push(...d.bazeny ?? []); for (const [k, v] of Object.entries(d.plochy ?? {})) PLOCHY[k].push(...v); }
+PLOCHY.barevne = []; PLOCHY.bezPruhu = []; PLOCHY.navrsi = []; PLOCHY.bezCar = []; const BAZENY = []; const SKOLY = await cti('skoly-domy'); for (const co of ['linecka-domy', 'ceskobudejovicka-domy', 'kostelni-domy', 'nove-domovy-domy', 'omlenicka-domy', 'oval-domy', 'omlenicka-dal-domy', 'belidlo-domy', 'sumavska-domy', 'siroka-domy', 'pivovarska-domy', 'udoli-domy', 'sidliste-domy', 'habadej-domy', 'stara-domy', 'lazne-domy', 'obchvat-domy']) { const d = await cti(co); SKOLY.budovy.push(...d.bloky); SKOLY.bezStromu.push(...d.bezStromu); Object.assign(NAMESTI, d.domy); STROMKY.push(...d.stromy ?? []); BAZENY.push(...d.bazeny ?? []); for (const [k, v] of Object.entries(d.plochy ?? {})) PLOCHY[k].push(...v); }
 const hranice = JSON.parse(await readFile(new URL('../data/hranice-sveta.json', import.meta.url))).body;
 const { tvary, podleId, relace, body } = await nactiOsm();
 const HRBITOV = await cti('hrbitov'); for (const id of HRBITOV.pesiny) podleId.get(id).znacky.barva = '#b3ab9d';      // na hřbitově jsou šotolinové cesty
@@ -117,7 +117,8 @@ for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
   const z = zem(x, y), upraveno = KOTLINA.srovnej(x, y, srovnejTeren(x, y, z)), c = upraveno === z ? vozovka(x, y) : null;
   if (c) { zemPodCestou[j * NX + i] = c.kraj < 3.6 ? 1 : 0; if (Math.abs(c.vyska - z) * c.sila > 1 && uvnitr([x, y], hranice)) zpravaZeme.push([Math.round(x), Math.round(y), +((c.vyska - z) * c.sila).toFixed(1)]); }
   let o = c ? (c.vyska - z) * c.sila : 0; if (c && Math.abs(o) > 0.03 && uPevneho(x, y)) o = Math.sign(o) * Math.min(Math.abs(o), KLIDNE.some(([a, b, r]) => Math.hypot(a - x, b - y) < r) ? 0.03 : 0.2);
-  puvodni[j * NX + i] = teren[j * NX + i] = c ? z + o : upraveno;
+  let kopec = 0; for (const [a, b, r, h] of PLOCHY.navrsi) { const d = Math.hypot(a - x, b - y) / r; if (d < 1) kopec += h * (1 - d * d) ** 1.3; }      // travnatý kopec uprostřed velkého kruhového objezdu
+  puvodni[j * NX + i] = teren[j * NX + i] = (c ? z + o : upraveno) + kopec;
 }
 function vybarvi(pl, co) {
   const [x0, y0, x1, y1] = obal(pl.obrys);
@@ -277,8 +278,8 @@ for (const t of autem) t.uzly.forEach((u, i) => {
   prechody.delete(u); naKrizeni.pridej(x, y); zeber++;
   for (let k = -w / 2 + 0.5; k < w / 2; k += 1) poloz(obdelnicek(x - uy * k, y + ux * k, ux, uy, 3, 0.5), BILA, teren, 0.03);
 });
-for (const t of autem) if (['primary', 'secondary', 'tertiary'].includes(t.znacky.highway) && !t.znacky.junction && !t.znacky.oneway && blizko(t))
-  for (const b of poCare(t.body, 7, 3)) if (!naKrizeni.jeBliz(b.x, b.y, 8) && !uMostu.jeBliz(b.x, b.y, 4)) poloz(obdelnicek(b.x, b.y, b.ux, b.uy, 3, 0.14), BILA, teren, 0.03);
+for (const t of autem) if (['primary', 'secondary', 'tertiary'].includes(t.znacky.highway) && !t.znacky.junction && (!t.znacky.oneway || t.znacky.oneway === 'no') && blizko(t))
+  for (const b of poCare(t.body, 7, 3)) if (!naKrizeni.jeBliz(b.x, b.y, 8) && !uMostu.jeBliz(b.x, b.y, 4) && !PLOCHY.bezCar.some(([x, y]) => Math.hypot(x - b.x, y - b.y) < 4)) poloz(obdelnicek(b.x, b.y, b.ux, b.uy, 3, 0.14), BILA, teren, 0.03);
 for (const [barva, w, x0, y0, x1, y1] of PLOCHY.cary) { const d = Math.hypot(x1 - x0, y1 - y0); poloz(obdelnicek((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / d, (y1 - y0) / d, d, w), barva, teren, 0.03); }      // čáry na parkovištích
 
 // ---------- Mosty: rovná deska mezi břehy ----------
