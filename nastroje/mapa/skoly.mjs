@@ -2,7 +2,7 @@
 // Popis budov je v data/skoly-domy.json. Všechny míry jsou v metrech, body [východ, sever].
 import * as B from './barvy.mjs';
 import { plast, STENA } from './budovy.mjs';
-import { BEZ, ozdob, rysovac } from './pruceli.mjs';
+import { BEZ, DROB, ozdob, STRED, rysovac } from './pruceli.mjs';
 import { plochaSeZnamenkem } from './tvary.mjs';
 
 const b = (h) => B.odstin(h, 0);
@@ -20,12 +20,15 @@ function rastr(R, r, styl) {
   }
   if (r.pilire) for (let i = 0; i <= r.n; i++) { const s = r.od + k * i; R.kvadr(s - (k - w) / 2 * 0.8, s + (k - w) / 2 * 0.8, r.pilire[0], r.pilire[1], 0.2, r.pilire[2]); }
 }
-// Balkon: betonová deska se skleněným zábradlím
+// Balkon: betonová deska se skleněným zábradlím. Zdálky se kreslí jen strany, které jsou vidět zvenku, zbytek patří mezi drobnosti.
 function balkon(R, s0, s1, z, h = 1.5, sklo = '#a7c3c4', deska = '#8d8f8e', tl = 0.2) {
-  const d = b(deska), c = b(sklo);
-  R.kvadr(s0, s1, z - tl, z, h, deska); R.ctyr(R.bod(s0, z - tl, 0), R.bod(s1, z - tl, 0), R.bod(s1, z - tl, h), R.bod(s0, z - tl, h), d);
-  R.kvadr(s0, s1, z, z + 1, h, sklo, h - 0.06); R.ctyr(R.bod(s1, z, h - 0.06), R.bod(s0, z, h - 0.06), R.bod(s0, z + 1, h - 0.06), R.bod(s1, z + 1, h - 0.06), c);
-  for (const s of [s0, s1]) { const a = [R.bod(s, z, 0), R.bod(s, z, h), R.bod(s, z + 1, h), R.bod(s, z + 1, 0)]; R.ctyr(...a, c); R.ctyr(...a.reverse(), c); }
+  const d = b(deska), c = b(sklo), B = R.bod, dal = h - 0.06, ctyr = (s, y, o, co, hex) => R.ctyr(B(s[0], y[0], o[0]), B(s[1], y[1], o[1]), B(s[2], y[2], o[2]), B(s[3], y[3], o[3]), hex, co ?? STRED);
+  const vodorovne = (y, o0, o1, hex, co) => ctyr([s0, s1, s1, s0], [y, y, y, y], [o0, o0, o1, o1], co, hex), svisle = (a, q, y0, y1, o, hex, co) => ctyr([a, q, q, a], [y0, y0, y1, y1], [o, o, o, o], co, hex);
+  svisle(s0, s1, z - tl, z, h, d); vodorovne(z - tl, 0, h, d); svisle(s0, s1, z, z + 1, h, c);
+  vodorovne(z, h, 0, d, DROB); vodorovne(z + 1, h, dal, c, DROB); svisle(s1, s0, z, z + 1, dal, c, DROB);
+  for (const [s, y0, y1, hex, co] of [[s0, z - tl, z, d, DROB], [s1, z - tl, z, d, DROB], [s0, z, z + 1, c], [s1, z, z + 1, c]]) {      // boky: zvenku vždycky, zevnitř jen zblízka
+    const vne = s === s0 ? [0, h] : [h, 0]; ctyr([s, s, s, s], [y0, y0, y1, y1], [vne[0], vne[1], vne[1], vne[0]], co, hex); if (!co) ctyr([s, s, s, s], [y0, y0, y1, y1], [vne[1], vne[0], vne[0], vne[1]], DROB, hex);
+  }
 }
 // Stříška na sloupcích: rovná, nebo prosklený oblouk
 function striska(R, { od, do: k, z, hloubka: h, hex = '#6d7478', sloupky = [], oblouk, tloustka: q = 0.06 }) {

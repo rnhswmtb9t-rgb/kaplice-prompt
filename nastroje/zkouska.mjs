@@ -577,7 +577,7 @@ if (['vnitrky', 'podniky', 'bar', 'kino'].includes(cast)) {
     }
     // Do zaparkovaných aut, pomníku a soch se taky nedá vejít
     const pevne = { pomnik: 0.3, sochaPodstavec: 0.9, sochaSloup: 0.4, kriz: 0.2 };
-    for (const misto of [veci.farske, veci.kostel, veci.pohorska, veci.belidlo, veci.sumavska, veci.siroka, veci.pivovarska, veci.udoli, veci.habadej, veci.sidliste, veci.dvur, veci.skoly, veci.poliklinika, veci.staveniste, veci.novohradska, veci.linecka, veci.ceskobudejovicka]) for (const [co, seznam] of Object.entries(misto.kusy)) {
+    for (const misto of [veci.farske, veci.kostel, veci.pohorska, veci.belidlo, veci.sumavska, veci.siroka, veci.pivovarska, veci.udoli, veci.stara, veci.habadej, veci.sidliste, veci.dvur, veci.skoly, veci.poliklinika, veci.staveniste, veci.novohradska, veci.linecka, veci.ceskobudejovicka]) for (const [co, seznam] of Object.entries(misto.kusy)) {
       const mez = co.startsWith('auto') ? 1.7 : pevne[co]; if (!mez) continue;
       for (const [x, y, u] of seznam) { const c = -Math.sin(u), s = Math.cos(u); dej(x + c * 3.4, y + s * 3.4); if (!fyzika.jeVolno(h.poloha.x, h.poloha.y, h.poloha.z)) continue; v.veci++; jdi(-c, -s, 80); const d = (h.poloha.x - x) * c + (-h.poloha.z - y) * s; if (d < mez) v.auta.push(`${co} ${x},${y}: ${d.toFixed(1)}`); }
     }

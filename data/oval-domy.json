@@ -413,7 +413,6 @@
   ["#f3efe6", 0.1, -733.4, 35.3, -741.0, 40.9],
   ["#f3efe6", 0.1, -741.0, 40.9, -730.6, 54.8]]},
 "domy": {
-"116172740": {"popis": "Obchod s červenou valbovou střechou za hřištěm. Podle fotky 9480 zezadu, ostatní strany jsou odhad.", "presne": true, "smer": [-0.464, -0.886], "obrys": [[-642.6, 220.6], [-583.6, 189.7], [-575.34, 205.47], [-634.34, 236.37]], "hloubka": 40, "stena": "#efede6", "strecha": "#a85038", "okap": 3.6, "zdvih": 5.2, "valba": "LP", "sokl": "#a9a59c", "rimsa": "#8a4a36", "ram": "#e9e9e4", "oram": null, "parapet": null, "dvere": "#7d8488", "okna": [{"x": [0.12, 0.3, 0.7], "z": 2.2, "v": 0.7, "w": 1.6}], "prizemi": [["dvere", 0.48, 1.2, 2.2], ["vrata", 0.86, 2.6, 2.6]], "boky": {"P": {"okna": [{"pocet": 2, "z": 1.6, "v": 1.2, "w": 2.2}]}, "L": {"okna": [{"pocet": 2, "z": 1.6, "v": 1.2, "w": 2.2}]}, "Z": {"prizemi": [["vyloha", 0.2, 5, 2.3], ["vyloha", 0.38, 5, 2.3], ["prosklene", 0.5, 2.6, 2.6], ["vyloha", 0.64, 5, 2.3], ["vyloha", 0.82, 5, 2.3]]}}}
 },
 "bloky": []
 }

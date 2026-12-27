@@ -5,10 +5,11 @@ import type { Mapa } from './mapa';
 import { ocaruj } from './svetlo';
 
 const CTVRTKY = 40;       // dlaždice do téhle vzdálenosti se kreslí po čtvrtkách, ať se nepočítá i to, co je hráči za zády
+const STREDNI = 280;      // dál se nekreslí balkony, měly by jen pár bodů
 const DETAIL = 130;       // do téhle vzdálenosti se kreslí i chodníky a bílé čáry
 
 interface Ctvrtka { x: number; z: number; sit: THREE.Mesh; od: number; drobne: number; konec: number }
-interface Dlazdice { x: number; z: number; zaklad: THREE.Mesh; povrch: THREE.Mesh; ctvrtky: Ctvrtka[]; jemne: [number, number]; hrube: [number, number]; detail: number; konec: number; celkem: number }
+interface Dlazdice { x: number; z: number; zaklad: THREE.Mesh; povrch: THREE.Mesh; povrchy: THREE.Mesh[]; ctvrtky: Ctvrtka[]; jemne: [number, number]; hrube: [number, number]; dalka: [number, number]; detail: number; konec: number; celkem: number }
 
 export class Mesto {
   drobnosti = 25;   // do téhle vzdálenosti od kraje dlaždice se kreslí i hrany říms, parapetů a prken
@@ -62,7 +63,7 @@ export class Mesto {
     const P = new Int16Array(celkemBodu * 3), C = new Uint8Array(celkemBodu * 4);
     P.set(body); P.set(domy.body, posun * 3); C.set(barvy); C.set(domy.barvy, posun * 4);
     const I = new Uint32Array(jemny.length + domy.indexy.length + hruby.length);
-    // Pořadí: drobnosti domů, jemný terén, domy, hrubý terén. Každá podrobnost je tak jeden souvislý kus.
+    // Pořadí: drobnosti domů, jemný terén, domy (nejdřív balkony), hrubý terén. Každá podrobnost je tak jeden souvislý kus.
     const D = zapis.domy.n, H = domy.indexy.length - D, dJ = D + jemny.length;
     for (let i = 0; i < D; i++) I[i] = domy.indexy[i] + posun; I.set(jemny, D); for (let i = 0; i < H; i++) I[dJ + i] = domy.indexy[D + i] + posun; I.set(hruby, dJ + H);
     // Totéž ještě jednou roztříděné do čtyř čtvrtek (každá: drobnosti, terén, domy), pro dlaždice těsně u hráče.
@@ -101,9 +102,17 @@ export class Mesto {
     });
     const pov = sit(povrch.body, povrch.barvy, povrch.indexy, naZemi);
     pov.renderOrder = 1; pov.receiveShadow = true;
+    // Silnice a chodníky jsou nakrájené po pěti metrech, takže se dají rozdělit na čtvrtky a pořadí vrstev zůstane.
+    const V = povrch.body, W = povrch.indexy, podil: number[][] = [[], [], [], []];
+    for (let i = 0; i < W.length; i += 3) podil[(V[W[i] * 3] + V[W[i + 1] * 3] + V[W[i + 2] * 3] > 0 ? 1 : 0) + (V[W[i] * 3 + 2] + V[W[i + 1] * 3 + 2] + V[W[i + 2] * 3 + 2] > 0 ? 2 : 0)].push(W[i], W[i + 1], W[i + 2]);
+    const povrchy = podil.filter((x) => x.length).map((x) => {
+      const g = new THREE.BufferGeometry(); for (const [n, a] of Object.entries(pov.geometry.attributes)) g.setAttribute(n, a); g.setIndex(new THREE.BufferAttribute(Uint16Array.from(x), 1));
+      const kvadr = new THREE.Box3(), v = new THREE.Vector3(); for (const i of x) kvadr.expandByPoint(v.fromArray(V, i * 3)); g.boundingSphere = kvadr.getBoundingSphere(new THREE.Sphere());
+      const o = new THREE.Mesh(g, naZemi); o.position.copy(pov.position); o.scale.copy(pov.scale); o.updateMatrixWorld(); o.matrixAutoUpdate = false; o.renderOrder = 1; o.receiveShadow = true; o.visible = false; this.skupina.add(o); return o;
+    });
     this.dlazdice.push({
-      x: cx, z: cz, zaklad, povrch: pov, ctvrtky, detail: zapis.detail, konec: zapis.konec, celkem: povrch.indexy.length,
-      jemne: [D, jemny.length + H], hrube: [dJ, H + hruby.length],
+      x: cx, z: cz, zaklad, povrch: pov, povrchy, ctvrtky, detail: zapis.detail, konec: zapis.konec, celkem: povrch.indexy.length,
+      jemne: [D, jemny.length + H], hrube: [dJ, H + hruby.length], dalka: [dJ + zapis.domy.m, H - zapis.domy.m + hruby.length],
     });
 
     const metry = new Float32Array(P.length);
@@ -124,10 +133,10 @@ export class Mesto {
         c.sit.visible = blizko && c.konec > c.od; if (!blizko) continue;
         const w = Math.hypot(Math.max(0, Math.abs(kam.x - c.x) - pul / 2), Math.max(0, Math.abs(kam.z - c.z) - pul / 2)), od = w < this.drobnosti ? c.od : c.drobne; c.sit.geometry.setDrawRange(od, c.konec - od);
       }
-      d.povrch.visible = v < this.dohled * 0.6 && d.celkem > 0;
-      const [od, pocet] = v < this.jemnyTeren ? d.jemne : d.hrube;
+      d.povrch.visible = v < this.dohled * 0.6 && d.celkem > 0 && v >= DETAIL; for (const o of d.povrchy) o.visible = v < DETAIL;
+      const [od, pocet] = v < this.jemnyTeren ? d.jemne : v < STREDNI ? d.hrube : d.dalka;
       d.zaklad.geometry.setDrawRange(od, pocet);
-      if (v < DETAIL) d.povrch.geometry.setDrawRange(0, d.celkem); else d.povrch.geometry.setDrawRange(d.detail, d.konec - d.detail);
+      d.povrch.geometry.setDrawRange(d.detail, d.konec - d.detail);
     }
   }
 }

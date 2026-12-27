@@ -24,7 +24,7 @@ const HLOUBKA_VODY = 1.2;
 
 const cti = async (co) => JSON.parse(await readFile(new URL(`../data/${co}.json`, import.meta.url)));
 const NAMESTI = { ...await cti('namesti-domy'), ...await cti('mista-domy'), ...await cti('novohradska-domy') }, { stromy: STROMKY, bezLamp, lampy: NOVE_LAMPY, jehlicnany: SMRKY, plochy: PLOCHY } = await cti('mista-veci');
-PLOCHY.barevne = []; PLOCHY.bezPruhu = []; const BAZENY = []; const SKOLY = await cti('skoly-domy'); for (const co of ['linecka-domy', 'ceskobudejovicka-domy', 'kostelni-domy', 'nove-domovy-domy', 'omlenicka-domy', 'oval-domy', 'omlenicka-dal-domy', 'belidlo-domy', 'sumavska-domy', 'siroka-domy', 'pivovarska-domy', 'udoli-domy', 'sidliste-domy', 'habadej-domy']) { const d = await cti(co); SKOLY.budovy.push(...d.bloky); SKOLY.bezStromu.push(...d.bezStromu); Object.assign(NAMESTI, d.domy); STROMKY.push(...d.stromy ?? []); BAZENY.push(...d.bazeny ?? []); for (const [k, v] of Object.entries(d.plochy ?? {})) PLOCHY[k].push(...v); }
+PLOCHY.barevne = []; PLOCHY.bezPruhu = []; const BAZENY = []; const SKOLY = await cti('skoly-domy'); for (const co of ['linecka-domy', 'ceskobudejovicka-domy', 'kostelni-domy', 'nove-domovy-domy', 'omlenicka-domy', 'oval-domy', 'omlenicka-dal-domy', 'belidlo-domy', 'sumavska-domy', 'siroka-domy', 'pivovarska-domy', 'udoli-domy', 'sidliste-domy', 'habadej-domy', 'stara-domy']) { const d = await cti(co); SKOLY.budovy.push(...d.bloky); SKOLY.bezStromu.push(...d.bezStromu); Object.assign(NAMESTI, d.domy); STROMKY.push(...d.stromy ?? []); BAZENY.push(...d.bazeny ?? []); for (const [k, v] of Object.entries(d.plochy ?? {})) PLOCHY[k].push(...v); }
 const hranice = JSON.parse(await readFile(new URL('../data/hranice-sveta.json', import.meta.url))).body;
 const { tvary, podleId, relace, body } = await nactiOsm();
 const HRBITOV = await cti('hrbitov'); for (const id of HRBITOV.pesiny) podleId.get(id).znacky.barva = '#b3ab9d';      // na hřbitově jsou šotolinové cesty
@@ -166,14 +166,14 @@ function naMrizce(pole, x, y) {
 
 // ---------- Sběr trojúhelníků po dlaždicích ----------
 class Sit {
-  constructor() { this.body = []; this.barvy = []; this.indexy = []; this.drobne = []; this.okna = []; this.druhy = []; this.mapa = new Map(); }
+  constructor() { this.body = []; this.barvy = []; this.indexy = []; this.stredni = []; this.drobne = []; this.okna = []; this.druhy = []; this.mapa = new Map(); }
   bod([x, y, z, u = 0, v = 0], c, s) {               // osy hry: x = východ, y = nahoru, z = jih; jednotka 1 cm
     const q = [Math.round(x * 100), Math.round(z * 100), Math.round(-y * 100)], okno = [u, v, s?.W ?? 0, s?.H ?? 0].map((m) => Math.round(m * 100)), klic = `${q}|${c}|${s ? `${okno}|${s.d}` : ''}`;
     let i = this.mapa.get(klic);
     if (i === undefined) { i = this.body.length / 3; this.body.push(...q); this.barvy.push(...c, ...(c.length < 4 ? [255] : [])); this.okna.push(...okno); this.druhy.push(...(s?.d ?? [0, 0, 0, 0])); this.mapa.set(klic, i); }
     return i;
   }
-  troj(t, c, s) { const k = t.map((p) => this.bod(p, c, s)); if (new Set(k).size === 3) (s?.drob ? this.drobne : this.indexy).push(...k); }
+  troj(t, c, s) { const k = t.map((p) => this.bod(p, c, s)); if (new Set(k).size === 3) (s?.drob ? this.drobne : s?.stred ? this.stredni : this.indexy).push(...k); }
 }
 const dily = Array.from({ length: SLOUPCU * RADKU }, () => ({ domy: new Sit(), povrch: new Sit() }));
 const dilek = (x, y) => {
@@ -464,7 +464,7 @@ const uloz = (pole, sloupcu = 0) => {
 };
 const ulozSit = (s, okna) => {
   if (s.body.length / 3 > 65535) throw new Error('Dlaždice má moc bodů');
-  return { b: uloz(Int16Array.from(s.body), 3), c: uloz(Uint8Array.from(s.barvy)), i: uloz(Uint16Array.from([...s.drobne, ...s.indexy]), 1), n: s.drobne.length, ...(okna ? { o: uloz(Int16Array.from(s.okna), 2), d: uloz(Uint8Array.from(s.druhy)) } : {}) };
+  return { b: uloz(Int16Array.from(s.body), 3), c: uloz(Uint8Array.from(s.barvy)), i: uloz(Uint16Array.from([...s.drobne, ...s.stredni, ...s.indexy]), 1), n: s.drobne.length, m: s.stredni.length, ...(okna ? { o: uloz(Int16Array.from(s.okna), 2), d: uloz(Uint8Array.from(s.druhy)) } : {}) };
 };
 const hlava = {
   x0: X0, y0: Y0, krok: KROK, nx: NX, ny: NY, dilek: DILEK, sloupcu: SLOUPCU, radku: RADKU, hranice, jmena, cedule, napisy, hodiny, sgrafito, mosty: zpravaMosty.filter((m) => uvnitr(m.stred, hranice)),
@@ -483,9 +483,9 @@ const zac = Buffer.alloc(4); zac.writeUInt32LE(text.length);
 const vse = gzipSync(Buffer.concat([zac, text, ...kusy]), { level: 9 });
 await writeFile(new URL('../data/mesto.mapa', import.meta.url), vse);
 
-const pocet = (k) => dily.reduce((a, d) => a + (d[k].indexy.length + d[k].drobne.length) / 3, 0);
+const pocet = (k) => dily.reduce((a, d) => a + (d[k].indexy.length + d[k].stredni.length + d[k].drobne.length) / 3, 0);
 console.log('Domy podle zdroje výšky:', souhrn);
-console.log('Trojúhelníky: domy', pocet('domy'), 'z toho drobnosti', dily.reduce((a, d) => a + d.domy.drobne.length / 3, 0), 'povrch', pocet('povrch'), '| nejvíc bodů v dílku', Math.max(...dily.map((d) => d.povrch.body.length / 3)));
+console.log('Trojúhelníky: domy', pocet('domy'), 'z toho drobnosti', dily.reduce((a, d) => a + d.domy.drobne.length / 3, 0), 'střední', dily.reduce((a, d) => a + d.domy.stredni.length / 3, 0), 'povrch', pocet('povrch'), '| nejvíc bodů v dílku', Math.max(...dily.map((d) => d.povrch.body.length / 3)));
 console.log('Mosty:', zpravaMosty.length, '| cedule:', cedule.length, '| body ulic:', uliceBody.length / 3, '| jména:', jmena.length - 1);
 console.log('Stromy:', stromy.length, '| lampy:', lampy.length, '| lavičky:', lavicky.length, '| přechody:', zeber);
 console.log('Zúžené ulice:', zpravaUzke.length, JSON.stringify(zpravaUzke));

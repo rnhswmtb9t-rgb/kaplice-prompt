@@ -116,10 +116,10 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Konec ulice Míru: šedozelený a cihlový panelák, č. 366 (9520–9523)
 - [x] Českobudějovická od severu: potrubí přes silnici, sběrný dvůr s vraky, pivovar, komíny, vila u mostu (9524–9529)
 - [ ] Potvrdit vymyšlená jména: pivovar HABADĚJ, supermarkety LEVÍK a HALÍŘ, řeznictví U KRKOVIČKY, restaurace HAFANDA
-- [ ] Stará Vyhlídka: supermarket č. 924, paneláky 496 až 499, potraviny s restaurací, garáže (9530–9535)
-- [ ] Stará Vyhlídka: paneláky č. 500 až 529 a 541 až 543 ve správných barvách a s čísly, řeznictví, trafostanice (9536–9545)
-- [ ] Druhý supermarket č. 734 s parkovištěm a zastávkou, výdejna plynu, věžička (9546–9551)
-- [ ] Hlavní silnice kolem č. 734 k rybníku: svodidla, šrafy, značky, stromy a vymyšlené billboardy (9552, 9553)
+- [x] Stará Vyhlídka: supermarket č. 924, paneláky 496 až 499, potraviny s restaurací, garáže (9530–9535)
+- [x] Stará Vyhlídka: paneláky č. 500 až 529 a 541 až 543 ve správných barvách a s čísly, řeznictví, trafostanice (9536–9545)
+- [x] Druhý supermarket č. 734 s parkovištěm a zastávkou, výdejna plynu, věžička (9546–9551)
+- [x] Hlavní silnice kolem č. 734 k rybníku: svodidla, šrafy, značky, stromy a vymyšlené billboardy (9552, 9553)
 - [ ] 🛑 Cesta kolem řeky a sídliště: schválení autora
 - [ ] Potom: lázně v neobydleném sídle pod Blančákem (č. 102), rovnou celé a bez předběžné tabule (rozhodl autor)
 

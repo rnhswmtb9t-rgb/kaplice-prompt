@@ -7,7 +7,8 @@ import { otvory } from './tunely.mjs';
 const b = (h) => B.odstin(h, 0);
 export const BEZ = { W: 1, H: 0, d: [STENA.plocha, 0, 0, 0] };
 // Drobnosti (hrany tenkých lišt, spáry mezi prkny): zdálky a do stínů se nekreslí, telefon tím ušetří desetitisíce trojúhelníků.
-const DROB = { ...BEZ, drob: true };
+export const DROB = { ...BEZ, drob: true };       // kreslí se jen zblízka
+export const STRED = { ...BEZ, stred: true };     // kreslí se zblízka i na střední vzdálenost, úplně v dálce ne
 const BILA = '#f4f0e6';
 
 // Vyhodí body, které leží skoro na rovné čáře, aby průčelí nebylo rozsekané.
@@ -25,8 +26,8 @@ export function rysovac(P, u, n, nula, ven) {
     // Kvádr přilepený na zeď
     kvadr(s0, s1, z0, z1, o, hex, od = -0.02) {
       const c = b(hex), A = bod(s0, z0, o), Q = bod(s1, z0, o), C = bod(s1, z1, o), D = bod(s0, z1, o), a = bod(s0, z0, od), q = bod(s1, z0, od), e = bod(s1, z1, od), d = bod(s0, z1, od);
-      const tenky = o <= 0.36 && od > -0.1, h = tenky ? DROB : BEZ;
-      ctyr(A, Q, C, D, c, tenky && Math.min(s1 - s0, z1 - z0) < 0.125 ? DROB : BEZ); ctyr(D, C, e, d, c, h); ctyr(a, q, Q, A, c, h); ctyr(a, A, D, d, c, h); ctyr(Q, q, e, C, c, h);
+      const sirka = s1 - s0, vys = z1 - z0, male = Math.max(sirka, vys, o - od) < 1.5 || Math.min(sirka, vys) < 0.45 && o - od < 1.6 ? STRED : BEZ, tenky = o <= 0.36 && od > -0.1, h = tenky ? DROB : male;
+      ctyr(A, Q, C, D, c, tenky && Math.min(sirka, vys) < 0.125 ? DROB : male); ctyr(D, C, e, d, c, h); ctyr(a, q, Q, A, c, h); ctyr(a, A, D, d, c, h); ctyr(Q, q, e, C, c, h);
     },
     sklo(s, z, w, v, o, ram = '#5a3626', vyloha = false, zrno = Math.floor(Math.abs(s * 37 + z * 11)) % 200) {
       const co = { W: w, H: v, d: [STENA.sklo, zrno, 0, Number(vyloha)] }, l = s - w / 2;

@@ -3,7 +3,7 @@ import { rozbal, type Zabaleno } from './rozbaleni';
 
 // Načte soubor mesto.mapa a umí odpovědět na otázky: jak vysoko je zem, kde je ulice, kde končí svět.
 type Kus = [zacatek: number, pocet: number];
-interface SitZapis { b: Kus; c: Kus; i: Kus; n: number; o?: Kus; d?: Kus }
+interface SitZapis { b: Kus; c: Kus; i: Kus; n: number; m: number; o?: Kus; d?: Kus }
 export interface Cedule { x: number; y: number; smer: number; bok: number }
 // Místo na průčelí: x = východ, y = sever, z = výška, u = kam se zeď dívá
 export interface Misto { x: number; y: number; z: number; u: number }
