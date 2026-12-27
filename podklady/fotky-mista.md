@@ -112,6 +112,20 @@ Značky aut, loga a jména firem se do hry nepřenášejí, místo nich jen obec
 | 9484 | Policie: dlouhá bílá dvoupatrová budova s modrými pruhy, šedý sokl s okénky, prosklený vchod v modrém rámu, parkoviště | 116172544 |
 | 9485, 9486 | Čerpací stanice: modrá střecha se žlutozelenou linkou na sloupech, stojany, ceník na žlutozeleném sloupu. Vzadu žlutý supermarket a cihlová rozestavěná budova, velká borovice s břečťanem | 1227531205, 116172189, 116173398 |
 | 9487 | Tovární hala s červenou střechou, zelený plot, světle zelená vrátnice s rezavou střechou, vpravo druhá vrátnice se závorou | 116173398, 116172914 |
+| 9488 | Českobudějovická za odbočkou Na Vyhlídce, směr na sever: vlevo bílý oprýskaný dům s dvojími hnědými vraty, vpravo oranžový dům se štítem, zelený plot, obrovský dub, stupňovité světlé lampy | č. 265 (116173640), č. 264 (116172063) |
+| 9489 | O kus dál: vlevo řada přízemních domů (žlutý s vikýřem a rampouchy, oranžový s dřevěným zádveřím, bílý), vpravo světle zelený dům s kamennou zdí a šedým plaňkovým plotem, lampy s červenou patkou | č. 281 (116172268), č. 282 (116172597), č. 283 (116172704), č. 284 (116172248), č. 287 (116173658) |
+| 9490 | Zatáčka u parku: vlevo svah s břízami a zrcadlo, přechod, vpravo šrafovaná odbočka do Malšského údolí, vpředu krémový dům a dům se slunečními panely | č. 846 (116172185), č. 300 (116172835) [OVĚŘIT] |
+| 9491, 9492 | Odbočka do Malšského údolí: šrafy a přechod, cedule ZÓNA 30, zelené zábradlí mostku přes potok; vlevo pokračuje Českobudějovická na sídliště k vysokým panelákům | křižovatka (-304, 382) |
+| 9493 | Krémový dům s červenou střechou a dřevěnou bránou, bílé zábradlí lávky přes potok | č. 271 (116172959) |
+| 9494 | Hořčicová budova s pultovou střechou, šedé dveře, naproti živý plot parku | č. 288 (116172516) |
+| 9495 | Vlevo krémový dům s černou střechou, komínem a kohoutem, za ním světle zelený dlouhý dům, vpravo parkoviště | č. 272 (116172820) |
+| 9496 | Světle zelený dvoupatrový dům s hnědým dřevěným podkrovím a dřevěným schodištěm, naproti řada aut | č. 113 (116172262) |
+| 9497 | Mostek přes potok, bílý domek bez oken s břidlicovou střechou, nad ním žlutý dům na hnědém podstavci, šedá zeď s dřevěným plotem, trojúhelníkový krémový dům | č. 540 (116172477), č. 277 (116173315) |
+| 9498 | Retardér, parkovací místo, rozvodná skříň; přes řeku je vidět dlouhý bílý dům s oranžovou střechou | č. 102 (R19444616) |
+| 9499 | Hnědý moderní domek na skále, dřevěný plot na šedé kamenné podezdívce | č. 275 (R16330282) [OVĚŘIT] |
+| 9500, 9501 | Dál podél řeky: vysoký živý plot na zídce, hromada kamenů, žlutočerný retardér, zahrádky, les | cesta 236494730 |
+| 9502 | Úzká asfaltka lesem, řeka po pravé ruce | cesta 116187901 |
+| 9503 | Dlouhá řada bílých garáží s hnědými, červenými a zelenými vraty, na konci dům s tmavou střechou | garáže u (-80, 670), č. 273 (116179096) |
 
 Autor k ulici Kostelní: žlutý oprýskaný dům č. 75 nechat, jak je, a napsat na něj KANCL. Vánoční světýlka zatím ne. Naproti kavárně stojí ve hře vymyšlený hotel KORUNA.
 
@@ -145,3 +159,4 @@ Podlaží v Kostelní podle fotek (mapa je má místy špatně): 3 mají č. 123
 - **Hromady štěrku** za brankou ve hře zůstanou, dá se z nich skákat na kole. Za nimi je vidět bílá **nafukovací hala na tenis**.
 - Bělidlo, stadion a koupaliště (9429–9444): název firmy na bílém domě č. 116, reklama na kavárně, značky na ukazatelích a znak klubu do hry nepatří. Nápis na tribuně je SPARŤÁK KAPLICE, autor ho schválil. Koupaliště je na fotkách vypuštěné, ve hře je podle přání autora napuštěné.
 - Šumavská a Luční (9407–9428): poznávací značky aut ani jména na zvoncích do hry nepatří. Hospoda se ve hře jmenuje U ŽÍZNIVÉ KOZY (vymyšlené jméno, vybral autor).
+- Cesta kolem řeky (9488–9503): od růžového domu pod vyhlídkou (č. 920) po Českobudějovické, odbočkou do Malšského údolí a kolem Malše ke garážím a na sídliště. Značky aut, poznávací značky a reklama na plotě u č. 287 do hry nepatří.
