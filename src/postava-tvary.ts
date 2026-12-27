@@ -28,10 +28,20 @@ export const STRIHY: Record<string, (v: string) => G[]> = {
   afro: (v) => [koule(0.34, 0, 1.0, 0.09, v, [1.05, 0.95, 0.9]), ...[-0.2, 0, 0.2].map((x) => koule(0.11, x, 1.13, -0.1, v))],
   ciro: (v) => [barva(new THREE.BoxGeometry(0.06, 0.16, 0.42).translate(0, 1.13, 0.04), v), barva(new THREE.BoxGeometry(0.05, 0.12, 0.2).translate(0, 1.02, 0.2), v), cast(0.207, 1.4, 0.3, 0.9, 0.02, stin(v, 0.55))],
   kudrny: (v) => [cast(0.22, 1.7, 0.25, 0.92, 0.03, v), ...Array.from({ length: 16 }, (_, i) => { const a = i * 2.4, r = 0.1 + Math.sqrt(i / 16) * 1.45; return koule(0.075, Math.sin(a) * Math.sin(r) * 0.21, 0.94 + Math.cos(r) * 0.2, 0.05 + Math.max(-0.17, Math.cos(a) * Math.sin(r) * 0.21), v, [1, 1, 1], 0); })],
+  // Moderní střihy od holiče Fádi (odemykají se v holičství)
+  fade: (v) => [cast(0.207, 1.7, 0.3, 0.905, 0.025, stin(v, 0.6)), koule(0.17, 0, 1.03, 0.01, v, [1.02, 0.66, 1.08]), barva(new THREE.BoxGeometry(0.24, 0.08, 0.1).rotateX(-0.3).translate(0, 1.075, -0.125), v)],
+  undercut: (v) => [cast(0.207, 1.65, 0.3, 0.905, 0.025, stin(v, 0.6)), koule(0.175, 0, 1.05, 0.01, v, [0.95, 0.5, 1.12]), koule(0.12, 0.03, 1.09, -0.1, v, [1.1, 0.5, 0.8]), koule(0.13, 0, 0.98, 0.17, v, [1.05, 1.05, 0.6])],
+  pompadur: (v) => [cast(0.222, 1.72, 0.28, 0.915, 0.03, v), koule(0.15, 0, 1.085, -0.105, v, [1.2, 0.68, 0.72]), koule(0.15, 0, 1.08, 0.04, v, [1.1, 0.55, 1.1])],
+  mulet: (v) => [cast(0.224, 1.6, 0.2, 0.92, 0.02, v), kvadr(0.24, 0.06, 0.05, 0, 1.025, -0.185, v), koule(0.17, 0, 0.8, 0.14, v, [1.05, 1, 0.6]), koule(0.15, 0, 0.63, 0.17, v, [1.1, 1.05, 0.45])],
+  hribek: (v) => [cast(0.25, 1.42, 0, 0.945, 0.005, v), barva(new THREE.CylinderGeometry(0.2475, 0.25, 0.05, 8, 1, true).translate(0, 0.958, 0.005), v), kvadr(0.4, 0.14, 0.1, 0, 0.88, 0.14, stin(v, 0.7))],
+  vlny: (v) => [cast(0.224, 1.72, 0.25, 0.92, 0.03, v), ...[-0.15, -0.06, 0.04, 0.14].map((z, i) => koule(0.075, (i % 2 ? 1 : -1) * 0.03, 0.895 + Math.sqrt(0.052 - z * z * 0.9), z - 0.01, v, [1.75, 0.8, 0.85])), ...[-1, 1].map((s) => koule(0.07, s * 0.175, 0.97, 0.03, v, [0.8, 1, 1.6]))],
+  dredy: (v) => [cast(0.225, 1.6, 0.2, 0.92, 0.03, v), ...Array.from({ length: 13 }, (_, i) => { const a = -1.8 + i * 3.6 / 12, x = Math.sin(a) * 0.195, z = 0.03 + Math.cos(a) * 0.195; return tyc([x, 0.99, z], [x * 1.15, 0.6 + (i % 3) * 0.05, z * 1.1 + 0.02], 0.034, i % 4 === 1 ? stin(v, 1.35) : v); }), koule(0.11, 0, 1.1, 0.06, v, [1.2, 0.6, 1.1])],
+  tocena: (v) => [cast(0.224, 1.6, 0.2, 0.92, 0.03, v), ...[[0.19, 1.06], [0.15, 1.15], [0.105, 1.23], [0.06, 1.3]].map(([r, y], i) => barva(new THREE.CylinderGeometry(r * 0.8, r, 0.1, 9).rotateX(i % 2 ? 0.14 : -0.14).translate(0, y, 0.02), i % 2 ? stin(v, 0.88) : v)), barva(new THREE.ConeGeometry(0.035, 0.1, 6).rotateZ(-0.4).translate(0.02, 1.38, 0.02), v)],
   plesata: () => [],
 };
 const VOUSY: Record<string, (v: string) => G[]> = {
   zadny: () => [], knir: (v) => [-1, 1].map((s) => barva(new THREE.BoxGeometry(0.095, 0.04, 0.035).rotateZ(s * -0.25).translate(s * 0.043, 0.833, -0.192), v)),
+  licousy: (v) => [-1, 1].flatMap((s) => [kvadr(0.05, 0.16, 0.12, s * 0.168, 0.855, -0.05, v), kvadr(0.075, 0.075, 0.1, s * 0.125, 0.785, -0.095, v)]), knize: (v) => [-1, 1].flatMap((s) => [barva(new THREE.BoxGeometry(0.1, 0.04, 0.035).rotateZ(s * -0.15).translate(s * 0.045, 0.832, -0.192), v), tyc([s * 0.09, 0.83, -0.185], [s * 0.12, 0.868, -0.175], 0.012, v)]).concat(kvadr(0.045, 0.07, 0.04, 0, 0.74, -0.155, v)),
   bradka: (v) => [kvadr(0.08, 0.08, 0.05, 0, 0.735, -0.155, v), kvadr(0.12, 0.022, 0.03, 0, 0.832, -0.19, v)], plnovous: (v) => [koule(0.165, 0, 0.765, -0.075, v, [1.05, 0.72, 0.78]), kvadr(0.15, 0.035, 0.035, 0, 0.835, -0.19, v)],
 };
 const PUSY: Record<string, () => G[]> = {
@@ -46,7 +56,9 @@ const POKRYVKY: Record<string, (o: Vzhled) => G[]> = {
   cylindr: (o) => [valec(0.31, 0.31, 0.025, 1.02, '#26272d', 12), valec(0.205, 0.2, 0.36, 1.2, '#26272d', 12), valec(0.206, 0.206, 0.07, 1.06, o.barva2, 12)],
   celenka: (o) => [valec(0.234, 0.234, 0.06, 0.99, o.barva2, 11)],
 };
-const DLOUHE_RUKAVY = ['svetr', 'mikina', 'pruhy', 'kosile', 'bunda'], VYSOKE = ['patka', 'jezek', 'afro', 'drdol', 'ciro', 'kudrny'];
+const DLOUHE_RUKAVY = ['svetr', 'mikina', 'pruhy', 'kosile', 'bunda'];
+// Účesy, které se pod čepici nevejdou
+export const VYSOKE = ['patka', 'jezek', 'afro', 'drdol', 'ciro', 'kudrny', 'fade', 'undercut', 'pompadur', 'hribek', 'vlny', 'tocena'];
 
 export function tvarHlavy(o: Vzhled): G[] {
   const strih = (o.pokryvka !== 'zadna' && o.pokryvka !== 'celenka') || o.cepice ? (VYSOKE.includes(o.strih) ? 'kratke' : o.strih) : o.strih, k = [koule(0.2, 0, 0.88, 0, o.kuze), ...(STRIHY[strih] ?? STRIHY.kratke)(o.vlasy)];

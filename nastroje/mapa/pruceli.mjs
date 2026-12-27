@@ -115,7 +115,7 @@ export function postavNamesti(dum, d, zem, povrch, ven, jeDum, kUlici, napisy) {
     return { p, q, W, u, n, m, body: (jeDum([m[0] + n[0] * 0.6, m[1] + n[1] * 0.6]) ? 0 : 1) * W * Math.max(0, d.smer ? n[0] * d.smer[0] + n[1] * d.smer[1] : -(n[0] * m[0] + n[1] * m[1]) / k) / (20 + k) };
   });
   const c = strany.reduce((a, s) => (s.body > a.body ? s : a)), { p: P, u, n, W } = c, doHloubky = ([x, y]) => -(x - P[0]) * n[0] - (y - P[1]) * n[1], podel = ([x, y]) => (x - P[0]) * u[0] + (y - P[1]) * u[1];
-  const nula = Math.min(zem(...P), zem(...c.q)) * 0.5 + zem(...c.m) * 0.5, hloubka = d.hloubka ?? 14, k0 = P[0] * n[0] + P[1] * n[1];
+  const nula = d.podlaha ?? Math.min(zem(...P), zem(...c.q)) * 0.5 + zem(...c.m) * 0.5, hloubka = d.hloubka ?? 14, k0 = P[0] * n[0] + P[1] * n[1];
   const predek = orizni(o, n[0], n[1], hloubka - k0), zadek = orizni(o, -n[0], -n[1], k0 - hloubka);
   const D = Math.max(...predek.map(doHloubky)), S0 = Math.min(...predek.map(podel)), S1 = Math.max(...predek.map(podel));
   const stena = b(d.stena), strecha = b(d.strecha), zrno = dum.id % 251, sk = d.zdvih / (D / 2), spodek = nula + d.okap;

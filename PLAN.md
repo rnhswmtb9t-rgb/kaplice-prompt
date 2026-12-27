@@ -148,6 +148,14 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Obřad s květinovou bránou, hosty a zvony, za tři hvězdy Cylindr do Postavičky
 - [ ] 🛑 Svatba nestíhá: schválení autora
 
+### Matcha bar a holičství ZELENÝ STŘIH (zadal autor 27. 12. 2026)
+
+- [x] Rohový dům Horská × Českobudějovická za třemi květináči: ve skutečnosti obyčejný okrový dům, ve hře světlý dům s prosklenou matcha kavárnou a holičstvím v přízemí a byty nahoře (`data/ceskobudejovicka-domy.json`, dům 116172683). Název, lidé i podnik jsou vymyšlené
+- [x] Posezení venku: tři stolky, slunečníky, truhlíky, tabule, holičská tyč a večer svítící žárovky (`src/strih-veci.ts`)
+- [x] Vnitřek: matcha bar, stolky, pohovka, dvě holičská křesla, Majda, Fáďa, tři hosté a robotický vysavač Fousek (`data/strih.json`, `src/strih.ts`)
+- [x] Stříhání: výběr účesu, barvy a vousů v křesle, první střih zdarma, další za 12 mincí. Osm nových účesů a dvoje vousy, které jinde nejsou. Co je jednou zaplacené, jde pak nasadit i v Postavičce
+- [ ] 🛑 ZELENÝ STŘIH: schválení autora (název, vzhled domu, účesy)
+
 ### Mise vybrané autorem
 | Mise | O co jde |
 |---|---|

@@ -74,3 +74,5 @@ export const doba = (krok: number, nota: number) => hraj((z, t) => {
 });
 // Zvony: pár úderů, každý z několika tónů, které dlouho doznívají.
 export const zvony = () => hraj((z, t) => { for (let i = 0; i < 7; i++) { const f = i % 2 ? 294 : 349, d = t + i * 0.62; for (const [k, s] of [[0.5, 0.05], [1, 0.08], [2.4, 0.03], [2.98, 0.018]]) ton(z, d, 'sine', f * k, f * k, 2.4 / k ** 0.4, s); } });
+// Nůžky: dvě rychlá kovová cvaknutí
+export const nuzky = () => hraj((z, t) => { ton(z, t, 'square', 3600, 1700, 0.03, 0.035); ton(z, t + 0.07, 'square', 2500, 1300, 0.035, 0.045); });

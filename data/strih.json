@@ -1,0 +1,37 @@
+{
+  "popis": "ZELENÝ STŘIH: matcha bar a holičství v jednom domě na rohu Horské. Podnik, lidé i vnitřek jsou vymyšlení. Ceny a texty výběru střihu jsou v data/postavicka.json (holic, cenaStrihu).",
+  "jmeno": "ZELENÝ STŘIH", "dvere": { "x": -121.1, "z": -110.0, "u": 0 },
+  "texty": { "objednat": "Objednat", "nabidka": "Co to bude zelenýho?", "dat": "Dát si", "cena": "{kolik} min.", "sednout": "Posadit se", "vstat": "Vstát", "upit": "Upít", "kousnout": "Kousnout", "mam": "Nejdřív dopij, co už máš.", "chudy": "Na tohle chybí mince. Vůně matchy je zdarma, nadechni se.", "nesu": "Najdi si místo a posaď se.", "bezKavy": "Světlo, klid a trochu cvakání nůžek.", "nedopito": "Sklenička zůstává v baru. Fáďa do ní už kouká.", "rychlost": "Zelená energie! Nohy samy běží. ({kolik} s)", "odpocinek": "Klid. Jako v japonské zahradě, jen s fénem." },
+  "nabidka": [
+    { "id": "travnik", "jmeno": "Matcha latté TRÁVNÍK", "cena": 9, "druh": "vrstvy", "barva": "#8fbf5a", "barva2": "#fbf4e6", "rychlost": 40, "dousek": ["Chutná to jako louka po dešti. Dobrá louka.", "Zelený knír: nasazen.", "Led cinká, svět zpomaluje."], "konec": "Trávník je posekaný až na dno." },
+    { "id": "zabak", "jmeno": "Horká matcha ŽABÁK", "cena": 8, "druh": "hrnek", "barva": "#8fb552", "pena": true, "rychlost": 30, "dousek": ["Bublinka mrkla. Přísahám.", "Hřeje to až do ponožek.", "Kvá. Teda mňam."], "konec": "Na dně nic nekváklo. Uf." },
+    { "id": "meloun", "jmeno": "Jahodová matcha MELOUN", "cena": 10, "druh": "vrstvy", "barva": "#8fbf5a", "barva2": "#e8848f", "rychlost": 40, "dousek": ["Nahoře zelená, dole růžová. Meloun naruby.", "Jahoda vyhrává jedna nula.", "Matcha vyrovnala!"], "konec": "Skončilo to remízou. Dobrou remízou." },
+    { "id": "tatinek", "jmeno": "Normální kafe PRO TÁTU", "cena": 6, "druh": "hrnicek", "barva": "#3a2218", "rychlost": 35, "dousek": ["Černé. Bez řečí.", "Majda se dívá trochu smutně."], "konec": "Klasika. Nikdo ti nic nevyčítá." },
+    { "id": "mech", "jmeno": "Matcha cheesecake MECH", "cena": 11, "druh": "talir", "barva": "#a9c873", "dousek": ["Měkké jako mech na Blančáku.", "Sušenka křupla na celou místnost.", "Tohle by se dalo i používat jako polštář."], "konec": "Z mechu zbyl jeden drobek. A ten je taky tvůj." },
+    { "id": "chleba", "jmeno": "Banánový chleba SE ZIPEM", "cena": 7, "druh": "talir", "barva": "#c79a5a", "dousek": ["Zip nemá. Je to zklamání i úleva.", "Banán poznáš. Chleba míň.", "Ořech! Trefa."], "konec": "Kdo tomu řekl chleba, měl pravdu tak z půlky." }
+  ],
+  "obsluha": { "jmeno": "Majda", "hlas": 262, "obleceni": { "vrch": "#fbf8f0", "spodek": "#6f8a5c", "vlasy": "#c98f4a", "strih": "drdol", "triko": "triko", "barva2": "#a9c08a", "doplnky": ["zastera"] }, "hlasky": ["Ahoj! Vlevo se pije, vpravo se stříhá. Neplést.", "Matchu šlehám ručně. Tenhle biceps je bambusový.", "Vítej v ZELENÉM STŘIHU! Vlasy v pití nikdy neměl nikdo. Zatím."] },
+  "noc": "Ještě svítíme. Zelený čaj a tma, to je skoro meditace.",
+  "holic": { "jmeno": "Fáďa", "hlas": 168, "obleceni": { "vrch": "#3b4640", "spodek": "#26272d", "vlasy": "#2a211d", "strih": "pompadur", "vous": "knize", "triko": "kosile", "barva2": "#a9c08a", "doplnky": [] }, "hlasky": ["Křeslo je volné. Co to dneska bude?", "Fade, mulet, nebo něco, co jsem včera viděl ve snu?", "Uši nechávám. Zatím vždycky zbyly dvě."] },
+  "strih": {
+    "misto": "Nechat se ostříhat",
+    "zacatek": ["Zavři oči. Teda ne, to říkám já sobě.", "Hlavu rovně. Tohle bude umění.", "Jen klid. Mám to nacvičené na melounu."],
+    "behem": ["Cvak, cvak… ups. Ne, dobrý.", "Tady byl vrabec? Ne, jen uzel.", "Ještě kousek. A kousek od kousku."],
+    "konec": ["A je to! Fousek už uklízí.", "Hotovo. Teď tě ani Klimeš nepozná.", "Paráda. Vyfoť se, dokud to drží."],
+    "hlaska": "Nový účes je hotový! Upravit se dá i v mobilu, v Postavičce.",
+    "prvni": "Nový účes je hotový a první střih byl zdarma!",
+    "rozmyslel": ["V pohodě. Vlasy počkají, dorostou.", "Beru. Nejlepší střih je ten promyšlený.", "Tak aspoň matchu?"]
+  },
+  "hoste": [
+    { "jmeno": "Pan pod ručníkem", "hlas": 130, "obleceni": { "vrch": "#8d9296", "vlasy": "#a7a39b", "strih": "plesata", "doplnky": ["plast", "rucnik"] }, "hlasky": ["Jsem pod ručníkem už půl hodiny. Je to normální?", "Haló? Ještě tam někdo je?", "Přišel jsem na kafe. Nevím, jak se to stalo."] },
+    { "jmeno": "Kluk s notebookem", "hlas": 190, "obleceni": { "vrch": "#7f9a6b", "vlasy": "#5a3a26", "strih": "hribek", "triko": "mikina", "bryle": "dioptricke" }, "hlasky": ["Pracuju odsud. Hlavně na té matche.", "Mám schůzku. S cheesecakem.", "Wi-Fi heslo je „zelenajebarva“. Velké Z, nebo malé? Nikdo neví."] },
+    { "jmeno": "Slečna, co všechno fotí", "hlas": 250, "obleceni": { "vrch": "#e9b7b0", "vlasy": "#2a211d", "strih": "mikado", "triko": "svetr" }, "hlasky": ["Nehýbej se! Teda ty můžeš, ta matcha nesmí.", "Tohle je fotka číslo čtyřicet. Už je studená.", "Tady vypadá hezky i ubrousek."] }
+  ],
+  "robot": ["Fousek vysává vlasy. Knír si nechal narůst sám.", "Fousek udělal kolečko. Asi z radosti.", "Vrrr. To znamená „ahoj“."],
+  "reci": [
+    ["Fáďo, zase mám v cukřence hřeben.", "To není hřeben. To je dekorace.", "Dekorace má vlasy, Fáďo."],
+    ["Pán chtěl dvojitý střih.", "Dvojité espreso, Fáďo. Espreso.", "Aha. No, už je nakrátko."],
+    ["Kolik je dneska zákazníků?", "Hlav, nebo hrnků?", "To je to samé, ne?"],
+    ["Slyšela jsi, že se sem chystá i ta koza z náměstí?", "Na matchu?", "Na bradku."]
+  ]
+}

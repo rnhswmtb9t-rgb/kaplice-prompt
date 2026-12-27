@@ -159,7 +159,7 @@ async function spust() {
   const stovka = new Stovka({ mapa, fyzika, h, postava, lide, nastroje, prusvih, ui, scena, zvuky: () => volby.zvuky, vibruj }), nabidka = new Nabidka(h), zacniStovku = () => { ovladani.pust(); if (jizda.aktivni) jizda.vystup(); stovka.zacni(); };
   nabidka.mista.push({ ...stovka.start, r: 4.5, text: dataStovka.texty.nabidka, udelej: zacniStovku }); lide.navic.hajny = () => ({ ...dataStovka.hajny, ...(mise.bezi || lide.prosba ? { odpoved: dataStovka.hajny.nejde, udelej: null } : { udelej: zacniStovku }) });
   const golf = new Golf({ mapa, fyzika, prusvih, scena, zvuky: () => volby.zvuky, vibruj, zavreno: () => ovladani.pust() }); nabidka.mista.push({ x: dataGolf.tlacitko.x, z: -dataGolf.tlacitko.sever, r: dataGolf.tlacitko.r, text: dataGolf.texty.nabidka, udelej: () => { ovladani.pust(); prusvih.konec(); golf.otevri(); } });
-  const satnik = new Satnik({ postava, nakup: vnitrky.nakup, mise, ui, kreslic, hlaska: (t) => ui.hlaska(t, 3) }); $('postava-tl').onclick = () => { ui.zavriMobil(); ovladani.pust(); satnik.otevri(); };
+  const satnik = new Satnik({ prusvih, zvuky: () => volby.zvuky, postava, nakup: vnitrky.nakup, mise, ui, kreslic, hlaska: (t) => ui.hlaska(t, 3) }); vnitrky.holic = () => satnik; $('postava-tl').onclick = () => { ui.zavriMobil(); ovladani.pust(); satnik.otevri(); };
   const telefon = new Telefon({ satnik: () => { ui.zavriMobil(); satnik.otevri(); }, nakup: vnitrky.nakup, nastroje, ui, mise, h, jizda, graf, mapa, obloha, prusvih, rekord, privolej: (t) => akce.privolej(t) });
   mise.rozhovor.priOtevreni = () => ovladani.pust();
   prusvih.onHlaska = (t, kde) => ui.bublina(t, kde); prusvih.onChycen = (kazani, pokuta, slib) => { ovladani.pust(); ui.kazani(kazani, pokuta, slib); vibruj(40); };
