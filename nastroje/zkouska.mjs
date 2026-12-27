@@ -3,15 +3,24 @@
 // Běží v částech, čtyři najednou, aby netrvala dlouho.
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 const cast = process.argv[2];
 const ULICE = JSON.parse(readFileSync(new URL('./zkouska-ulice.json', import.meta.url)));      // nové ulice: trasy a místa pro volné běhání
 if (!cast) {
   // Nejvýš čtyři najednou, další část začne, až se uvolní místo.
-  const fronta = ['silnice', 'pozar', 'stovka', 'golf', 'vnitrky', 'podniky', 'bar', 'hospoda', 'kino', 'procedury', 'satnik', 'koza', 'liga', 'svetlo', 'kotlina', 'mise', 'lide', 'nastroje', 'mobil', 'chodci', 'jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti', 'mista', 'dvur', 'skoly', 'linecka', 'budejovicka', 'kostelni', 'domovy', 'skolni', 'oval', 'pumpa', 'belidlo', 'sumavska', 'siroka', 'pivovarska', ...Object.keys(ULICE)], kody = [];
+  const fronta = ['prujezd', 'silnice', 'pozar', 'stovka', 'golf', 'vnitrky', 'podniky', 'bar', 'hospoda', 'kino', 'procedury', 'satnik', 'koza', 'liga', 'svetlo', 'kotlina', 'mise', 'lide', 'nastroje', 'mobil', 'chodci', 'jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti', 'mista', 'dvur', 'skoly', 'linecka', 'budejovicka', 'kostelni', 'domovy', 'skolni', 'oval', 'pumpa', 'belidlo', 'sumavska', 'siroka', 'pivovarska', ...Object.keys(ULICE)], kody = [];
   const spust = (c) => new Promise((hotovo) => { const od = Date.now(); spawn(process.execPath, [process.argv[1], c], { stdio: 'inherit' }).on('exit', (kod) => { console.log(`  (${c}: ${((Date.now() - od) / 1000).toFixed(0)} s)`); hotovo(kod); }); });
   await Promise.all(Array.from({ length: 4 }, async () => { while (fronta.length) kody.push(await spust(fronta.shift())); }));
   process.exit(kody.some(Boolean) ? 1 : 0);
+}
+// Projede autem E55, Bělidlo a uličky u náměstí oběma směry: nikde ve vozovce ho nesmí nic zastavit.
+if (cast === 'prujezd') {
+  const kam = join(mkdtempSync(join(tmpdir(), 'prujezd-')), 'v.json'), kod = await new Promise((f) => spawn(process.execPath, [fileURLToPath(new URL('./projed-ulice.mjs', import.meta.url)), fileURLToPath(new URL('./zkouska-prujezd.json', import.meta.url)), kam, 'auto'], { stdio: 'inherit' }).on('exit', f));
+  const v = kod ? { m: 0, nal: [] } : JSON.parse(readFileSync(kam, 'utf8')), zle = v.nal.filter((q) => q.ztrata > 3 && q.v > 6), ok = v.m > 12_000 && !zle.length;
+  console.log(ok ? '✓' : '✗', `auto projede E55, Bělidlo a uličky u náměstí bez zastavení (${(v.m / 1000).toFixed(1)} km) ${zle.slice(0, 8).map((q) => `${q.jmeno || q.druh} [${q.x}, ${q.y}] −${q.ztrata} m/s`).join('; ')}`); process.exit(ok ? 0 : 1);
 }
 const { chromium } = createRequire(import.meta.url)('playwright');
 const adresa = process.env.ADRESA ?? 'http://localhost:4173/';
@@ -766,7 +775,8 @@ if (['vnitrky', 'podniky', 'bar', 'hospoda', 'kino', 'procedury'].includes(cast)
       // Strážník za hráčem na hřbitov nejede a po chvíli to vzdá.
       h.presun(-237.7, -49.7); fyzika.nactiOkoli(h.poloha.x, h.poloha.z, true); S.kolik = 80; for (let i = 0; i < 60 * 14; i++) { const c = { x: h.poloha.x, y: h.poloha.y, z: h.poloha.z, rychlost: 0 }; S.krok(1 / 60, c); S.obnov(1 / 60, c, 1, kamera.oko); if (S.stav === 'honi' && naHrbitove(S.jezdec.poloha.x, S.jezdec.poloha.z)) v.straznik++; } v.konec = S.stav; return v;
     });
-    over(!o.uvnitr && o.kolo === 10 && o.bezSloupku >= 7 && o.couvl === o.kolo + o.auto + o.bezSloupku && !o.privolano.length && !o.straznik && o.konec === 'klid', `na hřbitov se autem ani na kole nedostaneš (${JSON.stringify(o)})`);
+    // Kolo se umí uhnout sloupku, takže jeden pokus může bránu minout. Dovnitř se ale nesmí dostat nikdy.
+    over(!o.uvnitr && o.kolo >= 9 && o.bezSloupku >= 7 && o.couvl === o.kolo + o.auto + o.bezSloupku && !o.privolano.length && !o.straznik && o.konec === 'klid', `na hřbitov se autem ani na kole nedostaneš (${JSON.stringify(o)})`);
   }
   // Koupaliště: v hloubce se plave s hlavou nad vodou, ven se dostaneš na kteroukoli stranu, auto i kolo se neutopí. Polštář hází do výšky.
   if (cast === 'belidlo') {

@@ -14,7 +14,7 @@ import { cink, motor } from './zvuky';
 
 const ULOZENI = 'kaplice-kotlina', T = data.texty, CIL = data.cil, USEKU = 8, DOHLED = 430;
 type G = THREE.BufferGeometry;
-export const casKola = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0').replace('.', ',')}`;
+export const casKola = (cas: number) => { const s = Math.round(cas * 10) / 10; return `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0').replace('.', ',')}`; };
 
 export class Kotlina {
   readonly draha = { DELKA, naDraze, kdeNaDraze, krivostV };

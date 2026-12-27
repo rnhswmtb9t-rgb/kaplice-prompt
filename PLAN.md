@@ -201,6 +201,8 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] 🛑 Ovál a školní dvůr: autor neměl připomínky a pokračuje dál (26. 12. 2026)
 - [x] Omlenická dál od centra podle fotek 9481–9487 a leteckého snímku: pneuservis, modrý dům, bytovky č. 298 a 316, čerpací stanice KAPKA, policie, supermarket ALFRÉD s parkovištěm, dílny, červená hala s vrátnicí, sběrný dvůr (`data/omlenicka-dal-domy.json`, předměty v `src/pumpa.ts`)
 - [x] Mapa se stahuje v poloviční velikosti (4,1 MB místo 8,4 MB): ukládají se rozdíly mezi čísly (`nastroje/mapa/baleni.mjs`, `src/rozbaleni.ts`)
+- [x] Vozidla se už na silnicích nezastavují sama od sebe: kola se chytala o neviditelné spáry ve vozovce. 54 zaparkovaných aut a dodávek odsunuto z jízdního pruhu ke kraji a roh, který auto jen lízne, ho lehce odkloní, místo aby ho zastavil (`src/fyzika.ts`, `src/vozidlo.ts`)
+- [x] Robot, který projede všechny ulice autem, na kole i na motorce a vypíše místa, kde vozidlo něco zdrží (`nastroje/projed-ulice.mjs`); E55, Bělidlo a uličky u náměstí hlídá i běžná zkouška (část `prujezd`)
 - [x] Obrázek s nápisy se zvětšuje podle potřeby, nápisy se už nemůžou ztratit
 - [ ] Vymyšlené nápisy k potvrzení autorem: reklama KAPKY, „ÚSMĚV 0,00“ na ceníku, VYRÁBÍME VĚCI na hale, červený motýlek u ALFRÉDA
 - [ ] Odhad z leteckého snímku [OVĚŘIT]: zadní strany domů, dům č. 174 vedle pneuservisu, vnitřek sběrného dvora, vchod do myčky, nedostavěná budova za supermarketem

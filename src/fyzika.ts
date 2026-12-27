@@ -7,6 +7,7 @@ export const POLOMER = 0.35, PUL_VYSKY = 0.55;      // postava je pro fyziku kap
 const JEN_KMEN = 0x0002ffff, BEZ_KMENU = 0xffff0001;
 // Pohyblivé věci (postava, vozidla, strážník) si navzájem nepřekážejí, vidí jen svět kolem.
 const POHYBLIVE = 0x0004ffff, JEN_SVET = 0xffff0003;
+const PRES_SPARU = 0.3;      // o kolik metrů se kolo nadzvedne, když ověřuje, jestli v cestě opravdu něco je
 export const STRED_NAD_ZEMI = POLOMER + PUL_VYSKY;
 
 export class Fyzika {
@@ -48,8 +49,15 @@ export class Fyzika {
     k.setTranslation({ x: p.x, y: p.y + r + pul + 0.04, z: p.z });
     if (drz) this.ovladacVozu.enableSnapToGround(0.4); else this.ovladacVozu.disableSnapToGround();
     this.ovladacVozu.computeColliderMovement(k, d, undefined, JEN_SVET);
-    const m = this.ovladacVozu.computedMovement();
-    return { x: m.x, y: m.y, z: m.z, naZemi: this.ovladacVozu.computedGrounded() };
+    const m = this.ovladacVozu.computedMovement(), v = { x: m.x, y: m.y, z: m.z, naZemi: this.ovladacVozu.computedGrounded() }, chce = Math.hypot(d.x, d.z);
+    // Kolo se někdy „chytne“ o spáru mezi dvěma ploškami vozovky, i když v cestě nic není. Když ho něco zdrželo, zkusí se
+    // stejný posun kousek nad zemí a pak zase dolů. Opravdová zeď ho zastaví i tam, spára nebo nízká hrana ne.
+    if (chce > 0.01 && d.y <= 0.05 && m.x * d.x + m.z * d.z < chce * chce * 0.9) {
+      const krok = (q: { x: number; y: number; z: number }) => { const t = k.translation(); this.ovladacVozu.computeColliderMovement(k, q, undefined, JEN_SVET); const w = this.ovladacVozu.computedMovement(), o = { x: w.x, y: w.y, z: w.z }; k.setTranslation({ x: t.x + o.x, y: t.y + o.y, z: t.z + o.z }); return o; };
+      this.ovladacVozu.disableSnapToGround(); const a = krok({ x: 0, y: PRES_SPARU, z: 0 }), b = krok({ x: d.x, y: 0, z: d.z });
+      if (b.x * d.x + b.z * d.z > (m.x * d.x + m.z * d.z) + chce * chce * 0.08) { const c = krok({ x: 0, y: Math.min(d.y, 0) - a.y - b.y, z: 0 }); return { x: a.x + b.x + c.x, y: a.y + b.y + c.y, z: a.z + b.z + c.z, naZemi: this.ovladacVozu.computedGrounded() || v.naZemi }; }
+    }
+    return v;
   }
   // Zaparkované auto je pevná překážka. Bez rozměrů se překážka odstraní. clonaKamere = kamera nesmí dovnitř (autobus).
   zaparkuj(jmeno: string, p?: { x: number; y: number; z: number; uhel: number; sirka: number; vyska: number; delka: number }, clonaKamere = false) {

@@ -14,6 +14,8 @@ export type Typ = keyof typeof DRUHY;
 export interface Povely { plyn: number; zatacka: number; smyk: boolean; skok: boolean }
 const TIZE = 17;
 
+const UHYBA = [0.25, -0.25, 0.5, -0.5];      // o kolik metrů do strany se smí uhnout rohu
+
 export class Vozidlo {
   readonly p; readonly poloha = new THREE.Vector3(); uhel = 0; v = 0; bok = 0; naZemi = true; naraz = 0; veVode = false; zaOkrajem = 0; marne = 0; draha = 0; toci = 0; letel = 0; dopad = 0; uBrany = false;
   private nap = [new THREE.Vector3(), new THREE.Vector3()]; private vy = [0, 0]; private naKolech = [true, true];
@@ -28,6 +30,18 @@ export class Vozidlo {
     this.nap.forEach((n, i) => { const k = (i ? 1 : -1) * this.p.d, nx = x + s * k, nz = z + c * k; n.set(nx, Math.max(y ?? -1e9, this.mapa.vyska(nx, nz)) + 0.08, nz); });
     this.poloha.addVectors(this.nap[0], this.nap[1]).multiplyScalar(0.5); this.minula.copy(this.poloha);
     this.sklon = this.minulySklon = Math.atan2(this.nap[0].y - this.nap[1].y, 2 * this.p.d); this.naklon = 0; this.dopocti(1, 0);
+  }
+
+  // Kolo jen líznulo roh domu nebo zaparkované auto a kousek vedle je volno: vozidlo se o pár centimetrů uhne a jede dál.
+  private uhni(n: THREE.Vector3, d: { x: number; y: number; z: number }, m: { x: number; z: number }, jede: boolean) {
+    const L = Math.hypot(d.x, d.z), p = this.p; if (!jede || L < 0.05 || m.x * d.x + m.z * d.z > L * L * 0.8) return null;
+    const ux = d.x / L, uz = d.z / L, dal = Math.max(L, 0.3);
+    for (const b of UHYBA) {
+      const v = this.fyzika.posunNapravu(p.r, p.pul, n, { x: -uz * b, y: 0, z: ux * b }, false); if ((-v.x * uz + v.z * ux) * Math.sign(b) < Math.abs(b) * 0.9) continue;
+      const t = this.fyzika.posunNapravu(p.r, p.pul, { x: n.x + v.x, y: n.y + v.y, z: n.z + v.z }, { x: ux * dal, y: 0, z: uz * dal }, false); if (t.x * ux + t.z * uz < dal * 0.95) continue;
+      const kus = Math.sign(b) * Math.min(Math.abs(b), 0.15); return this.fyzika.posunNapravu(p.r, p.pul, n, { x: m.x - uz * kus, y: d.y, z: m.z + ux * kus }, false);
+    }
+    return null;
   }
 
   krok(dt: number, o: Povely) {
@@ -62,10 +76,11 @@ export class Vozidlo {
 
     // --- posun obou náprav ---
     const cx = this.poloha.x + vx * dt, cz = this.poloha.z + vz * dt, drz = Math.abs(this.v) < 5;
-    let zem = 0; const pred = this.nap.map((n) => n.toArray()), puvodni = this.uhel, venku = !naHrbitove(this.poloha.x, this.poloha.z);
+    let zem = 0; const pred = this.nap.map((n) => n.toArray()), puvodni = this.uhel, venku = !naHrbitove(this.poloha.x, this.poloha.z); let uhnulo = false;
     this.nap.forEach((n, i) => {
       const k = (i ? 1 : -1) * p.d; this.vy[i] = Math.max(-32, this.vy[i] - TIZE * dt);
-      const m = this.fyzika.posunNapravu(p.r, p.pul, n, { x: cx + s * k - n.x, y: this.vy[i] * dt, z: cz + c * k - n.z }, drz && this.vy[i] <= 0);
+      const d = { x: cx + s * k - n.x, y: this.vy[i] * dt, z: cz + c * k - n.z }; let m = this.fyzika.posunNapravu(p.r, p.pul, n, d, drz && this.vy[i] <= 0);
+      const u = this.uhni(n, d, m, this.naZemi); if (u) { m = u; uhnulo = true; }
       n.x += m.x; n.y += m.y; n.z += m.z;
       const nahoru = this.vy[i] > 2 && !(this.typ !== 'auto' && this.v > 6 && m.naZemi && m.y > this.vy[i] * dt + 0.002);      // právě odskočil; rozjeté kolo, které skok ještě tlačí vzhůru, ale pořád nabírá odraz
       this.naKolech[i] = m.naZemi && !nahoru;
@@ -84,7 +99,8 @@ export class Vozidlo {
 
     // --- náraz: rychlost se srovná podle toho, kam se vozidlo opravdu pohnulo ---
     const ax = (this.poloha.x - this.minula.x) / dt, az = (this.poloha.z - this.minula.z) / dt, ztrata = Math.hypot(vx - ax, vz - az), chtel = Math.hypot(vx, vz);
-    if (ztrata > 0.6 + chtel * 0.12) {
+    if (uhnulo) this.v *= 0.99;
+    else if (ztrata > 0.6 + chtel * 0.12) {
       s = Math.sin(this.uhel); c = Math.cos(this.uhel); this.naraz = ztrata;
       this.v = (-ax * s - az * c) * 0.95; this.bok = (ax * c - az * s) * 0.6;
       if (ztrata > 4 && Math.abs(this.v) < chtel * 0.4) this.v = -Math.sign(o.plyn || 1) * Math.min(2.5, ztrata * 0.16);        // odskočí od zdi
