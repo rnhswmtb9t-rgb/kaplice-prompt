@@ -108,6 +108,14 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] 9. Bistro U DVOU M uvnitř budovy kina (pivo, drinky, káva, polévka, tortilla), z něj vchod do kina, sezení a film o vzniku hry (autor je ve filmu jen „autor“)
 - [ ] 🛑 Velká várka: schválení autora
 
+### Cesta kolem řeky a sídliště (fotky z 27. 12. 2026)
+- [ ] Českobudějovická od růžového domu a Malšské údolí podle fotek 9488–9499
+- [ ] Cesta podél řeky lesem a řada garáží (9500–9504)
+- [ ] Nové šedé domky s garážemi a stoupání na sídliště (9505, 9506)
+- [ ] Sídliště: ulice Míru a 1. máje, paneláky podle čísel (9507–9519)
+- [ ] 🛑 Cesta kolem řeky a sídliště: schválení autora
+- [ ] Do budoucna: z neobydleného sídla pod Blančákem (č. 102) udělat lázně
+
 ### Velký úklid města (zadal autor 26. 12. 2026 večer, má přednost před zbytkem várky)
 - [x] Zkouška, která sama projde celé město: díry a schody v silnicích, nenavazující silnice, překážky ve vozovce, věci trčící do silnice nebo z domů
 - [x] Opravit nalezené chyby na silnicích a chodnících

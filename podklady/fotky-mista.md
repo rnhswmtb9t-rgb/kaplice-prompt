@@ -126,6 +126,20 @@ Značky aut, loga a jména firem se do hry nepřenášejí, místo nich jen obec
 | 9500, 9501 | Dál podél řeky: vysoký živý plot na zídce, hromada kamenů, žlutočerný retardér, zahrádky, les | cesta 236494730 |
 | 9502 | Úzká asfaltka lesem, řeka po pravé ruce | cesta 116187901 |
 | 9503 | Dlouhá řada bílých garáží s hnědými, červenými a zelenými vraty, na konci dům s tmavou střechou | garáže u (-80, 670), č. 273 (116179096) |
+| 9504 | Severní konec řady garáží s bílými vraty, vpravo dlouhý žlutošedý dům s tmavou střechou a šedými vraty, vpředu křižovatka, tuje, na kopci dům | č. 273 (116179096) |
+| 9505 | Stoupání na sídliště: vlevo řada deseti nových šedých domků s garážemi, každý v jiném odstínu, ještě rozestavěné (hlína, palety, směrové desky, značka práce na silnici), vpravo vysoké smrky | nové, v mapě chybí; pás od (-70, 735) do (-190, 775) |
+| 9506 | Výš: vlevo svah a šedozelená dvoupatrová budova, za ní zadní strana paneláků, vpravo řada aut | č. 770, č. 747 až 749 |
+| 9507 | Žlutooranžový panelák s barevnými poli u oken (modrá, zelená, hnědá), dva vysoké smrky, vlevo krémovozelený panelák | č. 774 a 773, vlevo č. 775 |
+| 9508 | Panelák v lososové a cihlové, sušáky pod okny, lodžie, číslo na zdi | č. 747 |
+| 9509, 9510 | Ulice Míru: vlevo krémovorůžový, okrový, červenobílý a další, vpravo okrovobílý, tyrkysový a oranžovohnědý panelák, dřevěná ohrada s kontejnery, rozhlas na lampě | č. 748, 749, 750 až 752; č. 753, 754, 755 |
+| 9511 | Zastávka autobusu se skleněným přístřeškem, ohrada s kontejnery, žlutá obruba, vysoký tyrkysový panelák na svahu | č. 757 |
+| 9512, 9513 | Bílý panelák s oranžovými pruhy a šedým soklem, břízy a kameny podél silnice | č. 777 |
+| 9513, 9514 | Šedobílý pruhovaný panelák, na hraně svislý nápis s ulicí a číslem, řady aut po obou stranách | č. 776 |
+| 9515 | Zadní strana obchodního střediska: krémová římsa, cihlové stěny, rampa, šedá trafostanice, červený kontejner; vpravo vzadu červenokrémový a šedokrémový panelák | č. 756, vzadu č. 751 a 752 |
+| 9516 | Ulice 1. máje: auta šikmo vlevo, vzadu žlutá školka | školka č. 771 |
+| 9517 | Okrovohnědý panelák se žlutým pruhem ve štítu, za ním dva krémové, vpravo žlutolososový panelák, vysoká jedle | č. 764, 765, 766; vpravo č. 760 |
+| 9518 | Bílý panelák s velkým šedým trojúhelníkem a číslem pod sebou, za ním žlutý s cihlovým vrškem, přechod, kontejnery | č. 761, č. 762 |
+| 9519 | Žlutookrový panelák s lososovými poli a zaoblenými balkony, vlevo krémový s modrými poli u oken a zeleným okrajem, kouřovod kotelny | č. 763, vlevo č. 767 až 769 [OVĚŘIT] |
 
 Autor k ulici Kostelní: žlutý oprýskaný dům č. 75 nechat, jak je, a napsat na něj KANCL. Vánoční světýlka zatím ne. Naproti kavárně stojí ve hře vymyšlený hotel KORUNA.
 
@@ -160,3 +174,6 @@ Podlaží v Kostelní podle fotek (mapa je má místy špatně): 3 mají č. 123
 - Bělidlo, stadion a koupaliště (9429–9444): název firmy na bílém domě č. 116, reklama na kavárně, značky na ukazatelích a znak klubu do hry nepatří. Nápis na tribuně je SPARŤÁK KAPLICE, autor ho schválil. Koupaliště je na fotkách vypuštěné, ve hře je podle přání autora napuštěné.
 - Šumavská a Luční (9407–9428): poznávací značky aut ani jména na zvoncích do hry nepatří. Hospoda se ve hře jmenuje U ŽÍZNIVÉ KOZY (vymyšlené jméno, vybral autor).
 - Cesta kolem řeky (9488–9503): od růžového domu pod vyhlídkou (č. 920) po Českobudějovické, odbočkou do Malšského údolí a kolem Malše ke garážím a na sídliště. Značky aut, poznávací značky a reklama na plotě u č. 287 do hry nepatří.
+- Sídliště (9504–9519): jízda od garáží nahoru k ulici Míru, kolem zastávky a přes 1. máje zpátky. Nápisy na autech, telefon na taxíku, poznávací značky a znaky firem na trafostanici do hry nepatří.
+- Velká budova s oranžovou střechou za řekou (č. 102) je **neobydlené sídlo pod Blančákem**. Autor tam chce do budoucna udělat **lázně**.
+- Světle zelený dům v Malšském údolí (č. 113) byl dřív **úřad**, teď jsou v něm **obyčejné byty**.
