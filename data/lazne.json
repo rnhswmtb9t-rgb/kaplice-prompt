@@ -1,0 +1,33 @@
+{
+  "popis": "Lázně pod Blančákem v neobydleném sídle č. 102. Lázně jsou nápad autora hry, ve skutečnosti tam nejsou. Lidé, nápoje i vnitřek jsou vymyšlené. venku = venkovní teplý bazén na louce [východ, sever].",
+  "jmeno": "LÁZNĚ",
+  "dvere": { "x": -124.8, "z": -307.22, "u": 3.7 },
+  "venku": { "obrys": [[-154.13, 305.17], [-149.23, 308.24], [-144.03, 299.96], [-148.93, 296.89]], "hloubka": 0.8, "zeme": -10.48 },
+  "texty": {
+    "objednat": "Objednat na recepci", "nabidka": "Lázeňský pult", "dat": "Dát si", "cena": "{kolik} min.", "sednout": "Lehnout na lehátko", "vstat": "Vstát", "upit": "Upít", "kousnout": "Kousnout",
+    "mam": "V ruce už něco je. V lázních se nespěchá, nejdřív jedno, pak druhé.", "chudy": "Na tohle chybí mince. Voda z pramene je zadarmo.", "nesu": "Pomalu, dlaždice kloužou. Lehátka jsou u bazénu.", "odpocinek": "Dopito. Tep klesl na tempo šneka.",
+    "rychlost": "Vitamíny zabraly. Nohy poběží rychleji ({kolik} s).", "nedopito": "Zbytek zůstal na recepci. Zalijí s ním fíkus.",
+    "virivka": "Vlézt do vířivky", "vylezt": "Vylézt", "bublat": "Zapnout víc bublin", "sauna": "Sednout do sauny", "polit": "Polít kameny", "kad": "Skočit do ledové kádě", "masaz": "Nechat se namasírovat (6 min.)", "masazChudy": "Na masáž chybí mince. Lokýtek pracuje za 6.", "pramen": "Ochutnat léčivý pramen",
+    "teplota": "{kolik} °C", "razitko": "Razítko {kolik} ze {celkem}: {co}", "karta": "Lázeňská karta je plná! Odměna {mince} mincí a titul „Úplně na měkko“.", "horko": "Sto deset stupňů! Uši se kroutí, jde se ven.", "prohrato": "Prohřáto jako buchta. Teď rychle do ledové kádě!", "nejdriv": "Nejdřív sauna, pak káď. Takhle je to jen trest.", "ledovo": "JEEEŽÍŠ! Krev běhá závod a nohy taky ({kolik} s)."
+  },
+  "razitka": { "bazen": "plavání", "virivka": "vířivka", "sauna": "sauna", "kad": "ledová káď", "masaz": "masáž", "pramen": "pramen" },
+  "odmena": 20,
+  "nabidka": [
+    { "id": "caj", "jmeno": "Čaj Z BLANČÁKU", "cena": 4, "druh": "hrnek", "barva": "#9aa84a", "teply": true, "dousek": ["Máta, meduňka a kousek kopce.", "Voní to jako louka po dešti.", "Na dně zůstal lístek. Radí jít do vířivky."], "konec": "Kopec vypitý. Blančák pořád stojí." },
+    { "id": "voda", "jmeno": "Voda NIC V NÍ NENÍ", "cena": 2, "druh": "sklenice", "barva": "#bfe6ee", "dousek": ["Opravdu nic.", "Pořád nic. Osvěžující.", "Poslední nic."], "konec": "Vypito všechno nic." },
+    { "id": "okurka", "jmeno": "Drink OKURKA NA DOVOLENÉ", "cena": 6, "druh": "koktejl", "barva": "#8fd07a", "barva2": "#e8f0c0", "dousek": ["Okurka zdraví z pláže.", "Druhé kolečko patří na oko.", "Obě oči hotové, nic není vidět."], "konec": "Okurka se vrací do práce." },
+    { "id": "vlna", "jmeno": "Smoothie ŠPENÁTOVÁ VLNA", "cena": 6, "druh": "sklenice", "barva": "#4f9a4a", "rychlost": 25, "dousek": ["Zelené. Hodně zelené.", "Svaly si něčeho všimly.", "Kdo tohle dopije, zvedne lázně."], "konec": "Vlna dorazila do lýtek." },
+    { "id": "oplatka", "jmeno": "Lázeňská oplatka KOLO", "cena": 4, "druh": "talir", "barva": "#e8c68a", "barva2": "#f6e3b8", "dousek": ["Křup. Větší než hlava.", "Drobky plavou žabku.", "Poslední kousek je vždycky nejlepší."], "konec": "Kolo dojeto. Teda dojedeno." }
+  ],
+  "recepce": { "jmeno": "Recepční Bublinka", "hlas": 250, "obleceni": { "vrch": "#f6f1e6", "spodek": "#2f8f8a", "vlasy": "#8a4a2a", "strih": "culik" }, "hlasky": ["Vítejte! Spěch se odkládá do skříňky číslo 3.", "Na kartu se sbírá šest razítek. Kdo má všechna, odchází na měkko.", "Skokanský můstek nemáme. Máme schůdky. Jsou velmi klidné.", "Župany jsou ve velikosti „akorát“ a „stan“."] },
+  "maser": { "jmeno": "Masér Lokýtek", "hlas": 130, "obleceni": { "vrch": "#2f8f8a", "spodek": "#f6f1e6", "vlasy": "#2a2320", "vous": "plnovous" }, "hlasky": ["To křupnutí byl jen stůl. Asi.", "Najdu i sval, o kterém nevíš.", "Zatnout, povolit, zapomenout na pondělí."] },
+  "hoste": [
+    { "jmeno": "Pan Rozmočil", "hlas": 120, "obleceni": { "vrch": "#f6f1e6", "spodek": "#f6f1e6", "vlasy": "#c9ccd0", "vous": "knir" }, "hlasky": ["Jsem tu od úterka. Kůži už mám jako rozinka.", "Bubliny lechtají, ale na jméno si nehrají."] },
+    { "jmeno": "Paní Pářová", "hlas": 230, "obleceni": { "vrch": "#f6f1e6", "spodek": "#f6f1e6", "vlasy": "#7a3a2a", "strih": "drdol" }, "hlasky": ["V sauně se mluví potichu a potí nahlas.", "Ještě jednu naběračku na kameny a slyším barvy."] },
+    { "jmeno": "Slečna Siesta", "hlas": 260, "obleceni": { "vrch": "#e8b7c0", "spodek": "#f6f1e6", "vlasy": "#e0c070", "strih": "dlouhe" }, "hlasky": ["Pššt. Mám schůzku s polštářem.", "Dneska mám v plánu ležet. Zítra taky."] }
+  ],
+  "virivkaHlasky": ["Blub.", "Bublá to i v kolenou.", "Tohle by mělo být v každé kanceláři.", "Prsty rozmočené, starosti taky."],
+  "saunaHlasky": ["Pšššš! Kameny odpověděly.", "Pára až za ušima.", "Tady by se upekla i bábovka."],
+  "masazHlasky": ["Křup.", "Aha! Tady bydlel ten batoh.", "Záda zase rovná jako E55."],
+  "pramenHlasky": ["Chutná jako stará klika. Tedy určitě zdravě.", "Bublinky, železo a špetka záhady.", "Druhý doušek už skoro nebolí."]
+}

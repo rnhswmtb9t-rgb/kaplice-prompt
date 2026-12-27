@@ -121,7 +121,8 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Druhý supermarket č. 734 s parkovištěm a zastávkou, výdejna plynu, věžička (9546–9551)
 - [x] Hlavní silnice kolem č. 734 k rybníku: svodidla, šrafy, značky, stromy a vymyšlené billboardy (9552, 9553)
 - [ ] 🛑 Cesta kolem řeky a sídliště: schválení autora
-- [ ] Potom: lázně v neobydleném sídle pod Blančákem (č. 102), rovnou celé a bez předběžné tabule (rozhodl autor)
+- [x] Lázně v neobydleném sídle pod Blančákem (č. 102), rovnou celé a bez předběžné tabule (rozhodl autor): venku teplý bazén, sudové sauny a lehátka, uvnitř bazén, vířivka, sauna, ledová káď, masáž, pramen a lázeňská karta na šest razítek
+- [ ] Potvrdit vymyšlené jméno LÁZNĚ POD BLANČÁKEM a postavy v lázních
 
 ### Velký úklid města (zadal autor 26. 12. 2026 večer, má přednost před zbytkem várky)
 - [x] Zkouška, která sama projde celé město: díry a schody v silnicích, nenavazující silnice, překážky ve vozovce, věci trčící do silnice nebo z domů

@@ -9,6 +9,7 @@ import { RekordPlacu } from './rekord';
 import { postavSkokanky } from './skokanky';
 import { postavCedule } from './cedule';
 import { Bistro } from './bistro';
+import { Lazne } from './lazne';
 import { vKotline, vyskaDrahy } from './draha';
 import { Kotlina } from './kotlina';
 import { tvarHelmy } from './motorka';
@@ -84,7 +85,7 @@ async function spust() {
   const graf = new Graf(mapa), chodci = new Chodci(mapa, fyzika, chodniky), predmety = new Predmety(mapa, rozsev), prusvih = new Prusvih(mapa, fyzika, graf, scena);
   const kasna = new Kasna(mapa, fyzika), pruceli = new Pruceli(mapa), mista = new Mista(mapa, fyzika), potrubi = new Potrubi(mapa, fyzika), jerab = new Jerab(mapa, fyzika), hrbitov = new Hrbitov(mapa, fyzika); scena.add(potrubi.sit, hrbitov.skupina, jerab.skupina, kasna.skupina, mista.skupina, pruceli.skupina, postavNamesti(mapa, fyzika));
   scena.add(chodci.sit, predmety.skupina, postavSkokanky(mapa, fyzika));
-  const rekord = new RekordPlacu(mapa), bistro = new Bistro(mapa, fyzika); scena.add(rekord.skupina, bistro.skupina);
+  const rekord = new RekordPlacu(mapa), bistro = new Bistro(mapa, fyzika), lazne = new Lazne(mapa); scena.add(rekord.skupina, bistro.skupina, lazne.skupina);
   const kotlina = new Kotlina(mapa, fyzika, ui, () => volby.zvuky); scena.add(kotlina.skupina); const helma = dil(tvarHelmy('#f07f1a')); postava.trup.add(helma);
   const zrcadlo = new Zrcadlo(scena, mesto.skupina, [mesto.skupina, rozsev.skupina, jerab.skupina, kasna.skupina, pruceli.skupina]);
 
@@ -227,7 +228,7 @@ async function spust() {
     if (!hraje) { nastavDohled(); if (prolet.obnov(dt, kamera.oko)) konecProletu(); }
     kamera.oko.updateMatrixWorld();
     obloha.obnov(hraje && ui.otevreno && volby.doba === 'plyne' ? 0 : dt, kamera.oko.position, kde);
-    mesto.obnov(kamera.oko.position); kasna.obnov(kamera.oko.position); mista.obnov(kamera.oko.position); potrubi.sit.visible = Math.hypot(kamera.oko.position.x + 560, kamera.oko.position.z + 690) < 420; rekord.obnov(kamera.oko.position); bistro.obnov(kamera.oko.position); golf.vidi(kamera.oko.position); hrbitov.obnov(kamera.oko.position); jerab.obnov(dt, kamera.oko.position); pruceli.obnov(obloha.hodina, kamera.oko.position); rozsev.obnov(kamera.oko); ui.obnov(dt); ui.obnovBublinu(dt, kamera.oko);
+    mesto.obnov(kamera.oko.position); kasna.obnov(kamera.oko.position); mista.obnov(kamera.oko.position); potrubi.sit.visible = Math.hypot(kamera.oko.position.x + 560, kamera.oko.position.z + 690) < 420; rekord.obnov(kamera.oko.position); bistro.obnov(kamera.oko.position); lazne.obnov(kamera.oko.position, performance.now() / 1000); golf.vidi(kamera.oko.position); hrbitov.obnov(kamera.oko.position); jerab.obnov(dt, kamera.oko.position); pruceli.obnov(obloha.hodina, kamera.oko.position); rozsev.obnov(kamera.oko); ui.obnov(dt); ui.obnovBublinu(dt, kamera.oko);
     kreslic.info.reset(); zrcadlo.obnov(kreslic, kamera.oko, dt, uroven().zrcadlo); kreslic.render(scena, kamera.oko); nastroje.fotak.poRenderu(platno);
     if (ladeni.obnov(kreslic, h.poloha) && !ui.otevreno && !document.hidden) hlidejPlynulost();
   });

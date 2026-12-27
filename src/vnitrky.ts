@@ -11,6 +11,8 @@ import hotel from '../data/hotel.json';
 import benzinka from '../data/benzinka.json';
 import bar from '../data/bar.json';
 import bistro from '../data/bistro.json';
+import lazne from '../data/lazne.json';
+import { LazneUvnitr } from './lazne-uvnitr';
 import { BistroUvnitr } from './bistro-uvnitr';
 import { Kino } from './kino';
 import { Bar } from './bar';
@@ -36,16 +38,16 @@ import { fotkaTvaru, tvarZbozi } from './zbozi';
 import { zvonek } from './zvuky';
 
 // zpet = dveře vedou do jiné místnosti téhož domu, ne ven
-export interface Vnitrek { readonly jmeno?: string; readonly zpet?: { kam: string; text: string }; readonly pokoj: Pokoj; readonly zaneprazdnen: boolean; vstup(): void; smiVen(odejdi: () => void): boolean; ven(): void; zavri(): void; obnov(dt: number): void; prednost?: { text: string; udelej: () => void } | null; akce?(): { hlavni: { text: string; udelej: () => void } | null; vedlejsi: { text: string; udelej: () => void } } | null; zaber?(): Zaber | null }
+export interface Vnitrek { readonly jmeno?: string; readonly zpet?: { kam: string; text: string }; readonly pokoj: Pokoj; readonly zaneprazdnen: boolean; readonly plave?: boolean; vstup(): void; smiVen(odejdi: () => void): boolean; ven(): void; zavri(): void; obnov(dt: number): void; prednost?: { text: string; udelej: () => void } | null; akce?(): { hlavni: { text: string; udelej: () => void } | null; vedlejsi: { text: string; udelej: () => void } } | null; zaber?(): Zaber | null }
 // Záběr kamery na plátno v kině: střed, jak velké místo se má vejít, výška oka a nejmenší vzdálenost
 export interface Zaber { x: number; y: number; z: number; sirka: number; vyska: number; oko: number; aspon: number }
 export interface SvetUvnitr { h: Hrac; ui: Rozhrani; postava: Postava; prusvih: Prusvih; rozhovor: Rozhovor; nakup: Nakup; zvuky: () => boolean; vibruj: (ms: number) => void; hodina: () => number; nastavHodinu: (h: number) => void; prejdi: (kam: string, mezitim?: () => void) => void; povidej: (id: string, n: Nekdo) => void; obrazek: (id: string) => string; obrazekTvaru: (klic: string, g: () => Tvar) => string; bublina: (kdo: Nekdo, text: string, cas?: number) => void; volno: (x: number, z: number) => boolean }
 interface Svet { h: Hrac; ui: Rozhrani; postava: Postava; prusvih: Prusvih; mise: Mise; jizda: Jizda; nastroje: Nastroje; obloha: Obloha; kamera: Kamera; ovladani: Ovladani; fyzika: Fyzika; mapa: Mapa; scena: THREE.Scene; kreslic: THREE.WebGLRenderer; zvuky: () => boolean; vibruj: (ms: number) => void }
 
 const T = obchody.texty, KROK = 1 / 60, $ = (id: string) => document.getElementById(id)!, vyber = <X>(a: X[]) => a[Math.floor(Math.random() * a.length)];
-export const DVERE = [...Object.entries(obchody.obchody).map(([id, o]) => ({ id, jmeno: o.jmeno, ...o.dvere })), ...[['kavarna', kavarna], ['hotel', hotel], ['benzinka', benzinka], ['telocvicna', telocvicna], ['bar', bar], ['bistro', bistro]].map(([id, d]) => ({ id: id as string, jmeno: (d as typeof kavarna).jmeno, ...(d as typeof kavarna).dvere }))];
+export const DVERE = [...Object.entries(obchody.obchody).map(([id, o]) => ({ id, jmeno: o.jmeno, ...o.dvere })), ...[['kavarna', kavarna], ['hotel', hotel], ['benzinka', benzinka], ['telocvicna', telocvicna], ['bar', bar], ['bistro', bistro], ['lazne', lazne]].map(([id, d]) => ({ id: id as string, jmeno: (d as typeof kavarna).jmeno, ...(d as typeof kavarna).dvere }))];
 // Podle čeho se která místnost postaví. Staví se až při prvním vstupu.
-const STAVBA: Record<string, (s: SvetUvnitr, f: Fyzika) => Vnitrek> = { kavarna: (s, f) => new Kavarna(s, f), hotel: (s, f) => new Hotel(s, f), hotelPokoj: (s, f) => new HotelPokoj(s, f), benzinka: (s, f) => new Benzinka(s, f), telocvicna: (s, f) => new Telocvicna(s, f), bar: (s, f) => new Bar(s, f), bistro: (s, f) => new BistroUvnitr(s, f), kino: (s, f) => new Kino(s, f) };
+const STAVBA: Record<string, (s: SvetUvnitr, f: Fyzika) => Vnitrek> = { lazne: (s, f) => new LazneUvnitr(s, f), kavarna: (s, f) => new Kavarna(s, f), hotel: (s, f) => new Hotel(s, f), hotelPokoj: (s, f) => new HotelPokoj(s, f), benzinka: (s, f) => new Benzinka(s, f), telocvicna: (s, f) => new Telocvicna(s, f), bar: (s, f) => new Bar(s, f), bistro: (s, f) => new BistroUvnitr(s, f), kino: (s, f) => new Kino(s, f) };
 
 export class Vnitrky {
   uvnitr: Vnitrek | null = null; kde: (typeof DVERE)[number] | null = null; readonly nakup: Nakup; private hotove = new Map<string, Vnitrek>(); private pobliz: (typeof DVERE)[number] | null = null; private misto: Misto | null = null; private prechod = 0; private svet: SvetUvnitr; private rohozky: THREE.Mesh;
@@ -99,8 +101,8 @@ export class Vnitrky {
     if (!stoji && sedi && Math.hypot(o.smer.x, o.smer.y) > 0.6 && !v.akce!()!.hlavni) v.akce!()!.vedlejsi.udelej();
     if (o.skok) { if (!stoji && !sedi) h.skoc(); o.skok = false; }
     const s = Math.sin(kamera.uhel), c = Math.cos(kamera.uhel); this.smer.x = stoji || sedi ? 0 : o.smer.x * c - o.smer.y * s; this.smer.z = stoji || sedi ? 0 : -o.smer.x * s - o.smer.y * c;
-    for (this.zbytek += dt; this.zbytek >= KROK; this.zbytek -= KROK) { if (sedi) continue; h.krok(KROK, { x: this.smer.x * 0.62, z: this.smer.z * 0.62 }); if (h.poloha.y < PATRO - 1 || !this.jeVMistnosti(h.poloha.x, h.poloha.z) || (h.marne > 1.5 && !this.s.fyzika.jeVolno(h.poloha.x, h.poloha.y + 0.05, h.poloha.z))) this.keDverim(); }
-    const kde = sedi ? h.poloha : h.dopocti(Math.min(1, this.zbytek / KROK)); if (!sedi) { postava.obnov(dt, kde, h.natoceni, stoji ? 0 : h.rychlost, h.naZemi, Math.min(kde.y, PATRO)); postava.drzNastroj(dt); }
+    for (this.zbytek += dt; this.zbytek >= KROK; this.zbytek -= KROK) { if (sedi) continue; const k = v.plave ? 0.36 : 0.62; h.krok(KROK, { x: this.smer.x * k, z: this.smer.z * k }); if (h.poloha.y < PATRO - 1 || !this.jeVMistnosti(h.poloha.x, h.poloha.z) || (h.marne > 1.5 && !this.s.fyzika.jeVolno(h.poloha.x, h.poloha.y + 0.05, h.poloha.z))) this.keDverim(); }
+    const kde = sedi ? h.poloha : h.dopocti(Math.min(1, this.zbytek / KROK)); if (!sedi) { postava.obnov(dt, kde, h.natoceni, stoji ? 0 : h.rychlost, h.naZemi, Math.min(kde.y, PATRO), v.plave, v.plave); if (!v.plave) postava.stin.visible = true; postava.drzNastroj(dt); }
     v.obnov(dt); this.ticho -= dt; const m = p.uvnitr(kde);
     for (const n of p.lide) { n.f.obnov(dt, kde, null); if (n.dal && n.hlasky.length && this.ticho < 0 && !stoji && Math.hypot(n.f.kde.x - kde.x, n.f.kde.z - kde.z) < 2.1) this.svet.bublina(n, vyber(n.hlasky), 3.6); }
     // Nejbližší místo, kde se dá něco udělat. U dveří se odchází.
@@ -114,7 +116,7 @@ export class Vnitrky {
     const { kamera: k, ovladani: o } = this.s, p = this.uvnitr!.pokoj, naVysku = innerHeight > innerWidth, c = 0.0052 * k.citlivost, oko = k.oko;
     k.uhel -= o.pohled.x * c; this.sklon = Math.max(0.42, Math.min(1.35, this.sklon + o.pohled.y * c)); this.odstup = Math.max(4.5, Math.min(Math.max(16, p.odstup * 1.5), this.odstup * (1 + o.priblizeni * 0.004))); o.pohled.x = o.pohled.y = o.priblizeni = 0;
     const t = Math.min(1, dt * 7), mez = (v: number, m: number) => Math.max(-m, Math.min(m, v)), q = p.uvnitr(kde); this.blizko += ((sedi ? 0.62 : 1) - this.blizko) * Math.min(1, dt * 2.5);
-    this.cil.x += (p.stred.x + mez(q.x, Math.max(naVysku ? 1 : 0.4, p.s / 2 - (naVysku ? 1.5 : 3.5) * (p.s > 20 ? 2.2 : 1))) - this.cil.x) * t; this.cil.z += (p.stred.z + mez(q.z, p.h / 2 - (p.s > 20 ? 4.5 : 1.5)) - this.cil.z) * t; this.cil.y = PATRO + 0.95;
+    this.cil.x += (p.stred.x + mez(q.x, Math.max(naVysku ? 1 : 0.4, p.s / 2 - (naVysku ? 1.5 : 3.5) * (p.okraj > 4 ? 2.2 : 1))) - this.cil.x) * t; this.cil.z += (p.stred.z + mez(q.z, p.h / 2 - p.okraj) - this.cil.z) * t; this.cil.y = PATRO + 0.95;
     const d = this.odstup * this.blizko * (naVysku ? 1.05 : 1), s2 = Math.cos(this.sklon) * d - (naVysku ? 1.5 : 0.7); oko.position.set(this.cil.x + Math.sin(k.uhel) * s2, this.cil.y + Math.sin(this.sklon) * d, this.cil.z + Math.cos(k.uhel) * s2);      // hráč je kousek pod středem obrazu
     oko.rotation.set(-this.sklon, k.uhel, 0, 'YXZ'); const fov = naVysku ? 66 : 52, chce = this.uvnitr!.zaber?.() ?? null; if (chce) this.zaber = chce; this.platno = Math.max(0, Math.min(1, this.platno + (chce ? dt / 1.6 : -dt / 1.1))); const zb = this.zaber;
     if (zb && this.platno > 0) { const e = this.platno * this.platno * (3 - 2 * this.platno), pul = Math.tan(fov * Math.PI / 360), vzdal = Math.max(zb.aspon, zb.sirka / 2 / (pul * innerWidth / innerHeight), zb.vyska / 2 / pul * 1.25); k.uhel -= Math.sin(k.uhel) * Math.min(1, dt * 4); oko.position.lerp(new THREE.Vector3(zb.x, PATRO + zb.oko, zb.z + vzdal), e); oko.rotation.set(-this.sklon * (1 - e) + Math.atan2(zb.y - zb.oko - (naVysku ? 1.3 : 0.35), vzdal) * e, k.uhel, 0, 'YXZ'); } if (Math.abs(oko.fov - fov) > 0.01) { oko.fov = fov; oko.updateProjectionMatrix(); } oko.updateMatrixWorld();

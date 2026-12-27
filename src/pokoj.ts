@@ -10,8 +10,8 @@ export type Tvar = THREE.BufferGeometry;
 export interface Misto { x: number; z: number; r: number; text: () => string | null; udelej: () => void; w?: number; otoc?: number }      // w = jak je místo široké (třeba podél regálu)
 export interface Nekdo { f: Figurka; jmeno: string; hlas: number; hlasky: string[]; dal: number }
 export const PATRO = 400, VYSKA_STEN = 3.1;
-// vyska = jak vysoké jsou stěny, odstup = jak daleko stojí kamera, svetla = [slunce, nebe], když má být uvnitř jiné světlo
-export interface Nastaveni { dlazdice?: number; vyska?: number; odstup?: number; bezDveri?: boolean; svetla?: [string, number, string, string, number] }
+// vyska = jak vysoké jsou stěny, odstup = jak daleko stojí kamera, okraj = jak blízko k zadní stěně smí kamera mířit, svetla = [slunce, nebe], když má být uvnitř jiné světlo
+export interface Nastaveni { dlazdice?: number; vyska?: number; odstup?: number; okraj?: number; bezDveri?: boolean; svetla?: [string, number, string, string, number] }
 
 // Cedulka s textem na obrázku
 export function cedulka(text: string, w: number, v: number, pozadi: string, pismo: string) {
@@ -20,12 +20,12 @@ export function cedulka(text: string, w: number, v: number, pozadi: string, pism
     const t = new THREE.CanvasTexture(p); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return new THREE.Mesh(new THREE.PlaneGeometry(w, v), new THREE.MeshLambertMaterial({ map: t }));
 }
 export class Pokoj {
-  readonly scena = new THREE.Scene(); readonly skupina = new THREE.Group(); readonly mista: Misto[] = []; readonly prichody: Record<string, { x: number; z: number; u: number }> = {}; readonly odstup: number; readonly lide: Nekdo[] = [];
+  readonly scena = new THREE.Scene(); readonly skupina = new THREE.Group(); readonly mista: Misto[] = []; readonly prichody: Record<string, { x: number; z: number; u: number }> = {}; readonly odstup: number; readonly okraj: number; readonly lide: Nekdo[] = [];
   private kusy: Tvar[] = []; private pevne: Tvar[] = []; private zem = { vyska: () => PATRO } as unknown as Mapa;
 
   // stred = kam se místnost na mapě „pověsí“, s × h = šířka a hloubka. Dveře jsou v přední stěně (k +z) v místě dvere.
   constructor(readonly stred: { x: number; z: number }, readonly s: number, readonly h: number, readonly dvere: number, barvy: { podlaha: string; spara: string; stena: string; pas: string; pozadi: string }, nast: Nastaveni | number = {}) {
-    const n0: Nastaveni = typeof nast === 'number' ? { dlazdice: nast } : nast, dlazdice = n0.dlazdice ?? 1, VS = n0.vyska ?? VYSKA_STEN, [sb, ss, nb, nz, ns] = n0.svetla ?? ['#fff1dc', 1.55, '#fff8ee', '#cdb79c', 2.1]; this.odstup = n0.odstup ?? 8.5;
+    const n0: Nastaveni = typeof nast === 'number' ? { dlazdice: nast } : nast, dlazdice = n0.dlazdice ?? 1, VS = n0.vyska ?? VYSKA_STEN, [sb, ss, nb, nz, ns] = n0.svetla ?? ['#fff1dc', 1.55, '#fff8ee', '#cdb79c', 2.1]; this.odstup = n0.odstup ?? 8.5; this.okraj = n0.okraj ?? (s > 20 ? 4.5 : 1.5);
     this.scena.background = new THREE.Color(barvy.pozadi); this.scena.fog = new THREE.Fog('#fff', 900, 1500);
     const slunce = new THREE.DirectionalLight(sb, ss), nebe = new THREE.HemisphereLight(nb, nz, ns), k = Math.max(s, h) / 2 + 2, c = slunce.shadow;
     slunce.position.set(stred.x + 5, PATRO + 17, stred.z + 8); slunce.target.position.set(stred.x, PATRO, stred.z); slunce.castShadow = true; c.mapSize.set(1024, 1024); c.bias = -0.0013; Object.assign(c.camera, { left: -k, right: k, top: k, bottom: -k, near: 2, far: 45 }); c.camera.updateProjectionMatrix();
