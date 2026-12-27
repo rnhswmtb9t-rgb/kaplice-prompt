@@ -12,6 +12,7 @@ import type { Mapa } from './mapa';
 import { KozaNaNamesti } from './mise-koza';
 import { Liga } from './mise-liga';
 import { Rozvoz } from './mise-rozvoz';
+import { Svatba } from './mise-svatba';
 import { Svetlo } from './mise-svetlo';
 import type { Chodniky } from './chodniky';
 import type { Lide } from './lide';
@@ -33,11 +34,11 @@ export interface Svet { mapa: Mapa; fyzika: Fyzika; graf: Graf; h: Hrac; jizda: 
 export interface Vic { chodniky: Chodniky; obloha: Obloha; lide: Lide; nastroje: Nastroje; rozhovor: Rozhovor; zahradka: Zahradka; majak: Majak; mise: Mise }
 export interface Vysledek { hvezd: number; text: string; opakovane?: string; vydelek: number; cas: number }
 // Rozehraná mise. Každý druh mise má vlastní soubor.
-export interface Beh { krok(dt: number): Vysledek | null; obnov(dt: number): void; naraz(voda?: boolean): void; cil(): (Cil & { jmeno: string; bod: Cil; primo?: boolean }) | null; popisek?(): string; cile(): { x: number; y: number; z: number }[]; konec(): void }
+export interface Beh { krok(dt: number): Vysledek | null; obnov(dt: number): void; naraz(voda?: boolean): void; cil(): (Cil & { jmeno: string; bod: Cil; primo?: boolean }) | null; popisek?(): string; zustan?: boolean; tlacitko?(): { text: string; udelej: () => void } | null; cile(): { x: number; y: number; z: number }[]; konec(): void }
 // osoba = misi zadává někdo z data/postavy.json. Jinak má mise vlastní postavu.
-interface Zadani { id: string; typ: string; nazev: string; popis: string; odmena3?: string; postava: { jmeno: string; hlas: number; osoba?: string; kuchar?: boolean; x: number; z: number; u: number; obleceni?: object }; start: { x: number; z: number; u: number }; kolo?: number[]; rozhovor: Record<string, Kousek>; pozvanka?: string; najdi?: string; zadani: { odmena: string } }
+interface Zadani { id: string; typ: string; nazev: string; popis: string; odmena3?: string; postava: { jmeno: string; hlas: number; osoba?: string; kuchar?: boolean; x: number; z: number; u: number; obleceni?: object }; start: { x: number; z: number; u: number }; kolo?: number[]; auto?: number[]; rozhovor: Record<string, Kousek>; pozvanka?: string; najdi?: string; zadani: { odmena: string } }
 interface Kousek { text: string; volby: { text: string; jdi?: string; udelej?: string }[] }
-const MISE = data.mise as unknown as Zadani[], BEHY: Record<string, (s: Svet, z: any) => Beh> = { rozvoz: (s, z) => new Rozvoz(s, z), koza: (s, z) => new KozaNaNamesti(s, z), liga: (s, z) => new Liga(s, z), svetlo: (s, z) => new Svetlo(s, z) };
+const MISE = data.mise as unknown as Zadani[], BEHY: Record<string, (s: Svet, z: any) => Beh> = { rozvoz: (s, z) => new Rozvoz(s, z), koza: (s, z) => new KozaNaNamesti(s, z), liga: (s, z) => new Liga(s, z), svetlo: (s, z) => new Svetlo(s, z), svatba: (s, z) => new Svatba(s, z) };
 
 interface VlastniCil extends Cil { jmeno: string; dosah: number; bod: Cil }
 const ULOZENI = 'kaplice-mise', T = data.spolecne, textyMobil = mobil.texty, $ = (id: string) => document.getElementById(id)!;
@@ -51,6 +52,7 @@ export class Mise {
   private osoba(z: Zadani) { return this.s.vic.lide.osoby.find((o) => o.d.id === z.postava.osoba)!; }
   private kde(z: Zadani): { x: number; z: number } { if (!z.postava.osoba) return z.postava; const m = this.osoba(z).f.kde; return { x: m.x, z: m.z }; }
   zadani(id: string) { return MISE.find((m) => m.id === id)!; }
+  figurka(id: string) { return this.lide.find((q) => q.zadani.id === id)!.f; }
   nazev(id: string) { return this.zadani(id).nazev; }
   zadava(id: string) { return MISE.some((m) => m.postava.osoba === id); }
   // Co k rozhovoru s člověkem přidá mise, kterou zadává. hned = ještě ji nikdo nehrál, tak o ní začne sám.
@@ -72,7 +74,7 @@ export class Mise {
 
   // --- rozhovor ---
   promluv() {
-    const z = this.pobliz; if (this.s.ui.otevreno) return; if (!z) { if (!this.bezi) this.jinak(); return; }
+    const z = this.pobliz; if (this.s.ui.otevreno) return; const tl = this.bezi?.beh.tlacitko?.(); if (tl) { tl.udelej(); return; } if (!z) { if (!this.bezi) this.jinak(); return; }
     const p = z.postava, { x, z: pz } = this.s.h.poloha; this.otoc = Math.atan2(-(p.x - x), -(p.z - pz)) + 0.45; this.kousek(z, this.postup[z.id] ? 'znovu' : 'zacatek');
   }
   otocKameru(u: number) { this.otoc = u; }
@@ -86,10 +88,13 @@ export class Mise {
   zacni(z: Zadani) {
     this.konec(); this.predMisi(); this.ukaz = this.vlastni = null; this.bezi = { zadani: z, beh: BEHY[z.typ](this.s, z.zadani) }; const { jizda, h, ui } = this.s, kolo = jizda.vozy.find((v) => v.typ === 'kolo')!.v.poloha;
     if (z.kolo && !jizda.aktivni && Math.hypot(kolo.x - h.poloha.x, kolo.z - h.poloha.z) > 40) this.kKolu(z);
+    if (z.auto && jizda.aktivni?.typ !== 'auto') { const a = jizda.vozy.find((v) => v.typ === 'auto')!, [x, az, u] = z.auto; if (Math.hypot(a.v.poloha.x - h.poloha.x, a.v.poloha.z - h.poloha.z) > 25) { jizda.pristav(a, x, az, u); this.s.fyzika.nactiOkoli(h.poloha.x, h.poloha.z, true); } }
     ui.hlaska(z.najdi ?? (jizda.aktivni ? T.najdi : `${T.kolo} ${T.najdi}`), 5);
   }
   private kKolu(z: Zadani) { if (!z.kolo) return; const v = this.s.jizda.vozy.find((q) => q.typ === 'kolo')!, [x, kz, u] = z.kolo; this.s.jizda.pristav(v, x, kz, u); this.s.fyzika.nactiOkoli(this.s.h.poloha.x, this.s.h.poloha.z, true); }
-  konec() { this.bezi?.beh.konec(); this.bezi = null; }
+  konec() { this.uklid(); this.bezi?.beh.konec(); this.bezi = null; }
+  // Po svatbě hosté zůstanou stát, dokud se nezavře okno s výsledkem.
+  private dozniva: Beh | null = null; private uklid() { this.dozniva?.konec(); this.dozniva = null; }
   // Noční mise: obloha plynule dojede na hodinu a po misi zase zpátky.
   noc(hodina: number) { const o = this.s.vic.obloha; this.puvodni ??= { hodina: o.hodina, stoji: o.stoji }; this.rano = null; o.stoji = hodina; }
   poNoci() { const p = this.puvodni; if (!p) return; this.puvodni = null; const o = this.s.vic.obloha; o.stoji = p.stoji ?? p.hodina; if (p.stoji === null) this.rano = { hodina: p.hodina, za: 5 }; }
@@ -100,7 +105,7 @@ export class Mise {
     this.kKolu(z); h.presun(z.start.x, z.start.z); h.natoceni = kamera.uhel = z.start.u; kamera.skoc(h.poloha); this.rozhovor.zavri(); this.zacni(z);
   }
   private vyhodnot(z: Zadani, v: Vysledek) {
-    this.konec(); const stare = this.postup[z.id], novaCepice = z.id === 'pizza' && v.hvezd === 3 && !this.maCepici, novinka = v.hvezd === 3 && stare?.hvezd !== 3 && z.odmena3 ? ` ${T.nove.replace('{co}', z.odmena3)}` : ''; if (novaCepice) { this.maCepici = this.nosi = this.cepice.visible = true; this.zmenaCepice(); }
+    if (v.hvezd && this.bezi?.beh.zustan) { const b = this.bezi.beh; this.bezi = null; this.dozniva = b; } else this.konec(); const stare = this.postup[z.id], novaCepice = z.id === 'pizza' && v.hvezd === 3 && !this.maCepici, novinka = v.hvezd === 3 && stare?.hvezd !== 3 && z.odmena3 ? ` ${T.nove.replace('{co}', z.odmena3)}` : ''; if (novaCepice) { this.maCepici = this.nosi = this.cepice.visible = true; this.zmenaCepice(); }
     if (v.hvezd) { this.postup[z.id] = { hvezd: Math.max(v.hvezd, stare?.hvezd ?? 0), cas: stare && stare.hvezd >= v.hvezd ? Math.min(stare.cas, v.cas) || v.cas : v.cas }; } this.uloz(); if (this.postup.koza) this.zahradka.bydli = true;
     const text = (v.hvezd === 3 && stare?.hvezd === 3 && v.opakovane) || v.text, penize = v.vydelek ? ` ${z.zadani.odmena.replace('{kolik}', String(v.vydelek)).replace('{celkem}', String(this.s.prusvih.mince))}` : '';
     const zavri = { text: v.hvezd ? T.diky : T.nechat, udelej: () => this.rozhovor.zavri() }, znovu = { text: T.znovu, udelej: () => this.znovu(z) };
@@ -131,7 +136,7 @@ export class Mise {
 
   // Každý snímek. hraje = neběží úvod ani prolet.
   obnov(dt: number, oko: THREE.PerspectiveCamera, hraje: boolean) {
-    const { h, jizda, kamera, ui } = this.s, k = h.poloha, stoji = ui.otevreno, vuz = jizda.aktivni?.v ?? null; this.cas += dt; this.rozhovor.obnov(dt);
+    const { h, jizda, kamera, ui } = this.s, k = h.poloha, stoji = ui.otevreno, vuz = jizda.aktivni?.v ?? null; this.cas += dt; this.rozhovor.obnov(dt); if (this.dozniva && !this.rozhovor.otevreny) this.uklid();
     if (this.otoc !== null) { const r = this.otoc - kamera.uhel; kamera.uhel += Math.atan2(Math.sin(r), Math.cos(r)) * Math.min(1, dt * 5); }
     if (this.rano && (this.rano.za -= dt) < 0) { this.s.vic.obloha.stoji = null; this.rano = null; }
     this.pobliz = null; const znacit = hraje && !this.bezi && !this.rozhovor.otevreny && !this.prosba;
@@ -140,7 +145,7 @@ export class Mise {
       f.obnov(dt, k, vuz); znacka.obnov(znacit ? f.kde : null, oko.position, this.cas); if (this.bezi) continue; const d = Math.hypot(f.kde.x - k.x, f.kde.z - k.z); f.mava = d < 25 && d > 5 && !this.rozhovor.otevreny;
       if (d < (vuz ? 5 : 3.4) && h.rychlost < 4 && Math.abs(f.kde.y - k.y) < 2.5) this.pobliz = zadani; if (this.ukaz === zadani && d < 6) this.ukaz = null;
     }
-    this.zahradka.obnov(dt, k); this.majak.obnov(dt, this.s.vic.obloha.hodina, !!this.bezi && this.bezi.zadani.typ === 'svetlo'); $('mluv').hidden = !this.pobliz || !!this.bezi; if (this.pobliz && $('mluv').textContent !== T.mluv) $('mluv').textContent = T.mluv;
+    this.zahradka.obnov(dt, k); this.majak.obnov(dt, this.s.vic.obloha.hodina, !!this.bezi && this.bezi.zadani.typ === 'svetlo'); const tl = (hraje && !stoji && this.bezi?.beh.tlacitko?.()) || null, napis = tl?.text ?? T.mluv; $('mluv').hidden = !tl && (!this.pobliz || !!this.bezi); if (!$('mluv').hidden && $('mluv').textContent !== napis) $('mluv').textContent = napis;
     this.bezi?.beh.obnov(stoji ? 0 : dt); this.sloupy.obnov(hraje ? this.bezi?.beh.cile() ?? this.prosba?.sloupy() ?? [] : [], oko.position);
     const m0 = this.vlastni; if (m0 && Math.hypot(m0.x - k.x, m0.z - k.z) < m0.dosah + (vuz ? 5 : 0)) { this.vlastni = null; ui.hlaska(textyMobil.tady.replace('{co}', m0.jmeno), 4); this.s.vibruj(30); }
     const c = this.cilCesty(); this.trasa.obnov(dt, k, hraje && c && !c.primo ? c.bod : null, jizda.aktivni?.typ === 'auto');

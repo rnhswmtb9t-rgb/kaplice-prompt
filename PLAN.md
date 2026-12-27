@@ -142,6 +142,12 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Projít město pohledem shora i z ulice a zkontrolovat obrázky
 - [ ] 🛑 Úklid města: schválení autora
 
+### Mise Svatba nestíhá
+- [x] Zadá ji svědkyně Božka na sídlišti: vzbudit ženicha voláním nebo klaksonem, naložit ho do auta, v HAFANDĚ vzít prstýnky, v květinářství kytku a dojet ke kostelu (`src/mise-svatba.ts`, `src/svatba-veci.ts`, texty a místa v `data/mise.json`)
+- [x] Oblek mačkají nárazy, skoky, voda a ostré zatáčky; čas 4 a půl minuty (robot jedoucí 43 km/h potřebuje necelé 3 minuty)
+- [x] Obřad s květinovou bránou, hosty a zvony, za tři hvězdy Cylindr do Postavičky
+- [ ] 🛑 Svatba nestíhá: schválení autora
+
 ### Mise vybrané autorem
 | Mise | O co jde |
 |---|---|

@@ -72,3 +72,5 @@ export const doba = (krok: number, nota: number) => hraj((z, t) => {
   if (krok % 2 === 0) ton(z, t, 'sine', 150, 42, 0.2, 0.3); else ton(z, t, 'square', 7800, 6200, 0.03, 0.008);
   const f = 55 * 2 ** (nota / 12); ton(z, t, 'triangle', f, f, 0.2, 0.16); if (krok % 16 === 6 || krok % 16 === 11) ton(z, t, 'triangle', f * 8, f * 8, 0.16, 0.03);
 });
+// Zvony: pár úderů, každý z několika tónů, které dlouho doznívají.
+export const zvony = () => hraj((z, t) => { for (let i = 0; i < 7; i++) { const f = i % 2 ? 294 : 349, d = t + i * 0.62; for (const [k, s] of [[0.5, 0.05], [1, 0.08], [2.4, 0.03], [2.98, 0.018]]) ton(z, d, 'sine', f * k, f * k, 2.4 / k ** 0.4, s); } });

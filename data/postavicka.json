@@ -35,7 +35,7 @@
       { "klic": "boty", "jmeno": "Barva bot", "barvy": "latka" }
     ] },
     { "id": "doplnky", "jmeno": "Doplňky", "pohled": "cela", "radky": [
-      { "klic": "pokryvka", "jmeno": "Na hlavu", "obrazky": "hlava", "volby": [["zadna", "Nic"], ["ksiltovka", "Kšiltovka"], ["celenka", "Čelenka"], ["prilba", "Přilba"], ["kulich", "BAMBULA", "kulich"], ["slamak", "CHALUPÁŘ", "slamak"], ["kuchar", "Kuchařská", "kuchar"], ["rohy", "Kozí rohy", "mise:koza"], ["antenky", "Tykadla", "mise:svetlo"]] },
+      { "klic": "pokryvka", "jmeno": "Na hlavu", "obrazky": "hlava", "volby": [["zadna", "Nic"], ["ksiltovka", "Kšiltovka"], ["celenka", "Čelenka"], ["prilba", "Přilba"], ["kulich", "BAMBULA", "kulich"], ["slamak", "CHALUPÁŘ", "slamak"], ["kuchar", "Kuchařská", "kuchar"], ["rohy", "Kozí rohy", "mise:koza"], ["antenky", "Tykadla", "mise:svetlo"], ["cylindr", "Cylindr", "mise:svatba"]] },
       { "klic": "krk", "jmeno": "Na krk", "obrazky": "trup", "volby": [["zadny", "Nic"], ["sala", "Šála"], ["kravata", "Kravata"], ["motylek", "Motýlek", "motylek"]] },
       { "klic": "batoh", "jmeno": "Batoh", "barvy": "latka", "bez": true }
     ] }

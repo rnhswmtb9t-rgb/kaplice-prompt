@@ -43,6 +43,7 @@ const POKRYVKY: Record<string, (o: Vzhled) => G[]> = {
   zadna: () => [], ksiltovka: (o) => [cast(0.243, 1.5, 0, 0.95, 0.01, o.barva2), kvadr(0.26, 0.025, 0.17, 0, 0.965, -0.27, stin(o.barva2, 0.7)), koule(0.025, 0, 1.195, 0.01, stin(o.barva2, 0.7), [1, 0.6, 1], 0)],
   kulich: () => DOPLNKY.kulich(), slamak: () => DOPLNKY.slamak(), prilba: (o) => [cast(0.262, 1.35, -0.12, 0.96, 0.01, o.barva2), ...[-0.09, 0, 0.09].map((x) => kvadr(0.03, 0.03, 0.3, x, 1.2 - Math.abs(x) * 0.4, 0.01, '#26272d')), ...[-1, 1].map((s) => tyc([s * 0.215, 0.95, 0], [s * 0.05, 0.7, -0.1], 0.01, '#26272d'))], rohy: () => [cast(0.226, 1.2, 0.1, 0.95, 0.02, '#6d5a48'), ...[-1, 1].flatMap((s) => [tyc([s * 0.1, 1.1, -0.04], [s * 0.19, 1.33, 0.03], 0.05, '#8a7460'), tyc([s * 0.19, 1.33, 0.03], [s * 0.23, 1.38, 0.24], 0.034, '#6d5a48'), barva(new THREE.BoxGeometry(0.2, 0.05, 0.1).rotateZ(s * -0.4).translate(s * 0.27, 0.99, 0.02), '#cfc6b6')])],
   antenky: () => [valec(0.234, 0.234, 0.04, 1.02, '#33403c', 11), ...[-1, 1].flatMap((s) => [tyc([s * 0.1, 1.06, 0], [s * 0.19, 1.4, -0.03], 0.012, '#33403c'), barva(new THREE.IcosahedronGeometry(0.06, 1).translate(s * 0.19, 1.43, -0.03), '#7dffc8', true)])],
+  cylindr: (o) => [valec(0.31, 0.31, 0.025, 1.02, '#26272d', 12), valec(0.205, 0.2, 0.36, 1.2, '#26272d', 12), valec(0.206, 0.206, 0.07, 1.06, o.barva2, 12)],
   celenka: (o) => [valec(0.234, 0.234, 0.06, 0.99, o.barva2, 11)],
 };
 const DLOUHE_RUKAVY = ['svetr', 'mikina', 'pruhy', 'kosile', 'bunda'], VYSOKE = ['patka', 'jezek', 'afro', 'drdol', 'ciro', 'kudrny'];

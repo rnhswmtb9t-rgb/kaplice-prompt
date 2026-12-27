@@ -413,6 +413,65 @@
         ],
         "opakovane": "Tak rychle jsem se novinku ještě nikdy nedozvěděla. A že jich bylo."
       }
+    },
+    {
+      "id": "svatba", "typ": "svatba",
+      "nazev": "Svatba nestíhá",
+      "popis": "Ženich zaspal. Vzbuď ho, dovez ho přes celé město a nezmuchlej mu oblek.",
+      "odmena3": "Cylindr",
+      "pozvanka": "Ženich ještě spí!",
+      "najdi": "Ženich je támhle nahoře za oknem. Udělej hluk!",
+      "postava": {"jmeno": "Svědkyně Božka", "hlas": 235, "x": -359.5, "z": -703.6, "u": 1.9, "obleceni": {"vrch": "#8a5fa8", "barva2": "#f4e6b8", "triko": "saty", "strih": "drdol", "vlasy": "#6a3a24", "boty": "#f4e6b8", "batoh": null, "pusa": "uzas"}},
+      "start": {"x": -358.5, "z": -699.5, "u": -1.29},
+      "auto": [-366.1, -699.3, -2.622],
+      "rozhovor": {
+        "zacatek": {"text": "Konečně někdo! Za chvíli je svatba, celý kostel čeká, a ženich Vašek pořád spí! Nezvedá telefon. Ten mu taky spí.", "volby": [{"text": "A co s tím?", "jdi": "ukol"}, {"text": "Třeba si to rozmyslel", "jdi": "rozmyslel"}]},
+        "znovu": {"text": "Prosím tě, Vašek zase usnul! Prý je to výročí a on ho chce prožít poctivě od začátku.", "volby": [{"text": "Vzbudím ho", "udelej": "zacni"}, {"text": "Teď ne", "jdi": "odmitl"}]},
+        "rozmyslel": {"text": "Vašek? Ten si nerozmyslí ani zmrzlinu. Dá si vždycky vanilkovou. A pak lituje, že ne dvě.", "volby": [{"text": "Tak co s ním?", "jdi": "ukol"}, {"text": "Nechám ho spát", "jdi": "odmitl"}]},
+        "ukol": {"text": "Vzbuď ho a odvez ho ke kostelu. Cestou naberte prstýnky v HAFANDĚ, zapomněl je tam včera u šipek, a kytku v květinářství. A hlavně: nezmuchlat oblek! Žehlila jsem ho do rána.", "volby": [{"text": "Jak se to nezmuchlá?", "jdi": "rada"}, {"text": "To radši ne", "jdi": "odmitl"}]},
+        "rada": {"text": "Jeď hladce. Žádné nárazy, skoky ani ostré zatáčky. Auto stojí tady u chodníku. Na kole by mu uletěl motýlek. A já? Já pojedu napřed a budu tam uklidňovat nevěstu.", "volby": [{"text": "Jdu ho vzbudit", "udelej": "zacni"}]},
+        "odmitl": {"text": "Tak já na něj budu dál mávat. Zatím mi zamávala jen paní z přízemí.", "volby": [{"text": "Tak ahoj", "udelej": "zavri"}]}
+      },
+      "zadani": {
+        "cas": 270, "tri": 0.8, "dve": 0.5, "mince": [40, 70, 110],
+        "okno": {"x": -344.63, "z": -702.9, "vyska": 2.75, "u": 1.364, "dal": 27},
+        "vchod": [-348.5, -705],
+        "zastavky": [
+          {"co": "prstynky", "kam": "Prstýnky: HAFANDA", "x": -400, "z": -238, "r": 10, "clovek": {"x": -392.5, "z": -235.6, "u": 1.9}, "text": "Prstýnky! Sloužily nám jako terč na šipky. Jsou celé, nikdo se netrefil.", "obleceni": {"vrch": "#5a7a4a", "spodek": "#4a4238", "vlasy": "#7a5a3a", "batoh": null, "vous": "knir", "sirka": 1.12}},
+          {"co": "kytka", "kam": "Kytka: KVĚTINY", "x": -12, "z": 124, "r": 10, "clovek": {"x": -5, "z": 119.5, "u": 1.2}, "text": "Tady je kytice! Dejte ji na střechu, ať má výhled. A nevěstě neříkejte, že jela venku.", "obleceni": {"vrch": "#e9d9b0", "spodek": "#4c6b4a", "vesta": "#4f8a52", "vlasy": "#b5743a", "batoh": null, "strih": "culik"}}
+        ],
+        "kostel": {"x": 203, "z": 51, "r": 8.5, "kam": "Kostel: svatba čeká"},
+        "brana": {"x": 205.6, "z": 60.3, "u": 0.18},
+        "zenich": {"jmeno": "Ženich Vašek", "oblek": {"vrch": "#2c3140", "spodek": "#2c3140", "boty": "#1d1f26", "vlasy": "#4a3222", "batoh": null, "triko": "bunda", "barva2": "#fbf8f0", "krk": "motylek", "strih": "jezek", "pusa": "usmev"}, "pyzamo": {"vrch": "#7fb0d8", "barva2": "#f4f1e4", "vlasy": "#4a3222", "batoh": null, "triko": "pruhy", "strih": "jezek", "pusa": "vazna"}},
+        "nevesta": {"obleceni": {"vrch": "#fbf8f0", "barva2": "#f2dfe4", "boty": "#fbf8f0", "vlasy": "#8a5a32", "batoh": null, "triko": "saty", "strih": "dlouhe", "pusa": "usmev"}, "texty": ["Vašku, ty vypadáš jako přečtené noviny. Moje noviny. Pojď sem.", "Trochu zmuchlaný, trochu pozdě. Přesně toho jsem si vybrala.", "Vašku, ty máš puky! Teď tě teprve nepoznávám."]},
+        "hoste": [
+          {"vrch": "#3f6f9a", "barva2": "#f4f1e4", "spodek": "#2f3a4a", "vlasy": "#b9b2a6", "batoh": null, "triko": "kosile", "krk": "kravata", "vous": "knir"},
+          {"vrch": "#d88a3c", "barva2": "#fbe6c0", "vlasy": "#d9d3c8", "batoh": null, "triko": "saty", "strih": "drdol", "bryle": "dioptricke"},
+          {"vrch": "#4c8a6a", "barva2": "#f4f1e4", "vlasy": "#2f2622", "batoh": null, "triko": "saty", "strih": "mikado"},
+          {"vrch": "#f4f1e4", "barva2": "#c8402f", "spodek": "#54422f", "vlasy": "#c98a4a", "batoh": null, "triko": "kosile", "krk": "motylek", "vyska": 0.8},
+          {"vrch": "#6a4a7a", "barva2": "#e9d9b0", "spodek": "#2c2c38", "vlasy": "#5a3a26", "batoh": null, "triko": "bunda", "strih": "plesata", "vous": "plnovous", "sirka": 1.15},
+          {"vrch": "#c85a72", "barva2": "#fbe0e6", "vlasy": "#e0b86a", "batoh": null, "triko": "saty", "strih": "culiky", "vyska": 0.78}
+        ],
+        "tlacitka": {"volat": "Zavolat: Vašku!", "troubit": "Zatroubit"},
+        "popisy": {"okno": "Okno ženicha", "budit": "Vzbuď ženicha!", "spi": "Vzhůru", "obleka": "Ženich se obléká", "nastupuje": "Ženich nastupuje", "obrad": "Svatba!", "auto": "Do auta!"},
+        "budi": ["Chrrr… ještě pět minut…", "Mami, dneska nejdu do školy…", "Z vedlejšího okna: „Vzbudili jste celý barák. Jenom jeho ne!“", "Kdo svatbu? Jakou svatbu?", "Aha. TU svatbu!!!"],
+        "vybehl": "Už běžím! Boty mám. Obě. Skoro stejné!",
+        "nastup": "Jedem! Ale hezky, prosím. Tenhle oblek je půjčený.",
+        "bezAuta": "Ženich čeká před domem. Přijeď pro něj autem.",
+        "jinym": "Na tomhle by mu uletěl motýlek. Ženich chce auto.",
+        "zbyva": "Máme všechno! A teď honem ke kostelu.",
+        "cestou": ["Nemáš hřeben? Nevadí, mám vidličku.", "Co když řeknu omylem „asi jo“?", "Plechovky za autem? To Božka. Prý ať je nás slyšet.", "Včera jsem si řekl: jen jedna partie šipek.", "Ruce se mi neklepou. To motor.", "Slib jsem si napsal na ruku. A pak jsem si je umyl.", "Potkali jsme se ve frontě na rohlíky. Nechala mi poslední.", "Budík zvonil. Zdálo se mi, že jsem kostel."],
+        "naraz": ["Au! Rukáv!", "Jejda, puk je na druhé straně!", "To se vyžehlí. Že se to vyžehlí?", "Motýlek mi doletěl na ucho!"],
+        "zatacka": ["Pomaleji, muchlám se do dveří!", "V zatáčkách se krčím. I s oblekem!", "Uf, sako jelo jinudy než já!"],
+        "skok": ["My jsme letěli! Kalhoty ještě letí.", "Dopad: dobrý. Oblek: horší."],
+        "voda": "Teď mám oblek i pračku v jednom!",
+        "ano": "ANO!  —  ANO!",
+        "holub": "Prstýnky sedí! Jen jeden má dírku od šipky.",
+        "konec": ["Vašek je ženatý! Oblek vypadá, jako by v něm přeplaval Malši, ale na fotkách se směje. Díky.", "Stihli jste to! Pár záhybů se schová za kytku. Nevěsta říká, že mu sluší.", "Včas a bez jediného záhybu! Božka brečí dojetím nad těmi puky. A tohle ti nechal otec nevěsty: prý ti padne."],
+        "opakovane": "Další výročí, další dokonalé puky. Vaška už nikdo jiný vozit nesmí.",
+        "pozde": "Obřad začal bez ženicha. Nevadí! Nevěsta všem zatím rozdala koláčky a svatbu o hodinu posunula. Zkusíme to znovu?",
+        "odmena": "Výdělek: {kolik} mincí. Celkem máš {celkem}."
+      }
     }
   ],
   "zahradka": {"cedule": "ZELÍ JE AMÁLKY", "x": 162.8, "z": 478.0, "u": -1.07}
