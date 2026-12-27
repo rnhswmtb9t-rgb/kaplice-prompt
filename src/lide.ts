@@ -3,6 +3,9 @@ import * as THREE from 'three';
 import data from '../data/postavy.json';
 import ulice from '../data/kolemjdouci.json';
 import { uBistra } from './bistro';
+import vnitrkyTexty from '../data/mistnosti-texty.json';
+import type { Nakup } from './nakup';
+import { ZBOZI } from './zbozi';
 import type { Chodec, Chodci } from './chodci';
 import { Figurka } from './figurka';
 import { Gesta } from './gesta';
@@ -65,12 +68,17 @@ export class Lide {
   }
   private rekni(o: Osoba, text: string, volby: Odpoved[]) { this.s.mise.rozhovor.rekni(o.d.jmeno, text, volby, o.d.hlas); }
   private zavri() { this.s.mise.rozhovor.zavri(); }
+  // Kytka vypěstovaná v květinářství se dá komukoli darovat.
+  nakup: Nakup | null = null;
+  private darovat(o: Osoba) {
+    const D = vnitrkyTexty.darek, mam = Object.keys(D.odmeny).filter((id) => this.nakup!.ma(id)); this.rekni(o, D.ktera, [...mam.map((id) => ({ text: ZBOZI[id].jmeno, udelej: () => { if (!this.nakup!.uber(id)) return; const kolik = (D.odmeny as Record<string, number>)[id]; this.s.prusvih.vydelej(kolik); this.s.vibruj(30); this.rekni(o, `${vyber(D.dik)} ${D.odmena.replace('{kolik}', String(kolik))}`, this.nabidka(o)); } })), { text: D.nic, udelej: () => this.zavri() }]);
+  }
   // Co navíc jde s kým řešit (třeba cvičný poplach s hasičem)
   readonly navic: Record<string, () => { volba: string; odpoved: string; jdeme: string; udelej: (() => void) | null }> = {};
   private nabidka(o: Osoba): Odpoved[] {
     const { d } = o, n = this.navic[d.id]?.(), p = d.prosba, m = this.s.mise.nabidka(d.id);
     return [...(m ? [m.volba] : []), { text: p.tlacitko, udelej: () => this.rekni(o, p.nabidka, [{ text: T.beru, udelej: () => { this.zavri(); this.zacniProsbu(d); if (this.vevnitr.has(d.id)) this.s.ui.hlaska(T.venku, 4.5); } }, { text: T.ne, udelej: () => this.zavri() }]) },
-      { text: T.povidej, udelej: () => this.rekni(o, d.povidky[o.rec++ % d.povidky.length], this.nabidka(o)) }, ...(n ? [{ text: n.volba, udelej: () => this.rekni(o, n.odpoved, n.udelej ? [{ text: n.jdeme, udelej: () => { this.zavri(); n.udelej!(); } }, { text: T.ne, udelej: () => this.zavri() }] : this.nabidka(o)) }] : []), { text: T.ahoj, udelej: () => this.zavri() }];
+      { text: T.povidej, udelej: () => this.rekni(o, d.povidky[o.rec++ % d.povidky.length], this.nabidka(o)) }, ...(n ? [{ text: n.volba, udelej: () => this.rekni(o, n.odpoved, n.udelej ? [{ text: n.jdeme, udelej: () => { this.zavri(); n.udelej!(); } }, { text: T.ne, udelej: () => this.zavri() }] : this.nabidka(o)) }] : []), ...(this.nakup && Object.keys(vnitrkyTexty.darek.odmeny).some((id) => this.nakup!.ma(id)) ? [{ text: vnitrkyTexty.darek.volba, udelej: () => this.darovat(o) }] : []), { text: T.ahoj, udelej: () => this.zavri() }];
   }
   // Náhodná věta, ale ne žádná z posledních deseti.
   private neco(a: string[]) { const nove = a.filter((t) => !this.posledni.includes(t)), t = vyber(nove.length ? nove : a); this.posledni.push(t); if (this.posledni.length > 10) this.posledni.shift(); return t; }

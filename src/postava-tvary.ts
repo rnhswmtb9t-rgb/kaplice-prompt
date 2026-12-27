@@ -55,17 +55,24 @@ const POKRYVKY: Record<string, (o: Vzhled) => G[]> = {
   antenky: () => [valec(0.234, 0.234, 0.04, 1.02, '#33403c', 11), ...[-1, 1].flatMap((s) => [tyc([s * 0.1, 1.06, 0], [s * 0.19, 1.4, -0.03], 0.012, '#33403c'), barva(new THREE.IcosahedronGeometry(0.06, 1).translate(s * 0.19, 1.43, -0.03), '#7dffc8', true)])],
   cylindr: (o) => [valec(0.31, 0.31, 0.025, 1.02, '#26272d', 12), valec(0.205, 0.2, 0.36, 1.2, '#26272d', 12), valec(0.206, 0.206, 0.07, 1.06, o.barva2, 12)],
   celenka: (o) => [valec(0.234, 0.234, 0.06, 0.99, o.barva2, 11)],
+  // Poklady z košů v second handu
+  baret: (o) => [barva(new THREE.SphereGeometry(0.27, 10, 5).scale(1, 0.34, 1).rotateZ(-0.16).translate(0.045, 1.08, 0.02), o.barva2), valec(0.222, 0.226, 0.05, 1.0, stin(o.barva2, 0.7), 11), koule(0.022, 0.06, 1.18, 0.02, stin(o.barva2, 0.7), [1, 1.4, 1], 0)],
+  beranice: () => [cast(0.246, 1.45, 0.1, 0.96, 0.02, '#6d4a32'), barva(new THREE.BoxGeometry(0.34, 0.14, 0.07).rotateX(-0.15).translate(0, 1.06, -0.2), '#c9a877'), ...[-1, 1].map((s) => barva(new THREE.BoxGeometry(0.07, 0.3, 0.2).rotateZ(s * 0.12).translate(s * 0.235, 0.87, 0.03), '#c9a877'))],
+  kovboj: () => [barva(new THREE.CylinderGeometry(0.37, 0.35, 0.03, 14).scale(0.82, 1, 1.05).translate(0, 1.03, 0.01), '#8a5a34'), ...[-1, 1].map((s) => barva(new THREE.BoxGeometry(0.09, 0.03, 0.5).rotateZ(s * 0.75).translate(s * 0.31, 1.075, 0.01), '#8a5a34')), valec(0.17, 0.215, 0.22, 1.14, '#9a683e', 10), valec(0.219, 0.222, 0.05, 1.06, '#3a2418', 10)],
+  korunka: () => [barva(new THREE.CylinderGeometry(0.2, 0.2, 0.09, 12, 1, true).translate(0, 1.07, 0.01), '#f0c545'), barva(new THREE.CylinderGeometry(0.196, 0.196, 0.088, 12).translate(0, 1.068, 0.01), '#d9a92f'), ...Array.from({ length: 6 }, (_, i) => { const a = i * PI / 3; return [barva(new THREE.ConeGeometry(0.055, 0.13, 4).translate(Math.sin(a) * 0.18, 1.16, 0.01 + Math.cos(a) * 0.18), '#f0c545'), koule(0.022, Math.sin(a) * 0.18, 1.235, 0.01 + Math.cos(a) * 0.18, i % 2 ? '#c8402f' : '#3f7fb5', [1, 1, 1], 0)]; }).flat()],
+  usi: () => [valec(0.23, 0.23, 0.035, 1.0, '#f1ead8', 11), ...[-1, 1].flatMap((s) => [koule(0.075, s * 0.1, 1.28, 0.02, '#f1ead8', [0.75, 2.4, 0.4]), koule(0.05, s * 0.1, 1.27, -0.005, '#e59aa8', [0.7, 2.3, 0.4])])],
 };
-const DLOUHE_RUKAVY = ['svetr', 'mikina', 'pruhy', 'kosile', 'bunda'];
+const DLOUHE_RUKAVY = ['sobi', 'svetr', 'mikina', 'pruhy', 'kosile', 'bunda'];
 // Účesy, které se pod čepici nevejdou
 export const VYSOKE = ['patka', 'jezek', 'afro', 'drdol', 'ciro', 'kudrny', 'fade', 'undercut', 'pompadur', 'hribek', 'vlny', 'tocena'];
 
+const hvezdneBryle = () => [...[-1, 1].flatMap((s) => [...[0, 1, 2, 3, 4].map((i) => barva(new THREE.ConeGeometry(0.03, 0.055, 3).translate(0, 0.045, 0).rotateZ(i * PI * 0.4).scale(1, 1, 0.35).translate(s * 0.08, 0.9, -0.21), '#e0508a')), koule(0.036, s * 0.08, 0.9, -0.205, '#3a1f4a', [1, 1, 0.5]), kvadr(0.012, 0.015, 0.2, s * 0.17, 0.9, -0.1, '#e0508a')]), kvadr(0.05, 0.014, 0.014, 0, 0.905, -0.21, '#e0508a')];
 export function tvarHlavy(o: Vzhled): G[] {
   const strih = (o.pokryvka !== 'zadna' && o.pokryvka !== 'celenka') || o.cepice ? (VYSOKE.includes(o.strih) ? 'kratke' : o.strih) : o.strih, k = [koule(0.2, 0, 0.88, 0, o.kuze), ...(STRIHY[strih] ?? STRIHY.kratke)(o.vlasy)];
   for (const x of [-0.075, 0.075]) k.push(kvadr(0.034, 0.05, 0.02, x, 0.9, -0.186, '#2b2a33'));      // oči
   k.push(...(PUSY[o.pusa] ?? PUSY.usmev)(), ...(VOUSY[o.vous] ?? VOUSY.zadny)(o.vlasy), ...(POKRYVKY[o.pokryvka] ?? POKRYVKY.zadna)(o));
   if (o.pihy) for (const s of [-1, 1]) for (const [x, y] of [[0.075, 0.855], [0.105, 0.865], [0.095, 0.835]]) k.push(kvadr(0.012, 0.012, 0.02, s * x, y, -0.172 + Math.abs(x - 0.075) * 0.5, stin(o.kuze, 0.55)));
-  if (o.bryle !== 'zadne') k.push(...DOPLNKY[o.bryle === 'slunecni' ? 'bryle' : 'brylky']());
+  if (o.bryle === 'hvezdy') k.push(...hvezdneBryle()); else if (o.bryle !== 'zadne') k.push(...DOPLNKY[o.bryle === 'slunecni' ? 'bryle' : 'brylky']());
   if (o.cepice) k.push(barva(new THREE.CylinderGeometry(0.27, 0.23, 0.13, 8).translate(0, 1.08, 0.01), o.cepice), kvadr(0.3, 0.03, 0.16, 0, 1.02, -0.25, '#1d2229'));
   return k;
 }
@@ -78,6 +85,9 @@ export function tvarTrupu(o: Vzhled): G[] {
   if (o.triko === 'dres') k.push(kvadr(0.05, 0.2, 0.02, 0.06, 0.4, -0.178, b), kvadr(0.12, 0.045, 0.02, -0.06, 0.48, -0.178, b), kvadr(0.045, 0.2, 0.02, -0.06, 0.4, -0.178, b), kvadr(0.12, 0.04, 0.02, -0.06, 0.31, -0.178, b), telo(0.243, 0.247, 0.05, 0.1, b), telo(0.208, 0.211, 0.04, 0.61, b), kvadr(0.2, 0.2, 0.02, 0, 0.42, 0.172, b));
   if (o.triko === 'triko') k.push(kvadr(0.13, 0.13, 0.02, 0, 0.42, -0.172, b));
   if (o.triko === 'saty' || o.kalhoty === 'sukne') { const hex = o.triko === 'saty' ? o.vrch : o.spodek; k.push(barva(new THREE.CylinderGeometry(0.225, 0.37, 0.46, 10).scale(1, 1, 0.85).translate(0, -0.08, 0), hex), barva(new THREE.CylinderGeometry(0.366, 0.374, 0.035, 10).scale(1, 1, 0.86).translate(0, -0.28, 0), b)); if (o.triko === 'saty') k.push(telo(0.239, 0.244, 0.05, 0.14, b)); }
+  if (o.triko === 'havaj') for (const [x, y, c] of [[-0.12, 0.2, 0], [0.1, 0.16, 1], [0.02, 0.32, 0], [-0.13, 0.42, 1], [0.13, 0.36, 0], [-0.03, 0.52, 1], [0.12, 0.52, 0]]) for (const s of [-1, 1]) k.push(koule(0.042, x * s, y, s * (0.183 - y * 0.05 - Math.abs(x) * 0.28), c ? '#f6f1e2' : b, [1, 1, 0.35], 0), koule(0.017, x * s, y, s * (0.198 - y * 0.05 - Math.abs(x) * 0.28), '#f0c545', [1, 1, 0.5], 0));
+  if (o.triko === 'sobi') k.push(telo(0.249, 0.254, 0.05, 0.12, b), telo(0.211, 0.215, 0.05, 0.56, b), kvadr(0.12, 0.09, 0.02, 0.01, 0.33, -0.186, b), kvadr(0.05, 0.06, 0.02, -0.075, 0.4, -0.184, b), ...[-0.03, 0.05].map((x) => kvadr(0.018, 0.08, 0.02, x, 0.26, -0.188, b)), ...[-0.09, -0.06].map((x) => kvadr(0.012, 0.07, 0.02, x, 0.46, -0.178, b)), koule(0.016, -0.105, 0.395, -0.19, '#c8402f', [1, 1, 1], 0));
+  if (o.krk === 'retez') k.push(barva(new THREE.TorusGeometry(0.15, 0.022, 5, 14).scale(0.95, 1.15, 0.6).rotateX(-0.25).translate(0, 0.57, -0.13), '#f0c545'), barva(new THREE.CylinderGeometry(0.055, 0.055, 0.025, 10).rotateX(PI / 2).translate(0, 0.39, -0.195), '#f0c545'), koule(0.022, 0, 0.39, -0.21, '#c8402f', [1, 1, 0.6], 0));
   if (o.batoh) k.push(kvadr(0.3, 0.36, 0.16, 0, 0.4, 0.24, o.batoh));
   if (o.krk === 'motylek') k.push(...DOPLNKY.motylek()); if (o.krk === 'kravata') k.push(kvadr(0.06, 0.32, 0.02, 0, 0.46, -0.19, b), kvadr(0.05, 0.05, 0.03, 0, 0.63, -0.17, stin(b, 0.75))); if (o.krk === 'sala') k.push(barva(new THREE.TorusGeometry(0.13, 0.055, 5, 10).rotateX(PI / 2).translate(0, 0.68, 0), b), kvadr(0.09, 0.32, 0.04, 0.09, 0.5, -0.19, b), kvadr(0.09, 0.05, 0.045, 0.09, 0.37, -0.19, stin(b, 0.7)));
   if (o.vesta) k.push(barva(new THREE.CylinderGeometry(0.225, 0.26, 0.4, 7).scale(1, 1, 0.78).translate(0, 0.42, 0), o.vesta), barva(new THREE.CylinderGeometry(0.25, 0.257, 0.07, 7).scale(1, 1, 0.8).translate(0, 0.4, 0), '#f2f2ea'));
@@ -85,7 +95,12 @@ export function tvarTrupu(o: Vzhled): G[] {
 }
 export function tvarNohy(o: Vzhled) {
   const hole = o.triko === 'saty' || o.kalhoty === 'sukne', b = o.obuv === 'bosky' ? o.kuze : o.boty, k: G[] = hole ? [kvadr(0.13, 0.74, 0.15, 0, -0.37, 0, o.kuze)] : o.kalhoty === 'kratasy' ? [kvadr(0.18, 0.4, 0.2, 0, -0.2, 0, o.spodek), kvadr(0.13, 0.36, 0.15, 0, -0.56, 0, o.kuze)] : [kvadr(0.17, 0.74, 0.19, 0, -0.37, 0, o.spodek)];
-  if (o.kalhoty === 'teplaky' && !hole) k.push(...[-1, 1].map((s) => kvadr(0.01, 0.72, 0.045, s * 0.086, -0.37, 0, o.barva2))); k.push(kvadr(0.18, 0.1, 0.3, 0, -0.79, -0.05, b)); if (o.obuv === 'holinky') k.push(kvadr(0.2, 0.32, 0.22, 0, -0.6, 0, b), kvadr(0.21, 0.04, 0.23, 0, -0.45, 0, stin(b, 0.75))); if (o.obuv === 'tenisky') k.push(kvadr(0.184, 0.03, 0.304, 0, -0.826, -0.05, '#f4f2ea')); return slep(...k);
+  if (o.kalhoty === 'teplaky' && !hole) k.push(...[-1, 1].map((s) => kvadr(0.01, 0.72, 0.045, s * 0.086, -0.37, 0, o.barva2))); if (o.kalhoty === 'zvony' && !hole) k.push(barva(new THREE.CylinderGeometry(0.1, 0.19, 0.3, 4).rotateY(PI / 4).translate(0, -0.6, 0), o.spodek), barva(new THREE.CylinderGeometry(0.183, 0.193, 0.04, 4).rotateY(PI / 4).translate(0, -0.72, 0), o.barva2)); k.push(kvadr(0.18, 0.1, 0.3, 0, -0.79, -0.05, b)); if (o.obuv === 'holinky') k.push(kvadr(0.2, 0.32, 0.22, 0, -0.6, 0, b), kvadr(0.21, 0.04, 0.23, 0, -0.45, 0, stin(b, 0.75))); if (o.obuv === 'tenisky') k.push(kvadr(0.184, 0.03, 0.304, 0, -0.826, -0.05, '#f4f2ea')); return slep(...k);
+}
+// Jeden kus oblečení samostatně, na obrázek do batohu: klic je řádek z postavicka.json (pokryvka, triko…)
+export function kusMody(klic: string, hodnota: string, a: string, b: string) {
+  const o = { ...OBLEK, batoh: null, vrch: a, spodek: a, barva2: b, [klic]: hodnota } as Vzhled, [y, k, casti] = klic === 'pokryvka' ? [0.95, 0.42, POKRYVKY[hodnota](o)] : klic === 'bryle' ? [0.82, 0.75, hvezdneBryle()] : klic === 'kalhoty' ? [-0.78, 0.33, [tvarNohy(o).translate(-0.11, 0, 0), tvarNohy(o).translate(0.11, 0, 0)]] : [0.06, 0.42, [...tvarTrupu(o), ...(klic === 'triko' ? [-1, 1].map((s) => tvarRuky(o).scale(1, 0.72, 1).rotateZ(0.35 * s).translate(0.25 * s, 0.6, 0)) : [])]] as [number, number, G[]];
+  return slep(...(casti as G[])).translate(0, -(y as number), 0).scale(k as number, k as number, k as number).rotateY(PI);
 }
 export function tvarRuky(o: Vzhled) {
   const k: G[] = DLOUHE_RUKAVY.includes(o.triko) ? [kvadr(0.12, 0.44, 0.14, 0, -0.22, 0, o.vrch)] : [kvadr(0.13, 0.18, 0.15, 0, -0.09, 0, o.vrch), kvadr(0.1, 0.28, 0.12, 0, -0.31, 0, o.kuze)]; if (o.triko === 'pruhy') for (const y of [-0.12, -0.28]) k.push(kvadr(0.126, 0.06, 0.146, 0, y, 0, o.barva2));

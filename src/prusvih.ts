@@ -28,6 +28,8 @@ export class Prusvih {
   pridej(o: number, hluk = false) { this.hluk = hluk; if (this.imunita > 0) return; this.kolik = Math.min(100, this.kolik + o); this.klid = 4; }
   private ulozMince() { try { localStorage.setItem(MINCE, String(this.mince)); } catch { /* soukromý režim */ } }
   vydelej(kolik: number) { this.mince += kolik; this.ulozMince(); }
+  // Pokuta zaplacená předem: na chvíli má hráč od strážníka klid.
+  odpust(s: number) { this.imunita = s; this.kolik = 0; }
   konec() { this.kolik = 0; this.stav = 'klid'; this.ukaz(false); }
 
   // Postaví strážníka na ulici kousek od hráče, nejlíp mimo záběr.

@@ -156,6 +156,16 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Stříhání: výběr účesu, barvy a vousů v křesle, první střih zdarma, další za 12 mincí. Osm nových účesů a dvoje vousy, které jinde nejsou. Co je jednou zaplacené, jde pak nasadit i v Postavičce
 - [ ] 🛑 ZELENÝ STŘIH: schválení autora (název, vzhled domu, účesy)
 
+### Vnitřky významných budov (autor 27. 12. 2026: „Udělej vše, velký projekt“)
+Všechno uvnitř (lidé, nápisy, názvy, činnosti) je vymyšlené, není podle skutečných provozoven. Místnosti se píší do `data/mistnosti/*.json`, nábytek je v `src/nabytek.ts`, činnosti v `src/cinnosti/`, minihry v `src/hry/`. Zkouška každou místnost projde sama (`nastroje/zkouska-mistnosti.mjs`).
+
+- [x] Společný základ: stavebnice místností, 60 kusů nábytku, 16 miniher, pochůzky po městě
+- [x] 1. várka: pošta (třídírna, fronta, doručování, pohled), květinářství (zasadit a zalévat kytku, darovat ji někomu), hasiči (poplach na čas, skluz po tyči)
+- [x] 2. várka: policie (ztráty a nálezy, pokuta předem, cela na pět minut), radnice (bludiště razítek, výhled z věže), KANCL (laskavosti pro pana Barona, trezor), pivovar HABADĚJ (vaření, ochutnávka), kulturní dům s knihovnou (klavír, příběhy)
+- [x] 3. várka: ZŠ Fantova (kreslení na tabuli, písemka, zvonek), KŘÍŽEK (přelakovat kolo, blatníky, košík, zvonek, vlaječka), ÚSMĚV FOTO (šest pozadí, fotka do alba), SECOND HAND (deset kousků oblečení do Postavičky), POSILOVNA (činka do rytmu, pak rychlejší běh), umělecká škola (malování na zeď, klavír), hostinec U KOTLE (guláš, prší s dědou Esem), U ŽÍZNIVÉ KOZY (stolní fotbálek), pizzerie (pečení podle objednávek), řeznictví U KRKOVIČKY (krájení na deka)
+- [ ] 4. várka: poliklinika a lékárna, autobusové nádraží, rybářské potřeby, pneuservis, LEVÍK a HALÍŘ, kostel
+- [ ] 🛑 Vnitřky: schválení autora (co přidat, co ubrat, která minihra je moc lehká nebo těžká)
+
 ### Mise vybrané autorem
 | Mise | O co jde |
 |---|---|

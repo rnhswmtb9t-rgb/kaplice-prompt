@@ -1,0 +1,32 @@
+{
+  "popis": "Hostinec U KOTLE, guláš a karty. Jídlo, hosté i pravidla karet jsou vymyšlené pro hru.",
+  "jmeno": "Hostinec U KOTLE", "dvere": { "x": -32.91, "z": 80.73, "u": 1.68 }, "posun": [0, 0], "rozmer": [12.5, 9.6, -3.6], "lista": "#7a4a22",
+  "barvy": { "podlaha": "#8a6240", "spara": "#6a482c", "stena": "#ecdcb8", "pas": "#7a4a22", "pozadi": "#1c120b" }, "nastaveni": { "dlazdice": 0.5, "svetla": ["#ffd9a0", 1.6, "#ffe9c8", "#6a4a30", 1.9] },
+  "nabytek": [
+    ["pult", -3.6, -2.5, 0, { "w": 4, "hex": "#8a5a30", "hex2": "#4a2f1a" }], ["regal", -4.6, -4.45, 0, { "w": 2, "veci": "sklenice", "hex": "#7a4a22" }], ["pec", -2.3, -4.2, 0], ["sud", -5.6, -4.3, 0],
+    ["stul", 1.4, -2.6, 0, { "w": 1.7, "hex": "#8a5a30" }], ["lavice", 1.4, -3.6, 180, { "w": 1.8, "hex": "#7a4a22" }], ["lavice", 1.4, -1.6, 0, { "w": 1.8, "hex": "#7a4a22" }],
+    ["stul", 5, 0.6, 0, { "w": 1.7, "hex": "#8a5a30" }], ["lavice", 5, 1.6, 0, { "w": 1.8, "hex": "#7a4a22" }], ["lavice", 5, -0.4, 180, { "w": 1.8, "hex": "#7a4a22" }],
+    ["stul", 1.2, 2, 0, { "w": 1.2, "hex": "#8a5a30" }], ["zidle", 1.2, 2.9, 0], ["zidle", 1.2, 1.1, 180], ["obraz", 1.4, -4.77, 0, { "w": 1.2 }], ["obraz", 6.22, 0.6, -90, { "w": 1 }], ["okno", 6.22, -2.4, -90], ["kytka", 5.7, 4.2, 0], ["vesak", -1.4, 4.1, 0], ["hodiny", 3.4, -4.77, 0, { "y": 2.5 }], ["uzeniny", -0.6, -4.6, 0]
+  ],
+  "napisy": [["U KOTLE", -3.6, 2.65, -4.76, 2.2, 0.48, "#7a4a22", "#ffe9b0"], ["DNES GULÁŠ\nZÍTRA GULÁŠ\nV NEDĚLI GULÁŠ", 6.21, 2.35, 2.9, 1.9, 0.95, "#2f3a32", "#f6f3ea", -90]],
+  "lide": [
+    { "id": "kotlik", "jmeno": "Kuchař Kotlík", "hlas": 115, "x": -3.4, "z": -3.35, "u": 180, "obleceni": { "vrch": "#f1ead8", "vlasy": "#b5532f", "vous": "knir", "sirka": 1.25, "doplnky": ["zastera"] }, "hlasky": ["Guláš se neohřívá. Guláš dozrává.", "Tajná přísada? Trpělivost. A kmín. Tu první vynech.", "Kdo nedojí, ten zítra dostane totéž."] },
+    { "id": "eso", "jmeno": "Děda Eso", "hlas": 125, "x": 1.2, "z": 1.12, "u": 180, "sedi": true, "dal": 1, "obleceni": { "vrch": "#5d7a4a", "vlasy": "#e8e4d6", "vous": "plnovous", "pokryvka": "ksiltovka", "barva2": "#7a4a22" }, "hlasky": ["Karty nelžou. Já občas ano.", "Prohrál jsem jenom jednou. Každý den.", "Míchat! A ne koukat."] },
+    { "id": "hlad", "jmeno": "Pan Hladový", "hlas": 160, "x": 4.6, "z": 1.58, "u": 0, "sedi": true, "dal": 1, "obleceni": { "vrch": "#3f5f7a", "vlasy": "#7a5134" }, "hlasky": ["Já jsem tu jen na jeden. Talíř. Počtvrté.", "Mám rád lehká jídla. Lehce dostupná."] }
+  ],
+  "pozdrav": ["Dobrej! Sedni si, kotel už bublá.", "Vítej U KOTLE. Máme všechno, co je guláš."], "noc": "Večerní guláš je nejlepší. Vařil se celý den.",
+  "reci": [[["hlad", "Kotlíku, přidal bys?"], ["kotlik", "Já už přidal."], ["hlad", "Tak ještě jednou, na paměť."]], [["eso", "Kdo mi sebral spodka?"], ["hlad", "Sedíš na něm."]]],
+  "nabidka": [
+    { "id": "gulas", "jmeno": "Guláš ze ŽIVOTA", "cena": 9, "druh": "miska", "barva": "#8a3a1c", "barva2": "#c96f2f", "dousek": ["Hustý, až lžíce stojí v pozoru.", "Rozplývá se. Ty taky.", "Kotlík tě sleduje a kývá.", "Vytřít knedlíkem je povinnost."], "konec": "Talíř se leskne. Kotlík utírá slzu." },
+    { "id": "kotlovka", "jmeno": "Bramboračka s houbou", "cena": 6, "druh": "miska", "barva": "#b98a4a", "barva2": "#a86a3a", "dousek": ["Voní po lese.", "Houba tam opravdu je. Jedna."], "konec": "Snědeno. V břiše se rozsvítilo." },
+    { "id": "kotlpivo", "jmeno": "Točený HABADĚJ", "cena": 4, "druh": "pivo", "barva": "#e0a03a", "alko": true, "dousek": ["Studený, jak se patří.", "Pěna drží tvar i náladu.", "Dědovi Esovi zajiskřilo v oku."], "konec": "Dno. Smutný, ale čestný konec." },
+    { "id": "sirup", "jmeno": "Kopřivový sirup", "cena": 3, "druh": "sklenice", "barva": "#a5cc5e", "dousek": ["Nepálí. To je na něm to překvapivé.", "Babička by kývla."], "konec": "Vypito do poslední kopřivy." }
+  ],
+  "objednat": { "x": -3.4, "z": -1.45, "w": 3 },
+  "cinnosti": [
+    { "co": "hra", "x": 0.2, "z": 2.1, "r": 0.95, "text": "Zahrát si s dědou karty", "kdo": "eso", "komentare": ["Nesmutni. Já trénuju od roku padesát.", "Uznávám, výhra! Těsně. Příště hraju s brýlemi.", "Pěkná partie! To jsem dlouho nezažil. Od rána.", "To není možné! Ukaž rukávy. Prázdné? Tak klobouk dolů."],
+      "popis": { "hra": "karty", "nadpis": "Prší s dědou Esem", "barva": "#7a9a6a", "odmena": [5, 10, 15], "jak": "Na kartu se hraje stejná barva nebo stejná hodnota. Sedma: soupeř bere dvě. Eso: soupeř stojí. Svršek mění barvu. Kdo se první zbaví všech karet, vyhrál.", "data": { "souper": "Děda Eso", "vyhra": ["Došly ti karty! Děda se dívá pod stůl.", "Vyhráno! Děda tvrdí, že nehrál naplno."], "prohra": ["Děda Eso je bez karet. A bez slitování.", "Děda vyhrál. Usmívá se do vousů."], "reci": ["Hm, hm…", "Na to mám recept.", "Tak pojď!", "To bolelo, co?", "Ještě ti ukážu."], "naTahu": "Jsi na řadě. Klepni na kartu, nebo si lízni.", "bere": "Bereš {kolik} karty.", "stoji": "Eso! Stojíš.", "barva": "Na jakou barvu to změníš?", "musi": "Přebij sedmu, nebo si vezmi {kolik} karty.", "neni": "Tahle tam nepasuje." } } },
+    { "co": "rozhovor", "x": 1.4, "z": -0.7, "r": 0.8, "text": "Přečíst jídelníček nahlas", "kdo": "kotlik", "uvod": ["Tak co to bude? A řekni guláš."], "konec": "Tak ten guláš", "otazky": [["Máte něco bez masa?", "Máme. Stůl, židli a bramboračku."], ["A dietní porci?", "Jasně. To je normální porce, ale koukáš jinam."], ["Jak dlouho se vaří?", "Tenhle kotel stojí na plotně od otevření hostince."]] },
+    { "co": "drobnost", "x": -1.35, "z": -2.8, "r": 0.8, "text": "Přičichnout ke kotli", "zvuk": "sum", "vety": ["Voní to tak, že máš hlad i na zítra.", "Blub. Kotel ti odpověděl.", "Kmín. Majoránka. A štěstí."], "odpovi": "kotlik", "odpoved": "Ruce od pokličky! Dívat se smí." }
+  ]
+}

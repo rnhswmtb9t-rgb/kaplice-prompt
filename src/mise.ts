@@ -131,6 +131,9 @@ export class Mise {
 
   // --- cíl vybraný na mapě ---
   nastavCil(c: { x: number; z: number; jmeno: string; dosah: number } | null) { if (this.bezi) return; if (this.prosba) this.predMisi(); this.ukaz = null; this.vlastni = c && { ...c, bod: { x: c.x, z: c.z } }; }
+  // Jméno cíle, ke kterému vedou šipky mimo misi (používají ho zakázky)
+  get jmenoCile() { return this.bezi || this.prosba ? null : this.vlastni?.jmeno ?? null; }
+  prejmenujCil(jmeno: string) { if (this.vlastni) this.vlastni.jmeno = jmeno; }
   cilCesty(): (Cil & { jmeno: string; bod: Cil; primo?: boolean }) | null { return this.bezi?.beh.cil() ?? this.prosba?.cil() ?? this.vlastni ?? (this.ukaz && { ...this.kde(this.ukaz), bod: this.kde(this.ukaz), jmeno: this.ukaz.postava.jmeno }); }
   naMapu() { return this.bezi ? [] : MISE.map((m) => ({ ...this.kde(m), jmeno: `${m.nazev}: ${m.postava.jmeno}` })); }
 

@@ -18,7 +18,7 @@ export class Nakup {
 
   // Sní, vypije nebo použije jednu věc. Vrátí, co se stalo.
   pouzij(id: string) {
-    const z = ZBOZI[id]; if (z.co === 'obleceni' || !this.uber(id)) return ''; if (this.s.zvuky()) krup(); if (z.ucinek) this.s.h.bonus = z.ucinek.rychlost;
+    const z = ZBOZI[id]; if (z.co === 'obleceni' || z.co === 'mit' || !this.uber(id)) return ''; if (this.s.zvuky()) krup(); if (z.ucinek) this.s.h.bonus = z.ucinek.rychlost;
     return `${vyber(z.text)}${z.ucinek ? ` ${T.rychlost.replace('{kolik}', String(z.ucinek.rychlost))}` : ''}`;
   }
   // Část batohu s nákupem
@@ -27,7 +27,7 @@ export class Nakup {
     if (this.uzivano) { const e = p(this.uzivano.text); e.className = 'snedeno'; rady.unshift(e); this.uzivano = null; }
     for (const id of mam) {
       const z = ZBOZI[id], r = document.createElement('div'), o = document.createElement('img'), j = document.createElement('span'); r.className = 'vec'; r.dataset.id = id; o.src = this.obrazek(id); o.alt = ''; j.textContent = `${z.jmeno}${this.veci[id] > 1 ? ` ×${this.veci[id]}` : ''}`; r.append(o, j);
-      if (z.co === 'obleceni') { const k = document.createElement('small'); k.textContent = T.schovat; r.append(k); } else { const b = document.createElement('button'); b.textContent = (T as unknown as Record<string, string>)[z.co]; b.onclick = () => { this.uzivano = { id, text: this.pouzij(id) }; znovu(); }; r.append(b); }
+      if (z.co === 'obleceni' || z.co === 'mit') { const k = document.createElement('small'); k.textContent = z.co === 'mit' ? z.text[0] : T.schovat; r.append(k); } else { const b = document.createElement('button'); b.textContent = (T as unknown as Record<string, string>)[z.co]; b.onclick = () => { this.uzivano = { id, text: this.pouzij(id) }; znovu(); }; r.append(b); }
       rady.push(r);
     }
     return { nadpis: T.batoh, obsah: rady };

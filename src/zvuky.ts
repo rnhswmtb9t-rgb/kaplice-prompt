@@ -76,3 +76,11 @@ export const doba = (krok: number, nota: number) => hraj((z, t) => {
 export const zvony = () => hraj((z, t) => { for (let i = 0; i < 7; i++) { const f = i % 2 ? 294 : 349, d = t + i * 0.62; for (const [k, s] of [[0.5, 0.05], [1, 0.08], [2.4, 0.03], [2.98, 0.018]]) ton(z, d, 'sine', f * k, f * k, 2.4 / k ** 0.4, s); } });
 // Nůžky: dvě rychlá kovová cvaknutí
 export const nuzky = () => hraj((z, t) => { ton(z, t, 'square', 3600, 1700, 0.03, 0.035); ton(z, t + 0.07, 'square', 2500, 1300, 0.035, 0.045); });
+// Varhany: tón z několika píšťal, pomalý nástup a dlouhý konec
+export const tonVarhan = (n: number, za = 0, delka = 1.1, sila = 1) => hraj((z, t) => { const f = 130.81 * 2 ** (n / 12); for (const [k, s] of [[1, 0.09], [2, 0.07], [3, 0.03], [4, 0.035], [6, 0.012]]) ton(z, t + za, 'sine', f * k, f * k, delka, s * sila); });
+// Školní zvonek
+export const skolniZvonek = () => hraj((z, t) => { for (let i = 0; i < 34; i++) ton(z, t + i * 0.055, 'square', i % 2 ? 1900 : 2250, i % 2 ? 1900 : 2250, 0.05, 0.035); });
+// Kovové bouchnutí: automat, skříňka, mříž
+export const bouch = () => hraj((z, t) => { ton(z, t, 'square', 210, 70, 0.14, 0.12); ton(z, t + 0.02, 'triangle', 900, 240, 0.1, 0.06); });
+export const navijak = () => hraj((z, t) => ton(z, t, 'square', 1500, 1200, 0.015, 0.025));
+export const razitko = () => hraj((z, t) => { ton(z, t, 'triangle', 190, 60, 0.12, 0.35); ton(z, t + 0.01, 'square', 700, 200, 0.04, 0.06); });

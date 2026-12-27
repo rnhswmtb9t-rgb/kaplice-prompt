@@ -1,0 +1,20 @@
+{
+  "popis": "Fotoateliér ÚSMĚV FOTO. Lidé a pozadí jsou vymyšlené, fotka zůstává jen v telefonu hráče.",
+  "jmeno": "ÚSMĚV FOTO", "dvere": { "x": -549.9, "z": 168.92, "u": 1.67 }, "rozmer": [11, 8.6, -3.4], "lista": "#1f7a7a",
+  "barvy": { "podlaha": "#b9b4ab", "spara": "#9a958b", "stena": "#f2efe8", "pas": "#1f7a7a", "pozadi": "#122526" },
+  "nabytek": [
+    ["koberec", 2.4, -2.5, 0, { "w": 3.8, "d": 2.8, "hex": "#e9e4d8", "hex2": "#c9c2b0" }], ["stojan", -3.9, -0.4, 60, { "hex": "#ffffff" }], ["pult", -2.6, -2.6, 0, { "w": 3, "hex": "#1f7a7a", "hex2": "#154a4a" }], ["skrin", -4.7, -3.9, 0, { "hex": "#d9d4c8" }], ["obraz", -2.9, -4.27, 0, { "w": 1.1 }], ["obraz", -1.4, -4.27, 0, { "w": 0.8 }], ["obraz", 5.47, -1.2, -90, { "w": 1.2 }], ["obraz", 5.47, 0.6, -90, { "w": 0.8 }], ["kreslo", 4.5, 2.6, 0, { "hex": "#f0c545" }], ["kytka", 4.8, 3.7, 0], ["zrcadloZed", -5.47, 1.6, 90], ["krabice", -4.8, 3.6, 20], ["hodiny", -4.4, -4.27, 0, { "y": 2.7 }]
+  ],
+  "napisy": [["VESMÍR · MOŘE · PRAVĚK", 2.4, 2.65, -4.26, 3.4, 0.4, "#1f7a7a", "#ffffff"], ["ÚSMĚV!", -5.46, 2.6, 1.6, 1.5, 0.42, "#f0c545", "#154a4a", 90]],
+  "lide": [
+    { "id": "blesk", "jmeno": "Fotograf Blesk", "hlas": 155, "x": 0.1, "z": -0.6, "u": -50, "dal": 1, "obleceni": { "vrch": "#26272d", "vlasy": "#a7a39b", "strih": "dlouhe", "vous": "bradka", "bryle": "dioptricke", "krk": "sala", "barva2": "#1f7a7a" }, "hlasky": ["Já nefotím lidi. Já fotím světlo, co do nich narazí.", "Levý profil máte lepší. Pravý má jméno.", "Jednou jsem fotil mlhu. Vyšla výborně. Celá bílá."] },
+    { "id": "retus", "jmeno": "Slečna Retuš", "hlas": 250, "x": -2.6, "z": -3.5, "u": 180, "obleceni": { "vrch": "#f0c545", "vlasy": "#d8607c", "strih": "mikado" }, "hlasky": ["Odstraním pihu, přidám drak. Bez příplatku.", "Občanku fotíme taky. Tam se ale nesmí být šťastný."] }
+  ],
+  "pozdrav": ["Úsměv! Ne, ještě ne. Teď! Dobrý den.", "Vítej v ateliéru. Dneska jsi hvězda, zítra magnetka na lednici."], "noc": "V noci fotím nejradši. Nikdo nemrká.",
+  "reci": [[["blesk", "Retuš, kde je Měsíc?"], ["retus", "Srolovaný za skříní."]], [["retus", "Pan Baron chce fotku bez brýlí."], ["blesk", "To neexistuje."]]],
+  "cinnosti": [
+    { "co": "foto", "x": 2.4, "z": -2.2, "r": 1.3, "text": "Nechat se vyfotit", "kdo": "blesk", "kde": "ÚSMĚV FOTO", "stoji": { "mesic": 0.35, "more": 0, "dino": 0.8, "hrad": 0.75, "koncert": 0, "obrikoza": -0.85 }, "platno": [2.4, 1.32, -4.24, 2.8], "cena": 4, "nadpis": "Kam to bude?", "barva": "#1f7a7a", "vyfotit": "Tam!", "pozadi": { "mesic": "Na Měsíci", "more": "Na dně moře", "dino": "V pravěku", "hrad": "Na zámku", "koncert": "Na turné", "obrikoza": "S obří Amálkou" }, "pokyn": ["Řekni sýýýr! Cvak.", "Tvař se, jako že je to normální. Cvak!", "Teď něco divokého! Cvak!"], "nadpisy": ["To je ono!", "Mistrovské dílo", "Tuhle do rámečku!", "Skoro jako živé"], "uloz": "Do alba ({kolik} mince)", "znovu": "Vyfotit znovu", "jine": "Jiné pozadí", "plno": "Album v mobilu je plné. Něco smaž a přijď zas.", "ulozeno": "Fotka je v albu v mobilu.", "docasne": "Fotka je v albu, ale jen do zavření hry.", "dik": ["Rámeček si představ, ten je v ceně.", "Pošli ji babičce. Jakékoli."] },
+    { "co": "rozhovor", "x": -2.6, "z": -1.6, "w": 1.8, "text": "Mluvit se slečnou Retuš", "kdo": "retus", "uvod": ["Ahoj! Co opravíme? Vlasy, nos, minulost?"], "konec": "Nic, sluší mi to", "otazky": [["Jde mě poslat do kosmu?", "Jasně. Plátno je za rohem, skafandr v představách."], ["Kolik lidí mrkne?", "Všichni. My to jen nikomu neříkáme."], ["Fotíte i kozy?", "Jednou. Snědla pozadí."]] },
+    { "co": "drobnost", "x": -4.6, "z": 1.6, "r": 0.95, "text": "Zkoušet úsměv v zrcadle", "zvuk": "cink", "vety": ["Úsměv číslo jedna: rodinná oslava.", "Úsměv číslo dva: někdo ti sní poslední řízek.", "Úsměv číslo tři: ten už radši ne."] }
+  ]
+}

@@ -47,12 +47,16 @@ export function modelAuta(lak = '#4d97b8', strecha = '#f1ead8'): Model {
   return { skupina, kola, riditka };
 }
 
-export function modelKola(ram = '#d8483a'): Model {
+export function modelKola(ram = '#d8483a', dily: string[] = []): Model {
   const skupina = new THREE.Group(), kola: THREE.Object3D[] = [];
   skupina.add(dil(slep(
     tyc([0, 0.34, 0.52], [0, 0.36, 0.05], 0.025, ram), tyc([0, 0.36, 0.05], [0, 0.86, 0.22], 0.03, ram), tyc([0, 0.36, 0.05], [0, 0.82, -0.38], 0.032, ram),
     tyc([0, 0.76, 0.18], [0, 0.84, -0.38], 0.028, ram), tyc([0, 0.34, 0.52], [0, 0.78, 0.19], 0.02, ram), tyc([0, 0.34, -0.56], [0, 1, -0.36], 0.026, '#555b60'),
-    tyc([-0.27, 1.02, -0.3], [0.27, 1.02, -0.3], 0.022, '#555b60'), kvadr(0.16, 0.06, 0.28, 0, 0.9, 0.24, '#2b2a2e'), kvadr(0.1, 0.1, 0.06, 0, 0.88, -0.45, '#fff3cf', true), kvadr(0.36, 0.03, 0.1, 0, 0.36, 0.05, '#3a3d40'))));
+    tyc([-0.27, 1.02, -0.3], [0.27, 1.02, -0.3], 0.022, '#555b60'), kvadr(0.16, 0.06, 0.28, 0, 0.9, 0.24, '#2b2a2e'), kvadr(0.1, 0.1, 0.06, 0, 0.88, -0.45, '#fff3cf', true), kvadr(0.36, 0.03, 0.1, 0, 0.36, 0.05, '#3a3d40'),
+    ...(dily.includes('blatniky') ? [-0.56, 0.52].map((z) => barva(new THREE.CylinderGeometry(0.385, 0.385, 0.1, 12, 1, true, z < 0 ? -0.35 : -0.9, 2.5).rotateZ(Math.PI / 2).translate(0, 0.34, z), ram)).concat([-0.56, 0.52].map((z) => barva(new THREE.CylinderGeometry(0.38, 0.38, 0.1, 12, 1, true, z < 0 ? -0.35 : -0.9, 2.5).scale(-1, 1, 1).rotateZ(Math.PI / 2).translate(0, 0.34, z), ram))) : []),
+    ...(dily.includes('kosik') ? [kvadr(0.36, 0.03, 0.26, 0, 0.86, -0.62, '#a8744a'), ...[-0.17, 0.17].map((x) => kvadr(0.02, 0.22, 0.26, x, 0.96, -0.62, '#b98a55')), ...[-0.12, 0.12].map((z) => kvadr(0.36, 0.22, 0.02, 0, 0.96, -0.62 + z, '#c99a62')), barva(new THREE.IcosahedronGeometry(0.07, 0).translate(0.06, 0.96, -0.6), '#7faf4a')] : []),
+    ...(dily.includes('zvonek') ? [barva(new THREE.SphereGeometry(0.05, 8, 5, 0, Math.PI * 2, 0, 1.6).translate(0.14, 1.04, -0.3), '#f0c545'), barva(new THREE.IcosahedronGeometry(0.014, 0).translate(0.14, 1.095, -0.3), '#c8402f')] : []),
+    ...(dily.includes('vlajka') ? [tyc([0.05, 0.4, 0.56], [0.05, 1.75, 0.66], 0.01, '#e8e4d6'), kvadr(0.015, 0.2, 0.3, 0.05, 1.63, 0.81, '#f0862f'), kvadr(0.02, 0.07, 0.3, 0.05, 1.63, 0.81, '#fff6d8')] : []))));
   const kolo = slep(barva(new THREE.TorusGeometry(0.31, 0.03, 4, 14).rotateY(Math.PI / 2), '#26282b'), kvadr(0.015, 0.6, 0.02, 0, 0, 0, '#b9bcbc'), kvadr(0.015, 0.02, 0.6, 0, 0, 0, '#b9bcbc'));
   for (const z of [-0.56, 0.52]) { const k = dil(kolo); k.position.set(0, 0.34, z); skupina.add(k); kola.push(k); }
   return { skupina, kola, riditka: [] };

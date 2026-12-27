@@ -1,0 +1,31 @@
+{
+  "popis": "Hospoda U ŽÍZNIVÉ KOZY v Šumavské. Vnitřek, hosté i nápoje jsou vymyšlené.",
+  "jmeno": "U ŽÍZNIVÉ KOZY", "dvere": { "x": 163.43, "z": 456.8, "u": 0.51 }, "rozmer": [13, 9.8, 0.4], "lista": "#5a3a22",
+  "barvy": { "podlaha": "#9a7048", "spara": "#765232", "stena": "#e4d3a8", "pas": "#5a3a22", "pozadi": "#17100a" }, "nastaveni": { "dlazdice": 0.5, "svetla": ["#ffdca8", 1.6, "#ffe9c8", "#6a4a30", 1.9] },
+  "nabytek": [
+    ["fotbalek", 3.6, 0.6, 90], ["pult", -3.4, -2.6, 0, { "w": 4.6, "hex": "#7a4f2a", "hex2": "#4a2f1a" }], ["regal", -3.4, -4.6, 0, { "w": 3.4, "veci": "lahve", "hex": "#5a3a22", "barvy": ["#7a4a22", "#4f6a3a", "#a8342c"] }], ["sud", -6, -4.4, 0], ["sud", 0.2, -4.4, 0],
+    ["stolicka", -4.6, -1.6, 0], ["stolicka", -2.2, -1.6, 0], ["stul", 3.6, -3, 0, { "w": 1.8, "hex": "#7a4f2a" }], ["lavice", 3.6, -4, 180, { "w": 1.8, "hex": "#5a3a22" }], ["lavice", 3.6, -2, 0, { "w": 1.8, "hex": "#5a3a22" }],
+    ["stul", -3.6, 2, 0, { "w": 1.4, "hex": "#7a4f2a" }], ["zidle", -3.6, 2.9, 0], ["zidle", -3.6, 1.1, 180], ["obraz", -6.47, 1.2, 90, { "w": 1.3 }], ["obraz", 6.47, -2.8, -90, { "w": 1 }], ["okno", 6.47, 0.8, -90], ["kytka", 5.9, 4.3, 0], ["vesak", -5.9, 4.2, 0], ["hodiny", 1.8, -4.87, 0, { "y": 2.7 }]
+  ],
+  "napisy": [["U ŽÍZNIVÉ KOZY", -3.4, 2.8, -4.86, 3.6, 0.46, "#5a3a22", "#ffe9b0"], ["KOZA PIJE\nZADARMO", 6.46, 2.5, -0.9, 1.6, 0.6, "#a8342c", "#fffaf0", -90]],
+  "lide": [
+    { "id": "rohac", "jmeno": "Hospodský Roháč", "hlas": 110, "x": -3.4, "z": -3.5, "u": 180, "obleceni": { "vrch": "#5d7a4a", "vlasy": "#3a2c26", "vous": "bradka", "doplnky": ["zastera"] }, "hlasky": ["Koza je tu šéf. Já jen roznáším.", "Kdo si objedná vodu, dostane i pohled.", "Na sekeru nepíšu. Koza snědla sešit."] },
+    { "id": "golman", "jmeno": "Štamgast Gólman", "hlas": 140, "x": 5.3, "z": 0.6, "u": 90, "dal": 1, "obleceni": { "vrch": "#a8342c", "triko": "dres", "barva2": "#f1ead8", "vlasy": "#8f5a30", "vous": "knir" }, "hlasky": ["Fotbálek je jako fotbal. Jen se u něj neběhá, což je zlepšení.", "V osmdesátém devátém jsem dal gól z obrany. Je tam dodnes ta díra."] },
+    { "id": "tichy", "jmeno": "Pan Tichý", "hlas": 90, "x": 3.2, "z": -3.98, "u": 180, "sedi": true, "dal": 1, "obleceni": { "vrch": "#33475f", "vlasy": "#a7a39b", "pokryvka": "ksiltovka", "barva2": "#3a4a3f" }, "hlasky": ["…", "Hm.", "No jo."] }
+  ],
+  "pozdrav": ["Nazdar! Kozu nekrm, dělá, že nejedla.", "Vítej U KOZY! Volno je všude, kde nikdo nesedí."], "noc": "Zavíráme, až koza usne. Kouká na mě a nemrká.",
+  "reci": [[["golman", "Tichej, řekni něco!"], ["tichy", "Hm."], ["golman", "Vidíš, jak se rozpovídal."]], [["rohac", "Kdo to platí?"], ["tichy", "…"], ["rohac", "Výmluvné."]]],
+  "nabidka": [
+    { "id": "rohate", "jmeno": "Rohaté pivo 10°", "cena": 4, "druh": "pivo", "barva": "#e9b43c", "alko": true, "dousek": ["Studené a trochu trká.", "Pan Tichý kývl. To je pochvala.", "Pěna má vousy. Koza taky."], "konec": "Dopito. Hospodský už natahuje ruku pro sklenici." },
+    { "id": "kozimleko", "jmeno": "Kozí mléko s medem", "cena": 4, "druh": "sklenice", "barva": "#f6f1e2", "dousek": ["Hebké. Amálka je na sebe hrdá.", "Med to jistí."], "konec": "Bílý knír ti moc sluší." },
+    { "id": "kozilimo", "jmeno": "Limonáda BÉÉÉ", "cena": 3, "druh": "sklenice", "barva": "#a5cc5e", "dousek": ["Bublinky štípou do nosu.", "Bééé. Omlouváš se panu Tichému."], "konec": "Prázdno. Říhnutí proběhlo diskrétně." },
+    { "id": "utopenec", "jmeno": "Utopenec PLAVČÍK", "cena": 5, "druh": "miska", "barva": "#c9705a", "barva2": "#e4dccb", "dousek": ["Kyselý, ale srdečný.", "Cibule křupe na celou hospodu."], "konec": "Zachráněn. A sněden." }
+  ],
+  "objednat": { "x": -3.4, "z": -1.5, "w": 3.4 },
+  "cinnosti": [
+    { "co": "hra", "x": 1.95, "z": 0.6, "r": 1.05, "text": "Zahrát si fotbálek", "kdo": "golman", "komentare": ["Příště. Já mám ty panáčky zaučené.", "Výhra! Ale s odřenýma ušima.", "Hezky! Kde trénuješ, ve sklepě?", "Pětkrát?! Ty panáčky někdo podplatil!"],
+      "popis": { "hra": "fotbalek", "nadpis": "Stolní fotbálek", "barva": "#8fb58a", "odmena": [5, 10, 16], "jak": "Tahem posouváš všechny svoje červené hráče naráz. Míč se od nich odráží do brány soupeře. Vyhrává pět gólů, nebo kdo jich má víc po 75 vteřinách.", "data": { "souper": "Gólman", "do": 5, "cas": 75, "remiza": "Remíza {ja}:{on}. Gólman tvrdí, že to je jeho vítězství.", "vyhra": "Vyhráno {ja}:{on}! Hospoda bouchá do stolu.", "prohra": "Prohra {ja}:{on}. Gólman ti kupuje limonádu. V duchu." } } },
+    { "co": "rozhovor", "x": -1.7, "z": 2, "r": 1, "text": "Zeptat se na kozu", "kdo": "rohac", "uvod": ["Amálka? Ta tu bydlí. Já tu jenom pracuju."], "konec": "Pozdravuj ji", "otazky": [["Proč utíká na náměstí?", "Má tam obdivovatele. A květináče."], ["Co nejradši jí?", "Jízdní řády. Prý jsou plné života."], ["Je opravdu žíznivá?", "Vypije kbelík. A pak jde zkontrolovat, jestli není druhý."]] },
+    { "co": "drobnost", "x": 3.6, "z": -1.1, "r": 0.8, "text": "Pozdravit pana Tichého", "kdo": "tichy", "vety": ["Hm.", "…", "No jo.", "Dobrej. (Celá hospoda se otočila.)"] }
+  ]
+}

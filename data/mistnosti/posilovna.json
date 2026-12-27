@@ -1,0 +1,28 @@
+{
+  "popis": "POSILOVNA. Trenér, nářadí i nápoje jsou vymyšlené.",
+  "jmeno": "POSILOVNA", "dvere": { "x": -149.74, "z": 45.77, "u": 1.82 }, "posun": [0, -16], "rozmer": [13, 9.6, 4.2], "lista": "#26272d",
+  "barvy": { "podlaha": "#4a4d52", "spara": "#3a3d42", "stena": "#d9d6cf", "pas": "#e0862f", "pozadi": "#17181b" },
+  "nabytek": [
+    ["lavickaCinka", -3.6, -1.6, 0], ["lavickaCinka", -5.4, -1.6, 0], ["stojanCinky", -3.2, -4.3, 0], ["stojanCinky", -5.5, -4.3, 0], ["pas", 1, -3.4, 180], ["pas", 2.6, -3.4, 180], ["pytel", 4.8, -3, 0], ["zrcadloZed", -6.47, -1.8, 90, { "w": 3.4 }], ["cinka", -1, 0.4, 0], ["cinka", -3.7, 1.1, 0], ["pult", 5.4, 1, -90, { "w": 2.6, "hex": "#e0862f", "hex2": "#26272d" }], ["lednice", 6, 3.2, -90], ["bedna", 6, -0.65, 0], ["skrinky", -6.1, 3, 90, { "w": 2.8 }], ["lavice", -2, 3.9, 0, { "w": 2 }], ["koberec", -1, 0.4, 0, { "w": 3, "d": 2.2, "hex": "#33475f", "hex2": "#e0862f" }], ["hodiny", 0, -4.77, 0, { "y": 2.8 }]
+  ],
+  "napisy": [["POSILOVNA", -3.6, 2.8, -4.76, 3, 0.5, "#26272d", "#e0862f"], ["BOLEST JE JEN\nSVAL, CO MÁ NÁZOR", 3, 2.6, -4.76, 3.4, 0.8, "#e0862f", "#1c1d20"]],
+  "lide": [
+    { "id": "gorila", "jmeno": "Trenér Biceps", "hlas": 95, "x": 0.9, "z": -0.2, "u": 150, "dal": 1, "obleceni": { "vrch": "#e0862f", "triko": "triko", "barva2": "#26272d", "spodek": "#26272d", "vlasy": "#2a211d", "strih": "plesata", "vous": "plnovous", "sirka": 1.3 }, "hlasky": ["Ještě jednou! A pak ještě jednou! To jsou dvě.", "Nohy se nevynechávaj. Nesou tě domů.", "Rohlík je taky činka. Malá. A dobrá."] },
+    { "id": "stroj", "jmeno": "Pán na pásu", "hlas": 170, "x": 2.6, "z": -3.3, "u": 180, "y": 0.24, "dal": 1, "obleceni": { "vrch": "#3f7fb5", "kalhoty": "kratasy", "pokryvka": "celenka", "barva2": "#f0c545", "vlasy": "#8f5a30" }, "hlasky": ["Běžím už tři kilometry. A pořád jsem tady.", "Doma mám schody, ale ty nemají displej."] },
+    { "id": "shake", "jmeno": "Slečna od koktejlů", "hlas": 240, "x": 6, "z": 1, "u": 90, "obleceni": { "vrch": "#26272d", "vlasy": "#ecd28a", "strih": "culik" }, "hlasky": ["Banánový, nebo zelený? Zelený je zdravější. Banánový je dobrý."] }
+  ],
+  "pozdrav": ["Čau! Dneska děláme všechno. Zítra nebudem moct nic.", "Vítej v posilovně! Dveře byly rozcvička."], "noc": "Kdo cvičí v noci, tomu svaly rostou potmě.",
+  "reci": [[["stroj", "Trenére, jak se to vypíná?"], ["gorila", "Nevypíná. Přidává."]], [["gorila", "Kolik jsi dneska zved?"], ["stroj", "Telefon. Dvakrát."]]],
+  "nabidka": [
+    { "id": "banan", "jmeno": "Banánový koktejl SVALOUŠ", "cena": 6, "druh": "kelimek", "barva": "#f0d98a", "barva2": "#e0862f", "rychlost": 24, "dousek": ["Husté jako beton, ale chutná líp.", "Biceps ti zamával. Sám od sebe."], "konec": "Vypito. Nohy chtějí ven!" },
+    { "id": "zeleny", "jmeno": "Zelený koktejl TRÁVNÍK", "cena": 5, "druh": "kelimek", "barva": "#7faf4a", "barva2": "#3f7a45", "rychlost": 18, "dousek": ["Chutná jako louka po dešti.", "Koza Amálka by schvalovala."], "konec": "Dopito. Cítíš se svěže a trochu jako fotbalové hřiště." },
+    { "id": "ovoda", "jmeno": "Obyčejná voda", "cena": 1, "druh": "sklenice", "barva": "#bfe3ee", "dousek": ["Nejstarší sportovní nápoj na světě."], "konec": "Zavodněno." }
+  ],
+  "objednat": { "x": 4.4, "z": 1, "w": 1.8, "otoc": 90 },
+  "cinnosti": [
+    { "co": "posila", "x": -4.5, "z": -0.1, "w": 2.2, "text": "Zvedat činku", "kdo": "gorila", "sila": [20, 40, 70], "ziskano": "Síla nabrána! Venku poběžíš {kolik} s rychleji.", "venku": "Nohy z ocele! Rychlejší běh na {kolik} s.", "komentare": ["Nevadí. I vzduch něco váží.", "Dobrý! Sval se probudil. Zatím jeden.", "Pěkně! Tričko začíná být malé.", "GORILÍ výkon! Půjč mi ty ruce na sobotu!"],
+      "popis": { "hra": "rytmus", "nadpis": "Činka do rytmu", "barva": "#e0b98a", "odmena": [4, 8, 14], "jak": "Bílý kruh se stahuje k terči. Klepni přesně, když se ho dotkne. Čím přesněji, tím výš činka letí.", "data": { "opakovani": 12, "prahy": [0.35, 0.6, 0.82], "konec": "Body: {kolik} z {z}. Trenér si to zapsal na čelo.", "super": ["PERFEKTNÍ!", "JAK STROJ!", "MOC!", "TO JE ONO!"], "dobre": "Dobrý", "vedle": "Mimo rytmus" } } },
+    { "co": "drobnost", "x": 4.8, "z": -1.9, "r": 0.95, "text": "Bouchnout do pytle", "zvuk": "bouch", "vety": ["BUM! Pytel uznal, že máš pravdu.", "BUM! Pytel se vrátil a uznal, že on taky.", "BUM! Trenér si něco poznamenal. Asi nákup."] },
+    { "co": "drobnost", "x": 1, "z": -2.1, "r": 0.9, "text": "Vyzkoušet pás", "zvuk": "svist", "kdo": "stroj", "vety": ["Vítej na cestě nikam! Je tu hezky, viď?", "Závod? Dobře. Vyhrál jsem o displej."] }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "popis": "Společné texty všech místností z data/mistnosti a zakázek. Každá místnost může kterýkoli text z podnik přepsat svým (texty).",
+  "zdarma": "zdarma", "vybrat": "Vybrat", "chudy": "Stojí to {kolik} mincí a tolik jich v peněžence není.",
+  "podnik": { "objednat": "Objednat", "nabidka": "Nabídka", "dat": "Dát si", "cena": "{kolik} min.", "sednout": "Posadit se", "vstat": "Vstát", "upit": "Upít", "kousnout": "Kousnout", "mam": "Nejdřív dopij nebo dojez, co už máš.", "chudy": "Na tohle chybí mince. Koukat se dá zadarmo.", "nesu": "Najdi si místo a posaď se.", "nedopito": "Zbytek zůstal na stole. Někdo ho uklidí.", "rychlost": "Nohy samy běží! ({kolik} s)", "odpocinek": "To bodlo.", "alko": "Chvíli se teď neřídí. Ani na kole.", "zabaleno": "{co} je v batohu." },
+  "zakazka": { "zbyva": "{kolik} s", "poCase": "už po čase", "zruseno": "Zakázka zrušena. Zásilka se sama vrátila odesílateli.", "odmena": "Odměna: {kolik} mincí." },
+  "kvetinac": {
+    "popis": "Pěstování v květinářství. doba = za kolik vteřin od zalití rostlina povyroste (i když se zrovna nehraje).",
+    "doba": 60, "kdo": "ruza", "text": "Zasadit semínko", "zalit": "Zalít", "roste": "Jak to roste?", "utrhnout": "Utrhnout: {co}", "bezSeminek": "Nemáš žádné semínko. Prodává je paní Růža u pultu.", "coZasadit": "Tak co půjde do hlíny?", "nic": "Zatím nic", "zasazeno": "Zasazeno! Teď to chce zalít.", "utrzeno": "{co} je v batohu! Daruj květinu někomu, s kým se dá mluvit.", "pochvala": ["No ne! Ty máš zelenou ruku!", "Krása. Skoro je mi líto, že odchází z domu."],
+    "zalito": ["Žbluňk. Hlína spokojeně zamlaskala.", "Zalito! Za chvilku povyroste.", "Pije jako duha. Nech jí čas."], "cekej": ["Nekoukej na ni, stydí se. Ještě {kolik} s.", "Roste. Pomalu, ale poctivě. Ještě {kolik} s.", "Teď pije. Další voda až za {kolik} s."],
+    "seminka": { "slunecnice": { "semeno": "semSlunecnice", "kvetina": "kvSlunecnice", "jmeno": "Slunečnice" }, "tulipan": { "semeno": "semTulipan", "kvetina": "kvTulipan", "jmeno": "Tulipán" }, "kopretina": { "semeno": "semKopretina", "kvetina": "kvKopretina", "jmeno": "Kopretina" }, "kaktus": { "semeno": "semKaktus", "kvetina": "kvKaktus", "jmeno": "Kaktus" } }
+  },
+  "darek": { "volba": "Mám pro tebe kytku", "ktera": "Kterou kytku?", "nic": "Nechám si ji", "odmeny": { "kvSlunecnice": 12, "kvTulipan": 12, "kvKopretina": 10, "kvKaktus": 15, "kvKytice": 6 }, "dik": ["Jé, pro mě? To mi naposledy někdo dal… ani nevím co.", "Ta je krásná! Dám ji do hrnku, vázu nemám.", "Děkuju! Hned je tu veseleji.", "Kytka jen tak, ve všední den? Kaplice není ztracená."], "odmena": "Na oplátku něco drobného: {kolik} mincí." }
+}

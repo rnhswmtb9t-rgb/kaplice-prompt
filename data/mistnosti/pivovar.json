@@ -1,0 +1,31 @@
+{
+  "popis": "Pivovar HABADĚJ. Značka, vaření i lidé jsou vymyšlení.",
+  "jmeno": "Pivovar HABADĚJ", "dvere": { "x": -436.63, "z": -624.86, "u": -2.7 }, "rozmer": [16, 11, 4.8], "lista": "#8a5a2a",
+  "barvy": { "podlaha": "#b5764f", "spara": "#8a5236", "stena": "#efe3c8", "pas": "#a8583a", "pozadi": "#2a1a12" }, "nastaveni": { "vyska": 4, "odstup": 9.6 },
+  "nabytek": [
+    ["varna", -6, -3.8, 0], ["varna", -3.2, -3.8, 0], ["varna", -0.4, -3.8, 0], ["potrubi", -3.2, -5.4, 0, { "w": 9 }], ["sudLezici", 6.9, -4.4, -90], ["sudLezici", 6.9, -2.9, -90], ["sudLezici", 6.9, -1.4, -90], ["sud", 2.4, -4.8, 0], ["sud", 3.2, -4.8, 0], ["sud", 4, -4.8, 0], ["sud", 7.4, 4.8, 0],
+    ["pult", 0.6, 1.6, 90, { "w": 3.2, "hex": "#8a5a2a", "hex2": "#5a3a1c" }], ["stul", -4.6, 3, 0, { "w": 2, "hex": "#8a5a2a" }], ["lavice", -4.6, 4, 0, { "w": 2, "hex": "#8a5a2a" }], ["lavice", -4.6, 2, 180, { "w": 2, "hex": "#8a5a2a" }], ["bedna", -7.3, 0.4, 0], ["krabice", -7.3, 1.3, 10], ["regal", -7.7, 3.2, 90, { "w": 2.6, "veci": "lahve", "hex": "#8a5a2a", "barvy": ["#7a4a22", "#4f6a3a", "#c98a3a"] }], ["okno", 7.97, 1.6, -90], ["okno", -7.97, -2.4, 90], ["hodiny", 1.3, -5.47, 0, { "y": 3 }], ["nastenka", 7.97, 3.8, -90, { "w": 1.4 }]
+  ],
+  "napisy": [["HABADĚJ", -3.2, 3.55, -5.46, 3.4, 0.6, "#8a5a2a", "#ffe9b0"], ["1", -6, 0.62, -2.72, 0.34, 0.34, "#ffe9b0", "#5a3a1c"], ["2", -3.2, 0.62, -2.72, 0.34, 0.34, "#ffe9b0", "#5a3a1c"], ["3", -0.4, 0.62, -2.72, 0.34, 0.34, "#ffe9b0", "#5a3a1c"], ["SKLEP", 7.96, 3.1, -3, 1.4, 0.36, "#8a5a2a", "#ffe9b0", -90]],
+  "lide": [
+    { "id": "sladek", "jmeno": "Sládek Pěnička", "hlas": 120, "x": -1.8, "z": -2.2, "u": 170, "dal": 1, "obleceni": { "vrch": "#f1ead8", "spodek": "#4a3f2f", "vlasy": "#d9d5cc", "vous": "plnovous", "doplnky": ["zastera"] }, "hlasky": ["Pivo se nesmí honit. Pivo se musí nechat, aby si na to přišlo samo.", "Slyšíš, jak si bublá? To je kompliment.", "Já ho neochutnávám. Já ho kontroluju. Hodně."] },
+    { "id": "vycep", "jmeno": "Výčepní Lída", "hlas": 230, "x": -0.4, "z": 1.6, "u": -90, "obleceni": { "vrch": "#a8342c", "vlasy": "#c98f4a", "strih": "culik", "doplnky": ["zastera"] }, "hlasky": ["Ochutnávka se neplive. Ochutnávka se polyká.", "Pro řidiče máme sladovku. Taky pění, jen z ní nekecáš."] },
+    { "id": "turista", "jmeno": "Pan na prohlídce", "hlas": 160, "x": 3.6, "z": -2.8, "u": 70, "dal": 1, "obleceni": { "vrch": "#4d7fa8", "vlasy": "#5a3a26", "pokryvka": "slamak" }, "hlasky": ["Jsem tu na prohlídce. Už počtvrté. Dneska.", "Fotím si sudy. Manželka říkala, ať se vrátím s kulturou."] }
+  ],
+  "pozdrav": ["Vítej v HABADĚJi! Voní to chlebem, ale chleba tu nehledej.", "Dobrý den! Prohlídka je zdarma, odcházení je těžší."], "noc": "V noci kvasí nejlíp. Pivo i nápady.",
+  "reci": [[["turista", "A tenhle kotel je na co?"], ["sladek", "Na pivo."], ["turista", "A tamten?"], ["sladek", "Taky na pivo."]], [["vycep", "Pěničko, kolik ještě?"], ["sladek", "Tři týdny."], ["vycep", "Já se ptala na oběd."]]],
+  "nabidka": [
+    { "id": "habadej", "jmeno": "Ochutnávka HABADĚJ 11°", "cena": 4, "druh": "sklenice", "barva": "#e0a03a", "alko": true, "pena": true, "dousek": ["Řízné. A ta pěna!", "Chutná to jako dobře odvedená práce.", "Sládek tě pozoruje a dojímá se."], "konec": "Dopito. Sládek si oddechl." },
+    { "id": "tmavy", "jmeno": "Tmavý ŠERÁK", "cena": 5, "druh": "sklenice", "barva": "#4a2616", "alko": true, "pena": true, "dousek": ["Káva? Karamel? Tajemství.", "Tmavé jako sklep, ale veselejší."], "konec": "Šerák padl. Rozednilo se." },
+    { "id": "sladovka", "jmeno": "Sladovka pro řidiče", "cena": 3, "druh": "sklenice", "barva": "#c98a3a", "pena": true, "dousek": ["Sladké a bublinkaté. A můžeš na kolo!", "Děti ji milují, sládek taky."], "konec": "Prázdno. A hlava čistá." }
+  ],
+  "objednat": { "x": 1.7, "z": 1.6, "w": 2.4, "otoc": 90 },
+  "cinnosti": [
+    { "co": "hra", "x": -3.2, "z": -2.1, "r": 0.9, "text": "Uvařit várku", "kdo": "sladek", "komentare": ["No… na zalévání to bude dobré.", "Pitelné. Neříkej to nahlas, ale pitelné.", "Tahle várka má charakter. Dobrý!", "Tohle je zlatá várka! Pojmenuju po tobě sud."],
+      "popis": { "hra": "teplota", "nadpis": "Vaření piva", "barva": "#d9b98a", "odmena": [6, 12, 20], "jak": "Drž prst a kotel se ohřívá, pusť a chladne. Udržuj teplotu v zeleném poli. Každá část vaření chce jinou.", "data": { "cas": 13, "prahy": [0.35, 0.55, 0.74], "konec": "Teplota seděla na {kolik} %. Várka jde do sudu!", "faze": [{ "jmeno": "Vystírka", "stred": 0.34, "sirka": 0.24, "rada": "Slad do vody. Zatím jen vlažně, ať se neurazí." }, { "jmeno": "Rmutování", "stred": 0.56, "sirka": 0.21, "rada": "Teď přitopit. Škrob se mění v cukr a sládek v básníka." }, { "jmeno": "Chmelovar", "stred": 0.8, "sirka": 0.19, "rada": "Var a chmel! Voní to až na sídliště." }] } } },
+    { "co": "drobnost", "x": -6, "z": -2.4, "r": 0.95, "text": "Prohlédnout kotel 1", "zvuk": "sum", "kdo": "sladek", "vety": ["Jednička je vystírací. Slad se tu potká s vodou. Láska na první pohled.", "Tenhle kotel je z mědi. Leštím ho v neděli. A v pondělí. A teď bych taky."] },
+    { "co": "drobnost", "x": 0, "z": -2.3, "r": 0.8, "text": "Prohlédnout kotel 3", "zvuk": "sum", "kdo": "sladek", "vety": ["Trojka je na chmelovar. Chmel dodá hořkost, život taky, ale pivo to umí líp.", "Do tohohle jednou spadla lžíce. Ta várka chutnala kovově moudře."] },
+    { "co": "drobnost", "x": 5.7, "z": -2.9, "w": 3, "otoc": 90, "text": "Poslouchat sudy", "zvuk": "sum", "vety": ["Blub. Uvnitř se něco usmálo.", "Bublá to v rytmu polky.", "Ticho. Tenhle sud už spí. Pššt."] },
+    { "co": "kniha", "x": 7, "z": 3.8, "text": "Jak se vaří pivo", "nadpis": "Jak se vaří pivo", "barva": "#8a5a2a", "strany": ["1. SLAD\n\nJečmen se namočí, nechá naklíčit a usuší. Tomu se říká slad. Ječmen u toho nic netuší.", "2. VAŘENÍ\n\nSlad se míchá s teplou vodou, aby se škrob změnil na cukr. Potom se přidá chmel a všechno se povaří.", "3. KVAŠENÍ\n\nPo zchlazení přijdou kvasinky. Snědí cukr a udělají z něj bublinky a alkohol. Pak pivo několik týdnů odpočívá ve sklepě.\n\nTo je celé tajemství. Zbytek je trpělivost."] }
+  ]
+}

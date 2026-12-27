@@ -75,11 +75,12 @@ export class Rozhrani {
   // Bublina s textem nad hlavou někoho ve hře.
   private bub: { kde: { x: number; y: number; z: number }; cas: number } | null = null; private b = new Vector3();
   bublina(text: string, kde: { x: number; y: number; z: number }, cas = 2.6) { this.casHlasky = Math.min(this.casHlasky, 0.01); $('bublina').textContent = text; this.bub = { kde, cas }; }
+  schovejBublinu() { this.bub = null; }
   obnovBublinu(dt: number, oko: PerspectiveCamera) {
     const e = $('bublina'); let je = false;
     if (this.bub && (this.bub.cas -= dt) > 0) {
       const { x, y, z } = this.bub.kde; this.b.set(x, y + 2.3, z).project(oko); je = this.b.z < 1 && Math.abs(this.b.x) < 1.1 && Math.abs(this.b.y) < 1.1;
-      if (je) { const w = e.offsetWidth / 2 + 8, px = Math.max(w + (innerWidth > innerHeight && document.documentElement.classList.contains('ukol') ? 264 : 0), Math.min(innerWidth - w, (this.b.x + 1) / 2 * innerWidth)), py = Math.max(70, (1 - this.b.y) / 2 * innerHeight); e.style.transform = `translate(${px.toFixed(0)}px, ${py.toFixed(0)}px) translate(-50%, -100%)`; }
+      if (je) { const w = e.offsetWidth / 2 + 8, px = Math.max(w + (innerWidth > innerHeight && document.documentElement.classList.contains('ukol') ? 264 : 0), Math.min(innerWidth - w, (this.b.x + 1) / 2 * innerWidth)), nad = ['hlaska', 'ulice'].reduce((m, id) => { const o = $(id); if (!o.classList.contains('je')) return m; const r = o.getBoundingClientRect(); return r.left < px + w && r.right > px - w ? Math.max(m, r.bottom) : m; }, 0), py = Math.max(70, nad + e.offsetHeight + 8, (1 - this.b.y) / 2 * innerHeight); e.style.transform = `translate(${px.toFixed(0)}px, ${py.toFixed(0)}px) translate(-50%, -100%)`; }
     }
     e.classList.toggle('je', je);
   }

@@ -1,0 +1,27 @@
+{
+  "popis": "Pizzerie na náměstí. Kuchyně, lidé i pizzy jsou vymyšlené.",
+  "jmeno": "Pizzerie", "dvere": { "x": 47.52, "z": -24.35, "u": 1.73 }, "posun": [2, -14], "rozmer": [12, 9.4, -3.4], "lista": "#a8342c",
+  "barvy": { "podlaha": "#c97a55", "spara": "#a05a3c", "stena": "#fbf1dc", "pas": "#4f8a55", "pozadi": "#22120d" },
+  "nabytek": [
+    ["pec", 3.9, -3.7, 0], ["ponk", 1.6, -4.1, 0, { "bez": 1 }], ["pult", 1.6, -1.9, 0, { "w": 4.2, "hex": "#a8342c", "hex2": "#6a211c" }], ["regal", -1.6, -4.35, 0, { "w": 1.8, "veci": "lahve", "hex": "#a8744a", "barvy": ["#4f6a3a", "#a8342c", "#e9dfc4"] }], ["krabice", 5.2, -2.1, 0], ["krabice", 5.2, -1.4, 8],
+    ["stolek", -4.3, -2.6, 0, {}], ["zidle", -4.3, -1.75, 0], ["zidle", -4.3, -3.45, 180], ["stolek", -4.3, 1.2, 0, {}], ["zidle", -4.3, 2.05, 0], ["zidle", -4.3, 0.35, 180], ["stolek", 3.4, 2, 0, {}], ["zidle", 3.4, 2.85, 0], ["zidle", 4.25, 2, 90], ["obraz", -5.97, -0.7, 90, { "w": 1.3 }], ["okno", -5.97, 2.4, 90], ["okno", 5.97, 1.6, -90], ["kytka", -5.4, 4.1, 0], ["kytka", 5.4, 4.1, 0], ["hodiny", -3.4, -4.67, 0, { "y": 2.5 }]
+  ],
+  "napisy": [["PIZZERIE", 1.6, 2.7, -4.66, 2.6, 0.5, "#4f8a55", "#fffaf0"], ["TĚSTO NELŽE", -5.96, 2.45, -3.2, 1.7, 0.4, "#a8342c", "#fffaf0", 90]],
+  "lide": [
+    { "id": "bazalka", "jmeno": "Kuchařka Bazalka", "hlas": 230, "x": 2.4, "z": -3, "u": 180, "obleceni": { "vrch": "#f6f3ea", "vlasy": "#2a211d", "strih": "drdol", "doplnky": ["zastera"] }, "hlasky": ["Těsto se nehází do vzduchu kvůli parádě. Dobře, jen kvůli parádě.", "Pizza má osm dílů. Kdo jí tři, je šťastný. Kdo osm, taky.", "Oregano venku prodává, já uvnitř peču. Rodinná válka."] },
+    { "id": "kurka", "jmeno": "Paní Kůrková", "hlas": 210, "x": -4.3, "z": 0.37, "u": 180, "sedi": true, "dal": 1, "obleceni": { "vrch": "#d8607c", "vlasy": "#e8e4d6", "strih": "kudrny" }, "hlasky": ["Kraje nejím. Ty nosím holubům.", "Můžu dostat pizzu bez sýra, rajčat a těsta? Držím linii."] }
+  ],
+  "pozdrav": ["Ciao! Umyj si ruce, budeš péct.", "Dobrý den! Pec je rozpálená a já taky."], "noc": "Půlnoční pizza se nepočítá. To ví každý.",
+  "reci": [[["kurka", "Je to ostré?"], ["bazalka", "Jen nůž."]], [["bazalka", "Komu patří ta s kukuřicí?"], ["kurka", "Mně. Ale neříkejte to nahlas."]]],
+  "nabidka": [
+    { "id": "margherita", "jmeno": "Pizza NÁMĚSTÍ", "cena": 9, "druh": "talir", "barva": "#e8b04a", "barva2": "#c8402f", "dousek": ["Kulatá jako náměstí. Skoro.", "Sýr se táhne až k radnici.", "Křup. To byla kůrka."], "konec": "Snědeno i s kašnou uprostřed." },
+    { "id": "horka", "jmeno": "Pizza POŽÁRNÍ POPLACH", "cena": 10, "druh": "talir", "barva": "#d8602f", "barva2": "#a8231f", "rychlost": 15, "dousek": ["Pálí! Kde je Vendelín?", "Slzy jsou v ceně."], "konec": "Uhašeno. Nohy běží samy!" },
+    { "id": "bazlimo", "jmeno": "Bazalková limonáda", "cena": 4, "druh": "sklenice", "barva": "#b5d97a", "dousek": ["Zelená, voňavá, podezřele dobrá."], "konec": "Zbyl jen lísteček." }
+  ],
+  "objednat": { "x": 0.6, "z": -0.9, "w": 1.8 },
+  "cinnosti": [
+    { "co": "hra", "x": 3, "z": -0.9, "w": 0.6, "text": "Upéct pizzu", "kdo": "bazalka", "komentare": ["Zákazníci odešli na rohlík. Zkusíme to znovu!", "Něco se dalo jíst. Začátek dobrý!", "Výborně! Máš mouku i na zádech, to je znak mistra.", "Bellissimo! Oregano může jít domů!"],
+      "popis": { "hra": "pizza", "nadpis": "Pizza podle objednávky", "barva": "#e0a37a", "odmena": [6, 12, 18], "jak": "Přečti si objednávku a naskládej na pizzu přesně tolik kousků. Pak s ní do pece. Čtyři zákazníci, čas běží.", "data": { "cas": 85, "kol": 4, "prahy": [2, 3, 4], "konec": "Spokojených zákazníků: {kolik} z {z}.", "prisady": [["sunka", "Šunka"], ["houby", "Houby"], ["olivy", "Olivy"], ["rajce", "Rajče"], ["kukurice", "Kukuřice"], ["brambora", "Brambora"]], "zakaznici": ["Paní Kůrková", "Pan Baron", "Trenér Biceps", "Kuchař Kotlík", "Praporčice Nálezová", "Pan Hladový"], "dobre": ["Mňam! Přesně takhle!", "Tohle je umění.", "Beru dvě. Obě sním tady."], "spatne": "Tohle si nikdo neobjednal!", "pec": "Do pece!", "znovu": "Nové těsto" } } },
+    { "co": "drobnost", "x": 4.6, "z": -0.6, "r": 0.85, "text": "Vyhodit těsto do vzduchu", "zvuk": "svist", "kdo": "bazalka", "vety": ["Krásně! A teď ho chyť. Ne hlavou!", "Přilepilo se na strop. K ostatním.", "Tři otočky! To je pizza s titulem."] }
+  ]
+}

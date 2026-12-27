@@ -1,0 +1,27 @@
+{
+  "popis": "Umělecká škola: výtvarný sál a zkušebna. Učitelé i žáci jsou vymyšlení.",
+  "jmeno": "Umělecká škola", "dvere": { "x": -187.09, "z": 21.6, "u": -2.75 }, "posun": [0, -8], "rozmer": [14, 10, 0], "lista": "#c9701a",
+  "barvy": { "podlaha": "#d2a873", "spara": "#a8804f", "stena": "#faf5e8", "pas": "#e0a93f", "pozadi": "#2b1f14" }, "nastaveni": { "dlazdice": 0.5 },
+  "nabytek": [
+    ["stojan", -4.6, -1.2, 25], ["stojan", -2.6, -1.8, 5, { "hex": "#cfe3ee" }], ["stojan", -5.4, 1.4, 50, { "hex": "#f3d9c4" }], ["stolicka", -4.1, 0.1, 0], ["socha", -3.8, -3.9, 0], ["regal", -6, -4.55, 0, { "w": 1.6, "veci": "krabice", "hex": "#c99a62" }],
+    ["klavir", 6.5, -3.4, -90], ["stolicka", 5.5, -3.4, -90], ["mikrofon", 3.4, -3.8, 0], ["podium", 4.6, -4.1, 0, { "w": 4, "d": 1.6, "v": 0.12, "bez": 1 }], ["zidle", 4, 0.4, 0], ["zidle", 5, 0.4, 0], ["zidle", 6, 0.4, 0], ["koberec", -3.6, -0.6, 0, { "w": 4.6, "d": 3.4, "hex": "#5d9a7a", "hex2": "#f0d9a8" }], ["kytka", 6.4, 4.3, 0], ["kytka", -6.4, 4.3, 0], ["okno", -6.97, -0.8, 90], ["okno", 6.97, 1.4, -90], ["stul", 3, 3.2, 0, { "w": 1.8, "hex": "#c99a62", "bez": 1 }]
+  ],
+  "napisy": [["VÝTVARKA", -4.2, 2.85, -4.96, 2.2, 0.42, "#c9701a", "#fffaf0"], ["HUDEBKA", 4.6, 2.85, -4.96, 2.1, 0.42, "#3f6f9a", "#fffaf0"], ["GALERIE", 0, 2.85, -4.96, 1.7, 0.42, "#3a2f1f", "#f0c545"]],
+  "lide": [
+    { "id": "stetec", "jmeno": "Malíř Štětec", "hlas": 145, "x": -3.3, "z": -0.4, "u": 160, "dal": 1, "obleceni": { "vrch": "#f1ead8", "spodek": "#4a5a7a", "vlasy": "#3a2c26", "vous": "knize", "pokryvka": "baret", "barva2": "#8a2f33", "doplnky": ["zastera"] }, "hlasky": ["Chyba neexistuje. Existuje jen odvážná linka.", "Modrá je smutek. Žlutá je rohlík.", "Umění bolí. Hlavně když ti stojan spadne na nohu."] },
+    { "id": "nota", "jmeno": "Paní učitelka Notičková", "hlas": 235, "x": 3.9, "z": -2.3, "u": 150, "dal": 1, "obleceni": { "vrch": "#3f6f9a", "triko": "saty", "barva2": "#f0c545", "vlasy": "#8f5a30", "strih": "drdol" }, "hlasky": ["A ráz, a dva… tam nekoukej, tam je okno.", "Každý má sluch. Někdo ho má schovaný."] },
+    { "id": "trubka", "jmeno": "Kubík s trubkou", "hlas": 310, "x": 5, "z": 0.38, "u": 0, "sedi": true, "dal": 1, "obleceni": { "vrch": "#c8402f", "vlasy": "#5a3a26", "vyska": 0.88 }, "hlasky": ["Cvičím dvě hodiny denně. Sousedi už se odstěhovali.", "Umím tři tóny! Chcete slyšet všechny čtyři?"] }
+  ],
+  "pozdrav": ["Vítej v chrámu umění. Boty si očisti, barvu ne.", "Pojď dál! Plátno se bojí víc než ty."], "noc": "Múzy chodí po desáté. My na ně čekáme s čajem.",
+  "reci": [[["trubka", "Tú!"], ["nota", "Kubíku, to bylo krásné."], ["trubka", "To mi kručelo v břiše."]], [["stetec", "Kdo mi snědl zátiší?"], ["trubka", "Bylo tam jen jedno jablko…"]]],
+  "cinnosti": [
+    { "co": "obraz", "klic": "galerie", "x": -2.4, "z": -0.8, "r": 0.9, "text": "Malovat prstem", "kdo": "stetec", "mista": [[0, 1.6, -4.96, 1.5, 0], [-1.65, 1.6, -4.96, 1.1, 0], [1.65, 1.6, -4.96, 1.1, 0]], "ram": "#b98a3a", "nadpis": "Velké dílo", "barva": "#e0b98a", "pokyn": ["Zavři oči. Teď je otevři, jinak to nepůjde. A maluj!"], "data": { "pozadi": "#fdfaf0", "ram": "#b98a3a", "barvy": ["#26272d", "#c8402f", "#e0862f", "#f0c545", "#5d9a55", "#3f7fb5", "#6b3fa0", "#d8607c", "#8a5a38", "#ffffff"], "hotovo": "Pověsit na zeď", "zpet": "Zpět", "smazat": "Nové plátno" }, "hotovo": "Obraz visí v galerii! Vejdou se tam tři nejnovější.", "docasne": "Obraz visí, ale jen do zavření hry. V telefonu už není místo.", "pochvala": ["Pláču! Buď je to umění, nebo cibule od Kubíka.", "Vidím v tom celou Kaplici. A kousek Netřebic.", "Odvážné. Muzeum volalo. Ptalo se, kdo volá."] },
+    { "co": "hra", "x": 5.1, "z": -2.3, "r": 0.85, "text": "Zahrát na piano", "kdo": "nota", "komentare": ["Klavír si dá kapesník. Ale zkus to znovu!", "Dobré! Rytmus šel vedle a ty rovně.", "Krásně! Kubík přestal troubit, to se nestalo rok.", "Bravo! Na besídce hraješ první."],
+      "popis": { "hra": "klavir", "nadpis": "Hodina klavíru", "barva": "#a9c4d9", "odmena": [5, 10, 16], "jak": "Noty padají shora. Klepni na klávesu, když nota dorazí ke žluté čáře.", "data": { "vyber": "Co budeme cvičit?", "hraj": "Klepni na klávesu, když nota dopadne na žlutou čáru.", "jentak": "Jen tak si hrát", "konec": "Zahráno správně {kolik} z {z} tónů.", "prahy": [0.4, 0.65, 0.88], "pisne": [
+        { "jmeno": "Holka modrooká", "doba": 0.42, "noty": [[7, 1], [4, 1], [4, 2], [5, 1], [2, 1], [2, 2], [0, 1], [2, 1], [4, 1], [5, 1], [7, 1], [7, 1], [7, 2], [7, 1], [4, 1], [4, 2], [5, 1], [2, 1], [2, 2], [0, 1], [4, 1], [7, 1], [7, 1], [0, 4]] },
+        { "jmeno": "Stupnice nahoru a dolů", "doba": 0.36, "noty": [[0, 1], [2, 1], [4, 1], [5, 1], [7, 1], [9, 1], [11, 1], [12, 2], [12, 1], [11, 1], [9, 1], [7, 1], [5, 1], [4, 1], [2, 1], [0, 3]] }
+      ] } } },
+    { "co": "rozhovor", "x": -4.7, "z": 1.9, "r": 0.9, "text": "Prohlédnout rozdělaný obraz", "kdo": "stetec", "uvod": ["To je „Zátiší s nervy“. Maluju ho už šest let."], "konec": "Hezké. Tak já jdu", "otazky": [["Co na něm je?", "Zatím ticho. Miska přijde na jaře."], ["Kolik stojí?", "Všechno. Hlavně čas."], ["Kde je to jablko?", "Zeptej se Kubíka."]] },
+    { "co": "drobnost", "x": 3.2, "z": -3.1, "r": 0.8, "text": "Zazpívat do mikrofonu", "zvuk": "potlesk", "vety": ["Lá lá lá! Sklenice přežila. Publikum taky.", "Zazněl tón, který v notách není. Zatím.", "Mikrofon nebyl zapojený. Tleskají ti právě proto."] }
+  ]
+}

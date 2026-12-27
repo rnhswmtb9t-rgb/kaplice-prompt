@@ -1,0 +1,20 @@
+{
+  "popis": "KŘÍŽEK, kola a sport. Prodejna uvnitř je vymyšlená.",
+  "jmeno": "KŘÍŽEK, kola a sport", "dvere": { "x": -268.53, "z": 38.76, "u": -1.14 }, "rozmer": [13, 9.6, 4], "lista": "#a8342c",
+  "barvy": { "podlaha": "#8f979c", "spara": "#737b80", "stena": "#f4f0e4", "pas": "#a8342c", "pozadi": "#241816" },
+  "nabytek": [
+    ["kolo", -5.6, -0.6, 90, { "hex": "#3f7fb5" }], ["kolo", -5.6, 0.7, 90, { "hex": "#5d9a55" }], ["kolo", -5.6, 2, 90, { "hex": "#e0b13f" }], ["ponk", 1.8, -4.35, 0], ["naradiZed", 1.8, -4.77, 0], ["pult", 4.9, -1.2, -90, { "w": 3, "hex": "#a8342c", "hex2": "#4a2320" }], ["regal", 4.9, -4.5, 0, { "w": 2.6, "veci": "helma", "hex": "#c9ccce" }], ["regal", -4.8, -4.5, 0, { "w": 2.8, "veci": "boty", "hex": "#c9ccce" }], ["bedna", 5.9, 2.2, 0], ["stojanSaty", 2.4, 2.6, 0], ["zrcadloZed", 6.47, 3.4, -90], ["kytka", -5.9, 4.1, 0], ["krabice", -2.7, -4.3, 12], ["okno", -6.47, 0.7, 90], ["hodiny", 3.3, -4.77, 0, { "y": 2.7 }]
+  ],
+  "napisy": [["KŘÍŽEK", -4.8, 2.75, -4.76, 2.2, 0.5, "#a8342c", "#fffaf0"], ["DÍLNA", 1.8, 2.75, -4.76, 1.5, 0.42, "#33475f", "#ffffff"], ["SLEVA NA VZDUCH\nDO PNEUMATIK", 6.46, 2.3, 0.4, 2.2, 0.75, "#f0c545", "#3a2f1f", -90]],
+  "lide": [
+    { "id": "sroubek", "jmeno": "Mechanik Šroubek", "hlas": 135, "x": 0.4, "z": -3.2, "u": 160, "dal": 1, "obleceni": { "vrch": "#3f5f7a", "spodek": "#33475f", "vlasy": "#3a2c26", "vous": "bradka", "pokryvka": "ksiltovka", "barva2": "#a8342c" }, "hlasky": ["Kolo má dvě kola. Proto se tomu říká kolo. Nikdo neví proč.", "Šlape? Nešlape? Tak na mě nekoukej a šlapej.", "Řetěz se maže olejem. Ne máslem. Už jsem to viděl."] },
+    { "id": "sportovkyne", "jmeno": "Prodavačka Sprintová", "hlas": 245, "x": 5.6, "z": -1.2, "u": 90, "obleceni": { "vrch": "#a8342c", "vlasy": "#c98f4a", "strih": "culik", "triko": "mikina" }, "hlasky": ["Dres vám zrychlí jízdu. Hlavně k zrcadlu.", "Lyže v létě? Máme. Sníh v létě? Nemáme."] }
+  ],
+  "pozdrav": ["Nazdar! Kolo ti přelakuju, než řekneš cyklostezka.", "Vítej v KŘÍŽKU! Tady i kopce vypadají rovněji."], "noc": "Svítíme. Doporučuju to i na kole.",
+  "reci": [[["sportovkyne", "Šroubku, zase ti zbyl šroubek!"], ["sroubek", "To není zbytek. To je podpis."]], [["sroubek", "Kdo tu ohnul to kolo?"], ["sportovkyne", "To je lehátko."]]],
+  "cinnosti": [
+    { "co": "kolo", "x": -1.4, "z": -0.1, "w": 1.6, "text": "Přelakovat kolo", "textDily": "Přidat díly na kolo", "dilyMisto": [1.8, -3.3], "kdo": "sroubek", "stojan": [-1.4, 0.35, -1.6, 90], "cena": 10, "nadpis": "Jakou barvu?", "nadpisDily": "Co na kolo přidáme?", "mas": "Tuhle máš", "lakovat": "Přelakovat", "pridat": "Namontovat", "sundat": "Sundat", "barvy": [["#d8483a", "Hasičská"], ["#3f7fb5", "Malše"], ["#5d9a55", "Blančák"], ["#f0c545", "Rohlíková"], ["#26272d", "Půlnoční"], ["#f1ead8", "Kozí"], ["#d8607c", "Malinová"], ["#6b3fa0", "Fialka"], ["#e0862f", "Pomeranč"], ["#7dd8c0", "Mátová"]], "dily": { "blatniky": ["Blatníky", 12], "kosik": ["Košík s jablkem", 15], "zvonek": ["Zvonek", 8], "vlajka": ["Vlaječka", 6] }, "nalakovano": ["Fššš! Hotovo. Schne to za jízdy.", "Paráda. Teď tě strážník uvidí ještě dřív.", "Nová barva, o pět kilometrů v hodině rychlejší. Pocitově."], "pridano": ["Sedí jak přišité. Je to přišroubované, neboj.", "Hotovo! Venku na tebe kolo čeká."], "sundano": ["Dole. Kdybys to chtěl zpátky, víš kde jsem."] },
+    { "co": "drobnost", "x": 5.6, "z": 3.4, "r": 0.95, "text": "Zapózovat s novou helmou", "zvuk": "svist", "vety": ["V zrcadle stojí vítěz etapy. Kterékoli.", "Aerodynamický profil: skoro jako kapr.", "Helma sedí. Účes už nikdy."], "odpovi": "sportovkyne", "odpoved": "Sluší! Zrcadlo taky neprotestovalo." },
+    { "co": "rozhovor", "x": 0.4, "z": -2.2, "r": 0.9, "text": "Mluvit se Šroubkem", "kdo": "sroubek", "uvod": ["Povídej. Ruce mám plné, uši volné."], "konec": "Díky, jedu", "otazky": [["Jak jezdit rychleji?", "Z kopce. Je to staré tajemství cechu."], ["K čemu je zvonek?", "Cinkne na lidi před tebou sám. Je slušnější než ty."], ["Opravíš i auto?", "Auto je kolo, co mělo moc jídla. Ne."]] }
+  ]
+}

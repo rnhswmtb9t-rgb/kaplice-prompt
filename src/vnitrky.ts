@@ -4,9 +4,17 @@ import obchody from '../data/obchody.json';
 import kavarna from '../data/kavarna.json';
 import type { Fyzika } from './fyzika';
 import type { Hrac } from './hrac';
+import type { Album } from './album';
 import type { Jizda } from './jizda';
+import { UpravaKola } from './kolo';
 import type { Kamera } from './kamera';
 import { Hotel, HotelPokoj } from './hotel';
+import { HRY } from './hry';
+import { PanelHer } from './hry/panel';
+import { VECI } from './hry/veci';
+import { Mistnost, type DataMistnosti } from './mistnost';
+import { Pamet } from './pamet';
+import { Zakazky } from './zakazky';
 import hotel from '../data/hotel.json';
 import benzinka from '../data/benzinka.json';
 import bar from '../data/bar.json';
@@ -46,23 +54,29 @@ import { zvonek } from './zvuky';
 export interface Vnitrek { readonly jmeno?: string; readonly zpet?: { kam: string; text: string }; readonly pokoj: Pokoj; readonly zaneprazdnen: boolean; readonly plave?: boolean; vstup(): void; smiVen(odejdi: () => void): boolean; ven(): void; zavri(): void; obnov(dt: number): void; prednost?: { text: string; udelej: () => void } | null; akce?(): { hlavni: { text: string; udelej: () => void } | null; vedlejsi: { text: string; udelej: () => void } } | null; zaber?(): Zaber | null }
 // Záběr kamery na plátno v kině: střed, jak velké místo se má vejít, výška oka a nejmenší vzdálenost
 export interface Zaber { x: number; y: number; z: number; sirka: number; vyska: number; oko: number; aspon: number }
-export interface SvetUvnitr { h: Hrac; ui: Rozhrani; postava: Postava; prusvih: Prusvih; rozhovor: Rozhovor; nakup: Nakup; zvuky: () => boolean; vibruj: (ms: number) => void; hodina: () => number; nastavHodinu: (h: number) => void; prejdi: (kam: string, mezitim?: () => void) => void; povidej: (id: string, n: Nekdo) => void; obrazek: (id: string) => string; obrazekTvaru: (klic: string, g: () => Tvar) => string; bublina: (kdo: Nekdo, text: string, cas?: number) => void; volno: (x: number, z: number) => boolean; sipky: () => void; holic: () => Satnik }
+// Výhled na město shora: místo oka, směr a text tlačítka zpátky
+export interface Vyhled { x: number; y: number; z: number; uhel: number; text: string }
+export interface SvetUvnitr { h: Hrac; ui: Rozhrani; postava: Postava; prusvih: Prusvih; rozhovor: Rozhovor; nakup: Nakup; zvuky: () => boolean; vibruj: (ms: number) => void; hodina: () => number; nastavHodinu: (h: number) => void; prejdi: (kam: string, mezitim?: () => void) => void; povidej: (id: string, n: Nekdo) => void; obrazek: (id: string) => string; obrazekTvaru: (klic: string, g: () => Tvar) => string; bublina: (kdo: Nekdo, text: string, cas?: number) => void; volno: (x: number, z: number) => boolean; sipky: () => void; holic: () => Satnik; hry: PanelHer; pamet: Pamet; venku: { zakazky: Zakazky; mise: Mise; vyhled: (v: Vyhled) => void; kolo: UpravaKola; album: Album; oblec: (klic: string, v: string) => void; kreslic: THREE.WebGLRenderer } }
 interface Svet { h: Hrac; ui: Rozhrani; postava: Postava; prusvih: Prusvih; mise: Mise; jizda: Jizda; nastroje: Nastroje; obloha: Obloha; kamera: Kamera; ovladani: Ovladani; fyzika: Fyzika; mapa: Mapa; scena: THREE.Scene; kreslic: THREE.WebGLRenderer; zvuky: () => boolean; vibruj: (ms: number) => void }
 
 const T = obchody.texty, KROK = 1 / 60, $ = (id: string) => document.getElementById(id)!, vyber = <X>(a: X[]) => a[Math.floor(Math.random() * a.length)];
-export const DVERE = [...Object.entries(obchody.obchody).map(([id, o]) => ({ id, jmeno: o.jmeno, ...o.dvere })), ...[['kavarna', kavarna], ['hotel', hotel], ['benzinka', benzinka], ['telocvicna', telocvicna], ['bar', bar], ['bistro', bistro], ['lazne', lazne], ['hospoda', hospoda], ['strih', strih]].map(([id, d]) => ({ id: id as string, jmeno: (d as typeof kavarna).jmeno, ...(d as typeof kavarna).dvere }))];
+// Místnosti postavené z dat: každý soubor v data/mistnosti je jedna
+const MISTNOSTI = Object.entries(import.meta.glob('../data/mistnosti/*.json', { eager: true, import: 'default' }) as Record<string, DataMistnosti>).map(([cesta, d]) => [cesta.split('/').pop()!.replace('.json', ''), d] as const);
+export const DVERE = [...Object.entries(obchody.obchody).map(([id, o]) => ({ id, jmeno: o.jmeno, ...o.dvere })), ...[['kavarna', kavarna], ['hotel', hotel], ['benzinka', benzinka], ['telocvicna', telocvicna], ['bar', bar], ['bistro', bistro], ['lazne', lazne], ['hospoda', hospoda], ['strih', strih], ...MISTNOSTI].map(([id, d]) => ({ id: id as string, jmeno: (d as typeof kavarna).jmeno, ...(d as typeof kavarna).dvere }))];
 // Podle čeho se která místnost postaví. Staví se až při prvním vstupu.
-const STAVBA: Record<string, (s: SvetUvnitr, f: Fyzika) => Vnitrek> = { lazne: (s, f) => new LazneUvnitr(s, f), kavarna: (s, f) => new Kavarna(s, f), hotel: (s, f) => new Hotel(s, f), hotelPokoj: (s, f) => new HotelPokoj(s, f), benzinka: (s, f) => new Benzinka(s, f), telocvicna: (s, f) => new Telocvicna(s, f), bar: (s, f) => new Bar(s, f), bistro: (s, f) => new BistroUvnitr(s, f), kino: (s, f) => new Kino(s, f), hospoda: (s, f) => new Hospoda(s, f, s.sipky), strih: (s, f) => new Strih(s, f) };
+const STAVBA: Record<string, (s: SvetUvnitr, f: Fyzika) => Vnitrek> = { lazne: (s, f) => new LazneUvnitr(s, f), kavarna: (s, f) => new Kavarna(s, f), hotel: (s, f) => new Hotel(s, f), hotelPokoj: (s, f) => new HotelPokoj(s, f), benzinka: (s, f) => new Benzinka(s, f), telocvicna: (s, f) => new Telocvicna(s, f), bar: (s, f) => new Bar(s, f), bistro: (s, f) => new BistroUvnitr(s, f), kino: (s, f) => new Kino(s, f), hospoda: (s, f) => new Hospoda(s, f, s.sipky), strih: (s, f) => new Strih(s, f), ...Object.fromEntries(MISTNOSTI.map(([id, d]) => [id, (s: SvetUvnitr, f: Fyzika) => new Mistnost(s, f, d)])) };
 
 export class Vnitrky {
-  uvnitr: Vnitrek | null = null; kde: (typeof DVERE)[number] | null = null; readonly nakup: Nakup; private hotove = new Map<string, Vnitrek>(); private pobliz: (typeof DVERE)[number] | null = null; private misto: Misto | null = null; private prechod = 0; private svet: SvetUvnitr; private rohozky: THREE.Mesh;
+  uvnitr: Vnitrek | null = null; kde: (typeof DVERE)[number] | null = null; readonly nakup: Nakup; readonly hry: PanelHer; readonly pamet = new Pamet(); readonly zakazky: Zakazky; private hotove = new Map<string, Vnitrek>(); private pobliz: (typeof DVERE)[number] | null = null; private misto: Misto | null = null; private prechod = 0; private svet: SvetUvnitr; private rohozky: THREE.Mesh;
+  vyhled: Vyhled | null = null; private sklonVyhledu = 0; private zblizka = 58;
   sipky: () => void = () => {};      // hra v šipky u terče v hospodě; dosadí ji main.ts
-  holic!: () => Satnik;      // výběr účesu v holičském křesle; dosadí ho main.ts
+  readonly kolo: UpravaKola; holic!: () => Satnik;      // výběr účesu v holičském křesle; dosadí ho main.ts
   povidej: (id: string, n: Nekdo) => void = () => {};      // rozhovor s hlavní postavou, která je uvnitř; dosadí ho main.ts
   private platno = 0; private zaber: Zaber | null = null; private ktera = ''; private zbytek = 0; private sklon = 0.72; private odstup = 8.5; private blizko = 1; private cil = new THREE.Vector3(); private smer = { x: 0, z: 0 }; private ticho = 0;
   constructor(private s: Svet) {
-    const { h, ui, postava, prusvih, zvuky, vibruj, kreslic } = s, obrazekTvaru = (klic: string, g: () => Tvar) => fotkaTvaru(klic, g, kreslic), obrazek = (id: string) => obrazekTvaru(id, () => tvarZbozi(id));
-    this.nakup = new Nakup({ h, ui, zvuky }, obrazek); this.svet = { h, ui, postava, prusvih, rozhovor: s.mise.rozhovor, nakup: this.nakup, zvuky, vibruj, hodina: () => s.obloha.hodina, nastavHodinu: (q) => { s.obloha.hodina = q; }, prejdi: (kam, mezitim) => this.pres(() => { mezitim?.(); this.vejdiHned(kam); }), povidej: (id, n) => this.povidej(id, n), obrazek, obrazekTvaru, bublina: (n, text, cas) => { this.ticho = (cas ?? 3) + 4; ui.bublina(text, n.f.kde, cas); }, volno: (x, z) => this.jeVMistnosti(x, z) && s.fyzika.jeVolno(x, PATRO + 0.05, z), sipky: () => this.sipky(), holic: () => this.holic() };
+    const { h, ui, postava, prusvih, zvuky, vibruj, kreslic } = s, obrazekTvaru = (klic: string, g: () => Tvar) => fotkaTvaru(klic, g, kreslic), obrazek = (id: string) => obrazekTvaru(id, () => VECI[id]?.() ?? tvarZbozi(id));
+    this.nakup = new Nakup({ h, ui, zvuky }, obrazek); this.hry = new PanelHer({ zvuky, vibruj, vydelej: (n) => prusvih.vydelej(n), obrazek, pust: () => s.ovladani.pust() }, HRY); this.zakazky = new Zakazky({ h, mise: s.mise, prusvih, ui, zvuky, vibruj });
+    this.kolo = new UpravaKola(this.pamet, s.jizda); this.svet = { hry: this.hry, pamet: this.pamet, venku: { kreslic, kolo: this.kolo, album: s.nastroje.fotak.album, oblec: (k, v) => this.holic().oblec(k, v), zakazky: this.zakazky, mise: s.mise, vyhled: (v) => { this.vyhled = v; $('skok').hidden = true; this.s.ui.schovejBublinu(); s.kamera.uhel = v.uhel; this.sklonVyhledu = -0.12; this.zblizka = 58; } }, h, ui, postava, prusvih, rozhovor: s.mise.rozhovor, nakup: this.nakup, zvuky, vibruj, hodina: () => s.obloha.hodina, nastavHodinu: (q) => { s.obloha.hodina = q; }, prejdi: (kam, mezitim) => this.pres(() => { mezitim?.(); this.vejdiHned(kam); }), povidej: (id, n) => this.povidej(id, n), obrazek, obrazekTvaru, bublina: (n, text, cas) => { this.ticho = (cas ?? 3) + 4; ui.bublina(text, n.f.kde, cas); }, volno: (x, z) => this.jeVMistnosti(x, z) && s.fyzika.jeVolno(x, PATRO + 0.05, z), sipky: () => this.sipky(), holic: () => this.holic() };
     // Rohožka před dveřmi, aby bylo vidět, kudy se chodí dovnitř
     this.rohozky = dil(slep(...DVERE.map((d) => { const m = new THREE.Matrix4().makeRotationY(d.u).setPosition(d.x, s.mapa.vyska(d.x, d.z) + 0.06 + ((d as { plus?: number }).plus ?? 0), d.z); return slep(barva(new THREE.BoxGeometry(1.7, 0.05, 1), '#c9501f'), barva(new THREE.BoxGeometry(1.46, 0.06, 0.76), '#f0c545'), ...[-0.42, 0, 0.42].map((x) => barva(new THREE.CylinderGeometry(0.17, 0.17, 0.065, 3).rotateY(0).translate(x, 0, 0), '#c9501f'))).applyMatrix4(m); }))); this.rohozky.castShadow = false; s.scena.add(this.rohozky);
     const tl = $('dvere-tl'); tl.addEventListener('pointerdown', (e) => { e.preventDefault(); this.stisk(); }); $('vstat-tl').addEventListener('pointerdown', (e) => { e.preventDefault(); if (!ui.otevreno) this.uvnitr?.akce?.()?.vedlejsi.udelej(); });
@@ -74,7 +88,7 @@ export class Vnitrky {
 
   // Tlačítko (nebo klávesa F). Vrací false, když tu není co udělat.
   stisk() {
-    if (this.prechod || this.s.ui.otevreno || this.uvnitr?.zaneprazdnen) return !!this.uvnitr; if (!this.uvnitr) { if (!this.pobliz) return false; this.vejdi(this.pobliz.id); return true; }
+    if (this.vyhled && !this.s.ui.otevreno) { this.vyhled = null; $('skok').hidden = false; this.s.kamera.uhel = 0; return true; } if (this.prechod || this.s.ui.otevreno || this.uvnitr?.zaneprazdnen) return !!this.uvnitr; if (!this.uvnitr) { if (!this.pobliz) return false; this.vejdi(this.pobliz.id); return true; }
     const a = this.uvnitr.akce?.(); if (a) (a.hlavni ?? a.vedlejsi).udelej(); else if (this.uvnitr.prednost) this.uvnitr.prednost.udelej(); else this.misto?.udelej(); return true;
   }
   // Obrazovka na chvilku ztmavne a mezitím se místo vymění.
@@ -89,19 +103,27 @@ export class Vnitrky {
   }
   odejdi() { const zpet = this.uvnitr?.zpet; if (zpet) { this.pres(() => this.vejdiHned(zpet.kam)); return; } if (this.uvnitr?.smiVen(() => this.pres(() => this.venHned()))) this.pres(() => this.venHned()); }
   venHned() {
-    const { h, postava, kamera, scena, ovladani, fyzika } = this.s, d = this.kde; if (!d || !this.uvnitr) return; this.uvnitr.ven(); this.uvnitr = null; this.kde = null; postava.naradi = null; postava.pridejDo(scena); document.documentElement.classList.remove('uvnitr', 'sedi'); $('vstat-tl').hidden = $('dvere-tl').hidden = true; ovladani.pust();
-    h.presun(d.x, d.z); if (!fyzika.jeVolno(h.poloha.x, h.poloha.y + 0.1, h.poloha.z)) h.naUlici(); h.natoceni = kamera.uhel = d.u; kamera.skoc(h.poloha);
+    const { h, postava, kamera, scena, ovladani, fyzika } = this.s, d = this.kde; this.vyhled = null; $('skok').hidden = false; if (!d || !this.uvnitr) return; this.uvnitr.ven(); this.uvnitr = null; this.kde = null; postava.naradi = null; postava.pridejDo(scena); document.documentElement.classList.remove('uvnitr', 'sedi'); $('vstat-tl').hidden = $('dvere-tl').hidden = true; ovladani.pust();
+    h.presun(d.x, d.z); if (!fyzika.jeVolno(h.poloha.x, h.poloha.y + 0.1, h.poloha.z)) h.naUlici(); h.natoceni = d.u;
+    // Kamera přímo za zády by byla ve zdi domu, tak se natočí stranou tam, kde je za hráčem volno.
+    let nej = 0; kamera.uhel = d.u; for (const o of [0, 0.7, -0.7, 1.1, -1.1, 1.45, -1.45]) { const u = d.u + o, v = fyzika.volno({ x: h.poloha.x, y: h.poloha.y + 1.5, z: h.poloha.z }, { x: Math.sin(u), y: 0.2, z: Math.cos(u) }, 5); if (v > nej + 0.5) { nej = v; kamera.uhel = u; } } kamera.skoc(h.poloha);
   }
   // „Zasekl jsem se“ uvnitř vrátí ke dveřím místnosti.
-  keDverim() { const v = this.uvnitr!, p = v.pokoj; (v as { vstan?: () => void }).vstan?.(); this.s.h.postav(p.stred.x + p.dvere, PATRO + 0.05, p.stred.z + p.h / 2 - 1.1); }
+  keDverim() { this.vyhled = null; $('skok').hidden = false; const v = this.uvnitr!, p = v.pokoj; (v as { vstan?: () => void }).vstan?.(); this.s.h.postav(p.stred.x + p.dvere, PATRO + 0.05, p.stred.z + p.h / 2 - 1.1); }
   private tlacitko(id: string, text: string | null) { const e = $(id); e.hidden = !text; if (text && e.textContent !== text) e.textContent = text; }
 
   // Venku: když je hráč pěšky u dveří, nabídne se vstup.
-  obnovVenku(hraje: boolean) {
+  obnovVenku(hraje: boolean, dt: number) {
+    this.zakazky.obnov(dt, hraje && !this.s.ui.otevreno && !this.prechod);
     const { h, jizda, ui } = this.s, k = h.poloha; this.pobliz = hraje && !jizda.aktivni && !ui.otevreno ? DVERE.find((d) => Math.hypot(d.x - k.x, d.z - k.z) < 1.9 && k.y < PATRO / 2) ?? null : null;
     this.tlacitko('dvere-tl', this.pobliz && T.vejit.replace('{kam}', this.pobliz.jmeno)); if (this.pobliz) $('mluv').hidden = $('nasednout').hidden = true;
   }
 
+  // Rozhlížení z věže: kamera stojí na ochozu, tahem se otáčí a dvěma prsty přibližuje. Město kreslí main.ts.
+  rozhled(dt: number) {
+    const v = this.vyhled!, { kamera: k, ovladani: o, ui, mise } = this.s, oko = k.oko, c = 0.0042 * k.citlivost * this.zblizka / 58; o.obnov(); o.skok = false; k.uhel -= o.pohled.x * c + (ui.otevreno ? 0 : o.smer.x * dt * 0.8); this.sklonVyhledu = Math.max(-1.05, Math.min(0.35, this.sklonVyhledu - o.pohled.y * c)); this.zblizka = Math.max(14, Math.min(66, this.zblizka * (1 + o.priblizeni * 0.003))); o.pohled.x = o.pohled.y = o.priblizeni = 0;
+    oko.position.set(v.x, v.y, v.z); oko.rotation.set(this.sklonVyhledu, k.uhel, 0, 'YXZ'); if (Math.abs(oko.fov - this.zblizka) > 0.01) { oko.fov = this.zblizka; oko.updateProjectionMatrix(); } oko.updateMatrixWorld(); this.tlacitko('dvere-tl', ui.otevreno ? null : v.text); mise.rozhovor.obnov(dt); $('vstat-tl').hidden = true;
+  }
   // Celý snímek uvnitř: pohyb, kamera, tlačítka a kreslení místnosti.
   snimek(dt: number) {
     const v = this.uvnitr!, { h, ui, ovladani, kamera, postava, mise, kreslic } = this.s, p = v.pokoj, stoji = ui.otevreno || v.zaneprazdnen || !!this.prechod, sedi = !!v.akce?.(), o = ovladani; spolecne.uNoc.value = 0; o.obnov();

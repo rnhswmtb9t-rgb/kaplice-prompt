@@ -1,0 +1,21 @@
+{
+  "popis": "SECOND HAND v Masné. Uvnitř tři koše plné pokladů do Postavičky.",
+  "jmeno": "SECOND HAND", "dvere": { "x": 59.95, "z": 42.72, "u": 1.83 }, "posun": [2, 6], "rozmer": [11.5, 9, 3.4], "lista": "#8a5a7a",
+  "barvy": { "podlaha": "#b58a5f", "spara": "#8f6a45", "stena": "#efe6d6", "pas": "#8a5a7a", "pozadi": "#22171f" }, "nastaveni": { "dlazdice": 0.5 },
+  "nabytek": [
+    ["hromadaHadru", -3.6, -0.6, 0], ["hromadaHadru", -1.2, -0.9, 40], ["hromadaHadru", 1.2, -0.6, 80], ["stojanSaty", -4.3, 2.6, 90], ["stojanSaty", -2, -3.9, 0], ["stojanSaty", 0.2, -3.9, 0], ["pult", 4, -2.4, 0, { "w": 2.4, "hex": "#8a5a7a", "hex2": "#4a3044" }], ["regal", -4.7, -4.2, 0, { "w": 1.9, "veci": "boty", "hex": "#b98a55" }], ["skrin", 2.1, -4.15, 0, { "hex": "#a8744a" }], ["regal", 4.4, -4.2, 0, { "w": 2, "veci": "hadry", "hex": "#b98a55" }], ["zrcadloZed", 5.72, 0.6, -90], ["zidle", 0.6, 3.2, 90], ["vesak", 5.2, 3.8, 0], ["kytka", -5.2, 4, 0], ["koberec", -1.2, 0.6, 0, { "w": 5.6, "d": 1.3, "hex": "#a8443a", "hex2": "#f0d9a8" }], ["okno", -5.72, 0.4, 90]
+  ],
+  "napisy": [["SECOND HAND", -1, 2.6, -4.46, 3, 0.5, "#8a5a7a", "#fff3e0"], ["CO VYLOVÍŠ,\nTO MÁŠ", 5.71, 2.55, -1.4, 1.7, 0.65, "#f0c545", "#4a3044", -90]],
+  "lide": [
+    { "id": "molova", "jmeno": "Paní Molová", "hlas": 210, "x": 4, "z": -3.3, "u": 180, "obleceni": { "vrch": "#6b3fa0", "vlasy": "#e8e4d6", "strih": "afro", "bryle": "hvezdy", "krk": "retez" }, "hlasky": ["Všechno už někdo nosil. A přežil to.", "Móda se vrací. Tahle přijela taxíkem.", "Moli jsou taky zákazníci. Jen neplatí."] },
+    { "id": "kupka", "jmeno": "Zákaznice Kupková", "hlas": 270, "x": -3.5, "z": 3.4, "u": -100, "dal": 1, "obleceni": { "vrch": "#3f9d9b", "barva2": "#f0c545", "triko": "havaj", "vlasy": "#7a5134", "pokryvka": "slamak", "doplnky": ["taska"] }, "hlasky": ["Ten svetr jsem darovala v březnu. V květnu jsem si ho koupila.", "Hledám druhou rukavici. Devět let."] }
+  ],
+  "pozdrav": ["Vítej, zlato! Vyhrň si rukávy. Kdo hrabe, ten se obleče.", "Ahoj! Dneska přišly tři pytle. Dva z nich voní."], "noc": "Večer se hrabe nejlíp. Není vidět na cenovky.",
+  "reci": [[["kupka", "Nemáte to o číslo větší?"], ["molova", "To je ubrus."], ["kupka", "A o číslo menší?"]], [["molova", "Tenhle klobouk nosil slavný herec."], ["kupka", "Který?"], ["molova", "Slavný."]]],
+  "cinnosti": [
+    { "co": "kos", "x": -3.6, "z": 0.5, "r": 1.05, "kose": [[-1.2, 0.3], [1.2, 0.5]], "text": "Hrabat v koši (6 mincí)", "cena": 6, "barva": "#8a5a7a", "kdo": "molova", "poklady": ["shBaret", "shBeranice", "shKovboj", "shKorunka", "shUsi", "shHavaj", "shSobi", "shHvezdy", "shRetez", "shZvony"], "oblect": "Hned obléct", "nechat": "Do batohu", "nalez": "Vyloveno z koše! Ještě v něm čeká pokladů: {zbyva}.", "vBatohu": "Obléct si to můžeš kdykoli v Postavičce.", "vybrano": "Koše jsou vybrané, zlato! Teď se obleč a jdi to ukázat na náměstí.",
+      "slusi": ["Panečku! To je jak na tebe šitý. Bylo to šitý na mě.", "S tímhle tě pustí všude. Hlavně ven.", "Kupková zbledla závistí!"], "smetky": [["Jedna ponožka s ananasem. Druhou má někdo v Linci. Dvě mince zpátky.", 2], ["Utrhl se ti knoflík, co ani nebyl tvůj. Zkus to znovu.", 0], ["V kapse kabátu byly čtyři mince! Kabát ti nesedí, mince ano.", 4], ["Rukáv. Jen rukáv. Tři mince zpátky z lítosti.", 3]] },
+    { "co": "rozhovor", "x": 4, "z": -1.4, "w": 1.6, "text": "Mluvit s paní Molovou", "kdo": "molova", "uvod": ["Copak, broučku? Ptej se, já toho mám za sebou víc než ten kabát."], "konec": "Jdu hrabat", "otazky": [["Odkud to všechno je?", "Od lidí, co zhubli. A od lidí, co přestali doufat."], ["Co je nejvzácnější kousek?", "Papírová koruna. Patřila králi tří kousků dortu."], ["Vykupujete věci?", "Vykupuju příběhy. Hadry k nim dostávám zdarma."]] },
+    { "co": "drobnost", "x": 4.8, "z": 0.6, "r": 0.95, "text": "Otočka před zrcadlem", "zvuk": "svist", "vety": ["Otočka se povedla. Zrcadlo chce přídavek.", "Zepředu hvězda, zezadu záhada.", "Takhle vypadá sebevědomí za šest mincí."] }
+  ]
+}

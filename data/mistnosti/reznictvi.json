@@ -1,0 +1,27 @@
+{
+  "popis": "Řeznictví U KRKOVIČKY. Uvnitř se krájí šunka na váhu, vše je vymyšlené.",
+  "jmeno": "Řeznictví U KRKOVIČKY", "dvere": { "x": -543.63, "z": -289.21, "u": 1.07 }, "rozmer": [11.5, 8.6, 3.2], "lista": "#c9641f",
+  "barvy": { "podlaha": "#e4e0d6", "spara": "#b9b4a8", "stena": "#f8f6ee", "pas": "#c9641f", "pozadi": "#241409" },
+  "nabytek": [
+    ["vitrina", -2.4, -1.8, 0, { "w": 4.2 }], ["pult", 1.6, -1.8, 0, { "w": 2.4, "hex": "#f1ead8", "hex2": "#c9641f" }], ["vaha", 1.1, -1.8, 0, { "y": 1.02 }], ["uzeniny", -3, -4.1, 0], ["uzeniny", -0.8, -4.1, 0], ["lednice", 4.9, -3.8, 0], ["lednice", 3.9, -3.8, 0], ["regal", 5.4, 0.2, -90, { "w": 2.2, "veci": "sklenice", "hex": "#c99a62" }], ["stul", -0.4, 2.6, 0, { "w": 1.3, "hex": "#c99a62" }], ["stolicka", -0.4, 3.5, 0], ["kos", -5.1, 3.6, 0], ["okno", -5.72, 0.8, 90], ["hodiny", 1.6, -4.27, 0, { "y": 2.6 }], ["kytka", 5.1, 3.7, 0]
+  ],
+  "napisy": [["U KRKOVIČKY", -1.9, 2.75, -4.26, 2.8, 0.44, "#c9641f", "#fffaf0"], ["MŮŽE BÝT\nO DEKO VÍC?", 5.71, 2.5, 2, 1.7, 0.65, "#c9641f", "#fffaf0", -90]],
+  "lide": [
+    { "id": "krkovicka", "jmeno": "Řezník Krkovička", "hlas": 100, "x": 1.6, "z": -2.75, "u": 180, "obleceni": { "vrch": "#f6f3ea", "vlasy": "#7a5134", "vous": "knir", "sirka": 1.25, "doplnky": ["zastera"], "pokryvka": "ksiltovka", "barva2": "#c9641f" }, "hlasky": ["Deset deka je deset deka. Dvanáct je taky deset, ale s láskou.", "Moje váha má jen jednu chybu. Je přesná.", "Šunka se krájí tak tenká, aby šlo přečíst noviny. Dobré zprávy."] },
+    { "id": "dekova", "jmeno": "Paní Deková", "hlas": 240, "x": -3.2, "z": 0.6, "u": 10, "dal": 1, "obleceni": { "vrch": "#5d9a7a", "vlasy": "#a7a39b", "doplnky": ["drdol", "taska"] }, "hlasky": ["Já jen koukám. Už půl hodiny. Tamten párek koukal první.", "Vezmu deset deka. Ale až mi řeknete, z čeho byly minule."] }
+  ],
+  "pozdrav": ["Dobrej den! Co to bude? A kolik deka navíc?", "Vítej U KRKOVIČKY. Fronta začíná u paní Dekové a tam taky končí."], "noc": "Večerní párek? Ale jistě. Doktoři spí.",
+  "reci": [[["dekova", "Je to čerstvé?"], ["krkovicka", "Tak čerstvé, že to o sobě ještě neví."]], [["krkovicka", "Může být o deko víc?"], ["dekova", "Může být o korunu míň?"]]],
+  "texty": { "sednout": "Přisednout" },
+  "nabidka": [
+    { "id": "parekR", "jmeno": "Horký párek U PULTU", "cena": 5, "druh": "parek", "barva": "#c8603f", "teply": true, "dousek": ["Křupl! Přesně tak, jak má.", "Hořčice na nose. Klasika.", "Paní Deková závidí."], "konec": "Zmizel. Zůstal tácek a vzpomínka." },
+    { "id": "sekanaR", "jmeno": "Sekaná V HOUSCE", "cena": 6, "druh": "tortilla", "barva": "#a8663a", "dousek": ["Tlustý plátek. Skoro jako kniha.", "Houska se sotva drží. Ty taky."], "konec": "Dočteno. Teda dojezeno." },
+    { "id": "okurka", "jmeno": "Kvašák ze sudu", "cena": 2, "druh": "miska", "barva": "#6f9a3a", "barva2": "#e4dccb", "dousek": ["Křup! Slyšeli to až na nádraží."], "konec": "Kyselý úsměv. Doslova." }
+  ],
+  "objednat": { "x": -2.4, "z": -0.7, "w": 2.6 },
+  "cinnosti": [
+    { "co": "hra", "x": 1.7, "z": -0.75, "w": 1.2, "text": "Zkusit krájet šunku", "kdo": "krkovicka", "komentare": ["To nebyla šunka, to byla hádanka. Zkus to ještě.", "Dobrý začátek. Prsty máš všechny?", "Šikovné! Na deset deka máš oko.", "Mistře! Tu váhu můžu vyhodit!"],
+      "popis": { "hra": "krajeni", "nadpis": "Deset deka, prosím", "barva": "#e0b08a", "odmena": [5, 10, 16], "jak": "Nůž jezdí po šunce sem a tam. Klepni ve chvíli, kdy ukrojíš přesně tolik deka, kolik zákazník chce.", "data": { "zakaznici": ["Paní Deková", "Pan Hladový", "Hasič na svačinu", "Paní Kůrková", "Pan Baron"], "chteji": [10, 15, 20, 25, 30, 12, 18], "prahy": [6, 10, 13], "konec": "Body: {kolik} z {z}. Šunka to vzala s klidem.", "presne": ["Na deko přesně!", "Jak z váhy!", "To je oko!"], "skoro": ["Skoro. Zbytek je pro kočku.", "O kousek, ale vezmou to."], "vedle": ["To je spíš na svatbu.", "Tohle je vzorek, ne porce."] } } },
+    { "co": "rozhovor", "x": -3.2, "z": 1.7, "r": 0.85, "text": "Zeptat se paní Dekové", "kdo": "dekova", "uvod": ["Předbíhat se nebude! Aha, vy se jen ptáte."], "konec": "Tak hodně štěstí", "otazky": [["Na co čekáte?", "Až mu dojde trpělivost. Pak dává slevu."], ["Co doporučujete?", "Kvašák. Ten je tak kyselý, že vypadáte mladší."], ["Znáte řezníka dlouho?", "Od deseti deka výš."]] }
+  ]
+}

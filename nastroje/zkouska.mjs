@@ -7,11 +7,12 @@ import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cast as castMistnosti, POCET, zkusMistnost, zkusPrekryv } from './zkouska-mistnosti.mjs';
 const cast = process.argv[2];
 const ULICE = JSON.parse(readFileSync(new URL('./zkouska-ulice.json', import.meta.url)));      // nové ulice: trasy a místa pro volné běhání
 if (!cast) {
   // Nejvýš čtyři najednou, další část začne, až se uvolní místo.
-  const fronta = ['prujezd', 'silnice', 'pozar', 'stovka', 'golf', 'vnitrky', 'podniky', 'bar', 'hospoda', 'kino', 'procedury', 'strih', 'satnik', 'koza', 'liga', 'svetlo', 'svatba', 'kotlina', 'mise', 'lide', 'nastroje', 'mobil', 'chodci', 'jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti', 'mista', 'dvur', 'skoly', 'linecka', 'budejovicka', 'kostelni', 'domovy', 'skolni', 'oval', 'pumpa', 'belidlo', 'sumavska', 'siroka', 'pivovarska', ...Object.keys(ULICE)], kody = [];
+  const fronta = ['prujezd', 'silnice', 'pozar', 'stovka', 'golf', 'vnitrky', 'podniky', 'bar', 'hospoda', 'kino', 'procedury', 'strih', ...Array.from({ length: POCET }, (_, i) => `mistnosti-${i + 1}`), 'satnik', 'koza', 'liga', 'svetlo', 'svatba', 'kotlina', 'mise', 'lide', 'nastroje', 'mobil', 'chodci', 'jizda', 'robot-7', 'robot-99', 'ovladani', 'namesti', 'mista', 'dvur', 'skoly', 'linecka', 'budejovicka', 'kostelni', 'domovy', 'skolni', 'oval', 'pumpa', 'belidlo', 'sumavska', 'siroka', 'pivovarska', ...Object.keys(ULICE)], kody = [];
   const spust = (c) => new Promise((hotovo) => { const od = Date.now(); spawn(process.execPath, [process.argv[1], c], { stdio: 'inherit' }).on('exit', (kod) => { console.log(`  (${c}: ${((Date.now() - od) / 1000).toFixed(0)} s)`); hotovo(kod); }); });
   await Promise.all(Array.from({ length: 4 }, async () => { while (fronta.length) kody.push(await spust(fronta.shift())); }));
   process.exit(kody.some(Boolean) ? 1 : 0);
@@ -36,13 +37,13 @@ await p.goto(`${adresa}?ladeni`);
 await p.waitForSelector('#hrat:not([hidden])', { timeout: 60_000 });
 await p.tap('#hrat');
 
-if (['vnitrky', 'podniky', 'bar', 'hospoda', 'kino', 'procedury', 'strih'].includes(cast)) {
+if (['vnitrky', 'podniky', 'bar', 'hospoda', 'kino', 'procedury', 'strih'].includes(cast) || cast.startsWith('mistnosti-')) {
   await p.tap('#preskocit'); await p.evaluate(() => { if (window.hra) hra.pozar.za = 1e9; });
   const cekej = (ms) => p.waitForTimeout(ms), stav = () => p.evaluate(() => { const v = hra.vnitrky; return { kde: v.kde?.id ?? null, mince: hra.prusvih.mince, veci: { ...v.nakup.veci }, y: hra.h.poloha.y }; }), kousek = (id, ms = 3000) => p.waitForSelector(id, { timeout: ms }).then(() => true, () => false);
   const jdi = (x, z, u = 0) => p.evaluate(([x, z, u]) => { const q = hra.vnitrky.uvnitr.pokoj.stred; hra.ovladani.pust(); hra.h.postav(q.x + x, 400.05, q.z + z); hra.h.natoceni = u; }, [x, z, u]);
   const keDverim = async () => { const [x, z] = await p.evaluate(() => { const q = hra.vnitrky.uvnitr.pokoj; return [q.dvere, q.h / 2 - 0.6]; }); await jdi(x, z); };
   p.setDefaultTimeout(8000); const napis = (re) => p.waitForFunction((t) => { const e = document.getElementById('dvere-tl'); return !e.hidden && new RegExp(t).test(e.textContent); }, re, { timeout: 3000 }).then(() => true, () => false);
-  const DVERE = cast === 'vnitrky' ? [['alfred', -727.3, 435.8], ['potraviny', -22.1, -25.4], ['kavarna', 58.2, 61.7]] : cast === 'bar' ? [['bar', -17.38, 40.75]] : cast === 'strih' ? [['strih', -121.1, -110]] : cast === 'hospoda' ? [['hospoda', -385.6, -236.38]] : cast === 'kino' ? [['bistro', -245.03, 130.58]] : cast === 'procedury' ? [['lazne', -124.8, -307.22]] : [['hotel', 65.4, 65.9], ['benzinka', -761.2, 373.7], ['telocvicna', -671.6, -41.6]];
+  const MIST = cast.startsWith('mistnosti-') ? castMistnosti(+cast.slice(10)) : [], DVERE = MIST.length ? MIST.map((d) => [d.id, d.dvere.x, d.dvere.z]) : cast === 'vnitrky' ? [['alfred', -727.3, 435.8], ['potraviny', -22.1, -25.4], ['kavarna', 58.2, 61.7]] : cast === 'bar' ? [['bar', -17.38, 40.75]] : cast === 'strih' ? [['strih', -121.1, -110]] : cast === 'hospoda' ? [['hospoda', -385.6, -236.38]] : cast === 'kino' ? [['bistro', -245.03, 130.58]] : cast === 'procedury' ? [['lazne', -124.8, -307.22]] : [['hotel', 65.4, 65.9], ['benzinka', -761.2, 373.7], ['telocvicna', -671.6, -41.6]];
   const ROBOT = () => {      // robot chodí náhodně po místnosti
       const { h, vnitrky } = hra, p = vnitrky.uvnitr.pokoj, v = { ven: 0, zasekl: [], pole: new Set() };
       for (let s0 = 3; s0 < 11; s0++) { vnitrky.keDverim(); let s = s0, stoji = 0; const nah = () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -57,9 +58,12 @@ if (['vnitrky', 'podniky', 'bar', 'hospoda', 'kino', 'procedury', 'strih'].inclu
     const r = await p.evaluate(ROBOT);
     over(!r.ven && !r.zasekl && r.poli > 6, `${id}: robot uvnitř nepropadl, nezasekl se a prošel ${r.poli} míst ${r.zasekl}`);
     const kresli = await p.evaluate(() => new Promise((h) => requestAnimationFrame(() => requestAnimationFrame(() => { const r = hra.kreslic.info.render; h({ c: r.calls, t: r.triangles }); })))); over(kresli.c <= 150 && kresli.t < 250_000, `${id}: uvnitř se kreslí málo (${kresli.c} volání, ${(kresli.t / 1000).toFixed(0)} tis. trojúhelníků)`);
+    if (MIST.length) await zkusMistnost(p, over, MIST.find((d) => d.id === id));
     await keDverim(); over(await napis('Odejít'), `${id}: u dveří je tlačítko Odejít`); await p.tap('#dvere-tl'); await cekej(700); const po = await stav(); over(po.kde === null && po.y < 200, `${id}: vyšlo se zpátky ven`);
   }
-  if (cast !== 'vnitrky') {
+  if (cast === 'mistnosti-1') await zkusPrekryv(p, over);
+  if (MIST.length) { over(!chyby.length, `konzole bez chyb ${chyby.join(' | ')}`); await prohlizec.close(); process.exit(spatne ? 1 : 0); }
+  if (cast !== 'vnitrky' && !MIST.length) {
     const klik = async (re) => { const je = await napis(re); if (je) await p.tap('#dvere-tl'); return je; }, v = (f) => p.evaluate(f), volno = () => v(() => hra.fyzika.jeVolno(hra.h.poloha.x, hra.h.poloha.y + 0.05, hra.h.poloha.z));
     const vstavani = () => v(() => { const q = hra.vnitrky.uvnitr, { h, fyzika } = hra; return q.pokoj.mista.filter((m) => m.r === 0.95 && /edn|osad/.test(m.text() ?? '')).map((m) => { m.udelej(); q.vstan(); return fyzika.jeVolno(h.poloha.x, h.poloha.y + 0.05, h.poloha.z) && h.poloha.y > 399.9; }); });
     const mistnost = async (id) => { const r = await v(ROBOT), s = await vstavani(); over(!r.ven && !r.zasekl && r.poli > 4 && s.every(Boolean), `${id}: robot prošel ${r.poli} míst, vstát jde ze všech ${s.length} míst ${r.zasekl}`); };

@@ -68,6 +68,8 @@ export class Satnik {
     if (this.kuchar) this.s.mise.prevlecCepici(); this.zmena(); this.cilUhel += Math.PI * 2;
   }
   private nastav(klic: string, v: unknown) { const kuchar = klic === 'pokryvka' && v === 'kuchar'; if (klic === 'pokryvka' && kuchar !== this.kuchar) this.s.mise.prevlecCepici(); if (!kuchar) (this.vzhled as unknown as Record<string, unknown>)[klic] = v; this.zmena(); }
+  // Rovnou si něco obléknout odjinud (z koše v second handu)
+  oblec(klic: string, v: string) { (this.vzhled as unknown as Record<string, unknown>)[klic] = v; if (klic === 'pokryvka' && this.kuchar) this.s.mise.prevlecCepici(); this.obleceni(); this.uloz(); }
   private zmena() { this.figura.oblec(this.obleceni()); if (!this.holic) this.uloz(); this.kresli(); }
 
   // --- holič ---
@@ -107,7 +109,7 @@ export class Satnik {
       else for (const [hodnota, jmeno, koupit] of r.volby!) {
         const b = document.createElement('button'), smi = this.smi(koupit), kuchar = hodnota === 'kuchar', je = r.klic === 'pokryvka' && this.kuchar ? kuchar : v[r.klic] === hodnota; b.dataset.v = `${r.klic}:${hodnota}`; b.setAttribute('aria-pressed', String(je)); if (!smi) b.classList.add('zamek');
         if (r.obrazky) { const i = document.createElement('img'); i.alt = ''; i.src = this.obrazek(r.obrazky, kuchar ? { pokryvka: 'zadna', strih: 'kratke' } : { [r.klic]: hodnota }, kuchar); b.append(i); } const s = document.createElement('span'); s.textContent = jmeno; b.append(s);
-        b.onclick = () => { if (smi) this.nastav(r.klic, hodnota); else this.rada(kuchar ? T.kuchar : koupit!.startsWith('holic:') ? T.zaStrih : koupit!.startsWith('mise:') ? T.zaMisi.replace('{co}', this.s.mise.nazev(koupit!.slice(5))) : `${ZBOZI[koupit!].jmeno}: ${T.zamceno.replace('{kolik}', String(ZBOZI[koupit!].cena))}`); }; rada.append(b);
+        b.onclick = () => { if (smi) this.nastav(r.klic, hodnota); else this.rada(kuchar ? T.kuchar : koupit!.startsWith('holic:') ? T.zaStrih : koupit!.startsWith('mise:') ? T.zaMisi.replace('{co}', this.s.mise.nazev(koupit!.slice(5))) : `${ZBOZI[koupit!].jmeno}: ${ZBOZI[koupit!].cena ? T.zamceno.replace('{kolik}', String(ZBOZI[koupit!].cena)) : T.zaKos}`); }; rada.append(b);
       }
       return d;
     }));
