@@ -51,6 +51,7 @@ export const motor = (ktery: number, vyska: number, sila: number) => hraj((z, t)
   const m = motory[ktery] ??= (() => { const o = z.createOscillator(), p = z.createOscillator(), h = z.createGain(), f = z.createBiquadFilter(); o.type = 'sawtooth'; p.type = 'square'; f.type = 'lowpass'; f.frequency.value = 900; h.gain.value = 0; o.connect(f); p.connect(f); f.connect(h).connect(z.destination); o.start(); p.start(); return { o, p, h }; })();
   m.o.frequency.setTargetAtTime(vyska, t, 0.05); m.p.frequency.setTargetAtTime(vyska * 0.502, t, 0.05); m.h.gain.cancelScheduledValues(t); m.h.gain.setTargetAtTime(sila, t, 0.06); m.h.gain.setTargetAtTime(0, t + 0.3, 0.08);
 });
+export const zblunk = () => hraj((z, t) => { ton(z, t, 'sine', 520, 130, 0.16, 0.16); ton(z, t + 0.12, 'sine', 300, 620, 0.14, 0.1); ton(z, t + 0.22, 'sine', 380, 760, 0.12, 0.06); });
 export const pistalka = () => hraj((z, t) => { for (const [d, k] of [[0, 0.14], [0.2, 0.55]]) for (let i = 0; i < k * 30; i++) ton(z, t + d + i / 30, 'square', i % 2 ? 2350 : 2520, i % 2 ? 2350 : 2520, 0.04, 0.05); });
 export const startPip = () => hraj((z, t) => { ton(z, t, 'square', 1320, 1320, 0.45, 0.12); ton(z, t, 'triangle', 660, 660, 0.45, 0.12); });
 // Šumění vody nebo praskání ohně. Volá se každý snímek, samo utichne.

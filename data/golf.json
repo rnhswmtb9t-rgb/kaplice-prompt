@@ -1,0 +1,23 @@
+{
+  "popis": "Minigolf na koupališti: pět jamek na odrazy. Souřadnice na dráze jsou v krocích (šířka asi 10, délka asi 15), y roste od odpaliště k jamce. pohyb = kam se překážka kýve a za kolik vteřin.",
+  "misto": { "x": 689, "sever": -160, "drahy": [-4, -2, 0, 2, 4], "delka": 6 }, "cedule": { "x": 689, "sever": -155.6 }, "tlacitko": { "x": 689, "sever": -156.4, "r": 5.5 },
+  "odmena": { "poprve": 25, "podPar": 40, "znovu": 5 }, "nejvic": 9,
+  "jamky": [
+    { "jmeno": "Roh", "rada": "Úhel dopadu se rovná úhlu odrazu. Zkus šikmý roh.", "par": 2, "start": [2.75, 2.2], "jamka": [8, 11.25],
+      "obrys": [[1, 1], [4.5, 1], [4.5, 9.5], [9.2, 9.5], [9.2, 13], [4.5, 13], [1, 9.5]], "prekazky": [], "pisek": [], "voda": [] },
+    { "jmeno": "Zeď", "rada": "Rovně to nejde. Kde by se měl míček odrazit od boku?", "par": 2, "start": [3, 2.5], "jamka": [3, 12.5],
+      "obrys": [[1, 1], [9, 1], [9, 14], [1, 14]], "prekazky": [{ "body": [[1, 7.1], [6.4, 7.1], [6.4, 7.9], [1, 7.9]], "barva": "#e07a5f" }], "pisek": [], "voda": [] },
+    { "jmeno": "Cik cak", "rada": "Dvě zdi, dva odrazy. Kulatý nárazník umí pomoct i pěkně pokazit den.", "par": 3, "start": [3, 2.3], "jamka": [7.2, 12.5],
+      "obrys": [[1, 1], [9, 1], [9, 14], [1, 14]], "prekazky": [{ "body": [[1, 5], [5.1, 5], [5.1, 5.6], [1, 5.6]], "barva": "#3d7ea6" }, { "body": [[4.9, 9.4], [9, 9.4], [9, 10], [4.9, 10]], "barva": "#3d7ea6" }, { "kruh": [5, 7.5, 0.5], "barva": "#ffc928" }], "pisek": [[[1.2, 11.6], [3.4, 11.9], [3.1, 13.6], [1.2, 13.6]]], "voda": [] },
+    { "jmeno": "Kachny", "rada": "Kachny plavou sem a tam. Počkej si a mysli i na zeď před jamkou.", "par": 3, "start": [5, 2.2], "jamka": [5, 12.6],
+      "obrys": [[1, 1], [9, 1], [9, 12.2], [7.2, 14], [2.8, 14], [1, 12.2]], "prekazky": [{ "body": [[4.1, 5.4], [5.9, 5.4], [5.9, 6.5], [4.1, 6.5]], "barva": "#ffc928", "kachna": 1, "pohyb": [2.7, 0, 4.4] }, { "body": [[4.1, 8.2], [5.9, 8.2], [5.9, 9.3], [4.1, 9.3]], "barva": "#ffc928", "kachna": -1, "pohyb": [-2.7, 0, 3.4] }, { "body": [[3.7, 10.9], [6.3, 10.9], [6.3, 11.4], [3.7, 11.4]], "barva": "#e07a5f" }], "pisek": [], "voda": [] },
+    { "jmeno": "Kolem bazénu", "rada": "Jamka je otočená zády. Dostaneš se k ní jen odrazem od horní zdi. A pozor na vodu, ta stojí úder navíc.", "par": 3, "start": [5, 2.2], "jamka": [5, 11],
+      "obrys": [[1.8, 1], [8.2, 1], [9.4, 2.6], [9.4, 14.2], [0.6, 14.2], [0.6, 2.6]], "prekazky": [{ "body": [[3.6, 9.9], [6.4, 9.9], [6.4, 11.7], [6, 11.7], [6, 10.3], [4, 10.3], [4, 11.7], [3.6, 11.7]], "barva": "#8a5a94" }], "pisek": [], "voda": [[[3.4, 4.8], [6.6, 4.8], [7, 5.4], [7, 8], [6.6, 8.6], [3.4, 8.6], [3, 8], [3, 5.4]]] }
+  ],
+  "texty": {
+    "nabidka": "Zahrát si minigolf", "cedule": "MINIGOLF", "ceduleDole": "5 jamek, hůl zdarma, míček vracejte",
+    "navod": "Táhni prstem dozadu jako prakem a pusť.", "uder": "Úder {kolik}", "par": "par {par}", "jamka": "{ktera}/5 {jmeno}", "konec": "Konec", "znovu": "Zahrát znovu", "dal": "Další jamka", "vysledky": "Výsledky",
+    "napoprve": "Na první úder! Paráda.", "podPar": "Pod par, výborně!", "par0": "Přesně par.", "nadPar": "Hotovo. Příště na míň.", "dost": "Devět úderů stačí. Míček je unavený, jdeme dál.", "voda": "Žbluňk! Úder navíc.",
+    "celkem": "Celkem {kolik} úderů, par hřiště je {par}", "rekord": "Nový osobní rekord!", "nej": "Tvůj rekord: {kolik} úderů", "mince": "+{kolik} mincí"
+  }
+}

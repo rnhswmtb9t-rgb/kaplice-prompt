@@ -104,7 +104,7 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] 5. Bar DŽUNGLE v podzemí (jméno vybral autor), vchod v průjezdu na náměstí vedle nápisu BAR: tmavý moderní noční bar, DJ, stěna z rostlin
 - [x] 6. Požár: vznikne, vyjedou hasiči (auto a pět hasičů), hadice, voda, uhašení. Kdy a kde má hořet, se s autorem ještě doladí
 - [x] 7. Závod na 100 metrů na oválu: běh podle rychlosti klepání, náhodný start, předčasný start je neplatný pokus
-- [ ] 8. Minigolf na koupališti: pět jamek na odrazy, pohled shora
+- [x] 8. Minigolf na koupališti: pět jamek na odrazy, pohled shora
 - [ ] 9. Bistro U DVOU M uvnitř kulturního domu (pivo, drinky, káva, polévka, tortilla), z něj vchod do kina, sezení a film o vzniku hry (autor je ve filmu jen „autor“)
 - [ ] 🛑 Velká várka: schválení autora
 
