@@ -126,7 +126,8 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] E55 na jih od Omlenické: plné krajní čáry, šrafy, směrové sloupky, betonárna, dlouhá hala, dílny u bříz, žlutá hala, čerpací stanice a borovice (9555 až 9559)
 - [x] Velký kruhový objezd s kopcem, šipkami, svodidly a lampami, obchvat na východ se zeleným mostem a značkami (9560 až 9563)
 - [x] Druhý kruhový objezd, rozvodna, domy kolem a hala s červenými střechami (9564 až 9567), vedení vysokého napětí podle otevřené mapy
-- [ ] Potvrdit vymyšlená jména TERMOSKA, KREDENC, KANYSTR, DÍLNY U BŘÍZ a GREJP
+- [x] Pohorská od druhého kruhového objezdu k Arše: cestáři, billboard, bytový dům se žlutými pruhy, vila s balkonem, řada domů a zahrad, garáže pod lipami, trafověž, střední škola, továrna a zářez s kaštany (9571 až 9583)
+- [ ] Potvrdit vymyšlená jména TERMOSKA, KREDENC, KANYSTR, DÍLNY U BŘÍZ, GREJP, CESTÁŘI, PLECHÁRNA a POVIDLÁRNA
 
 ### Velký úklid města (zadal autor 26. 12. 2026 večer, má přednost před zbytkem várky)
 - [x] Zkouška, která sama projde celé město: díry a schody v silnicích, nenavazující silnice, překážky ve vozovce, věci trčící do silnice nebo z domů

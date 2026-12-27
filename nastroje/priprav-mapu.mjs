@@ -24,7 +24,7 @@ const HLOUBKA_VODY = 1.2;
 
 const cti = async (co) => JSON.parse(await readFile(new URL(`../data/${co}.json`, import.meta.url)));
 const NAMESTI = { ...await cti('namesti-domy'), ...await cti('mista-domy'), ...await cti('novohradska-domy') }, { stromy: STROMKY, bezLamp, lampy: NOVE_LAMPY, jehlicnany: SMRKY, plochy: PLOCHY } = await cti('mista-veci');
-PLOCHY.barevne = []; PLOCHY.bezPruhu = []; PLOCHY.navrsi = []; PLOCHY.bezCar = []; const BAZENY = []; const SKOLY = await cti('skoly-domy'); for (const co of ['linecka-domy', 'ceskobudejovicka-domy', 'kostelni-domy', 'nove-domovy-domy', 'omlenicka-domy', 'oval-domy', 'omlenicka-dal-domy', 'belidlo-domy', 'sumavska-domy', 'siroka-domy', 'pivovarska-domy', 'udoli-domy', 'sidliste-domy', 'habadej-domy', 'stara-domy', 'lazne-domy', 'obchvat-domy']) { const d = await cti(co); SKOLY.budovy.push(...d.bloky); SKOLY.bezStromu.push(...d.bezStromu); Object.assign(NAMESTI, d.domy); STROMKY.push(...d.stromy ?? []); BAZENY.push(...d.bazeny ?? []); for (const [k, v] of Object.entries(d.plochy ?? {})) PLOCHY[k].push(...v); }
+PLOCHY.barevne = []; PLOCHY.bezPruhu = []; PLOCHY.navrsi = []; PLOCHY.bezCar = []; PLOCHY.bezChodniku = []; PLOCHY.bezLamp = []; const BAZENY = []; const SKOLY = await cti('skoly-domy'); for (const co of ['linecka-domy', 'ceskobudejovicka-domy', 'kostelni-domy', 'nove-domovy-domy', 'omlenicka-domy', 'oval-domy', 'omlenicka-dal-domy', 'belidlo-domy', 'sumavska-domy', 'siroka-domy', 'pivovarska-domy', 'udoli-domy', 'sidliste-domy', 'habadej-domy', 'stara-domy', 'lazne-domy', 'obchvat-domy', 'pohorska-dal-domy']) { const d = await cti(co); SKOLY.budovy.push(...d.bloky); SKOLY.bezStromu.push(...d.bezStromu); Object.assign(NAMESTI, d.domy); STROMKY.push(...d.stromy ?? []); BAZENY.push(...d.bazeny ?? []); for (const [k, v] of Object.entries(d.plochy ?? {})) PLOCHY[k].push(...v); }
 const hranice = JSON.parse(await readFile(new URL('../data/hranice-sveta.json', import.meta.url))).body;
 const { tvary, podleId, relace, body } = await nactiOsm();
 const HRBITOV = await cti('hrbitov'); for (const id of HRBITOV.pesiny) podleId.get(id).znacky.barva = '#b3ab9d';      // na hřbitově jsou šotolinové cesty
@@ -252,7 +252,12 @@ for (const d of PLOCHY.asfalt) for (const t of trojuhelniky(d)) poloz(t, B.CESTY
 for (const d of PLOCHY.sterk) for (const t of trojuhelniky(d)) poloz(t, '#b3ab9d', teren, 0.03);
 for (const d of PLOCHY.chodnik) for (const t of trojuhelniky(d)) poloz(t, B.CESTY.chodnik, teren, 0.03);
 for (const [d, barva] of DLAZBA_PRUJEZDU) for (const t of trojuhelniky(d)) poloz(t, barva, teren, 0.03);
-for (const t of kreslene.filter(maChodnik)) for (const k of pasCesty(t, 3.2)) poloz(k, B.CESTY.chodnik, teren, 0.03);
+// bezChodniku = plochy z fotek, kde u silnice chodník ve skutečnosti není (třeba vede až za stromy): pás se tam na té straně zúží na nulu
+const sirkyChodniku = (t) => [1, -1].map((strana) => t.body.map((p, i) => {
+  const a = t.body[Math.max(0, i - 1)], c = t.body[Math.min(t.body.length - 1, i + 1)], L = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1, w = t.kraje ? t.kraje[strana > 0 ? 0 : 1][i] : sir(t) / 2, o = (w + 1) * strana, q = [p[0] - (c[1] - a[1]) / L * o, p[1] + (c[0] - a[0]) / L * o];
+  return PLOCHY.bezChodniku.some((h) => uvnitr(q, h)) ? w - 0.3 : w + 1.6;
+}));
+for (const t of kreslene.filter(maChodnik)) for (const k of PLOCHY.bezChodniku.length ? pas(t.body, sirkyChodniku(t)) : pasCesty(t, 3.2)) poloz(k, B.CESTY.chodnik, teren, 0.03);
 ulozCesty(kreslene.filter((t) => jeDetail(t) && blizko(t) && !BEZ_PRUHU.has(t.id)));
 for (const d of dily) d.detail = d.povrch.indexy.length;
 // 2) plochy, silnice a voda. Pozdější překrývá dřívější.
@@ -437,7 +442,7 @@ for (const t of stromy) if (t.h > 8 && SMRKY.some(([x0, y0, x1, y1]) => t.x > x0
 const uAuta = new Okoli(6); for (const m of Object.values(await cti('mista-veci'))) for (const [co, kde] of Object.entries(m?.kusy ?? {})) if (/^(auto|dodavka|kontejner|skrin)/.test(co)) for (const [x, y] of kde) uAuta.pridej(x, y);      // lampa nesmí vyrůst ze zaparkovaného auta
 const lampy = [], maLampu = new Okoli(24);
 const pridejLampu = (x, y, ux, uy) => {
-  if (!uvnitr([x, y], hranice) || maLampu.jeBliz(x, y, 21) || uAuta.jeBliz(x, y, 2.3) || bezLamp.some(([a, b, r]) => Math.hypot(a - x, b - y) < r) || !volneMisto(x, y, 0.3)) return;
+  if (!uvnitr([x, y], hranice) || maLampu.jeBliz(x, y, 21) || uAuta.jeBliz(x, y, 2.3) || [...bezLamp, ...PLOCHY.bezLamp].some(([a, b, r]) => Math.hypot(a - x, b - y) < r) || !volneMisto(x, y, 0.3)) return;
   maLampu.pridej(x, y); lampy.push([x, y, Math.atan2(uy, ux)]);
 };
 for (const [x, y, u] of NOVE_LAMPY) { maLampu.pridej(x, y); lampy.push([x, y, u]); }
