@@ -171,6 +171,8 @@ Značky aut, loga a jména firem se do hry nepřenášejí, místo nich jen obec
 | 9549 | Rampa druhého supermarketu s červenými vraty a žlutočernými pruhy, zídka se zábradlím, vzadu ZŠ Fantova | č. 734, směr ke škole 116172607 |
 | 9550 | Parkoviště u druhého supermarketu, dvouramenné lampy, žlutá věžička obložená kamenem, zeď výdejny plynu, světlý panelák se zelenými pruhy | věžička 390979452, č. 515 a 514 (116172678, 390979472) |
 | 9551 | Druhý supermarket od hlavní silnice: prosklená autobusová zastávka, svodidla, šedý štít, šrafování na silnici | zastávka 820415420, č. 734 |
+| 9552 | Hlavní silnice kolem č. 734 na jih: šrafovaný střed, šipky k odbočení, svodidla po obou stranách, řada borovic, billboard na vysokém stožáru a druhý nízký, vlevo škola s oranžovými pruhy, vpravo výstražná značka, břízy | silnice E55 u č. 734, škola Školní |
+| 9553 | Dál směrem k rybníku: zatáčka, odbočka vpravo se zákazem odbočení pro vozidla stavby, značky 70 a zákaz předjíždění, topoly, smrky, břízy, svodidlo | silnice E55 na jih, rybníky 51220433 a 50887895 |
 
 Autor k ulici Kostelní: žlutý oprýskaný dům č. 75 nechat, jak je, a napsat na něj KANCL. Vánoční světýlka zatím ne. Naproti kavárně stojí ve hře vymyšlený hotel KORUNA.
 
@@ -209,5 +211,5 @@ Podlaží v Kostelní podle fotek (mapa je má místy špatně): 3 mají č. 123
 - Velká budova s oranžovou střechou za řekou (č. 102) je **neobydlené sídlo pod Blančákem**. Autor tam chce do budoucna udělat **lázně**.
 - Světle zelený dům v Malšském údolí (č. 113) byl dřív **úřad**, teď jsou v něm **obyčejné byty**.
 - Fotky 9520–9535: konec sídliště, potom Českobudějovická kolem sběrného dvora a pivovaru, od supermarketu na starou Vyhlídku. Skutečné názvy supermarketu, pivovaru, restaurace, autobusu, optiky a dílen do hry nepatří. Vymyšlená jména pro supermarket (č. 924), pivovar (č. 409) a restauraci (č. 512) vybere autor `[OVĚŘIT]`.
-- Fotky 9536–9551: stará Vyhlídka a druhý supermarket. Značky obou supermarketů, řeznictví, plynu, výdejny balíků, automatu na led a reklamy na štítech do hry nepatří. Vymyšlená jména pro č. 734 a řeznictví v č. 530 vybere autor `[OVĚŘIT]`.
+- Fotky 9536–9551: stará Vyhlídka a druhý supermarket. Značky obou supermarketů, řeznictví, plynu, výdejny balíků, automatu na led a reklamy na štítech do hry nepatří. Vymyšlená jména pro č. 734 a řeznictví v č. 530 vybere autor `[OVĚŘIT]`. Billboardy na 9552 mají skutečné reklamy, ve hře budou vymyšlené.
 - Lázně v sídle č. 102: autor nechce tabuli s oznámením, postaví se rovnou lázně.
