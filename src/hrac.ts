@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import type { Fyzika } from './fyzika';
 import type { Mapa } from './mapa';
 import { naPolstari } from './areal';
+import { PATRO } from './pokoj';
 
 const BEH = 7.2, SKOK = 6.4, TIZE = 19, PONOR = 1.22;      // ponor = jak hluboko jsou při plavání nohy
 
@@ -13,13 +14,15 @@ export class Hrac {
 
   constructor(private mapa: Mapa, private fyzika: Fyzika) {}
 
+  podlaha: number | null = null;      // výška podlahy, když je hráč uvnitř domu
   presun(x: number, z: number) {
+    this.podlaha = null;
     this.fyzika.nactiOkoli(x, z, true);
     this.poloha.set(x, this.mapa.vyska(x, z) + 0.1, z); this.minula.copy(this.poloha); this.v.set(0, 0, 0); this.marne = 0;
   }
 
   // Postaví hráče na přesné místo (třeba vedle auta).
-  postav(x: number, y: number, z: number) { this.poloha.set(x, y, z); this.minula.copy(this.poloha); this.v.set(0, 0, 0); this.marne = this.rychlost = 0; this.naZemi = true; }
+  postav(x: number, y: number, z: number) { this.poloha.set(x, y, z); this.minula.copy(this.poloha); this.v.set(0, 0, 0); this.marne = this.rychlost = 0; this.naZemi = true; this.podlaha = y > PATRO - 1 ? PATRO : null; }
   // Když hráč jede, jeho poloha je poloha vozidla.
   nasleduj(a: { poloha: THREE.Vector3; uhel: number; v: number; zaOkrajem: number; veVode: boolean }) {
     this.minula.copy(this.poloha); this.poloha.copy(a.poloha); this.natoceni = a.uhel; this.rychlost = Math.abs(a.v); this.zaOkrajem = a.zaOkrajem; this.veVode = a.veVode; this.vBazenu = this.plave = false; this.v.set(0, 0, 0); this.marne = 0;
@@ -75,6 +78,7 @@ export class Hrac {
 
     // Pojistka: kdyby se cokoliv pokazilo a hráč byl pod zemí, vrátíme ho nahoru.
     const zeme = this.mapa.vyska(this.poloha.x, this.poloha.z);
+    if (this.podlaha !== null && this.poloha.y < this.podlaha - 0.04) { this.poloha.y = this.podlaha + 0.03; this.v.y = 0; }      // v místnosti se podlahou propadnout nedá
     if (this.poloha.y < zeme - 0.6 || !Number.isFinite(this.poloha.y)) { this.poloha.y = zeme + 0.1; this.v.y = 0; }
 
     const ujeto = Math.hypot(this.poloha.x - this.minula.x, this.poloha.z - this.minula.z) / dt;

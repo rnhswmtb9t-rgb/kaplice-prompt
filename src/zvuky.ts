@@ -56,3 +56,8 @@ export const tonKlaviru = (n: number, za = 0) => hraj((z, t) => { const f = 261.
 export const fanfara = () => hraj((z, t) => [[523, 0], [659, 0.12], [784, 0.24], [1047, 0.4]].forEach(([f, d]) => ton(z, t + d, 'square', f, f, 0.22, 0.05)));
 // Svist hodu: krátký šum přes filtr.
 export const svist = () => hraj((z, t) => { ton(z, t, 'sine', 300, 900, 0.18, 0.05); ton(z, t, 'triangle', 500, 1400, 0.14, 0.02); });
+// Jedna osmina taneční hudby v baru: kopák na každou dobu, činel mezi nimi a basa podle not skladby.
+export const doba = (krok: number, nota: number) => hraj((z, t) => {
+  if (krok % 2 === 0) ton(z, t, 'sine', 150, 42, 0.2, 0.3); else ton(z, t, 'square', 7800, 6200, 0.03, 0.008);
+  const f = 55 * 2 ** (nota / 12); ton(z, t, 'triangle', f, f, 0.2, 0.16); if (krok % 16 === 6 || krok % 16 === 11) ton(z, t, 'triangle', f * 8, f * 8, 0.16, 0.03);
+});

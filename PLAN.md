@@ -101,7 +101,7 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] 2. Vnitřek hotelu KORUNA s lobby
 - [x] 3. Vnitřek čerpací stanice KAPKA
 - [x] 4. Tělocvična, vchod z oválu: po celé delší straně u oválu tribuna se třemi řadami, basketbalové koše a hřiště, háže se míčem
-- [ ] 5. Bar DŽUNGLE v podzemí (jméno vybral autor), vchod v průjezdu na náměstí vedle nápisu BAR: tmavý moderní noční bar, DJ, stěna z rostlin
+- [x] 5. Bar DŽUNGLE v podzemí (jméno vybral autor), vchod v průjezdu na náměstí vedle nápisu BAR: tmavý moderní noční bar, DJ, stěna z rostlin
 - [ ] 6. Požár: vznikne, vyjedou hasiči (auto a pět hasičů), hadice, voda, uhašení. Kdy a kde má hořet, se s autorem ještě doladí
 - [ ] 7. Závod na 100 metrů na oválu: běh podle rychlosti klepání, náhodný start, předčasný start je neplatný pokus
 - [ ] 8. Minigolf na koupališti: pět jamek na odrazy, pohled shora
@@ -109,10 +109,10 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [ ] 🛑 Velká várka: schválení autora
 
 ### Velký úklid města (zadal autor 26. 12. 2026 večer, má přednost před zbytkem várky)
-- [ ] Zkouška, která sama projde celé město: díry a schody v silnicích, nenavazující silnice, překážky ve vozovce, věci trčící do silnice nebo z domů
-- [ ] Opravit nalezené chyby na silnicích a chodnících
-- [ ] Opravit věci, které visí ve vzduchu, jsou v zemi nebo v domech
-- [ ] Projít město pohledem shora i z ulice a zkontrolovat obrázky
+- [x] Zkouška, která sama projde celé město: díry a schody v silnicích, nenavazující silnice, překážky ve vozovce, věci trčící do silnice nebo z domů
+- [x] Opravit nalezené chyby na silnicích a chodnících
+- [x] Opravit věci, které visí ve vzduchu, jsou v zemi nebo v domech
+- [x] Projít město pohledem shora i z ulice a zkontrolovat obrázky
 - [ ] 🛑 Úklid města: schválení autora
 
 ### Mise vybrané autorem

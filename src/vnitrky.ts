@@ -9,6 +9,8 @@ import type { Kamera } from './kamera';
 import { Hotel, HotelPokoj } from './hotel';
 import hotel from '../data/hotel.json';
 import benzinka from '../data/benzinka.json';
+import bar from '../data/bar.json';
+import { Bar } from './bar';
 import { Benzinka } from './benzinka';
 import { Kavarna } from './kavarna';
 import telocvicna from '../data/telocvicna.json';
@@ -36,9 +38,9 @@ export interface SvetUvnitr { h: Hrac; ui: Rozhrani; postava: Postava; prusvih: 
 interface Svet { h: Hrac; ui: Rozhrani; postava: Postava; prusvih: Prusvih; mise: Mise; jizda: Jizda; nastroje: Nastroje; obloha: Obloha; kamera: Kamera; ovladani: Ovladani; fyzika: Fyzika; mapa: Mapa; scena: THREE.Scene; kreslic: THREE.WebGLRenderer; zvuky: () => boolean; vibruj: (ms: number) => void }
 
 const T = obchody.texty, KROK = 1 / 60, $ = (id: string) => document.getElementById(id)!, vyber = <X>(a: X[]) => a[Math.floor(Math.random() * a.length)];
-export const DVERE = [...Object.entries(obchody.obchody).map(([id, o]) => ({ id, jmeno: o.jmeno, ...o.dvere })), ...[['kavarna', kavarna], ['hotel', hotel], ['benzinka', benzinka], ['telocvicna', telocvicna]].map(([id, d]) => ({ id: id as string, jmeno: (d as typeof kavarna).jmeno, ...(d as typeof kavarna).dvere }))];
+export const DVERE = [...Object.entries(obchody.obchody).map(([id, o]) => ({ id, jmeno: o.jmeno, ...o.dvere })), ...[['kavarna', kavarna], ['hotel', hotel], ['benzinka', benzinka], ['telocvicna', telocvicna], ['bar', bar]].map(([id, d]) => ({ id: id as string, jmeno: (d as typeof kavarna).jmeno, ...(d as typeof kavarna).dvere }))];
 // Podle čeho se která místnost postaví. Staví se až při prvním vstupu.
-const STAVBA: Record<string, (s: SvetUvnitr, f: Fyzika) => Vnitrek> = { kavarna: (s, f) => new Kavarna(s, f), hotel: (s, f) => new Hotel(s, f), hotelPokoj: (s, f) => new HotelPokoj(s, f), benzinka: (s, f) => new Benzinka(s, f), telocvicna: (s, f) => new Telocvicna(s, f) };
+const STAVBA: Record<string, (s: SvetUvnitr, f: Fyzika) => Vnitrek> = { kavarna: (s, f) => new Kavarna(s, f), hotel: (s, f) => new Hotel(s, f), hotelPokoj: (s, f) => new HotelPokoj(s, f), benzinka: (s, f) => new Benzinka(s, f), telocvicna: (s, f) => new Telocvicna(s, f), bar: (s, f) => new Bar(s, f) };
 
 export class Vnitrky {
   uvnitr: Vnitrek | null = null; kde: (typeof DVERE)[number] | null = null; readonly nakup: Nakup; private hotove = new Map<string, Vnitrek>(); private pobliz: (typeof DVERE)[number] | null = null; private misto: Misto | null = null; private prechod = 0; private svet: SvetUvnitr; private rohozky: THREE.Mesh;
@@ -47,7 +49,7 @@ export class Vnitrky {
     const { h, ui, postava, prusvih, zvuky, vibruj, kreslic } = s, obrazekTvaru = (klic: string, g: () => Tvar) => fotkaTvaru(klic, g, kreslic), obrazek = (id: string) => obrazekTvaru(id, () => tvarZbozi(id));
     this.nakup = new Nakup({ h, ui, zvuky }, obrazek); this.svet = { h, ui, postava, prusvih, rozhovor: s.mise.rozhovor, nakup: this.nakup, zvuky, vibruj, hodina: () => s.obloha.hodina, nastavHodinu: (q) => { s.obloha.hodina = q; }, prejdi: (kam, mezitim) => this.pres(() => { mezitim?.(); this.vejdiHned(kam); }), obrazek, obrazekTvaru, bublina: (n, text, cas) => { this.ticho = (cas ?? 3) + 4; ui.bublina(text, n.f.kde, cas); }, volno: (x, z) => this.jeVMistnosti(x, z) && s.fyzika.jeVolno(x, PATRO + 0.05, z) };
     // Rohožka před dveřmi, aby bylo vidět, kudy se chodí dovnitř
-    this.rohozky = dil(slep(...DVERE.map((d) => { const m = new THREE.Matrix4().makeRotationY(d.u).setPosition(d.x, s.mapa.vyska(d.x, d.z) + 0.06, d.z); return slep(barva(new THREE.BoxGeometry(1.7, 0.05, 1), '#c9501f'), barva(new THREE.BoxGeometry(1.46, 0.06, 0.76), '#f0c545'), ...[-0.42, 0, 0.42].map((x) => barva(new THREE.CylinderGeometry(0.17, 0.17, 0.065, 3).rotateY(0).translate(x, 0, 0), '#c9501f'))).applyMatrix4(m); }))); this.rohozky.castShadow = false; s.scena.add(this.rohozky);
+    this.rohozky = dil(slep(...DVERE.map((d) => { const m = new THREE.Matrix4().makeRotationY(d.u).setPosition(d.x, s.mapa.vyska(d.x, d.z) + 0.06 + ((d as { plus?: number }).plus ?? 0), d.z); return slep(barva(new THREE.BoxGeometry(1.7, 0.05, 1), '#c9501f'), barva(new THREE.BoxGeometry(1.46, 0.06, 0.76), '#f0c545'), ...[-0.42, 0, 0.42].map((x) => barva(new THREE.CylinderGeometry(0.17, 0.17, 0.065, 3).rotateY(0).translate(x, 0, 0), '#c9501f'))).applyMatrix4(m); }))); this.rohozky.castShadow = false; s.scena.add(this.rohozky);
     const tl = $('dvere-tl'); tl.addEventListener('pointerdown', (e) => { e.preventDefault(); this.stisk(); }); $('vstat-tl').addEventListener('pointerdown', (e) => { e.preventDefault(); if (!ui.otevreno) this.uvnitr?.akce?.()?.vedlejsi.udelej(); });
     $('regal-zavri').onclick = () => this.uvnitr?.zavri();
   }

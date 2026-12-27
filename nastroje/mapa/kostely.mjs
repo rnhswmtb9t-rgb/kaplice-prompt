@@ -134,7 +134,7 @@ function truhlarna(ven, napisy) {
   const G = stena(P(14, -3.2), P(L, -3.2), nula, ven); G.kvadr(2.2, 5.6, 0, 2.3, 0.06, '#4a2c20'); for (const s of [3.05, 3.9, 4.75]) G.kvadr(s - 0.03, s + 0.03, 0.05, 2.25, 0.08, '#2f1c14');
   for (const [i, od, po, z] of [[1, 3, D - 3, 3.4], [3, 3, D - 3, 1.7]]) { const R = stena(rohy[i], rohy[(i + 1) % 4], nula, ven); R.kvadr(0, R.L, -2, 1, 0.12, BI); for (let s = od; s < po; s += 5) R.okno(s, z, 1.3, 1.1, { oram: '#7a4a2c', ram: RAM }); }
   const q = H.bod(H.L / 2, 11.05, 0.12); napisy.push({ t: 'TRUHLÁRNA', x: +q[0].toFixed(2), y: +q[1].toFixed(2), z: +q[2].toFixed(2), u: +Math.atan2(H.n[1], H.n[0]).toFixed(3), v: 0.95, b: '#e9e6dc', p: null });
-  hranol([P(-6.5, 0), P(-0.2, 0), P(-0.2, 0.3), P(-6.5, 0.3)], -10, nula + 1.9, b(BI), ven);      // bílá zídka vedle
+  hranol([P(-2.2, 0), P(-0.2, 0), P(-0.2, 0.3), P(-2.2, 0.3)], -10, nula + 1.9, b(BI), ven);      // bílá zídka vedle
   soustruh([312.5, -15], nula, [[1.15, 0], [0.85, 16.5], [1.1, 16.7], [1.1, 17.6], [0.8, 17.7], [0, 17.7]], '#a4563f', ven, 8);
 }
 

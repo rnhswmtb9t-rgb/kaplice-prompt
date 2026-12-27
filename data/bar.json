@@ -1,0 +1,35 @@
+{
+  "popis": "Podzemní noční bar DŽUNGLE pod náměstím, vchod je v průjezdu vedle nápisu BAR. Jméno zvolil autor. Lidé, nápoje i vnitřek jsou vymyšlené.",
+  "jmeno": "DŽUNGLE",
+  "dvere": {"x": -17.38, "z": 40.75, "u": 1.778, "plus": 0.26},
+  "texty": {
+    "objednat": "Objednat u baru", "nabidka": "Co teče v džungli", "dat": "Dát si", "cena": "{kolik} min.", "sednout": "Sednout si k baru", "gauc": "Zabořit se do gauče", "vstat": "Vstát", "upit": "Upít", "kousnout": "Kousnout",
+    "mam": "Jednu sklenici už máš. Opice má dvě ruce, ty máš jednu volnou na tanec.", "chudy": "Na tohle chybí mince. Liána na dluh neplete.", "nesu": "Pozor na deštníček. Sednout si dá k baru i do gauče.", "odpocinek": "Dopito. Kořeny jsou zalité.", "rychlost": "Energie z pralesa! Nohy poběží rychleji ({kolik} s).", "alko": "Uf. Chůze bude chvíli po liánách a řídit se teď nedá.", "nedopito": "Sklenice zůstala na baru. Fíkus ji dopije.",
+    "tancit": "Tancovat", "dj": "Říct si DJovi o písničku", "zalit": "Zalít stěnu z rostlin"
+  },
+  "nabidka": [
+    {"id": "gorila", "jmeno": "Koktejl GORILA V MLZE", "cena": 9, "druh": "koktejl", "barva": "#8a5fd0", "barva2": "#f0c23a", "alko": true, "dousek": ["Je v tom mlha. Gorila zatím ne.", "Aha. Tady je ta gorila.", "Deštníček drží. Ty míň."], "konec": "Gorila odešla, mlha zůstala."},
+    {"id": "tukan", "jmeno": "Koktejl TUKAN (nealko)", "cena": 7, "druh": "koktejl", "barva": "#ff9a3c", "barva2": "#e8405a", "dousek": ["Mango, ananas a něco zobatého.", "Chutná jako dovolená, na kterou se nejelo.", "Plátek ovoce se počítá jako večeře."], "konec": "Barevnější už to nebude."},
+    {"id": "komar", "jmeno": "Limonáda KOMÁR (nealko)", "cena": 5, "druh": "sklenice", "barva": "#6fd07a", "dousek": ["Štípe jen trochu.", "Máta! Celý záhon.", "Bublinky lezou do nosu."], "konec": "Komár dopit. Pomsta je sladká."},
+    {"id": "pivo", "jmeno": "Pivo TMAVÝ PRALES", "cena": 6, "druh": "pivo", "barva": "#4a2a1a", "alko": true, "dousek": ["Tma jako v lese.", "Někde na dně huká sova.", "Pěna na nose. V té tmě to nikdo nevidí."], "konec": "Prales byl vykácen."},
+    {"id": "had", "jmeno": "Panák HADÍ UŠTKNUTÍ", "cena": 5, "druh": "panak", "barva": "#7fe04a", "alko": true, "dousek": ["Sssss."], "konec": "Had pozdravuje. Zevnitř."},
+    {"id": "voda", "jmeno": "Voda z LIÁNY (nealko)", "cena": 2, "druh": "sklenice", "barva": "#a9dcef", "dousek": ["Voda. Ale s náladou.", "Nejlepší rozhodnutí večera.", "Zítra hlava poděkuje."], "konec": "Zalito. Fíkus tiše závidí."},
+    {"id": "guma", "jmeno": "Ledové kafe BDĚLÝ LENOCHOD", "cena": 6, "druh": "sklenice", "barva": "#7a5236", "rychlost": 30, "dousek": ["Lenochod otevřel jedno oko.", "Lenochod otevřel druhé oko.", "Lenochod běží!"], "konec": "Spát se bude až zítra."}
+  ],
+  "obsluha": {"jmeno": "Liána", "hlas": 250, "obleceni": {"vrch": "#2f8f5a", "spodek": "#22242c", "vlasy": "#d8407a", "uces": "dlouhe"}, "hlasky": ["Vítej v džungli. Šatna je na třetí větvi vlevo.", "Rostliny jsou pravé. Štamgasti taky, i když se to nezdá.", "Pití s deštníčkem? U nás prší jen zřídka.", "Nahlas! Přes ty kytky neslyším!"]},
+  "den": "Venku je světlo? To je tady dole podezřelá informace.",
+  "dj": {"jmeno": "DJ Kapradí", "hlas": 140, "obleceni": {"vrch": "#3a2f6a", "spodek": "#22242c", "vlasy": "#4fa05a", "pokryvka": "ksiltovka", "barva2": "#7fe04a", "vous": "plnovous"}, "hlasky": ["Tohle je remix ptačího zpěvu. Ptáci o něm nevědí.", "Basy pomáhají kytkám růst. Dokázáno na tomhle fíkusu.", "Ruce nahoru! Nebo aspoň listy!"]},
+  "hoste": [
+    {"jmeno": "Tanečnice Orchidej", "hlas": 270, "obleceni": {"vrch": "#e0508a", "spodek": "#2a2f5a", "vlasy": "#2a211c", "uces": "dlouhe"}, "hlasky": ["Tenhle krok jsem okoukala od papouška.", "Kdo stojí, zarůstá mechem!"]},
+    {"jmeno": "Tanečník Bambus", "hlas": 160, "obleceni": {"vrch": "#f0c23a", "spodek": "#33475f", "vlasy": "#e8d08a"}, "hlasky": ["Tancuju od osmi. Možná od včerejška.", "Kolena říkají ne, basa říká jo."]},
+    {"jmeno": "Pan Mech", "hlas": 120, "obleceni": {"vrch": "#6a6f5a", "spodek": "#4a3a2e", "vlasy": "#b9bcc2", "vous": "knir"}, "hlasky": ["Já sem chodil, už když tu byl jen sklep a brambory.", "Kdysi tu bylo uhlí. Teď je tu fíkus. Pokrok."]}
+  ],
+  "skladby": [
+    {"jmeno": "Lenochod v expresu", "tempo": 118, "basa": [0, 0, 7, 0, 3, 3, 10, 7], "barvy": ["#ff3f8f", "#35e0a0", "#5a7bff"]},
+    {"jmeno": "Fíkus po půlnoci", "tempo": 104, "basa": [0, 5, 0, 8, 7, 5, 3, 5], "barvy": ["#8a5fff", "#35c8ff", "#ff5fd0"]},
+    {"jmeno": "Papoušek má budík", "tempo": 132, "basa": [0, 12, 0, 10, 5, 12, 7, 3], "barvy": ["#ffb03a", "#7fe04a", "#ff4a4a"]}
+  ],
+  "hraje": "Hraje: {jmeno}",
+  "zalevani": ["Kapradina kývla. Možná to byl průvan.", "Rostlina říká díky. Šustivě.", "Pozor, tahle kytka má ráda spíš tonik."],
+  "tanec": ["Parket se třese. Fíkus taky.", "Tohle by na náměstí nešlo. Tady jo.", "Orchidej uznale pokývala hlavou.", "Tanečnímu kroku se říká „vosa v rukávu“."]
+}

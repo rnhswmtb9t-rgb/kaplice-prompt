@@ -3,7 +3,7 @@ export const POVRCHY = {
   trava: '#8fb573', louka: '#a3bd74', pole: '#cdb983', les: '#5f8a55', mesto: '#b3bb92', lom: '#b9ae9c', dno: '#7d8a72',
 };
 export const CESTY = {
-  silnice: '#6d6f76', obytna: '#7c7d82', sluzebni: '#929089', chodnik: '#c9c1b0', pesina: '#c2a97f', dlazba: '#cbc3b5',
+  silnice: '#6d6f76', obytna: '#7c7d82', sluzebni: '#87888a', chodnik: '#c9c1b0', pesina: '#c2a97f', dlazba: '#cbc3b5',
   tartan: '#b85a4c', dlazbaSeda: '#a7a297',
   parkoviste: '#85868a', hriste: '#6fa56a', piskoviste: '#dcc58c', voda: '#5b9fc0', bazen: '#3fb4c6', most: '#a9a49a',
 };
