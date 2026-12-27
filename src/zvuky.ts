@@ -61,7 +61,9 @@ export const sum = (sila: number, vyska: number) => hraj((z, t) => {
   sumeni.f.frequency.setTargetAtTime(vyska, t, 0.1); sumeni.h.gain.cancelScheduledValues(t); sumeni.h.gain.setTargetAtTime(sila, t, 0.08); sumeni.h.gain.setTargetAtTime(0, t + 0.3, 0.1);
 });
 // Klavír v hotelu: n = o kolik půltónů výš než střední C.
-export const tonKlaviru = (n: number, za = 0) => hraj((z, t) => { const f = 261.63 * 2 ** (n / 12); ton(z, t + za, 'triangle', f, f, 0.7, 0.14); ton(z, t + za, 'sine', f * 2, f * 2, 0.35, 0.05); });
+export const tonKlaviru = (n: number, za = 0, sila = 1) => hraj((z, t) => { const f = 261.63 * 2 ** (n / 12); ton(z, t + za, 'triangle', f, f, 0.7, 0.14 * sila); ton(z, t + za, 'sine', f * 2, f * 2, 0.35, 0.05 * sila); });
+// Potlesk: spousta krátkých plácnutí, která postupně řídnou
+export const potlesk = () => hraj((z, t) => { for (let i = 0; i < 46; i++) { const f = 900 + Math.random() * 900; ton(z, t + (i / 46) ** 1.5 * 2.6 + Math.random() * 0.05, 'square', f, f * 0.4, 0.025, 0.035); } });
 export const fanfara = () => hraj((z, t) => [[523, 0], [659, 0.12], [784, 0.24], [1047, 0.4]].forEach(([f, d]) => ton(z, t + d, 'square', f, f, 0.22, 0.05)));
 // Svist hodu: krátký šum přes filtr.
 export const svist = () => hraj((z, t) => { ton(z, t, 'sine', 300, 900, 0.18, 0.05); ton(z, t, 'triangle', 500, 1400, 0.14, 0.02); });

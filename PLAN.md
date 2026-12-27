@@ -105,7 +105,7 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] 6. Požár: vznikne, vyjedou hasiči (auto a pět hasičů), hadice, voda, uhašení. Kdy a kde má hořet, se s autorem ještě doladí
 - [x] 7. Závod na 100 metrů na oválu: běh podle rychlosti klepání, náhodný start, předčasný start je neplatný pokus
 - [x] 8. Minigolf na koupališti: pět jamek na odrazy, pohled shora
-- [ ] 9. Bistro U DVOU M uvnitř kulturního domu (pivo, drinky, káva, polévka, tortilla), z něj vchod do kina, sezení a film o vzniku hry (autor je ve filmu jen „autor“)
+- [x] 9. Bistro U DVOU M uvnitř budovy kina (pivo, drinky, káva, polévka, tortilla), z něj vchod do kina, sezení a film o vzniku hry (autor je ve filmu jen „autor“)
 - [ ] 🛑 Velká várka: schválení autora
 
 ### Velký úklid města (zadal autor 26. 12. 2026 večer, má přednost před zbytkem várky)

@@ -17,19 +17,20 @@ import { barva, slep } from './tvary';
 const T = data.texty, ULOZENI = 'kaplice-lide', $ = (id: string) => document.getElementById(id)!, vyber = <X>(a: X[]) => a[Math.floor(Math.random() * a.length)];
 // Matěj a Michal mají místo podle bistra, ostatní rovnou v metrech.
 export const LIDE: Kdo[] = (data.lide as unknown as (Kdo & { bistro?: number[] })[]).map((q) => (q.bistro ? { ...q, ...uBistra(q.bistro[0], q.bistro[1]), u: 2.218 - Math.PI } : q));
+type Doma = Kdo & { uvnitr?: boolean };      // uvnitr = postava je v budově, venku nestojí
 interface Osoba { d: Kdo; f: Figurka; rec: number; rikal: Set<string> }
 interface Pamet { potkal: Record<string, number>; prosby: Record<string, number>; nej: Record<string, number>; placaky: number; pokecy: number }
 
 export class Lide {
   readonly osoby: Osoba[]; prosba: Prosba | null = null; readonly pamet: Pamet = { potkal: {}, prosby: {}, nej: {}, placaky: 0, pokecy: 0 }; readonly gesta: Gesta;
-  private pobliz: Osoba | null = null; private chodec: Chodec | null = null; private mluviS: Chodec | null = null; private bubliny: THREE.InstancedMesh; private cas = 0; private posledni: string[] = [];
+  private vevnitr = new Map<string, Osoba>(); private pobliz: Osoba | null = null; private chodec: Chodec | null = null; private mluviS: Chodec | null = null; private bubliny: THREE.InstancedMesh; private cas = 0; private posledni: string[] = [];
 
   constructor(private s: Svet & { mise: Mise; chodci: Chodci; obloha: Obloha; naHrbitove: (x: number, z: number) => boolean }) {
     try {      // poškozené nebo cizí uložení se přeskočí, bere se jen to, co dává smysl
       const u = JSON.parse(localStorage.getItem(ULOZENI) ?? '{}'), cislo = (v: unknown) => (Number.isFinite(v) && (v as number) > 0 ? (v as number) : 0);
       for (const co of ['potkal', 'prosby', 'nej'] as const) for (const { id } of LIDE) { const v = cislo(u?.[co]?.[id]); if (v) this.pamet[co][id] = v; } this.pamet.placaky = cislo(u?.placaky); this.pamet.pokecy = cislo(u?.pokecy);
     } catch { /* začne se od nuly */ }
-    this.osoby = LIDE.map((d) => ({ d, f: new Figurka(s.scena, s.mapa, this.misto(d), d.obleceni as object, 85), rec: 0, rikal: new Set<string>() }));
+    this.osoby = LIDE.filter((d) => !(d as Doma).uvnitr).map((d) => ({ d, f: new Figurka(s.scena, s.mapa, this.misto(d), d.obleceni as object, 85), rec: 0, rikal: new Set<string>() }));
     this.gesta = new Gesta({ h: s.h, postava: s.postava, chodci: s.chodci, ui: s.ui, vibruj: s.vibruj, zvuky: s.zvuky, naHrbitove: s.naHrbitove, lide: () => this.osoby.map((o) => ({ id: o.d.id, f: o.f, hlasky: o.d.gesta })), stalo: (g, koho) => this.stalo(g, koho) });
     // Bublinka nad hlavou: žlutá = má prosbu, bílá = už je splněná.
     const tri = barva(new THREE.ConeGeometry(0.1, 0.2, 3).rotateX(Math.PI).translate(-0.06, -0.2, 0), '#ffffff'), telo = barva(new THREE.CylinderGeometry(0.22, 0.22, 0.06, 14).rotateX(Math.PI / 2).scale(1.25, 1, 1), '#ffffff'), tecky = [-0.13, 0, 0.13].map((x) => barva(new THREE.IcosahedronGeometry(0.035, 0).translate(x, 0, 0.04), '#2b2a33'));
@@ -44,9 +45,11 @@ export class Lide {
 
   // --- rozhovory ---
   promluv() { if (this.s.ui.otevreno) return; if (this.pobliz) this.osoba(this.pobliz); else if (this.chodec) this.kolemjdouci(this.chodec); }
+  // Rozhovor s postavou uvnitř budovy. Figurku má na starosti její místnost.
+  mluvUvnitr(id: string, f: Figurka) { let o = this.vevnitr.get(id); if (!o) this.vevnitr.set(id, o = { d: LIDE.find((q) => q.id === id)!, f, rec: 0, rikal: new Set() }); this.osoba(o); }
   private natoc(k: { x: number; z: number }) { const p = this.s.h.poloha, u = Math.atan2(-(k.x - p.x), -(k.z - p.z)); if (!this.s.jizda.aktivni) this.s.h.natoceni = u; this.s.mise.otocKameru(u + 0.45); }
   private osoba(o: Osoba) {
-    const { d } = o, poprve = !this.pamet.potkal[d.id]; this.natoc(o.f.kde); this.pamet.potkal[d.id] = (this.pamet.potkal[d.id] ?? 0) + 1; this.uloz();
+    const { d } = o, poprve = !this.pamet.potkal[d.id]; if (this.vevnitr.has(d.id)) this.s.h.natoceni = Math.atan2(-(o.f.kde.x - this.s.h.poloha.x), -(o.f.kde.z - this.s.h.poloha.z)); else this.natoc(o.f.kde); this.pamet.potkal[d.id] = (this.pamet.potkal[d.id] ?? 0) + 1; this.uloz();
     if (this.prosba?.kdo === d) { this.rekni(o, T.bezi, [{ text: T.beru, udelej: () => this.zavri() }, { text: T.zrus, udelej: () => { this.zavri(); this.zrusProsbu(true); } }]); return; }
     if (poprve) { this.rekni(o, d.zacatek.text, d.zacatek.volby.map(([otazka, odpoved]) => ({ text: otazka, udelej: () => this.rekni(o, odpoved, this.nabidka(o)) }))); return; }
     // Kdo zadává misi, kterou ještě nikdo nehrál, začne sám o ní.
@@ -66,7 +69,7 @@ export class Lide {
   readonly navic: Record<string, () => { volba: string; odpoved: string; jdeme: string; udelej: (() => void) | null }> = {};
   private nabidka(o: Osoba): Odpoved[] {
     const { d } = o, n = this.navic[d.id]?.(), p = d.prosba, m = this.s.mise.nabidka(d.id);
-    return [...(m ? [m.volba] : []), { text: p.tlacitko, udelej: () => this.rekni(o, p.nabidka, [{ text: T.beru, udelej: () => { this.zavri(); this.zacniProsbu(d); } }, { text: T.ne, udelej: () => this.zavri() }]) },
+    return [...(m ? [m.volba] : []), { text: p.tlacitko, udelej: () => this.rekni(o, p.nabidka, [{ text: T.beru, udelej: () => { this.zavri(); this.zacniProsbu(d); if (this.vevnitr.has(d.id)) this.s.ui.hlaska(T.venku, 4.5); } }, { text: T.ne, udelej: () => this.zavri() }]) },
       { text: T.povidej, udelej: () => this.rekni(o, d.povidky[o.rec++ % d.povidky.length], this.nabidka(o)) }, ...(n ? [{ text: n.volba, udelej: () => this.rekni(o, n.odpoved, n.udelej ? [{ text: n.jdeme, udelej: () => { this.zavri(); n.udelej!(); } }, { text: T.ne, udelej: () => this.zavri() }] : this.nabidka(o)) }] : []), { text: T.ahoj, udelej: () => this.zavri() }];
   }
   // Náhodná věta, ale ne žádná z posledních deseti.
@@ -91,14 +94,14 @@ export class Lide {
   // --- drobné prosby ---
   zacniProsbu(d: Kdo) {
     if (this.s.mise.bezi) return; this.zrusProsbu(false); this.s.mise.nastavCil(null); const { mapa, graf, h, jizda, ui, chodci, scena, vibruj } = this.s;
-    this.prosba = new Prosba({ mapa, graf, h, jizda, ui, chodci, scena, vibruj, kdeJe: (id) => this.osoby.find((o) => o.d.id === id)!.f.doma, jmeno: (id) => LIDE.find((q) => q.id === id)!.jmeno }, d); this.s.mise.prosba = this.prosba;
+    this.prosba = new Prosba({ mapa, graf, h, jizda, ui, chodci, scena, vibruj, kdeJe: (id) => this.osoby.find((o) => o.d.id === id)?.f.doma ?? this.misto(LIDE.find((q) => q.id === id)!), jmeno: (id) => LIDE.find((q) => q.id === id)!.jmeno }, d); this.s.mise.prosba = this.prosba;
   }
   zrusProsbu(rekni: boolean) { if (!this.prosba) return; this.prosba.konec(); this.prosba = this.s.mise.prosba = null; if (rekni) this.s.ui.hlaska(T.zruseno, 3); }
   private splneno(p: Prosba) {
-    const { d, o } = { d: p.kdo, o: this.osoby.find((q) => q.d === p.kdo)! }, znovu = !!this.pamet.prosby[d.id], kolik = znovu ? 5 : d.prosba.odmena; this.zrusProsbu(false); this.pamet.prosby[d.id] = (this.pamet.prosby[d.id] ?? 0) + 1; o.rikal.add('prosba');
+    const { d, o } = { d: p.kdo, o: this.osoby.find((q) => q.d === p.kdo) ?? null }, znovu = !!this.pamet.prosby[d.id], kolik = znovu ? 5 : d.prosba.odmena; this.zrusProsbu(false); this.pamet.prosby[d.id] = (this.pamet.prosby[d.id] ?? 0) + 1; (o ?? this.vevnitr.get(d.id))?.rikal.add('prosba');
     let navic = ''; if (d.prosba.cas) { const t = Math.round(p.cas * 10) / 10; this.pamet.nej[d.id] = Math.min(this.pamet.nej[d.id] ?? Infinity, t); navic = ` ${T.sekund.replace('{kolik}', t.toFixed(1).replace('.', ','))}. ${T.nej.replace('{kolik}', this.pamet.nej[d.id].toFixed(1).replace('.', ','))}.`; }
     this.uloz(); this.s.prusvih.vydelej(kolik); this.s.vibruj(50); const text = `${d.prosba.hotovo}${navic} ${T.odmena.replace('{kolik}', String(kolik))}.`, p0 = this.s.h.poloha;
-    if (Math.hypot(o.f.kde.x - p0.x, o.f.kde.z - p0.z) < 12) { this.natoc(o.f.kde); this.rekni(o, text, [{ text: T.ahoj, udelej: () => this.zavri() }, { text: T.povidej, udelej: () => this.rekni(o, d.povidky[o.rec++ % d.povidky.length], this.nabidka(o)) }]); } else this.s.ui.hlaska(text, 6);
+    if (o && Math.hypot(o.f.kde.x - p0.x, o.f.kde.z - p0.z) < 12) { this.natoc(o.f.kde); this.rekni(o, text, [{ text: T.ahoj, udelej: () => this.zavri() }, { text: T.povidej, udelej: () => this.rekni(o, d.povidky[o.rec++ % d.povidky.length], this.nabidka(o)) }]); } else this.s.ui.hlaska(text, 6);
   }
   private stalo(g: Gesto, koho: Chodec | string | null) { if (g === 'placak' && koho) { this.pamet.placaky++; this.uloz(); } const p = this.prosba; if (p) { p.udalost(g, koho); } }
 

@@ -1,0 +1,45 @@
+{
+  "popis": "Bistro U DVOU M uvnitř budovy kina a kinosál za ním. Bistro, lidé i vnitřek jsou vymyšlené. Matěj a Michal mají rozhovory v data/postavy.json, film je v data/film.json.",
+  "jmeno": "Bistro U DVOU M",
+  "dvere": { "x": -245.03, "z": 130.58, "u": 5.36 },
+  "texty": {
+    "objednat": "Objednat u pultu", "nabidka": "Co se nosí U DVOU M", "dat": "Dát si", "cena": "{kolik} min.", "sednout": "Posadit se ke stolku", "vstat": "Vstát", "upit": "Upít", "kousnout": "Kousnout",
+    "mam": "V ruce už něco je. Nejdřív to dopij nebo dojez.", "chudy": "Na tohle chybí mince. Na dluh vede sešit Michal a ten je přísný.", "nesu": "Pozor, nerozlít. Volné stolky jsou kolem.", "odpocinek": "Prázdno. Talíř si odnese ten, kdo prohrál kámen, nůžky, papír.",
+    "rychlost": "Kofein zabral. Nohy poběží rychleji ({kolik} s).", "alko": "Uf. Chvíli se půjde trochu do oblouku a řídit se teď nedá.", "nedopito": "Zbytek zůstal na stole. Matěj s Michalem se dohadují, kdo ho uklidí.",
+    "matej": "Promluvit s Matějem", "michal": "Promluvit s Michalem", "doKina": "Jít do kina", "plakat": "Prohlédnout si plakáty"
+  },
+  "nabidka": [
+    { "id": "pivo", "jmeno": "Pivo DVOJKA", "cena": 5, "druh": "pivo", "barva": "#e9a92f", "alko": true, "dousek": ["Pěna drží. Obě M jsou spokojená.", "Půlka je pryč. Druhá půlka se tváří nervózně.", "Na dně je vidět dno."], "konec": "Dvojka vypitá. Trojku nevedou." },
+    { "id": "nealko", "jmeno": "Pivo ŘIDIČÁK (nealko)", "cena": 4, "druh": "pivo", "barva": "#f0c04a", "dousek": ["Chutná skoro stejně. Hlava zůstává celá.", "Tohle pivo má papíry v pořádku.", "Poslední lok a volná cesta."], "konec": "Řidičák zůstal v kapse. Správně." },
+    { "id": "happyend", "jmeno": "Koktejl HAPPY END", "cena": 8, "druh": "koktejl", "barva": "#e8506e", "barva2": "#f0c23a", "alko": true, "dousek": ["Začíná to sladce.", "V půlce je zápletka.", "Všichni se vezmou."], "konec": "Happy end. Pokračování raději zítra." },
+    { "id": "zapletka", "jmeno": "Drink ZÁPLETKA", "cena": 7, "druh": "sklenice", "barva": "#6b7fd8", "alko": true, "dousek": ["Kdo to udělal? Zahradník?", "Ne, byl to led.", "Brčko o všem vědělo."], "konec": "Rozuzleno. Pachatel byl citron." },
+    { "id": "malina", "jmeno": "Limonáda MALINOVÝ TRAILER (nealko)", "cena": 4, "druh": "sklenice", "barva": "#e0405f", "dousek": ["To nejlepší hned na začátku.", "Bublinky v hlavní roli.", "A teď si to člověk chce dát celé."], "konec": "Trailer skončil. Celý film je vedle." },
+    { "id": "kava", "jmeno": "Káva PŮLNOČNÍ PROJEKCE", "cena": 5, "druh": "hrnek", "barva": "#4a2a1a", "pena": true, "rychlost": 30, "dousek": ["Oči se otevřely o jedno číslo.", "Teď by se dala vydržet i trilogie.", "Dopito před titulky."], "konec": "Vzhůru jako promítač." },
+    { "id": "polevka", "jmeno": "Polévka PRO DVA (s brčkem)", "cena": 6, "druh": "miska", "barva": "#e08a2e", "teply": true, "dousek": ["Brčkem jde vývar. Mrkev ne.", "Nudle zdolána. Boj trval dlouho.", "Dno! Je na něm nakreslené M."], "konec": "Zahřálo to až do bot." },
+    { "id": "tortilla", "jmeno": "Tortilla ROLE ŽIVOTA", "cena": 8, "druh": "tortilla", "barva": "#c98a45", "teply": true, "dousek": ["Omáčka teče podle scénáře.", "Salát hraje jen vedlejší roli.", "Poslední sousto si zaslouží potlesk."], "konec": "Srolováno, snědeno, tleská se." },
+    { "id": "toastA", "jmeno": "Toast podle Matěje", "cena": 5, "druh": "toast", "barva": "#d99a4e", "teply": true, "dousek": ["Křupe tak, že se otočil i Michal.", "Sýr se táhne až k pultu."], "konec": "Hlas pro Matěje. Zatím." },
+    { "id": "toastB", "jmeno": "Toast podle Michala", "cena": 5, "druh": "toast", "barva": "#c07f3a", "teply": true, "dousek": ["Trojúhelník je přesný na milimetr.", "Šunka je zarovnaná s okrajem."], "konec": "Hlas pro Michala. Zatím." }
+  ],
+  "vitani": { "matej": ["Pojď dál! Michal právě tvrdil, že nikdo nepřijde.", "Vítej! Film začne, až si sedneš. Máme trpělivý promítač.", "Nazdar! Polévka je dneska výborná. Vařil jsem ji já, takže určitě."], "michal": ["Dobrý den. Matěji, vyhrál jsem, přišel host.", "Vítejte. Toast, tortilla, nebo rozumná polévka?", "Prosím, neopírat se o pult. Zrovna jsem ho srovnal."] },
+  "hoste": [
+    { "jmeno": "Kritik Hvězdička", "hlas": 150, "obleceni": { "vrch": "#3a3340", "spodek": "#2b2f36", "vlasy": "#8a8f94", "doplnky": ["brylky"] }, "hlasky": ["Toast: čtyři hvězdy. Film: uvidím, až se probudím.", "Polévka má silný úvod a slabší zápletku.", "Popcorn byl místy předvídatelný."] },
+    { "jmeno": "Slečna Repríza", "hlas": 260, "obleceni": { "vrch": "#d8607c", "spodek": "#33475f", "vlasy": "#a8622d", "uces": "dlouhe" }, "hlasky": ["Ten film jsem viděla sedmkrát. Pokaždé doufám, že to s tou kozou dopadne jinak.", "Sedni si doprostřed. Tam je to nejblíž uprostřed."] }
+  ],
+  "plakaty": [["KOZA\nna útěku", "#3f7a4a"], ["POSLEDNÍ\nTOAST", "#b5482f"], ["STRÁŽNÍK\nv džungli", "#2f5f8f"]],
+  "plakatyText": ["Koza na útěku. Podle skutečné kozy.", "Poslední toast. Drama o dvou mužích a jednom sýru.", "Strážník v džungli. Všichni tančí, on zapisuje."],
+  "kino": {
+    "jmeno": "Kino",
+    "texty": {
+      "objednat": "Koupit popcorn", "nabidka": "Popcorn a spol.", "dat": "Vzít", "cena": "{kolik} min.", "sednout": "Posadit se do sedadla", "vstat": "Vstát", "upit": "Usrknout", "kousnout": "Chroupat", "mam": "Druhá ruka je potřeba na držení sousedova popcornu.", "chudy": "Na popcorn chybí mince. Film je ale zdarma.", "nesu": "A teď rychle do sedadla.", "odpocinek": "Prázdný kelímek šustí. Celý sál to ví.", "rychlost": "", "nedopito": "Popcorn zůstal v sále. Uklízečka je na to zvyklá.",
+      "zpet": "Zpátky do bistra", "dalsi": "Další záběr", "pustit": "Pustit film znovu", "zacina": "Mobil na tichý režim. Teda… tenhle ne.", "odmena": "Potlesk! Za dokoukání až do titulků +{kolik} mincí.", "konec": "Potlesk! Film se dá pustit znovu."
+    },
+    "nabidka": [
+      { "id": "popcorn", "jmeno": "Popcorn TŘI STA DVANÁCT", "cena": 3, "druh": "popcorn", "barva": "#fbf3d2", "barva2": "#c8402f", "dousek": ["Křup.", "Křup křup. Pardon.", "Křup. V tiché scéně, samozřejmě."], "konec": "Tři sta dvanáct kousků. Michal to počítal." },
+      { "id": "limo", "jmeno": "Limonáda TICHÉ BRČKO", "cena": 3, "druh": "kelimek", "barva": "#d8405f", "barva2": "#3d7ea6", "dousek": ["Srk.", "Srrrrk. Nebylo to tiché brčko.", "Srk. Z třetí řady se někdo otočil."], "konec": "Zbyl jenom led. Ten je nejhlasitější." }
+    ],
+    "divaci": [
+      { "jmeno": "Paní Titulková", "hlas": 230, "obleceni": { "vrch": "#7a5a94", "spodek": "#3a3340", "vlasy": "#c9ced1" }, "hlasky": ["Pst! Teď přijde ta část s náměstím.", "Já čekám na titulky. Ty mám nejradši."] },
+      { "jmeno": "Pan Usnul", "hlas": 110, "obleceni": { "vrch": "#4f6a4a", "spodek": "#2b2f36", "vlasy": "#6d4a2d", "vous": "knir" }, "hlasky": ["Chrrr… co? Já nespím. Jen poslouchám očima.", "Vzbuď mě na honičku."] }
+    ]
+  }
+}

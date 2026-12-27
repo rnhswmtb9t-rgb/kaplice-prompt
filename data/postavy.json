@@ -1,6 +1,7 @@
 {
   "popis": "Hlavní postavy. Všechny jsou vymyšlené. x = metry na východ od kašny, z = metry na jih, u = kam se dívá (0 = sever). „mista“ = kde stojí v jinou denní dobu. Texty jdou měnit přímo tady.",
   "texty": {
+    "venku": "Úkol čeká venku. Za dveřmi tě povede šipka.",
     "mluv": "Promluvit", "pokec": "Pokecat", "povidej": "Co je nového?", "ahoj": "Tak ahoj", "beru": "Jdu na to", "ne": "Teď ne", "zrus": "Nechat toho",
     "bezi": "Tak co, jak to vypadá?", "zruseno": "Prosba zrušená. Kdykoli to jde zkusit znovu.", "cas": "Čas vypršel. Zkus to znovu!", "odmena": "+{kolik} mincí", "zpatky": "Zpátky: {kdo}", "pesky": "Tohle se počítá jen pěšky.", "naKole": "Tohle se počítá jen na kole.",
     "sekund": "{kolik} s", "nej": "Nejlepší čas {kolik} s", "tanciTu": "Tady zatanči", "nikdo": "Nikdo tu není",
@@ -56,10 +57,10 @@
         "hotovo": "Knedlíku! Kde ses toulal? Díky. A nikomu neříkej, že jsme potřebovali pomoct s kočkou." }
     },
     {
-      "id": "matej", "jmeno": "Matěj", "kde": "Bistro U DVOU M v kině", "x": 0, "z": 0, "u": 0, "bistro": [5.6, 2.3], "hlas": 190,
+      "id": "matej", "jmeno": "Matěj", "kde": "Bistro U DVOU M v kině", "x": 0, "z": 0, "u": 0, "bistro": [7.6, 1.2], "uvnitr": true, "hlas": 190,
       "obleceni": { "vrch": "#f1ead8", "spodek": "#33475f", "vlasy": "#6d4a2d", "batoh": null, "doplnky": ["zastera"] },
       "zacatek": { "text": "Vítej v bistru U DVOU M! Já jsem Matěj, to první M.", "volby": [["A kdo je druhé M?", "Michal. Ale na ceduli jsem první já. Teda podle mě."], ["Co je dneska dobrého?", "Toast! Můj je křupavý. Michalův je taky dobrý, když máš rád kompromisy."]] },
-      "znovu": ["Ahoj! Toast, limonáda, nebo spor, čí je lepší toast?", "Čau! Zrovna začíná film. Nebo končí. Je to umělecké.", "Zdar! Sedni si, židle jsou zadarmo. Zatím."],
+      "znovu": ["Ahoj! Toast, polévka, nebo spor, čí je lepší toast?", "Čau! Dveře do kina jsou hned vedle. Film začne, až si sedneš.", "Zdar! Sedni si, židle jsou zadarmo. Zatím."],
       "povidky": ["Michal chtěl bistro pojmenovat U MICHALA. Hlasovali jsme. Bylo to jedna ku jedné.", "Dali jsme na lístek polévku. Lidi ji chtěli brčkem do kina. Máme polévku s brčkem.", "Včera host plakal. Myslel jsem, že kvůli filmu. Byla to cibule.", "Popcorn se počítá jako zelenina. Je to kukuřice, já to neřeším."],
       "kdyz": [["cepice", "Hele, kolega! Jenom Oreganovi neříkej, že jsi u nás."], ["noc", "Poslední představení! A po něm poslední toast. A po něm ještě jeden."], ["auto", "Autokino zatím nemáme. Ale zapíšu si to."], ["prosba", "Hvězda večera! Po tobě tu chtěli tančit všichni. Rozlili tři limonády."]],
       "gesta": { "mavani": "Dvakrát limonáda? Hned to bude!", "placak": "Plác! Bacha, mám ruce od másla.", "tanec": "Jo! Konečně tu to žije!" },
@@ -68,7 +69,7 @@
         "hotovo": "To bylo ono! Dva lidi se zastavili a jeden si dokonce sedl!" }
     },
     {
-      "id": "michal", "jmeno": "Michal", "kde": "Bistro U DVOU M v kině", "x": 0, "z": 0, "u": 0, "bistro": [9.4, 2.2], "hlas": 165,
+      "id": "michal", "jmeno": "Michal", "kde": "Bistro U DVOU M v kině", "x": 0, "z": 0, "u": 0, "bistro": [7.6, 1.2], "uvnitr": true, "hlas": 165,
       "obleceni": { "vrch": "#4a4d57", "spodek": "#54493f", "vlasy": "#1f1c1c", "batoh": null, "doplnky": ["zastera", "brylky"] },
       "zacatek": { "text": "Dobrý den, Michal, spolumajitel. To druhé M. Abecedně jsme oba pod M, takže je to nerozhodně.", "volby": [["Kdo vaří líp?", "Diplomaticky: Matěj vaří rychleji. Já vařím tak, že to jde jíst."], ["Co je dneska na lístku?", "Toast. Větší toast. A toast pro odvážné, ten dělal Matěj."]] },
       "znovu": ["Zdravím! Matěj tvrdí, že má dneska víc hostů. Ty jdeš za mnou, že?", "Dobrý! Popcorn je čerstvý, vtipy jsou Matějovy.", "Á, stálý host! To je u nás každý, kdo přijde podruhé."],

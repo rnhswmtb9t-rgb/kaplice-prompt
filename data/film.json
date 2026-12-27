@@ -1,0 +1,39 @@
+{
+  "popis": "Film v kině: jak hra vznikala. Každý záběr má obrázek (data/film), větu a délku ve vteřinách. Obrázky jsou skutečné snímky starších verzí hry. Autor je ve filmu jen „autor“.",
+  "nazev": ["KAPLICE:", "můj hood"], "podnazev": "film o tom, jak vznikala tahle hra", "odmena": 20, "titulkyCas": 24,
+  "zabery": [
+    {"obr": "mapa", "cas": 7, "text": "Prosinec, večer. Autor je v programování úplný začátečník. Zato má nápad: dostat celou Kaplici do telefonu."},
+    {"obr": "mapa", "cas": 6.5, "text": "Proč? Pro kamarády z Kaplice, pro zábavu, kvůli wow efektu. A aby se u toho něco naučil."},
+    {"obr": "namesti1", "cas": 7, "text": "Takhle vypadala první procházka. Domy bez oken, náměstí bez lidí. Ulice ale seděly, vznikly podle skutečné mapy."},
+    {"obr": "auto", "cas": 6.5, "text": "Ještě ten večer jezdilo kolo i auto. A s nimi přišel strážník, protože někdo přijít musel."},
+    {"obr": "noc", "cas": 6, "text": "Přišla i první noc. Ve hře se rozsvítily lampy, autor si šel lehnout."},
+    {"obr": "namesti2", "cas": 6.5, "text": "Náměstí mělo okna a stromy, ale pořád mohlo být kdekoliv. Chybělo to hlavní: aby ho místní poznali."},
+    {"obr": "namesti3", "cas": 7, "text": "Tak se vzaly fotky. Věž, barvy domů, výlohy. A najednou to byla Kaplice."},
+    {"obr": "hasici", "cas": 7, "text": "Autor pak chodil po městě a fotil dům po domě. Něco i z auta, jako spolujezdec."},
+    {"obr": "pizza", "cas": 7.5, "text": "Hra měla mít jeden velký příběh. Vznikly čtyři návrhy a žádný nebyl wow. Autor řekl: radši mise. První byla teplá pizza."},
+    {"obr": "florbal", "cas": 7.5, "text": "Na tomhle asfaltu se kdysi doopravdy hrál florbal a kousek vedle fotbal. Proto jsou ta místa ve hře. Kvůli tomu se to celé dělá."},
+    {"obr": "koupaliste", "cas": 6.5, "text": "Koupaliště bylo zrovna vypuštěné. Ve hře je napuštěné pořád. To je výhoda her."},
+    {"obr": "hotel", "cas": 6.5, "text": "Něco je podle skutečnosti, něco podle přání. Hotel jako zrcadlo si autor prostě vymyslel."},
+    {"obr": "hajny", "cas": 6.5, "text": "Pak se město zabydlelo. Postavy jsou vymyšlené. Jejich starosti už trochu míň."},
+    {"obr": "kotlina", "cas": 5.5, "text": "A potom už se nápady jen sypaly. Motokros v Kotlině…"},
+    {"obr": "bar", "cas": 5.5, "text": "…džungle pod náměstím…"},
+    {"obr": "pozar", "cas": 5.5, "text": "…a hasiči, kteří uhasí úplně všechno. I balík sena."},
+    {"obr": "namesti1", "cas": 2.6, "text": "Stejné místo. První večer…"},
+    {"obr": "namesti2", "cas": 2.6, "text": "Stejné místo. První večer…"},
+    {"obr": "namesti3", "cas": 2.6, "text": "…druhý den ráno…"},
+    {"obr": "namesti4", "cas": 5, "text": "…a po úklidu města."},
+    {"obr": "kino", "cas": 7, "text": "Nakonec si autor přál kino, kde poběží film o tom, jak hra vznikla. Zrovna se na něj díváš."},
+    {"obr": "konec", "cas": 8, "text": "Hotové to není. Město taky ne. Díky, že se v něm touláš."}
+  ],
+  "titulky": [
+    "Námět, fotky a režie|autor",
+    "Kód a kaskadérské kousky|umělá inteligence",
+    "V hlavní roli|město Kaplice",
+    "Ve vedlejší roli|koza",
+    "Mapové podklady|© přispěvatelé OpenStreetMap, ČÚZK",
+    "Fotografie k předloze|autor a Wikimedia Commons",
+    "Postavy a jména|vymyšlené, shoda je náhodná",
+    "Při natáčení|nebyl zraněn žádný toast",
+    "|KONEC"
+  ]
+}

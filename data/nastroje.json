@@ -18,7 +18,7 @@
       { "id": "hasici", "text": "Hasičské auto", "typ": "bod", "x": -168.7, "z": 49.2, "y": 1.4, "r": 3, "dal": 40 },
       { "id": "koza", "text": "Koza na sudu před hospodou", "typ": "bod", "x": 165.5, "z": 454.65, "y": 1.8, "r": 1, "dal": 25 },
       { "id": "baron", "text": "Pan Baron, ale nenápadně", "typ": "clovek", "kdo": ["baron"], "dal": 14 },
-      { "id": "dvojice", "text": "Matěj a Michal na jedné fotce", "typ": "clovek", "kdo": ["matej", "michal"], "dal": 14 },
+      { "id": "dvojice", "text": "Pruhovaná markýza bistra U DVOU M", "typ": "bod", "x": -245.1, "z": 130.6, "vyska": 8.8, "r": 2, "dal": 35 },
       { "id": "selfie", "text": "Selfie s někým dalším", "typ": "selfie" },
       { "id": "blancak", "text": "Selfie na Blančáku", "typ": "selfieMisto", "x": 641, "z": -308, "r": 70 },
       { "id": "tanec", "text": "Někdo, kdo zrovna tančí", "typ": "tanec", "dal": 16 },

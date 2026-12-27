@@ -80,3 +80,5 @@ Sloužily jen jako předloha pro vlastní modely. Ve hře ani v repozitáři nej
 
 Herní soubor `data/mesto.mapa` je databáze odvozená z OpenStreetMap, platí pro něj licence ODbL.
 Totéž platí pro `data/mapka.json`, obrysy pro mapu v herním mobilu (vyrábí je `nastroje/mapka.mjs`). Autorství je napsané i přímo na mapě ve hře.
+
+Obrázky ve složce `data/film/` jsou vlastní snímky starších i současné verze této hry (pro film v kině). Fotografie skutečných míst v nich nejsou.
