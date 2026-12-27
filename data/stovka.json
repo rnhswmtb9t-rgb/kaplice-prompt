@@ -1,0 +1,39 @@
+{
+  "popis": "Závod na 100 metrů na oválu. x = východ, sever = sever v metrech. smer = kudy se běží. Časy jsou ve vteřinách.",
+  "start": { "x": -704.25, "sever": 27.65 }, "smer": [0.624, 0.781], "delka": 100, "drahaSirka": 1.22, "mojeDraha": 4,
+  "starter": { "bok": 5.2, "vpred": 1.5 }, "tabule": { "bok": 7.2, "vpred": -1.5 },
+  "odpocet": { "cislo": [0.6, 1.5], "start": [0.7, 2.6] },
+  "medaile": [
+    { "id": "zlato", "do": 12, "jmeno": "Zlatá medaile", "mince": 40 }, { "id": "stribro", "do": 14, "jmeno": "Stříbrná medaile", "mince": 20 }, { "id": "bronz", "do": 17, "jmeno": "Bronzová medaile", "mince": 10 }
+  ],
+  "zaUcast": 2,
+  "souperi": [
+    { "jmeno": "Blesk z osmé B", "draha": 2, "cas": [11.9, 13.4], "obleceni": { "vrch": "#e3b52c", "spodek": "#1f2a3a", "boty": "#d8432f", "vlasy": "#3b2a1f", "batoh": null } },
+    { "jmeno": "Kuchařka z jídelny", "draha": 5, "cas": [13.6, 16.2], "obleceni": { "vrch": "#f1efe8", "spodek": "#5b7f94", "boty": "#f4f4f0", "vlasy": "#8c3b22", "strih": "mikado", "batoh": null, "doplnky": ["zastera"] } },
+    { "jmeno": "Holub", "draha": 3, "cas": [11.2, 12.8], "holub": true, "zobani": 0.6 }
+  ],
+  "texty": {
+    "nabidka": "Závod na 100 m",
+    "naMista": "Na místa!",
+    "rada": "Až se objeví START, klepej co nejrychleji. Kamkoli.",
+    "start": "START!",
+    "klep": "KLEPEJ!",
+    "predcasny": "Předčasný start!",
+    "predcasnyPopis": "Pokus neplatí. Počkej, až Hajný odstartuje. Schválně to protahuje.",
+    "cil": "V cíli!",
+    "cas": "Čas {cas} s",
+    "reakce": "Reakce na start {ms} ms",
+    "misto": "{misto}. místo ze {kolik}",
+    "rekord": "Nový osobní rekord!",
+    "nej": "Tvůj rekord {cas} s",
+    "medaile": "{jmeno}! +{mince} mincí",
+    "ucast": "+{mince} mince za účast",
+    "holub": "Vyhrál holub. Trénuje každé ráno.",
+    "znovu": "Ještě jednou",
+    "konec": "Stačí",
+    "tabule": "REKORD OVÁLU",
+    "prazdna": "zatím nikdo",
+    "banner": "CÍL"
+  },
+  "hajny": { "volba": "Dáš mi závod na stovku?", "odpoved": "Stovka! Královská disciplína. Běží s námi Blesk z osmé B, paní kuchařka a holub. Podceňuje ho jen ten, kdo ho neviděl v zatáčce.", "jdeme": "Jdu na start", "nejde": "Teď ne, nejdřív si dodělej, co máš rozdělané." }
+}

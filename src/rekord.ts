@@ -9,7 +9,7 @@ const KLIC = 'kaplice-rekord-plac';
 const cislo = (m: number) => m.toFixed(1).replace('.', ',');
 
 // Obdélník s textem na plátně, předek míří k +z
-function tabule(w: number, v: number, kresli: (c: CanvasRenderingContext2D, W: number, V: number) => void) {
+export function tabule(w: number, v: number, kresli: (c: CanvasRenderingContext2D, W: number, V: number) => void) {
   const platno = document.createElement('canvas'); platno.width = 256; platno.height = Math.round(256 * v / w); const c = platno.getContext('2d')!;
   const t = new THREE.CanvasTexture(platno); t.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(w, v), new THREE.MeshLambertMaterial({ map: t }));
   const prekresli = () => { kresli(c, platno.width, platno.height); t.needsUpdate = true; }; prekresli(); return { m, prekresli };

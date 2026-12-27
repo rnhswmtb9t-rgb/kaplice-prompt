@@ -85,6 +85,8 @@ export class Postava {
     this.drzak.quaternion.copy(r1.quaternion).invert();
   }
 
+  // Skrčený běžec na startu
+  naStart() { const [n0, n1] = this.nohy, [r0, r1] = this.ruce; this.telo.position.y -= 0.2; this.trup.rotation.x = -1.05; n0.rotation.x = 0.95; n1.rotation.x = -0.55; r0.rotation.x = r1.rotation.x = 1.15; }
   drzHadici() { const [r0, r1] = this.ruce; r0.rotation.x = r1.rotation.x = 1.2; r0.rotation.z = 0.32; r1.rotation.z = -0.32; }
 
   // Gesto se kreslí přes běžný pohyb: zamávání, placák nebo tanec.
