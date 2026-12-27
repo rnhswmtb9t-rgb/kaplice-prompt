@@ -530,8 +530,12 @@ if (['vnitrky', 'podniky', 'bar', 'kino'].includes(cast)) {
       for (const bok of [-3, -1.5, 0, 1.5, 3]) {
         h.presun(s.x + nx * od - nz * bok, -s.y + nz * od + nx * bok);
         if (Math.abs(bok) === 3 && fyzika.volno({ x: h.poloha.x, y: h.poloha.y + 2.2, z: h.poloha.z }, { x: -nx, y: 0, z: -nz }, 12) > od + 1) continue;      // štít u rohu: tady už dům není (paprsek jde výš, aby netrefil stoupající trávník)
-        jdi(-nx, -nz, od > 5 ? 200 : 120, bok === 0); v.domy++;
-        const hloubka = (h.poloha.x - s.x) * nx + (h.poloha.z + s.y) * nz; if (hloubka < -0.6) v.skrz.push(`${s.t ?? 'bez štítu'} ${bok}: ${hloubka.toFixed(1)}`);
+        // Za čárou průčelí se smí být jen venku (sklouznutí kolem rohu). Uvnitř domu není žádným směrem vidět ven.
+        let nejhur = 0; for (let i = 0; i < (od > 5 ? 34 : 20); i++) {
+          jdi(-nx, -nz, 6, bok === 0); const hloubka = (h.poloha.x - s.x) * nx + (h.poloha.z + s.y) * nz, o = { x: h.poloha.x, y: h.poloha.y + 1.2, z: h.poloha.z };
+          if (hloubka < -0.6 && !Array.from({ length: 24 }, (_, k) => { const u = k * 0.785, y = [0.2, 0.7, 2][k >> 3], d = Math.hypot(1, y); return fyzika.volno(o, { x: Math.cos(u) / d, y: y / d, z: Math.sin(u) / d }, 80); }).some((d) => d >= 79)) nejhur = Math.min(nejhur, hloubka);
+        }
+        v.domy++; if (nejhur) v.skrz.push(`${s.t ?? 'bez štítu'} ${bok}: ${nejhur.toFixed(1)}`);
       }
     }
     // Volné běhání mezi auty, lavičkami a květináči
@@ -573,7 +577,7 @@ if (['vnitrky', 'podniky', 'bar', 'kino'].includes(cast)) {
     }
     // Do zaparkovaných aut, pomníku a soch se taky nedá vejít
     const pevne = { pomnik: 0.3, sochaPodstavec: 0.9, sochaSloup: 0.4, kriz: 0.2 };
-    for (const misto of [veci.farske, veci.kostel, veci.pohorska, veci.belidlo, veci.sumavska, veci.siroka, veci.pivovarska, veci.udoli, veci.dvur, veci.skoly, veci.poliklinika, veci.staveniste, veci.novohradska, veci.linecka, veci.ceskobudejovicka]) for (const [co, seznam] of Object.entries(misto.kusy)) {
+    for (const misto of [veci.farske, veci.kostel, veci.pohorska, veci.belidlo, veci.sumavska, veci.siroka, veci.pivovarska, veci.udoli, veci.sidliste, veci.dvur, veci.skoly, veci.poliklinika, veci.staveniste, veci.novohradska, veci.linecka, veci.ceskobudejovicka]) for (const [co, seznam] of Object.entries(misto.kusy)) {
       const mez = co.startsWith('auto') ? 1.7 : pevne[co]; if (!mez) continue;
       for (const [x, y, u] of seznam) { const c = -Math.sin(u), s = Math.cos(u); dej(x + c * 3.4, y + s * 3.4); if (!fyzika.jeVolno(h.poloha.x, h.poloha.y, h.poloha.z)) continue; v.veci++; jdi(-c, -s, 80); const d = (h.poloha.x - x) * c + (-h.poloha.z - y) * s; if (d < mez) v.auta.push(`${co} ${x},${y}: ${d.toFixed(1)}`); }
     }

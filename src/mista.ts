@@ -175,7 +175,7 @@ export class Mista {
   constructor(mapa: Mapa, fyzika: Fyzika) {
     const mat = new THREE.Matrix4(); let c = 0;
     const kusy = new Map<string, THREE.BufferGeometry[]>();
-    for (const misto of [veci.nadrazi, veci.kulturak, veci.farske, veci.kostel, veci.pohorska, veci.belidlo, veci.dvur, veci.novohradska, veci.skoly, veci.poliklinika, veci.staveniste, veci.linecka, veci.ceskobudejovicka, veci.kostelni, veci.noveDomovy, veci.omlenicka, veci.oval, veci.omlenickaDal, veci.bazen, veci.sumavska, veci.siroka, veci.pivovarska, veci.udoli]) {
+    for (const misto of [veci.nadrazi, veci.kulturak, veci.farske, veci.kostel, veci.pohorska, veci.belidlo, veci.dvur, veci.novohradska, veci.skoly, veci.poliklinika, veci.staveniste, veci.linecka, veci.ceskobudejovicka, veci.kostelni, veci.noveDomovy, veci.omlenicka, veci.oval, veci.omlenickaDal, veci.bazen, veci.sumavska, veci.siroka, veci.pivovarska, veci.udoli, veci.sidliste]) {
       for (const [co, seznam] of Object.entries(misto.kusy)) {
         const tvar = TVARY[co](), P = PREKAZKY[co], stin = BEZ_STINU.test(co) ? 'bez' : 'stin';
         for (const [x, sever, u, vyska] of seznam as number[][]) {      // čtvrté číslo = pevná výška, třeba pro věci plovoucí na hladině
