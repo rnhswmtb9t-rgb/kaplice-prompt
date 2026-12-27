@@ -13,6 +13,7 @@
     { "jmeno": "Radnice", "x": 41, "z": -2, "d": "mesto", "v": 2 },
     { "jmeno": "Stánek s pizzou", "x": 0, "z": 13, "d": "jidlo", "v": 3 },
     { "jmeno": "Bistro U DVOU M", "x": -243, "z": 129, "d": "jidlo", "v": 3 },
+    { "jmeno": "Hospoda HAFANDA, šipky", "x": -385.6, "z": -236.4, "d": "jidlo", "v": 3 },
     { "jmeno": "Hostinec U KOTLE", "x": -36, "z": 81, "d": "jidlo", "v": 2 },
     { "jmeno": "POTRAVINY na náměstí", "x": -22, "z": -25, "d": "jidlo", "v": 3 },
     { "jmeno": "KAPUČÍNO, kavárna", "x": 58.2, "z": 61.7, "d": "jidlo", "v": 3 },

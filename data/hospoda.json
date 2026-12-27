@@ -1,0 +1,33 @@
+{
+  "popis": "Hospoda HAFANDA na Staré Vyhlídce: poctivá česká čtyřka, skoro pajzl. Jméno zvolil autor. Lidé, pes, nápoje i vnitřek jsou vymyšlené. dousek = co se děje při jednotlivých doušcích nebo soustech, konec = po dojedení.",
+  "jmeno": "HAFANDA",
+  "dvere": {"x": -385.6, "z": -236.38, "u": 2.151},
+  "texty": {
+    "objednat": "Objednat u pultu", "nabidka": "Co to bude?", "dat": "Dát si", "cena": "{kolik} min.", "sednout": "Přisednout ke stolu", "stolicka": "Sednout si k pultu", "vstat": "Vstát", "upit": "Napít se", "kousnout": "Kousnout",
+    "mam": "Nejdřív dopij, co už máš. Tady se pivo nenechává.", "chudy": "Na tohle chybí mince. Na dluh se tu nalévá jen Lojzovi, a to omylem.", "nesu": "Tácek je na stole. Sedni si, kde je místo.", "odpocinek": "Dobrý bylo. Pánbůh zaplať, hostinský taky.", "rychlost": "To postavilo na nohy! ({kolik} s)", "alko": "Teď se chvíli nedá řídit a šipky se budou v ruce trochu houpat.", "nedopito": "Zbytek vypije Lojza. Vždycky vypije zbytek.",
+    "sipky": "Zahrát si šipky", "pes": "Podrbat Škvarka", "kybl": "Kouknout do kýble", "televize": "Bouchnout do televize", "kamna": "Ohřát si ruce", "wc": "Zkusit dveře"
+  },
+  "nabidka": [
+    {"id": "desitka", "jmeno": "Desítka ŠTĚNĚ", "cena": 4, "druh": "pivo", "barva": "#e9b43c", "alko": true, "dousek": ["Studené. Tak to má být.", "Pěna drží líp než tahle židle.", "Knír z pěny: hotovo.", "A je to o doušek blíž ke dnu."], "konec": "Prázdná. Hostinský už drží další."},
+    {"id": "dvanactka", "jmeno": "Dvanáctka STARÝ HAFAN", "cena": 5, "druh": "pivo", "barva": "#c9822a", "alko": true, "dousek": ["Tohle pivo štěká, ale nekouše.", "Je v tom chmel a kus moudrosti.", "Celý stůl najednou rozumí fotbalu.", "Ještě jeden a terč bude dvakrát."], "konec": "Starý hafan šel spát."},
+    {"id": "nealko", "jmeno": "Nealko HLÍDACÍ PES", "cena": 4, "druh": "pivo", "barva": "#f0cf6a", "dousek": ["Chutná jako pivo. Skoro přesně skoro.", "Ruka se netřese. Terč se bojí.", "Někdo tu musí zůstat při smyslech."], "konec": "Hlava čistá, šipky rovně."},
+    {"id": "malinovka", "jmeno": "Malinovka z pípy", "cena": 3, "druh": "sklenice", "barva": "#d8405a", "dousek": ["Růžová jako sobota v šesti letech.", "Bublinky lezou do nosu.", "Malina ji asi jen zdálky viděla."], "konec": "Dětství za tři mince."},
+    {"id": "zelena", "jmeno": "Panák VODNÍKŮV ŠOS", "cena": 4, "druh": "panak", "barva": "#3fae5a", "alko": true, "dousek": ["Zelené, sladké a podezřele mátové."], "konec": "Brr. Vodník děkuje za důvěru."},
+    {"id": "hermelin", "jmeno": "Nakládaný sýr KLEKNI SI", "cena": 6, "druh": "talir", "barva": "#f4ead0", "dousek": ["Česnek je cítit až na autobusák.", "Olej na bradě patří k věci.", "Feferonka. Pozor. Pozdě."], "konec": "Dneska už se s nikým nemluví zblízka."},
+    {"id": "topinka", "jmeno": "Topinka s česnekem", "cena": 5, "druh": "toast", "barva": "#a8682e", "dousek": ["Křupe tak, že se otočil i pes.", "Upíři mají od téhle chvíle utrum."], "konec": "Drobky si vzal na starost Škvarek."},
+    {"id": "drstkova", "jmeno": "Dršťková OD VČEREJŠKA", "cena": 6, "druh": "miska", "barva": "#c9602f", "barva2": "#e8dcc0", "teply": true, "rychlost": 25, "dousek": ["Hostinský říká, že druhý den je nejlepší.", "Pálí to. Pomáhá to.", "V té polévce je celá historie podniku."], "konec": "Talíř vylízaný. Nohy zase poslouchají."}
+  ],
+  "obsluha": {"jmeno": "Hostinský Bohouš", "hlas": 115, "obleceni": {"vrch": "#e8e2d0", "spodek": "#33363f", "vlasy": "#8a8580", "vous": "knir", "strih": "plesata", "vesta": "#5a3a24", "sirka": 1.18}, "hlasky": ["Dobrej. Jedno? Už ho točím.", "Boty si nesundávej, podlaha to unese. Asi.", "Kuchyně jede do osmi. Nebo dokud nespadne pánev.", "Šipky jsou na terči. Terč je na zdi. Zeď je naše."]},
+  "hoste": [
+    {"jmeno": "Lojza", "hlas": 130, "obleceni": {"vrch": "#5a7a4a", "spodek": "#4a4238", "vlasy": "#7a5a3a", "pokryvka": "ksiltovka", "barva2": "#3a5a7a", "vous": "zadny"}, "hlasky": ["Já tu jen čekám, až přestane pršet. Od března.", "Hodíme si pětistovku? Teda pět set jedna.", "Ten schod u záchodu je zákeřnej. Vím to ze zdroje."]},
+    {"jmeno": "Kamil od vedle", "hlas": 160, "obleceni": {"vrch": "#8a4a3a", "spodek": "#2f3a4a", "vlasy": "#c9c4ba", "vous": "plnovous", "bryle": "kulate"}, "hlasky": ["Jdu jen na jedno. Říkal jsem to doma i včera.", "Za mlada jsem trefil střed. Tady do tý kapličky, vidíš?", "Škvarek mi věří. Lidi už míň."]},
+    {"jmeno": "Tonda Futro", "hlas": 105, "obleceni": {"vrch": "#3a5a8a", "spodek": "#3a3d42", "vlasy": "#2a211c", "vous": "bradka", "sirka": 1.12}, "hlasky": ["Dveře se nemá bouchat. Dveře se mají věšet.", "Na šipky musíš mít klidnou ruku. A křivou židli.", "Tohle futro jsem dělal já. Proto drží jen tohle futro."]},
+    {"jmeno": "Paní Zdena", "hlas": 230, "obleceni": {"vrch": "#8a3f6a", "spodek": "#2f3038", "vlasy": "#d8d3cc", "strih": "drdol", "bryle": "kulate"}, "hlasky": ["Já si přišla jen pro džbánek. Před dvaceti lety.", "Kdo prohraje, utírá tabuli.", "Nespěchej, zlatíčko. Terč neuteče."]}
+  ],
+  "pes": ["Škvarek zvedl jedno ucho. Víc dneska nebude.", "Ocas tluče do podlahy jako metronom.", "Škvarek přijal drbání a žádá utopence.", "Pes spokojeně zafuněl. Voní po česneku."],
+  "kybl": ["Kap. Prý jenom rosa. Už třetí rok.", "V kýblu plave tácek. Asi loďka.", "Bohouš říká, že střecha se opraví, až přestane téct."],
+  "televize": ["Obraz naskočil. Gól! Aha, to bylo z roku 1996.", "Teď jde zvuk, ale z jiného pořadu.", "Zrní. Lojza to sleduje a fandí."],
+  "kamna": ["Teplo jde do rukou i do historek.", "Kamna mručí. Nebo Škvarek."],
+  "wc": ["Zamčeno. Ozvalo se: „Obsazeno, luštím křížovku.“", "Klika zůstala v ruce. Tak ji tam zase dej.", "„Ještě chviličku!“ Říká to už od oběda."],
+  "napisy": {"podnik": "HAFANDA", "listek": "ŠTĚNĚ  4\nHAFAN  5\nTOPINKA  5", "dluh": "NA DLUH AŽ ZÍTRA", "sipky": "NEŽ HODÍŠ, NAJDI PSA", "wc": "WC", "tabule": "501"}
+}

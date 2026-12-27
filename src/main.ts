@@ -52,6 +52,7 @@ import dataStovka from '../data/stovka.json';
 import { Stovka } from './stovka';
 import dataGolf from '../data/golf.json';
 import { Golf } from './golf';
+import { Sipky } from './sipky';
 import { Satnik } from './satnik';
 import { spolecne, upecSvetloLamp } from './svetlo';
 import { Telefon } from './telefon';
@@ -162,7 +163,8 @@ async function spust() {
   const telefon = new Telefon({ satnik: () => { ui.zavriMobil(); satnik.otevri(); }, nakup: vnitrky.nakup, nastroje, ui, mise, h, jizda, graf, mapa, obloha, prusvih, rekord, privolej: (t) => akce.privolej(t) });
   mise.rozhovor.priOtevreni = () => ovladani.pust();
   prusvih.onHlaska = (t, kde) => ui.bublina(t, kde); prusvih.onChycen = (kazani, pokuta, slib) => { ovladani.pust(); ui.kazani(kazani, pokuta, slib); vibruj(40); };
-  ovladani.akce = { nasednout: () => akce.nasednout(), kamera: () => akce.kamera(), pauza: () => { if (golf.otevreny) return; if (stovka.bezi) stovka.konec(); else ui.prepniPauzu(); }, mluv: () => { if ((vnitrky.uvnitr || !(pozar.stisk() || nabidka.stisk())) && !vnitrky.stisk()) mise.promluv(); }, nastroj: (dolu) => (dolu ? (nastroje.fotak.zapnuto ? nastroje.fotak.vyfot() : nastroje.stiskni()) : nastroje.pust()) };
+  const sipky = new Sipky({ prusvih, pivo: () => h.pivo, zvuky: () => volby.zvuky, vibruj, zavreno: () => ovladani.pust() }); vnitrky.sipky = () => { ovladani.pust(); sipky.otevri(); };
+  ovladani.akce = { nasednout: () => akce.nasednout(), kamera: () => akce.kamera(), pauza: () => { if (golf.otevreny || sipky.otevreny) return; if (stovka.bezi) stovka.konec(); else ui.prepniPauzu(); }, mluv: () => { if ((vnitrky.uvnitr || !(pozar.stisk() || nabidka.stisk())) && !vnitrky.stisk()) mise.promluv(); }, nastroj: (dolu) => (dolu ? (nastroje.fotak.zapnuto ? nastroje.fotak.vyfot() : nastroje.stiskni()) : nastroje.pust()) };
 
   let minule = performance.now(), ulicePo = 0, okrajPo = 0, vodaPo = 0, klidPo = 0, skokKola = false, zdi = 0;
   const smer = { x: 0, z: 0 };
@@ -171,7 +173,7 @@ async function spust() {
     spolecne.uCas.value = (spolecne.uCas.value + dt) % 3600;
     ovladani.gamepad(dt);
     if (satnik.otevreny) { satnik.snimek(dt); ladeni.obnov(kreslic, h.poloha); return; }
-    if (golf.otevreny) { golf.snimek(dt); ladeni.obnov(kreslic, h.poloha); return; }
+    if (golf.otevreny || sipky.otevreny) { (golf.otevreny ? golf : sipky).snimek(dt); ladeni.obnov(kreslic, h.poloha); return; }
     if (vnitrky.uvnitr) { vnitrky.snimek(dt); if (ladeni.obnov(kreslic, h.poloha) && !ui.otevreno && !document.hidden) hlidejPlynulost(); return; }      // uvnitř se město nekreslí ani nehýbe
     if (!ui.otevreno) {
       ovladani.obnov();
@@ -233,7 +235,7 @@ async function spust() {
     kreslic.info.reset(); zrcadlo.obnov(kreslic, kamera.oko, dt, uroven().zrcadlo); kreslic.render(scena, kamera.oko); nastroje.fotak.poRenderu(platno);
     if (ladeni.obnov(kreslic, h.poloha) && !ui.otevreno && !document.hidden) hlidejPlynulost();
   });
-  if (ladeni.zapnuto) Object.assign(window, { hra: { THREE: { ShaderMaterial: THREE.ShaderMaterial, DataTexture: THREE.DataTexture, OrthographicCamera: THREE.OrthographicCamera, WebGLRenderTarget: THREE.WebGLRenderTarget, Vector2: THREE.Vector2, DoubleSide: THREE.DoubleSide, RGBAFormat: THREE.RGBAFormat, FloatType: THREE.FloatType }, mesto, scena, chodniky, h, kamera, mapa, fyzika, kreslic, ovladani, obloha, prolet, volby, akce, konecProletu, rozsev, jizda, chodci, predmety, prusvih, graf, ui, kasna, pruceli, mise, zrcadlo, postava, hrbitov, naHrbitove, rekord, telefon, lide, nastroje, vnitrky, pozar, stovka, nabidka, golf, satnik, kotlina } });   // pro automatickou zkoušku
+  if (ladeni.zapnuto) Object.assign(window, { hra: { THREE: { ShaderMaterial: THREE.ShaderMaterial, DataTexture: THREE.DataTexture, OrthographicCamera: THREE.OrthographicCamera, WebGLRenderTarget: THREE.WebGLRenderTarget, Vector2: THREE.Vector2, DoubleSide: THREE.DoubleSide, RGBAFormat: THREE.RGBAFormat, FloatType: THREE.FloatType }, mesto, scena, chodniky, h, kamera, mapa, fyzika, kreslic, ovladani, obloha, prolet, volby, akce, konecProletu, rozsev, jizda, chodci, predmety, prusvih, graf, ui, kasna, pruceli, mise, zrcadlo, postava, hrbitov, naHrbitove, rekord, telefon, lide, nastroje, vnitrky, pozar, stovka, nabidka, sipky, golf, satnik, kotlina } });   // pro automatickou zkoušku
   ui.nacteno(1); ui.pripraveno();
   // Uloží hru do telefonu, aby šla otevřít i bez internetu. Až teď, ať se to nepere s načítáním.
   if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => { /* hra funguje i bez toho */ });

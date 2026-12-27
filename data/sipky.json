@@ -1,0 +1,18 @@
+{
+  "popis": "Šipky 501 v hospodě HAFANDA: texty, soupeři a odměny. Soupeři jsou vymyšlení. rozptyl = jak daleko od cíle to soupeři lítá (v milimetrech), výš znamená slabší soupeř.",
+  "odmena": {"poprve": 10, "sto80": 5},
+  "souperi": [
+    {"id": "lojza", "jmeno": "Lojza", "popis": "míří na terč, trefí občas pohár", "rozptyl": 41, "mince": 4, "barva": "#4f9a55", "zacatek": "Hodím první? Ne? Tak jo, stejně hledám brejle.", "dobre": ["Viděli jste to? Já ne, měl jsem zavřený oči!", "Tohle zarámujte!"], "spatne": ["To foukalo.", "Ta šipka je křivá. I tahle. Všechny.", "Mířil jsem na tu mouchu."], "prehoz": "Přehozeno. V počtech jsem měl vždycky rezervu.", "vyhra": "Já vyhrál? Bohouši, zapiš to, dokud to platí!", "prohra": "Gratuluju. Příště hraju s brejlema."},
+    {"id": "tonda", "jmeno": "Tonda Futro", "popis": "truhlář, klidná ruka", "rozptyl": 27, "mince": 8, "barva": "#3f7fc0", "zacatek": "Terč visí rovně. Věšel jsem ho já.", "dobre": ["Rovně jako futro.", "Dvakrát měř, jednou házej."], "spatne": ["Suk. Určitě tam byl suk.", "Tohle zatmelíme."], "prehoz": "Přeříznuto. Teda přehozeno.", "vyhra": "Sedí to na milimetr. Dík za hru.", "prohra": "Poctivá práce. Klobouk dolů."},
+    {"id": "zdena", "jmeno": "Paní Zdena", "popis": "chodí jen pro džbánek a vyhrává", "rozptyl": 18, "mince": 15, "barva": "#c0508a", "zacatek": "Tak si zahrajeme, zlatíčko. Džbánek počká.", "dobre": ["Ale to nic nebylo.", "Pletu, háčkuju, házím."], "spatne": ["Jejda. To mi uklouzl palec.", "Tahle byla ze slušnosti."], "prehoz": "Vida, i mistr tesař se utne.", "vyhra": "Bylo to o vlásek, zlatíčko. Dáme odvetu?", "prohra": "No ne! Konečně tu má někdo formu."}
+  ],
+  "texty": {
+    "nadpis": "Šipky 501", "pravidla": "Každý začíná na 501 a odečítá, co trefí. V kole jsou tři šipky. Vyhrává, kdo je první přesně na nule. Kdo přehodí, tomu kolo neplatí.",
+    "pole": "Vnější proužek platí dvakrát, vnitřní třikrát. Střed je za 50.", "naDvojku": "Klasika: poslední šipka musí do dvojky", "lehci": "Lehčí konec: stačí přesná nula", "skym": "S kým hraješ?", "sam": "Trénink", "samPopis": "jen ty a terč", "dva": "Dva u mobilu", "dvaPopis": "střídáte se po třech šipkách", "ty": "Ty", "hrac1": "Hráč 1", "hrac2": "Hráč 2",
+    "pokracovat": "Dohrát rozehranou hru", "vyhry": "výhry: {kolik}", "nej": "Tvůj rekord v klasice: {kolik} šipek", "konec": "Zpět do hospody", "zpet": "Konec",
+    "zamir": "Táhni prstem po terči a zamiř. Pak klepni na Zamířeno.", "silaRada": "Teď síla: klepni, když je čárka v zeleném.", "zamireno": "Zamířeno", "hodit": "Hodit!", "tip": "Zavřeš takhle: {cesta}", "tipZacatek": "Nejvíc dá úzký proužek uprostřed dvacítky: 3× 20 je 60.", "pivo": "Pivo dělá svoje, ruka se houpe. Miř s klidem.",
+    "slabe": "slabě", "akorat": "akorát", "moc": "moc", "moSlabe": "Slabý hod, šipka spadla níž.", "moSilne": "Moc síly, šipka přeletěla výš.", "vedle": "vedle", "stred": "střed",
+    "kolo": "Kolo za {kolik}", "prehoz": "Přehoz! Kolo neplatí.", "prehozProc": "Zbylo by {kolik}. Zavírá se dvojkou.", "hraje": "Hází {kdo}", "sto80": "STO OSMDESÁT!", "zbyva": "zbývá", "prumer": "průměr {kolik}",
+    "vyhral": "Vyhráváš!", "zavreno": "Zavřeno!", "vyhralJiny": "Vyhrává {kdo}", "sipek": "Šipek: {kolik}", "prumerKola": "Průměr na kolo: {kolik}", "rekord": "Nový rekord!", "mince": "Mince: +{kolik}", "odveta": "Odveta", "jinaHra": "Jiný soupeř"
+  }
+}

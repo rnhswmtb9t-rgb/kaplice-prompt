@@ -115,19 +115,25 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [x] Sídliště: ulice Míru a 1. máje, paneláky podle čísel (9507–9519)
 - [x] Konec ulice Míru: šedozelený a cihlový panelák, č. 366 (9520–9523)
 - [x] Českobudějovická od severu: potrubí přes silnici, sběrný dvůr s vraky, pivovar, komíny, vila u mostu (9524–9529)
-- [ ] Potvrdit vymyšlená jména: pivovar HABADĚJ, supermarkety LEVÍK a HALÍŘ, řeznictví U KRKOVIČKY, restaurace HAFANDA
+- [x] Vymyšlená jména schválil autor (27. 12. 2026): pivovar HABADĚJ, supermarkety LEVÍK a HALÍŘ, řeznictví U KRKOVIČKY, HAFANDA
 - [x] Stará Vyhlídka: supermarket č. 924, paneláky 496 až 499, potraviny s restaurací, garáže (9530–9535)
 - [x] Stará Vyhlídka: paneláky č. 500 až 529 a 541 až 543 ve správných barvách a s čísly, řeznictví, trafostanice (9536–9545)
 - [x] Druhý supermarket č. 734 s parkovištěm a zastávkou, výdejna plynu, věžička (9546–9551)
 - [x] Hlavní silnice kolem č. 734 k rybníku: svodidla, šrafy, značky, stromy a vymyšlené billboardy (9552, 9553)
 - [ ] 🛑 Cesta kolem řeky a sídliště: schválení autora
 - [x] Lázně v neobydleném sídle pod Blančákem (č. 102), rovnou celé a bez předběžné tabule (rozhodl autor): venku teplý bazén, sudové sauny a lehátka, uvnitř bazén, vířivka, sauna, ledová káď, masáž, pramen a lázeňská karta na šest razítek
-- [ ] Potvrdit vymyšlené jméno LÁZNĚ POD BLANČÁKEM a postavy v lázních
+- [x] Jméno LÁZNĚ POD BLANČÁKEM schválil autor (27. 12. 2026)
 - [x] E55 na jih od Omlenické: plné krajní čáry, šrafy, směrové sloupky, betonárna, dlouhá hala, dílny u bříz, žlutá hala, čerpací stanice a borovice (9555 až 9559)
 - [x] Velký kruhový objezd s kopcem, šipkami, svodidly a lampami, obchvat na východ se zeleným mostem a značkami (9560 až 9563)
 - [x] Druhý kruhový objezd, rozvodna, domy kolem a hala s červenými střechami (9564 až 9567), vedení vysokého napětí podle otevřené mapy
 - [x] Pohorská od druhého kruhového objezdu k Arše: cestáři, billboard, bytový dům se žlutými pruhy, vila s balkonem, řada domů a zahrad, garáže pod lipami, trafověž, střední škola, továrna a zářez s kaštany (9571 až 9583)
-- [ ] Potvrdit vymyšlená jména TERMOSKA, KREDENC, KANYSTR, DÍLNY U BŘÍZ, GREJP, CESTÁŘI, PLECHÁRNA a POVIDLÁRNA
+- [x] Vymyšlená jména TERMOSKA, KREDENC, KANYSTR, DÍLNY U BŘÍZ, GREJP, CESTÁŘI, PLECHÁRNA a POVIDLÁRNA schválil autor (27. 12. 2026)
+
+### Hospoda HAFANDA a šipky (zadal autor 27. 12. 2026)
+- [x] Vnitřek HAFANDY: stará česká hospoda, skoro pajzl. Výčep s pivem a jídlem, dlouhé stoly, štamgasti, pes Škvarek u kamen (`src/hospoda.ts`, `data/hospoda.json`)
+- [x] Šipky 501: nejdřív se zamíří nahoru, dolů i do stran, pak se klepnutím zastaví síla. Slabý hod spadne, silný přeletí. Zavírá se dvojkou, dá se zapnout i lehčí konec (`src/sipky.ts`, `src/sipky-pravidla.ts`, `src/sipky-obraz.ts`, `data/sipky.json`)
+- [x] Soupeři Lojza, Tonda Futro a Paní Zdena, hra dvou lidí na jednom mobilu a trénink; rozehraná hra se pamatuje
+- [ ] 🛑 Hospoda a šipky: schválení autora (hlavně jestli se dobře hází a jak silní mají být soupeři)
 
 ### Velký úklid města (zadal autor 26. 12. 2026 večer, má přednost před zbytkem várky)
 - [x] Zkouška, která sama projde celé město: díry a schody v silnicích, nenavazující silnice, překážky ve vozovce, věci trčící do silnice nebo z domů
