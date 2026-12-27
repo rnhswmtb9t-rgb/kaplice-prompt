@@ -1,0 +1,19 @@
+{
+  "popis": "Vymyšlená linka 7½ z autobusového nádraží. x = na východ, z = na JIH od kašny (metry). Trasu si hra najde po ulicích sama. Hlášky říká řidič Volant.",
+  "start": { "x": 24, "z": 176 },
+  "zastavky": [
+    { "id": "namesti", "jmeno": "Náměstí", "x": 45, "z": -5 },
+    { "id": "koza", "jmeno": "U ŽÍZNIVÉ KOZY", "x": 160, "z": 455 },
+    { "id": "skola", "jmeno": "Škola a ovál", "x": -588, "z": -45 },
+    { "id": "alfred", "jmeno": "ALFRÉD a policie", "x": -735, "z": 420 },
+    { "id": "sidliste", "jmeno": "Sídliště a HALÍŘ", "x": -600, "z": -226 },
+    { "id": "belidlo", "jmeno": "Koupaliště a Sparťák", "x": 700, "z": 150 }
+  ],
+  "texty": {
+    "vystoupit": "Vystoupit",
+    "start": "Linka 7½, směr {kam}. Držte se. Hlavně nálady.",
+    "konecna": ["Zastávka {kam}. Vystupujte předem, zadem i s úsměvem.", "{kam}! Kdo spí, ten jede znovu."],
+    "driv": ["Vystoupit na znamení? Tohle bylo spíš tušení.", "Tak zase někdy. Zastávka to není, ale výhled dobrý."],
+    "cestou": ["Řidič Volant: Jedeme načas. Jen nevím, na který.", "Řidič Volant: Vpravo výhled. Vlevo taky. Uprostřed já.", "Řidič Volant: Další zastávka je ta další.", "Řidič Volant: Kdo stojí, ať si sedne. Kdo sedí, ať to neříká nahlas.", "Babička ze zadní řady: Za mých časů ten autobus tlačili.", "Řidič Volant: Tuhle zatáčku mám nejradši. Mám s ní i fotku.", "Řidič Volant: Jízdenky si nechte. Hodí se do krabičky s jízdenkami.", "Babička ze zadní řady: Zavřete někdo to okno! Děkuju. Teď ho otevřete."]
+  }
+}

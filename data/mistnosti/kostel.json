@@ -1,0 +1,26 @@
+{
+  "popis": "Kostel sv. Petra a Pavla. Klidné místo bez vtipů. Vnitřek je volně vymyšlený, neodpovídá skutečnému vybavení kostela. Písně jsou staré a volně k užití.",
+  "jmeno": "Kostel sv. Petra a Pavla", "dvere": { "x": 215.74, "z": 50.82, "u": -2.96 }, "rozmer": [13, 17, 0], "lista": "#7a5134", "texty": { "sednout": "Posadit se" },
+  "barvy": { "podlaha": "#c9bfa9", "spara": "#a89d86", "stena": "#efe7d4", "pas": "#d9ccb0", "pozadi": "#1b1712" }, "nastaveni": { "vyska": 5.4, "odstup": 10, "svetla": ["#ffe2b4", 1.35, "#e9e2f0", "#a8906a", 1.75] },
+  "nabytek": [
+    ["oltar", 0, -6.7, 0], ["koberec", 0, -1.2, 0, { "w": 1.7, "d": 9.6, "hex": "#8a3438", "hex2": "#d9bf8a" }], ["vitraz", 0, -8.46, 0, { "y": 3.4, "v": 3, "w": 1.3 }], ["vitraz", -2.6, -8.46, 0, { "y": 3.2, "v": 2.4 }], ["vitraz", 2.6, -8.46, 0, { "y": 3.2, "v": 2.4, "barvy": ["#5d9a7a", "#4d7fa8", "#c8553d", "#e0a93f"] }],
+    ["vitraz", -6.46, -3, 90, { "y": 3.2 }], ["vitraz", -6.46, 1.6, 90, { "y": 3.2, "barvy": ["#8a6bb0", "#4d7fa8", "#e0a93f", "#5d9a7a"] }], ["vitraz", 6.46, 1.6, -90, { "y": 3.2 }], ["vitraz", 6.46, 5, -90, { "y": 3.2, "barvy": ["#5d9a7a", "#e0a93f", "#4d7fa8", "#c8553d"] }],
+    ["kostelniLavice", -2.7, -2.6, 0], ["kostelniLavice", 2.7, -2.6, 0], ["kostelniLavice", -2.7, -1, 0], ["kostelniLavice", 2.7, -1, 0], ["kostelniLavice", -2.7, 0.6, 0], ["kostelniLavice", 2.7, 0.6, 0], ["kostelniLavice", -2.7, 2.2, 0], ["kostelniLavice", 2.7, 2.2, 0], ["kostelniLavice", -2.7, 3.8, 0], ["kostelniLavice", 2.7, 3.8, 0],
+    ["sloup", -4.9, -5, 0], ["sloup", 4.9, -5.6, 0], ["sloup", -4.9, 6.4, 0], ["sloup", 4.9, 6.4, 0], ["varhany", 5.7, -2.6, -90], ["stolicka", 4.55, -2.6, -90, { "bez": 1 }], ["svicnik", -5.6, -2.6, 90], ["zahon", -1.9, -7.2, 0, { "w": 1, "barvy": ["#f6f3ea", "#f0dfa8"] }], ["zahon", 1.9, -7.2, 0, { "w": 1, "barvy": ["#f6f3ea", "#f0dfa8"] }], ["stolek", -2.6, 6.6, 0, { "hex": "#7a5134" }]
+  ],
+  "napisy": [],
+  "lide": [
+    { "id": "kostelnik", "jmeno": "Kostelník", "hlas": 130, "x": 2.4, "z": 6.6, "u": 160, "obleceni": { "vrch": "#4a4038", "vlasy": "#a7a39b", "vous": "knir" }, "hlasky": ["Dobrý den. Posaďte se, jak dlouho budete chtít.", "Tady není kam spěchat.", "Svíčku si můžete zapálit vlevo u stěny."] },
+    { "id": "varhanik", "jmeno": "Varhanice", "hlas": 220, "x": 5.2, "z": -4.3, "u": 160, "obleceni": { "vrch": "#5a4a6a", "vlasy": "#5a3a26", "doplnky": ["drdol"] }, "hlasky": ["Varhany potřebují jen klid a dech.", "Zahrajte si. Pomalé tóny tu znějí nejlíp."] }
+  ],
+  "pozdrav": ["Dobrý den. Pojďte dál.", "Dobrý den. Jste tu vítáni."], "noc": "Dobrý večer. Ještě chvíli tu bude otevřeno.",
+  "cinnosti": [
+    { "co": "svicka", "x": -4.6, "z": -2.6, "r": 1.05, "text": "Zapálit svíčku", "misto": [-5.6, 0.89, -2.6], "vzdy": 4, "doba": 1200, "vety": ["Svíčka hoří. Za koho, to víš jen ty.", "Malé světlo, a je tu hned víc tepla.", "Plamínek se zachvěl a uklidnil se."] },
+    { "co": "hra", "x": 4.55, "z": -2.6, "r": 1, "text": "Zahrát na varhany", "popis": { "hra": "klavir", "nadpis": "Varhany", "barva": "#d9ccb0", "odmena": [0, 0, 0], "jak": "Noty padají shora. Klepni na klávesu ve chvíli, kdy nota dorazí ke žluté čáře. Nebo si jen tak potichu hraj.", "data": { "varhany": true, "vyber": "Co zazní?", "hraj": "Klepni na klávesu, když nota dopadne na žlutou čáru.", "jentak": "Jen tak si hrát", "konec": "Zahráno {kolik} z {z} tónů. Ještě chvíli doznívají.", "prahy": [0.4, 0.65, 0.88],
+      "pisne": [
+        { "jmeno": "Óda na radost", "doba": 0.52, "noty": [[4, 1], [4, 1], [5, 1], [7, 1], [7, 1], [5, 1], [4, 1], [2, 1], [0, 1], [0, 1], [2, 1], [4, 1], [4, 1.5], [2, 0.5], [2, 2], [4, 1], [4, 1], [5, 1], [7, 1], [7, 1], [5, 1], [4, 1], [2, 1], [0, 1], [0, 1], [2, 1], [4, 1], [2, 1.5], [0, 0.5], [0, 2]] },
+        { "jmeno": "Tichá noc", "doba": 0.56, "noty": [[7, 1.5], [9, 0.5], [7, 1], [4, 3], [7, 1.5], [9, 0.5], [7, 1], [4, 3], [14, 2], [14, 1], [11, 3], [12, 2], [12, 1], [7, 3], [9, 2], [9, 1], [12, 1.5], [11, 0.5], [9, 1], [7, 1.5], [9, 0.5], [7, 1], [4, 3], [9, 2], [9, 1], [12, 1.5], [11, 0.5], [9, 1], [7, 1.5], [9, 0.5], [7, 1], [4, 3], [14, 2], [14, 1], [17, 1.5], [14, 0.5], [11, 1], [12, 3], [16, 3], [12, 1.5], [7, 0.5], [4, 1], [7, 1.5], [5, 0.5], [2, 1], [0, 3]] }
+      ] } } },
+    { "co": "kniha", "x": -2.6, "z": 5.7, "r": 0.9, "text": "Otevřít knihu návštěv", "nadpis": "Kniha návštěv", "barva": "#7a5134", "strany": ["„Zastavili jsme se cestou. Bylo tu ticho, jaké doma nemáme. Děkujeme.“", "„Za babičku. Chodila sem každou neděli.“", "„Přišel jsem se jen schovat před deštěm a zůstal jsem hodinu.“"] }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "popis": "Rybářské potřeby v Kostelní. Vnitřek i lidé jsou vymyšlení. Ryby a místa u vody jsou v data/ryby.json.",
+  "jmeno": "Rybářské potřeby", "dvere": { "x": 110.4, "z": 13.55, "u": -3.1 }, "posun": [0, -11.5], "rozmer": [10.5, 8, 2.6], "lista": "#2f6f7f", "texty": { "dat": "Koupit" },
+  "barvy": { "podlaha": "#a8794a", "spara": "#7a5632", "stena": "#dfe9e6", "pas": "#4a7f8a", "pozadi": "#14262b" }, "nastaveni": { "dlazdice": 0.5 },
+  "nabytek": [
+    ["pult", -1.8, -1.6, 0, { "w": 3.4, "hex": "#7a5632", "hex2": "#c9a06a" }], ["pruty", 1.6, -3.5, 0], ["pruty", 3.2, -3.5, 0], ["pruty", 4.7, -1.6, -90], ["akvarium", -4.4, 1.6, 90], ["regal", -2.6, -3.7, 0, { "w": 2.6, "veci": "krabice", "hex": "#7a5632", "n": 4 }], ["regal", 4.9, 0.6, -90, { "w": 2, "veci": "sklenice", "hex": "#7a5632", "v": 1.5, "n": 3 }], ["stolek", 0.6, 1.4, 0], ["stolicka", 0.6, 2.2, 0], ["bedna", -4.6, -0.6, 0, { "hex": "#6f8a5a" }], ["konve", -4.5, 3.4, 0], ["kytka", 4.7, 3.5, 0], ["okno", -5.22, -1.2, 90], ["obraz", 0.2, -3.97, 0, { "w": 1.2, "y": 2 }], ["hodiny", 5.22, 2.4, -90]
+  ],
+  "napisy": [["RYBÁŘ", -2.4, 2.75, -3.96, 1.8, 0.44, "#2f6f7f", "#ffffff"], ["TAKHLE VELKÁ BYLA\n(přibližně)", 2.6, 2.7, -3.96, 2.4, 0.6, "#fffaf0", "#2f4a55"], ["TICHO, RYBY\nPOSLOUCHAJÍ", -5.21, 2.5, 1.6, 1.7, 0.6, "#fffaf0", "#2f6f7f", 90]],
+  "lide": [
+    { "id": "bublina", "jmeno": "Pan Bublina", "hlas": 125, "x": -1.8, "z": -2.5, "u": 180, "obleceni": { "vrch": "#5f7a4a", "vlasy": "#a7a39b", "vous": "plnovous", "pokryvka": "slamak" }, "hlasky": ["Ta štika byla takhle velká. Ne, takhle. Mám krátké ruce.", "Ticho je základ. Proto mluvím jen tady.", "Kapr je chytrý. Kapr ti nezavolá."] },
+    { "id": "mlcoch", "jmeno": "Rybář Mlčoch", "hlas": 105, "x": 2.6, "z": -1.6, "u": -20, "dal": 1, "obleceni": { "vrch": "#4a5a3a", "vlasy": "#5a3a26", "vous": "strniste", "obuv": "holinky", "boty": "#33475f" }, "hlasky": ["…", "Hm.", "Bere. Nebere. Hm."] }
+  ],
+  "pozdrav": ["Petrův zdar! Prut, nebo jen vyprávění?", "Vítej u Bubliny. Ryby máme venku, historky tady."], "noc": "V noci nejlíp berou sumci. A komáři.",
+  "reci": [[["bublina", "Mlčochu, berou?"], ["mlcoch", "Hm."], ["bublina", "Takže neberou."]], [["mlcoch", "…"], ["bublina", "Přesně! Taky jsem to říkal."]]],
+  "cinnosti": [
+    { "co": "nabidka", "x": -1.8, "z": -0.65, "w": 2.4, "text": "Koupit výbavu", "nadpis": "Rybářské potřeby", "polozky": [
+      { "id": "prut", "zbozi": "prut", "jmeno": "Prut PROUTEK", "cena": 20, "druh": "", "barva": "", "dousek": [], "konec": "" }, { "id": "rohlik", "zbozi": "rohlik", "jmeno": "Rohlík (návnada i svačina)", "cena": 2, "druh": "", "barva": "", "dousek": [], "konec": "" }, { "id": "caj", "zbozi": "caj", "jmeno": "Čaj do termosky", "cena": 5, "druh": "", "barva": "", "dousek": [], "konec": "" }] },
+    { "co": "ulovkovaKniha", "x": 0.6, "z": 0.6, "r": 1, "text": "Úlovková kniha", "kdo": "bublina", "nadpis": "Úlovková kniha", "barva": "#2f6f7f", "uvod": "Chyceno druhů: {kolik} z {z}", "radek": "{jmeno}: {cm} cm", "prazdny": "? ? ?", "zaver": "Chytá se u modrých cedulek s rybou: na rybníku pod obchvatem a na klidném břehu Malše. Každá ryba jde zpátky do vody.", "odmena": 60, "hotovo": "Celá kniha! Všechny druhy i s botou! Petrův zdar, tady máš {kolik} mincí a můj respekt.", "diky": "Petrův zdar!" },
+    { "co": "drobnost", "x": -3.4, "z": 1.6, "r": 0.9, "text": "Zaťukat na akvárium", "zvuk": "tuk", "vety": ["Rybka se otočila zády. To bylo jasné.", "Rybka udělala bublinu. Pan Bublina se dojal.", "Rybky se poradily a odplavaly za hrad."] },
+    { "co": "rozhovor", "x": 3.2, "z": -0.3, "r": 1, "text": "Mluvit s Mlčochem", "kdo": "mlcoch", "uvod": ["…", "Hm?"], "konec": "(přikývnout)", "otazky": [["Kde to bere?", "Rybník. Pod obchvatem. Hm."], ["Na co chytáte?", "Na ticho."], ["Jaká byla největší?", "… (dlouze rozpřahuje ruce, naráží do regálu)"]] },
+    { "co": "rozhovor", "x": -3.7, "z": -0.6, "r": 0.8, "text": "Poradit se s Bublinou", "kdo": "bublina", "uvod": ["Ptej se. Rybáři nelžou, jen zaokrouhlují."], "konec": "Petrův zdar!", "otazky": [["Jak se to dělá?", "U vody klepni na „Chytat ryby“. Až splávek zaskáče, klepni, pak drž a navíjej. Když vlasec zčervená, na chvíli pusť."], ["Kde to je?", "V mobilu otevři mapu a najdi „Rybník pod obchvatem“ nebo „Malše, klidný břeh“. Stojí tam modrá cedulka s rybou."], ["Můžu si rybu nechat?", "U nás ne. Vyfoť si ji očima a pusť ji. A opravdový rybář má povolenku, to si pamatuj."]] }
+  ]
+}

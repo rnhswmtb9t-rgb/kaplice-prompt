@@ -1,0 +1,25 @@
+{
+  "popis": "Pneuservis. Dílna i lidé jsou vymyšlení, přezouvá se na čas.",
+  "jmeno": "Pneuservis", "dvere": { "x": -638.65, "z": 299.7, "u": 0.67 }, "rozmer": [14, 10, -4.4], "lista": "#d8842a",
+  "barvy": { "podlaha": "#9a9c9b", "spara": "#77797a", "stena": "#dcdcd4", "pas": "#d8842a", "pozadi": "#1c1d20" },
+  "nabytek": [
+    ["auto", 1.6, -1.4, 0, { "hex": "#4d97b8", "y": 0.45 }], ["zvedak", 0.2, -1.4, 0], ["zvedak", 3, -1.4, 180], ["pneumatiky", -6.4, -4.4, 0], ["pneumatiky", -5.5, -4.5, 0, { "n": 4 }], ["pneumatiky", -4.6, -4.4, 0], ["pneumatiky", -6.5, -3.4, 0, { "n": 3 }], ["ponk", 5.4, -4.4, 0], ["naradiZed", 5.4, -4.97, 0], ["pneumatiky", 6.4, 0.6, 0], ["pneumatiky", 6.4, 1.6, 0, { "n": 3 }], ["bedna", 6.3, -2.6, 0, { "hex": "#a8342c" }],
+    ["pult", -4.6, 0.2, 90, { "w": 2.6, "hex": "#d8842a", "hex2": "#3c4046" }], ["cekarna", -1, 4.2, 0, { "n": 4, "hex": "#3c4046" }], ["automat", 6.5, 3.4, -90, { "hex": "#5a3a26" }], ["kos", 1, 4.4, 0], ["kytka", -6.5, 4.4, 0], ["okno", -6.97, -1, 90], ["okno", 6.97, -1, -90], ["hodiny", 1.6, -4.97, 0, { "y": 2.6 }], ["nastenka", -2, -4.97, 0, { "w": 1.6 }]
+  ],
+  "napisy": [["PNEUSERVIS", 1.6, 3.05, -4.96, 2.8, 0.44, "#d8842a", "#1c1d20"], ["KULATÉ KOLO,\nDOBRÉ KOLO", -6.96, 2.5, 1.6, 1.8, 0.65, "#1c1d20", "#ffc928", 90]],
+  "lide": [
+    { "id": "defekt", "jmeno": "Mechanik Defekt", "hlas": 130, "x": 4, "z": -0.4, "u": 120, "obleceni": { "vrch": "#d8842a", "spodek": "#3c4046", "vlasy": "#2c2320", "vous": "strniste", "pokryvka": "ksiltovka", "barva2": "#1c1d20" }, "hlasky": ["Kolo je kulaté. Když není, tak přijeli pozdě.", "Šrouby do hvězdy! Kdo to dělá dokola, ten přijede znovu.", "Vzduch je zadarmo. Platí se to, že drží uvnitř."] },
+    { "id": "ventilek", "jmeno": "Slečna Ventilková", "hlas": 245, "x": -5.5, "z": 0.2, "u": -90, "obleceni": { "vrch": "#3c4046", "vlasy": "#c8553d", "strih": "culik", "doplnky": ["zastera"] }, "hlasky": ["Objednaní jste na včera. Stíháte to akorát.", "Zimní, letní, nebo na ples?", "Defekt není porucha. Defekt je kolega."] },
+    { "id": "zakaznik", "jmeno": "Pan Spěchavý", "hlas": 160, "x": -1.28, "z": 4.18, "u": 0, "sedi": true, "dal": 1, "obleceni": { "vrch": "#5d7a8a", "vlasy": "#7a5134", "krk": "kravata" }, "hlasky": ["Kolik ještě? Tři kola? A auto má kolik? Čtyři?!", "Já spěchám. Teda spěchal bych, kdybych měl kola."] }
+  ],
+  "pozdrav": ["Nazdar! Klíč je na zemi, ruce si umaž sám. Teda kdo chceš.", "Vítej v pneuservisu! Nefoukáme, jen přezouváme."], "noc": "Večer se přezouvá nejlíp. Auta už nekoušou.",
+  "reci": [[["zakaznik", "Už to bude?"], ["defekt", "Už to je. Jen to ještě není hotové."]], [["ventilek", "Defekte, zákazník má defekt!"], ["defekt", "Já mám zákazníka!"]]],
+  "cinnosti": [
+    { "co": "hra", "x": -0.7, "z": -1, "w": 1.6, "otoc": 90, "text": "Přezout auto na čas", "kdo": "defekt", "komentare": ["Kolo drží. Jen ne na autě.", "Dobré! Příště to stihneme ještě před zimou.", "Hezky do hvězdy. Mám z tebe radost.", "To byly závody! Volali z formule, ať jim nelezeš do zelí."],
+      "popis": { "hra": "srouby", "nadpis": "Přezouvání na čas", "barva": "#c9ccca", "odmena": [6, 12, 20], "jak": "Na každý šroub klepni dvakrát, tím povolí. Vyměň kolo a pak utahuj šrouby podle žlutého kroužku: do hvězdy, ne dokola.", "data": { "kol": 4, "prahy": [90, 60, 40], "konec": "Hotovo za {cas}. Auto si protahuje nohy.", "povol": "Povol všech pět šroubů, na každý dvakrát.", "vymen": "Klepni na kolo a vyměň ho.", "utahni": "Utahuj do hvězdy podle žlutého kroužku." } } },
+    { "co": "drobnost", "x": 6.2, "z": -1.6, "r": 0.9, "text": "Zkusit kompresor", "zvuk": "svist", "vety": ["Pššššt! Máš účes jako z reklamy.", "Fííí! Papíry z pultu odletěly do Rakouska.", "Pššš. Pan Spěchavý má čepici jinde."] },
+    { "co": "rozhovor", "x": -3.6, "z": 0.2, "w": 1.6, "otoc": 90, "text": "Mluvit u pultu", "kdo": "ventilek", "uvod": ["Tak co to bude? Gumy, nebo řeči?"], "konec": "Zatím dobrý", "otazky": [["Kdy se přezouvá na zimní?", "Od listopadu, když je zima, musí být zimní. Kdo čeká na první sníh, čeká potom i tady."], ["Umíte opravit kolo?", "Na kolo běžte do KŘÍŽKU. Tady bychom vám na něj dali čtyři."], ["Proč do hvězdy?", "Aby kolo dosedlo rovně. A hezky to vypadá."]] },
+    { "co": "automat", "x": 5.6, "z": 3.4, "r": 0.9, "text": "Automat na kafe (3 mince)", "cena": 3, "sezral": ["Automat zahučel a natočil kelímek vzduchu.", "Mince cinkla. Kafe ne."], "kdo": "ventilek", "utecha": "Ten taky potřebuje přezout.", "vydal": "Místo kafe vypadl BZUČ. Máš ho v batohu. Nestěžuj si.", "veci": ["bzuc"] },
+    { "co": "kniha", "x": -2, "z": -4, "r": 0.9, "text": "Přečíst ceník", "nadpis": "Ceník", "barva": "#d8842a", "strany": ["PŘEZUTÍ\n\nJedno kolo: jeden úsměv\nČtyři kola: čtyři úsměvy\nPáté kolo u vozu: zdarma", "PORADNA\n\nOtázka: Pískají mi brzdy.\nOdpověď: Zpívejte s nimi. A pak hned přijeďte."] }
+  ]
+}

@@ -49,6 +49,9 @@ function petrPavel(zem, ven, hodiny) {
   stavba(rohy, [1.62, 1.75, 1.75, 1.75, 1.62, 0], { nula, okap: 8.1, zed: ZED, strecha: CIHLA, pata: -7 }, ven);
   // Přístavky: jižní předsíň, severní kaple, malá kaplička a sakristie na východě
   stavba([P(9.5, -4.6), P(16.4, -4.6), P(16.4, 1.4), P(9.5, 1.4)], [0.9, 0.9, 0, 0.9], { nula, okap: 4.2, zed: ZED, strecha: CIHLA }, ven);
+  // Vchod do jižní předsíně: kamenný lem a dřevěná vrata
+  const PR = stena(P(9.5, -4.6), P(16.4, -4.6), nula, ven), c0 = PR.L / 2; PR.obrys([[c0 - 1.05, 0], [c0 + 1.05, 0], [c0 + 1.05, 1.9], [c0 + 0.7, 2.5], [c0, 2.95], [c0 - 0.7, 2.5], [c0 - 1.05, 1.9]], 0.05, '#cfc6b2'); PR.obrys([[c0 - 0.82, 0], [c0 + 0.82, 0], [c0 + 0.82, 1.8], [c0 + 0.55, 2.32], [c0, 2.68], [c0 - 0.55, 2.32], [c0 - 0.82, 1.8]], 0.09, '#5e4132');
+  for (const s of [-0.42, 0.42]) PR.kvadr(c0 + s - 0.3, c0 + s + 0.3, 0.15, 1.7, 0.12, '#6f4e3a'); PR.kvadr(c0 - 0.02, c0 + 0.02, 0, 2.6, 0.13, '#2f1c14'); PR.kvadr(c0 + 0.08, c0 + 0.14, 1, 1.2, 0.17, '#b9984a');
   stavba([P(20.8, 12), P(29.2, 12), P(29.2, 16.6), P(20.8, 16.6)], [0, 0, 0.75, 0], { nula, okap: 4, zed: ZED, strecha: TMAVA_CIHLA }, ven);
   stavba([P(18.2, 12), P(20.8, 12), P(20.8, 15.8), P(18.2, 15.8)], [0, 0.8, 0.8, 0.8], { nula, okap: 2.8, zed: ZED, strecha: TMAVA_CIHLA, presah: 0.2 }, ven);
   stavba([P(34.9, 3.2), P(41.8, 3.2), P(41.8, 8.4), P(34.9, 8.4)], [0.8, 0.8, 0.8, 0], { nula: -3, okap: 4, zed: ZED, strecha: CIHLA, pata: -7 }, ven);

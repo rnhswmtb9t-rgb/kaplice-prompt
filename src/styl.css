@@ -70,6 +70,7 @@ button:active { transform: translateY(2px); } button:focus-visible { outline: 3p
 #rozhovor { z-index: 5; align-items: end; } #rozhovor .panel { width: min(560px, 100%); padding: 16px 20px 18px; gap: 10px; box-shadow: 0 6px 24px rgb(30 40 55 / .35); } #rozhovor h2 { font-size: 19px; color: var(--cedule); }
 .mluvi { display: grid; font-size: 18px; } .mluvi span { grid-area: 1 / 1; } #rozhovor-mista { visibility: hidden; }
 #rozhovor-volby { display: flex; flex-wrap: wrap; gap: 10px; } #rozhovor-volby button { flex: 1 1 140px; }
+@media (orientation: landscape) and (max-height: 560px) { #rozhovor-volby:has(button:nth-child(6)) { gap: 7px; } #rozhovor-volby:has(button:nth-child(6)) button { flex: 1 1 96px; min-height: 48px; padding: 5px 8px; font-size: 14px; } }
 .hvezdy { display: inline-flex; gap: 5px; } .hvezdy i { width: 24px; height: 24px; background: #d5c8a6; clip-path: polygon(50% 2%, 62% 36%, 98% 37%, 69% 58%, 80% 93%, 50% 72%, 20% 93%, 31% 58%, 2% 37%, 38% 36%); } .hvezdy i.je { background: #e5a413; } #rozhovor-hvezdy i { width: 38px; height: 38px; }
 #denik-seznam, #lide-seznam { display: grid; gap: 12px; } #denik-mince, #lide-souhrn { font-weight: 700; } .mise { display: grid; gap: 6px; padding: 14px; border-radius: 12px; background: #fffaf0; } .mise h3 { margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; } .mise button { background: #ffc928; margin-top: 4px; } .mise button:disabled { opacity: .45; } .mala { font-size: 15px; }
 .vetsi #ukol, .vetsi #mluv { font-size: 18px; } .vetsi #ukol { width: 290px; }

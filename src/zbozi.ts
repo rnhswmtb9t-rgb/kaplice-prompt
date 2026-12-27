@@ -12,6 +12,9 @@ const koule = (r: number, x: number, y: number, z: number, hex: string, s = [1, 
 
 // Každý kus stojí na zemi (y = 0) a je velký asi 25 cm, větší než ve skutečnosti, aby byl vidět i na mobilu.
 const TVARY: Record<string, (a: string, b: string) => Tvar> = {
+  prut: (a, b) => slep(barva(new THREE.CylinderGeometry(0.006, 0.013, 0.44, 5).rotateZ(-0.6).translate(0.04, 0.2, 0), a), barva(new THREE.CylinderGeometry(0.018, 0.018, 0.12, 6).rotateZ(-0.6).translate(-0.085, 0.045, 0), '#c9a06a'), barva(new THREE.CylinderGeometry(0.035, 0.035, 0.03, 9).rotateX(Math.PI / 2).translate(-0.05, 0.07, 0.03), b), kvadr(0.005, 0.2, 0.005, 0.163, 0.28, 0, '#e4e0d6'), koule(0.018, 0.163, 0.18, 0, '#c0392b')),
+  ponozka: (a, b) => slep(kvadr(0.09, 0.2, 0.08, -0.03, 0.14, 0, a), kvadr(0.18, 0.08, 0.08, 0.02, 0.04, 0, a), kvadr(0.094, 0.05, 0.084, -0.03, 0.225, 0, b), kvadr(0.05, 0.084, 0.084, 0.092, 0.04, 0, b)),
+  hrnek: (a, b) => slep(valec(0.075, 0.068, 0.15, 0, a, 10), valec(0.062, 0.062, 0.01, 0.145, b, 10), barva(new THREE.TorusGeometry(0.045, 0.013, 5, 10).translate(-0.09, 0.08, 0), a)),
   rohlik: (a) => slep(koule(0.07, 0, 0.07, 0, a, [1.3, 1, 1]), koule(0.055, 0.09, 0.055, 0.03, a, [1.3, 1, 1], 0), koule(0.055, -0.09, 0.055, 0.03, a, [1.3, 1, 1], 0)),
   bochnik: (a) => slep(koule(0.14, 0, 0.08, 0, a, [1.15, 0.65, 0.9]), kvadr(0.03, 0.015, 0.16, 0.04, 0.17, 0, '#e8c48c'), kvadr(0.03, 0.015, 0.16, -0.05, 0.17, 0, '#e8c48c')),
   kolac: (a, b) => slep(valec(0.12, 0.13, 0.05, 0, a, 9), valec(0.08, 0.08, 0.055, 0.003, b, 8)),

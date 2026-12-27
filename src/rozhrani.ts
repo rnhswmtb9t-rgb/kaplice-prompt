@@ -29,6 +29,9 @@ export class Rozhrani {
     $('kamera').onclick = akce.kamera; $('preskocit').onclick = akce.preskocit;
     $('namesti').onclick = () => { this.zavriMobil(); akce.namesti(); };
     $('nasednout').addEventListener('pointerdown', (e) => { e.preventDefault(); akce.nasednout(); });
+    // Herní tlačítka reagují hned při dotyku. Když se tím pod prstem otevře nabídka, nesmí stejné klepnutí zmáčknout ještě něco v ní.
+    let zacal: Element | null = null; addEventListener('pointerdown', (e) => { zacal = e.target as Element; }, true);
+    addEventListener('click', (e) => { const tl = zacal?.closest('#hud button, .uvnitr-tl'); if (e.isTrusted && e.detail > 0 && tl && !tl.contains(e.target as Node)) { e.stopPropagation(); e.preventDefault(); } }, true);
     for (const typ of ['kolo', 'auto', 'motorka'] as const) $(`privolej-${typ}`).onclick = () => { this.zavriMobil(); akce.privolej(typ); };
     $('straznik-jmeno').textContent = prusvih.straznik.jmeno;
     $('straznik-slib').onclick = () => { $('straznik').hidden = true; this.otevreno = false; };
@@ -75,7 +78,7 @@ export class Rozhrani {
   // Bublina s textem nad hlavou někoho ve hře.
   private bub: { kde: { x: number; y: number; z: number }; cas: number } | null = null; private b = new Vector3();
   bublina(text: string, kde: { x: number; y: number; z: number }, cas = 2.6) { this.casHlasky = Math.min(this.casHlasky, 0.01); $('bublina').textContent = text; this.bub = { kde, cas }; }
-  schovejBublinu() { this.bub = null; }
+  schovejBublinu() { this.bub = null; $('bublina').hidden = true; }
   obnovBublinu(dt: number, oko: PerspectiveCamera) {
     const e = $('bublina'); let je = false;
     if (this.bub && (this.bub.cas -= dt) > 0) {

@@ -1,0 +1,24 @@
+{
+  "popis": "Lékárna na náměstí. Vnitřek a zboží jsou vymyšlené, prodává se jen čaj, bonbony a náplasti.",
+  "jmeno": "Lékárna", "dvere": { "x": 4.28, "z": -30.26, "u": -2.98 }, "rozmer": [11, 8.4, -3], "lista": "#3f8a4a", "texty": { "dat": "Koupit" },
+  "barvy": { "podlaha": "#b98f62", "spara": "#8a6640", "stena": "#f4f1e2", "pas": "#6fa577", "pozadi": "#1f2f22" }, "nastaveni": { "dlazdice": 0.5 },
+  "nabytek": [
+    ["pult", 0.4, -1.4, 0, { "w": 4.6, "hex": "#6b4a2f", "hex2": "#d9c7a0" }], ["regal", -2.6, -3.9, 0, { "w": 2.8, "veci": "sklenice", "hex": "#6b4a2f", "n": 5, "v": 2.3 }], ["regal", 0.4, -3.9, 0, { "w": 2.8, "veci": "krabice", "hex": "#6b4a2f", "n": 5, "v": 2.3 }], ["regal", 3.6, -3.9, 0, { "w": 3.4, "veci": "sklenice", "hex": "#6b4a2f", "n": 5, "v": 2.3, "barvy": ["#7fbdb4", "#e4dccb", "#c98246"] }],
+    ["vaha", 1.9, -1.4, 0, { "y": 1.02 }], ["regal", 5.2, 0.8, -90, { "w": 2.8, "veci": "krabice", "hex": "#6b4a2f", "v": 1.5, "n": 3 }], ["lavice", -4.8, 1, -90, { "w": 1.8, "hex": "#6b4a2f" }], ["kytka", -5, 3.7, 0], ["kytka", 5, 3.7, 0], ["okno", -5.47, 1, 90], ["okno", 5.47, 2.9, -90], ["kriz", 4.9, -4.15, 0, { "y": 2.75 }], ["hodiny", -4.8, -4.17, 0, { "y": 2.5 }], ["stolek", -4.7, -1.4, 0]
+  ],
+  "napisy": [["LÉKÁRNA", 0.4, 2.75, -4.16, 2.4, 0.42, "#3f8a4a", "#ffffff"], ["NA LÁSKU\nNEMÁME NIC", -5.46, 2.55, -1.6, 1.5, 0.6, "#ffffff", "#3f8a4a", 90]],
+  "lide": [
+    { "id": "lek", "jmeno": "Lékárnice Kapičková", "hlas": 225, "x": 0.4, "z": -2.4, "u": 180, "obleceni": { "vrch": "#f6f7f5", "vlasy": "#7a4a2f", "doplnky": ["drdol"], "bryle": "dioptricke" }, "hlasky": ["Třikrát denně se protáhnout. Jednou denně zasmát. Bez receptu.", "Na pondělí nic nemáme. Na úterý kafe.", "Heřmánek na žaludek, lípa na krk, čokoláda na všechno ostatní."] },
+    { "id": "pani", "jmeno": "Paní s receptem", "hlas": 210, "x": 3.2, "z": 0.7, "u": 40, "dal": 1, "obleceni": { "vrch": "#8a6bb0", "vlasy": "#c9c4bd", "doplnky": ["taska"] }, "hlasky": ["Já mám recept. Na bábovku. Spletla jsem si obálky.", "Kapky do očí, do nosu nebo do kafe? Rukopis pana doktora…"] }
+  ],
+  "pozdrav": ["Dobrý den! Co to bude? Čaj, bonbony, nebo úsměv?", "Vítejte. Úsměv vydávám i bez receptu."], "noc": "Noční služba. Zvoněte jen jednou, slyším dobře.",
+  "reci": [[["pani", "Je to na lžičku, nebo na lžíci?"], ["lek", "To je bábovka, paní. Na hrnek."]], [["pani", "A pomůže to?"], ["lek", "Čaj? Ten pomáhá už tím, že se u něj sedí."]]],
+  "cinnosti": [
+    { "co": "nabidka", "x": -0.4, "z": -0.45, "w": 2.2, "text": "Koupit si něco", "nadpis": "Bez receptu", "polozky": [
+      { "id": "caj", "zbozi": "caj", "jmeno": "Bylinkový čaj POHODA", "cena": 5, "druh": "", "barva": "", "dousek": [], "konec": "" }, { "id": "bonbony", "zbozi": "bonbony", "jmeno": "Bonbony MENTOLÍN", "cena": 4, "druh": "", "barva": "", "dousek": [], "konec": "" }, { "id": "naplast", "zbozi": "naplast", "jmeno": "Náplast s dinosaurem", "cena": 3, "druh": "", "barva": "", "dousek": [], "konec": "" }] },
+    { "co": "hra", "x": 3.6, "z": -2.6, "r": 1, "text": "Pomoct se zásuvkami", "kdo": "lek", "komentare": ["Teď najdu heřmánek v ponožkách. Ale díky za snahu.", "Půlka je správně. Druhou půlku si procvičím hledání.", "Výborně! Skoro bych tě zaměstnala.", "Tak rychle to neroztřídil ani můj zesnulý trpaslík. Sádrový."],
+      "popis": { "hra": "trideni", "nadpis": "Sto zásuvek", "barva": "#c9d9b4", "odmena": [4, 9, 16], "jak": "Co kam patří? Přečti lístek a klepni na správnou zásuvku. Za chybu mizí dvě vteřiny.", "data": { "cas": 45, "prahy": [8, 16, 24], "konec": "Uklizených věcí: {kolik}. Zásuvky si oddechly.", "kose": [{ "jmeno": "Čaje", "barva": "#6f9a55" }, { "jmeno": "Na odřené koleno", "barva": "#c8553d" }, { "jmeno": "Tohle sem nepatří", "barva": "#5d7a8a" }], "veci": [["Heřmánek sypaný", 0], ["Lípa v pytlíku", 0], ["Máta s medem", 0], ["Šípek na zimu", 0], ["Meduňka, 20 sáčků", 0], ["Náplast s dinosaurem", 1], ["Obvaz, tři metry", 1], ["Náplast jednorožec", 1], ["Leukoplast bílý", 1], ["Sterilní čtvereček", 1], ["Půlka rohlíku", 2], ["Klíče od kola", 2], ["Recept na bábovku", 2], ["Koza Amálka (fotka)", 2], ["Ztracená ponožka", 2], ["Šipka z HAFANDY", 2]] } } },
+    { "co": "drobnost", "x": -4.4, "z": -0.6, "r": 0.9, "text": "Přivonět k bylinkám", "vety": ["Máta. Dýcháš najednou o patro výš.", "Levandule. Vzpomínka na prádlo od babičky.", "Heřmánek. Voní jako léto na mezi."] },
+    { "co": "rozhovor", "x": 1.9, "z": -0.45, "r": 0.8, "text": "Poradit se", "kdo": "lek", "uvod": ["Radím ráda. Hlavně bylinky a trpělivost."], "konec": "Děkuju", "otazky": [["Co je dobré na unavené nohy?", "Lavička. U kašny jich je dost."], ["Co na smutek?", "Kytka, kamarád a čaj. Pořadí je na tobě."], ["Proč máte tolik zásuvek?", "Aby bylo kde hledat."]] }
+  ]
+}

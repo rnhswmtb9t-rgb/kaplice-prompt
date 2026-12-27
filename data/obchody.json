@@ -43,6 +43,14 @@
     "shHvezdy": {"jmeno": "Hvězdné brýle", "cena": 0, "tvar": "moda", "moda": ["bryle", "hvezdy"], "barva": "#e0508a", "barva2": "#e0508a", "co": "obleceni", "text": []},
     "shRetez": {"jmeno": "Zlatý řetěz (skoro)", "cena": 0, "tvar": "moda", "moda": ["krk", "retez"], "barva": "#33343c", "barva2": "#f0c545", "co": "obleceni", "text": []},
     "shZvony": {"jmeno": "Kalhoty do zvonu", "cena": 0, "tvar": "moda", "moda": ["kalhoty", "zvony"], "barva": "#33557f", "barva2": "#f0c545", "co": "obleceni", "text": []},
+    "prut": {"jmeno": "Prut PROUTEK", "cena": 20, "tvar": "prut", "barva": "#2f6f9f", "barva2": "#a8231f", "co": "mit", "text": ["Chytá se s ním u modrých cedulek s rybou: u rybníka pod obchvatem a na klidném břehu Malše."]},
+    "caj": {"jmeno": "Bylinkový čaj POHODA", "cena": 5, "tvar": "krabice", "barva": "#6f9a55", "barva2": "#f6f3ea", "co": "vypit", "text": ["Heřmánek, lípa a kousek klidu.", "Voní jako babiččina kuchyň."]},
+    "bonbony": {"jmeno": "Bonbony MENTOLÍN", "cena": 4, "tvar": "tabulka", "barva": "#7fc7a0", "barva2": "#ffffff", "co": "snist", "text": ["Fííí! Teď dýcháš i ušima.", "Tak svěží, že zebou i ponožky."]},
+    "naplast": {"jmeno": "Náplast s dinosaurem", "cena": 3, "tvar": "tabulka", "barva": "#d9a77a", "barva2": "#5d9a7a", "co": "pouzit", "text": ["Nic tě nebolí, ale dinosaurus ti sluší.", "Nalepeno. Dinosaurus hlídá."]},
+    "ponozka": {"jmeno": "Levá ponožka", "cena": 3, "tvar": "ponozka", "barva": "#c8553d", "barva2": "#f0c545", "co": "pouzit", "text": ["Sedí. Teď ještě sehnat druhou levou.", "Levá noha jásá. Pravá se urazila."]},
+    "hrnekLevak": {"jmeno": "Hrnek pro leváky", "cena": 9, "tvar": "hrnek", "barva": "#4d7fa8", "barva2": "#5a3a26", "co": "mit", "text": ["Ucho má vlevo. Když ho otočíš, zkazíš to."]},
+    "pytlikStesti": {"jmeno": "Pytlík PŘEKVÁPKO", "cena": 4, "tvar": "pytlik", "barva": "#8a6bb0", "barva2": "#f0c545", "co": "snist", "text": ["Uvnitř byl menší pytlík. A v něm žvýkačka!", "Překvapení: oříšky. Skořápky zvlášť.", "Křup. Nikdo neví, co to bylo. Ale chutnalo to."]},
+    "haliruska": {"jmeno": "Věc za pár haléřů", "cena": 1, "tvar": "klin", "barva": "#c98246", "barva2": "#ffffff", "co": "pouzit", "text": ["Fungovalo to! Jednou.", "K čemu to bylo? To se dozvíš, až to budeš potřebovat."]},
     "pohled": {"jmeno": "Pohled bez podpisu", "cena": 0, "tvar": "pohled", "barva": "#7fc1dd", "barva2": "#6f9a55", "co": "mit", "text": ["„Mám se dobře, piš.“ Ale komu?"]},
     "semSlunecnice": {"jmeno": "Semínko slunečnice", "cena": 4, "tvar": "pytlik", "barva": "#f1ead8", "barva2": "#f5b92a", "co": "mit", "text": ["Zasadí se v květinářství"]},
     "semTulipan": {"jmeno": "Cibulka tulipánu", "cena": 4, "tvar": "pytlik", "barva": "#f1ead8", "barva2": "#d8405f", "co": "mit", "text": ["Zasadí se v květinářství"]},
@@ -62,17 +70,40 @@
     "sladke": { "jmeno": "Sladké a slané", "barva": "#6b3fa0", "zbozi": ["cokolada", "brambury", "zvejkacka"] },
     "mrazene": { "jmeno": "Mražené", "barva": "#2f6f9f", "zbozi": ["zmrzlina", "pizza"] },
     "domacnost": { "jmeno": "Do domácnosti", "barva": "#4a8d80", "zbozi": ["toaletak", "mydlo"] },
-    "moda": { "jmeno": "Móda u pokladny", "barva": "#c9501f", "zbozi": ["slunBryle", "kulich", "slamak", "motylek"] }
+    "moda": { "jmeno": "Móda u pokladny", "barva": "#c9501f", "zbozi": ["slunBryle", "kulich", "slamak", "motylek"] },
+    "levacke": { "jmeno": "Koutek pro leváky", "barva": "#4d7fa8", "zbozi": ["ponozka", "hrnekLevak", "slunBryle"] },
+    "haliroviny": { "jmeno": "Všechno za hubičku", "barva": "#8a6bb0", "zbozi": ["haliruska", "pytlikStesti", "slamak"] }
   },
   "obchody": {
     "alfred": {
       "jmeno": "ALFRÉD", "dvere": { "x": -727.3, "z": 435.8, "u": 0.9 },
+      "velky": { "barvy": { "podlaha": "#e4e2da", "spara": "#c5c2b8", "stena": "#f4f0e4", "pas": "#2c6b57", "pozadi": "#26302c" }, "zvlastni": "moda", "cedule": [["ALFRÉD", 2.6, 0.62, "#1f5a48", "#ffffff"], ["DNES V AKCI: VŠECHNO,\nCO NENÍ BEZ AKCE", 3.2, 0.9, "#f0c545", "#2b2a33"], ["MOTÝLKŮ SE\nPROSÍM NEDOTÝKEJTE", 2.6, 0.8, "#f4f1e6", "#1f5a48"]] },
       "pokladni": { "jmeno": "Paní Drobná", "hlas": 240, "obleceni": { "vrch": "#1f5a48", "vlasy": "#b5532f", "doplnky": ["motylek", "brylky"] }, "hlasky": ["Kartičku máte? Nemáte. To nevadí, taky ji nemám.", "Nemáte drobné? Já jsem Drobná.", "Akce! Dva rohlíky za cenu dvou rohlíků."] },
       "diky": ["Děkuju, nashle! Účtenku si nechte jako záložku.", "Nashle! A pozdravujte motýlka na ceduli.", "Hezký den! Kdyby něco nechutnalo, tak to nejsem já."],
       "noc": "Máme od sedmi do dvaceti. Ale dveře to nevědí, tak co s tím nadělám.",
       "lide": [
         { "jmeno": "Pán v uličce", "hlas": 150, "obleceni": { "vrch": "#6d7f96", "vlasy": "#c9c4bd", "doplnky": ["kloboucek"] }, "hlasky": ["Stojím tu od deseti. Manželka řekla „počkej u sýrů“.", "Tohle zlevnili. O dva haléře. Haléře už nejsou.", "Nevíte, kde mají kvasnice? Já taky ne. Už třetí rok."] },
         { "jmeno": "Paní se seznamem", "hlas": 260, "obleceni": { "vrch": "#c97f95", "vlasy": "#5a3a26", "doplnky": ["taska"] }, "hlasky": ["Přišla jsem pro mouku. Mám všechno, jen ne mouku.", "Nikdy nenakupujte s hladem. Já mám v košíku tři dorty.", "Kdo tu přerovnal koření?! Teď abych četla."] }
+      ]
+    },
+    "levik": {
+      "jmeno": "LEVÍK", "dvere": { "x": -504.09, "z": -223.09, "u": -0.53 },
+      "velky": { "zrcadlo": true, "barvy": { "podlaha": "#dfe4e6", "spara": "#b9c2c6", "stena": "#f1f4f3", "pas": "#4d7fa8", "pozadi": "#1c2733" }, "zvlastni": "levacke", "cedule": [["KÍVEL", 2.6, 0.62, "#4d7fa8", "#ffffff"], ["VŠECHNO JE TU VLEVO.\nI TO, CO JE VPRAVO", 3.2, 0.9, "#f0c545", "#2b2a33"], ["PRAVÁKŮM\nRÁDI POMŮŽEME", 2.6, 0.8, "#f4f1e6", "#33475f"]] },
+      "pokladni": { "jmeno": "Pan Levačka", "hlas": 170, "obleceni": { "vrch": "#4d7fa8", "vlasy": "#d9b26a", "vous": "knir", "doplnky": ["zastera"] }, "hlasky": ["Vítejte v LEVÍKU. Vchod je vpravo, jinak všechno vlevo.", "Platí se levou. Pravou se jen mává.", "Čteme zprava. Proto KÍVEL."] },
+      "diky": ["Díky! Dveře se otevírají na tu druhou stranu.", "Nashle! Levou nohou napřed, nosí to štěstí."], "noc": "V noci je to tu stejné jako ve dne, jen obráceně.",
+      "lide": [
+        { "jmeno": "Zmatený pravák", "hlas": 150, "obleceni": { "vrch": "#c8553d", "vlasy": "#3a2c26" }, "hlasky": ["Já ten vozík tlačím, nebo táhnu?", "Pečivo bylo vždycky vlevo. Teď je vpravo. Nebo stojím zády?"] },
+        { "jmeno": "Spokojená levačka", "hlas": 250, "obleceni": { "vrch": "#e0a93f", "vlasy": "#8f5a30", "strih": "culik" }, "hlasky": ["Konečně obchod, kde nemusím přemýšlet!", "Koupila jsem dvě levé ponožky. Nádhera."] }
+      ]
+    },
+    "halir": {
+      "jmeno": "HALÍŘ", "dvere": { "x": -619.85, "z": -232.36, "u": -0.48 },
+      "velky": { "barvy": { "podlaha": "#e2ddd2", "spara": "#bdb6a6", "stena": "#f6f1e2", "pas": "#a8344a", "pozadi": "#2a1a20" }, "zvlastni": "haliroviny", "sleva": { "oznam": "Bim bam! Akce této návštěvy: {co} za {kolik}!", "cena": "AKCE {kolik} min." }, "cedule": [["HALÍŘ", 2.6, 0.62, "#a8344a", "#ffffff"], ["PRÁVĚ TEĎ V AKCI:\nTO SE DOZVÍTE UVNITŘ", 3.2, 0.9, "#f0c545", "#2b2a33"], ["KDO ŠETŘÍ,\nMÁ ZA DVA", 2.6, 0.8, "#f4f1e6", "#a8344a"]] },
+      "pokladni": { "jmeno": "Slečna Rychlá", "hlas": 265, "obleceni": { "vrch": "#a8344a", "vlasy": "#2c2320", "strih": "culik" }, "hlasky": ["Píp píp píp. Pardon, to už dělám i doma.", "Skenuju rychleji, než to stačíte vyndat. Zkoušeli to.", "Akce platí, dokud neodejdete. Pak je jiná."] },
+      "diky": ["Děkuju-nashle-další!", "Hotovo! Účtenka vás ještě dožene."], "noc": "Noční akce: ticho za polovinu.",
+      "lide": [
+        { "jmeno": "Lovec slev", "hlas": 140, "obleceni": { "vrch": "#5f7a4a", "vlasy": "#a7a39b", "vous": "plnovous", "pokryvka": "ksiltovka" }, "hlasky": ["Ušetřil jsem dvacet. Utratil jsem dvě stě. Ale ušetřil!", "Slevu ucítím na dálku. Tahle je u jogurtů."] },
+        { "jmeno": "Paní s letákem", "hlas": 235, "obleceni": { "vrch": "#7a6aa0", "vlasy": "#d9d5cc", "doplnky": ["drdol", "taska"] }, "hlasky": ["Podle letáku to má být tady. Leták je ovšem z loňska.", "Vystřihla jsem si kupon. Teď mi v letáku chybí máslo."] }
       ]
     },
     "potraviny": {

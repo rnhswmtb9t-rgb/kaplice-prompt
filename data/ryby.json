@@ -1,0 +1,21 @@
+{
+  "popis": "Chytání ryb. Místa u vody (x = na východ, z = na JIH od kašny, u = kam ukazuje cedulka) jsou vymyšlená pro hru, druhy ryb jsou běžné české. Ve skutečnosti je k rybaření potřeba povolenka a rybářský lístek.",
+  "mista": [
+    { "jmeno": "Rybník pod obchvatem", "x": -780, "z": -132, "u": 2.7 },
+    { "jmeno": "Rybník, tichá zátoka", "x": -750, "z": -182, "u": 2.7 },
+    { "jmeno": "Malše, klidný břeh", "x": 496, "z": -14, "u": 0.3 }
+  ],
+  "texty": { "chytat": "Chytat ryby", "bezPrutu": "Bez prutu to půjde těžko. Prodávají ho v rybářských potřebách v Kostelní.", "nova": "Nový druh do úlovkové knihy: {jmeno}! Máš {kolik} z {z}.", "rekord": "Osobní rekord: {jmeno}, {cm} cm!" },
+  "popisHry": { "hra": "ryby", "nadpis": "Na rybách", "barva": "#a8d3e6", "odmena": [3, 6, 12], "jak": "Počkej, až splávek zaskáče, a rychle klepni. Pak drž prst a navíjej. Když vlasec zčervená, na chvilku pusť. Ulovená ryba jde vždycky zpátky do vody.",
+    "data": { "ceka": "Klid. Koukej na splávek.", "zaber": "Zabírá! Klepni!", "tahni": "Drž a navíjej. Když vlasec zčervená, pusť.", "utekla": "Žádná se nechytila. Ryby si o tobě ale vyprávějí.", "praskl": "Prásk! Vlasec to nevydržel. Příště pusť dřív.", "ulovek": "{jmeno}, {cm} cm. {text} A šup zpátky do vody!",
+      "ryby": [
+        { "id": "plotice", "jmeno": "Plotice", "sila": 0.2, "barva": "#c9d2d6", "cm": [12, 26], "text": "Malá, ale snaživá." },
+        { "id": "cejn", "jmeno": "Cejn", "sila": 0.35, "barva": "#b59a62", "cm": [24, 48], "text": "Placatý jako obálka." },
+        { "id": "kapr", "jmeno": "Kapr", "sila": 0.6, "barva": "#a9823f", "vzacna": 5, "cm": [38, 78], "text": "Na Vánoce má výjimku." },
+        { "id": "okoun", "jmeno": "Okoun", "sila": 0.35, "barva": "#7f9a4a", "vzacna": 5, "cm": [14, 34], "text": "Pruhy zeštíhlují." },
+        { "id": "stika", "jmeno": "Štika", "sila": 0.8, "barva": "#6f8a52", "vzacna": 3, "cm": [50, 98], "text": "Úsměv má širší než ty." },
+        { "id": "candat", "jmeno": "Candát", "sila": 0.7, "barva": "#94a08a", "vzacna": 3, "cm": [42, 80], "text": "Kouká, jako by něco věděl." },
+        { "id": "sumec", "jmeno": "Sumec", "sila": 1, "barva": "#4a4f55", "vzacna": 1, "cm": [90, 190], "text": "Vousy mu závidí i pan Bublina." },
+        { "id": "bota", "jmeno": "Stará bota", "sila": 0.15, "barva": "#6b4a2f", "vzacna": 2, "cm": [27, 31], "text": "Levá. Pravou má někdo jiný." }
+      ] } }
+}

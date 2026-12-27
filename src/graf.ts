@@ -39,7 +39,7 @@ export class Graf {
   // Nejbližší bod sítě, ze kterého se dá někam jít. Do polí a na kopec ulice nevedou, tam hledá dál.
   pobliz(c: { x: number; z: number }) { let nej = -1, d = Infinity; for (const r of [90, 250, 700]) { if (nej >= 0) break; for (const i of this.poblizku(c.x, c.z, r)) { const q = Math.hypot(this.x[i] - c.x, this.z[i] - c.z); if (q < d && this.dal[i].length) { d = q; nej = i; } } } return nej; }
   // Nejkratší cesta (postup A*). Když cíl nenajde včas, vrátí cestu k nejbližšímu místu, kam došel.
-  cesta(od: number, kam: number, nejvic = 1500, auto = false): number[] {
+  cesta(od: number, kam: number, nejvic = 1500, auto = false, pesina = 1.6): number[] {
     if (od < 0 || kam < 0) return [];
     const g = new Map([[od, 0]]), z = new Map<number, number>(), hotovo = new Set<number>(), otevrene = [{ i: od, f: this.delka(od, kam) }];
     let nej = od, nejD = Infinity;
@@ -48,7 +48,7 @@ export class Graf {
       const { i } = otevrene[k]; otevrene[k] = otevrene[otevrene.length - 1]; otevrene.pop();
       if (hotovo.has(i)) continue; hotovo.add(i);
       const d = this.delka(i, kam); if (d < nejD) { nejD = d; nej = i; } if (i === kam) break;
-      for (const j of this.dal[i]) { const c = g.get(i)! + this.delka(i, j) * (this.uzke.has(i * this.n + j) ? (auto ? 12 : 2) : auto && !this.strana[j] ? 1.6 : 1); if (c < (g.get(j) ?? Infinity)) { g.set(j, c); z.set(j, i); otevrene.push({ i: j, f: c + this.delka(j, kam) }); } }
+      for (const j of this.dal[i]) { const c = g.get(i)! + this.delka(i, j) * (this.uzke.has(i * this.n + j) ? (auto ? 12 : 2) : auto && !this.strana[j] ? pesina : 1); if (c < (g.get(j) ?? Infinity)) { g.set(j, c); z.set(j, i); otevrene.push({ i: j, f: c + this.delka(j, kam) }); } }
     }
     const ven = [nej]; while (z.has(ven[0])) ven.unshift(z.get(ven[0])!);
     return ven;

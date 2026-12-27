@@ -163,7 +163,8 @@ Všechno uvnitř (lidé, nápisy, názvy, činnosti) je vymyšlené, není podle
 - [x] 1. várka: pošta (třídírna, fronta, doručování, pohled), květinářství (zasadit a zalévat kytku, darovat ji někomu), hasiči (poplach na čas, skluz po tyči)
 - [x] 2. várka: policie (ztráty a nálezy, pokuta předem, cela na pět minut), radnice (bludiště razítek, výhled z věže), KANCL (laskavosti pro pana Barona, trezor), pivovar HABADĚJ (vaření, ochutnávka), kulturní dům s knihovnou (klavír, příběhy)
 - [x] 3. várka: ZŠ Fantova (kreslení na tabuli, písemka, zvonek), KŘÍŽEK (přelakovat kolo, blatníky, košík, zvonek, vlaječka), ÚSMĚV FOTO (šest pozadí, fotka do alba), SECOND HAND (deset kousků oblečení do Postavičky), POSILOVNA (činka do rytmu, pak rychlejší běh), umělecká škola (malování na zeď, klavír), hostinec U KOTLE (guláš, prší s dědou Esem), U ŽÍZNIVÉ KOZY (stolní fotbálek), pizzerie (pečení podle objednávek), řeznictví U KRKOVIČKY (krájení na deka)
-- [ ] 4. várka: poliklinika a lékárna, autobusové nádraží, rybářské potřeby, pneuservis, LEVÍK a HALÍŘ, kostel
+- [x] 4. várka: poliklinika (oční tabule, drby z čekárny, váha) a lékárna (sto zásuvek, nákup), autobusové nádraží (linka 7½ na šest zastávek, vystoupit jde kdykoliv, `src/autobus.ts`, `data/autobus.json`), rybářské potřeby (prut a chytání osmi druhů na třech místech, úlovková kniha, `src/rybareni.ts`, `data/ryby.json`), pneuservis (přezouvání na čas), LEVÍK (zrcadlově otočený obchod, koutek pro leváky) a HALÍŘ (pokaždé jiná věc v akci), kostel sv. Petra a Pavla (svíčka, varhany, kniha návštěv, klid)
+- [ ] [OVĚŘIT] Vnitřky jsou vymyšlené: skutečné uspořádání místností neznáme. Vchod do kostela jižní předsíní je odhad
 - [ ] 🛑 Vnitřky: schválení autora (co přidat, co ubrat, která minihra je moc lehká nebo těžká)
 
 ### Mise vybrané autorem
