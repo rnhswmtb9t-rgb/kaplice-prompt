@@ -85,6 +85,8 @@ export class Postava {
     this.drzak.quaternion.copy(r1.quaternion).invert();
   }
 
+  drzHadici() { const [r0, r1] = this.ruce; r0.rotation.x = r1.rotation.x = 1.2; r0.rotation.z = 0.32; r1.rotation.z = -0.32; }
+
   // Gesto se kreslí přes běžný pohyb: zamávání, placák nebo tanec.
   zagestikuluj(dt: number) {
     const g = this.gesto; if (!g) return; g.t += dt; if (g.t < 0) return; if (g.t > TRVA[g.typ]) { this.gesto = null; return; }

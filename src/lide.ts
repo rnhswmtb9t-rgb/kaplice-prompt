@@ -62,9 +62,11 @@ export class Lide {
   }
   private rekni(o: Osoba, text: string, volby: Odpoved[]) { this.s.mise.rozhovor.rekni(o.d.jmeno, text, volby, o.d.hlas); }
   private zavri() { this.s.mise.rozhovor.zavri(); }
+  // Co navíc jde s kým řešit (třeba cvičný poplach s hasičem)
+  readonly navic: Record<string, () => { volba: string; odpoved: string; jdeme: string; udelej: (() => void) | null }> = {};
   private nabidka(o: Osoba): Odpoved[] {
-    const { d } = o, p = d.prosba, m = this.s.mise.nabidka(d.id);
-    return [...(m ? [m.volba] : []), { text: p.tlacitko, udelej: () => this.rekni(o, p.nabidka, [{ text: T.beru, udelej: () => { this.zavri(); this.zacniProsbu(d); } }, { text: T.ne, udelej: () => this.zavri() }]) },
+    const { d } = o, n = this.navic[d.id]?.(), p = d.prosba, m = this.s.mise.nabidka(d.id);
+    return [...(m ? [m.volba] : []), { text: p.tlacitko, udelej: () => this.rekni(o, p.nabidka, [{ text: T.beru, udelej: () => { this.zavri(); this.zacniProsbu(d); } }, { text: T.ne, udelej: () => this.zavri() }]) }, ...(n ? [{ text: n.volba, udelej: () => this.rekni(o, n.odpoved, n.udelej ? [{ text: n.jdeme, udelej: () => { this.zavri(); n.udelej!(); } }, { text: T.ne, udelej: () => this.zavri() }] : this.nabidka(o)) }] : []),
       { text: T.povidej, udelej: () => this.rekni(o, d.povidky[o.rec++ % d.povidky.length], this.nabidka(o)) }, { text: T.ahoj, udelej: () => this.zavri() }];
   }
   // Náhodná věta, ale ne žádná z posledních deseti.

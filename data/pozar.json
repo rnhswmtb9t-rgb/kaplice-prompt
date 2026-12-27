@@ -1,0 +1,47 @@
+{
+  "popis": "Požáry a hasiči. x = východ, sever = sever v metrech. Hoří jen věci, na kterých nezáleží, a nikomu se nikdy nic nestane. Časy jsou ve vteřinách.",
+  "casy": { "prvni": 210, "dalsi": [420, 700], "samiVolaji": 45, "mavani": 6 },
+  "odmena": { "zavolani": 10, "pomoc": 30 },
+  "stanice": { "x": -168.7, "sever": -49.2 },
+  "cvicny": { "x": -203, "sever": -37, "co": "vetve" },
+  "mista": [
+    { "x": -17.8, "sever": -9.5, "co": "gril" }, { "x": -90, "sever": -198, "co": "vetve" }, { "x": -298.7, "sever": -46.5, "co": "gauc" },
+    { "x": 16.5, "sever": -613, "co": "vetve" }, { "x": -701.6, "sever": -310.2, "co": "gauc" }, { "x": -775.2, "sever": -135.9, "co": "gril" },
+    { "x": -516.1, "sever": -8.9, "co": "vetve" }, { "x": -113.7, "sever": 30, "co": "kontejner" }, { "x": 17.8, "sever": -194.5, "co": "kontejner" },
+    { "x": 43, "sever": -465.7, "co": "gauc" }, { "x": -466, "sever": 167.1, "co": "gril" }, { "x": -678.1, "sever": -445.3, "co": "kontejner" },
+    { "x": -331.9, "sever": -360, "co": "vetve" }, { "x": -391.8, "sever": -87.6, "co": "gril" }, { "x": -352.4, "sever": -273.6, "co": "seno" },
+    { "x": -147, "sever": -463.2, "co": "vetve" }, { "x": -25.7, "sever": 71.8, "co": "kontejner" }, { "x": 82.7, "sever": 30.9, "co": "kontejner" },
+    { "x": 308.6, "sever": -75.7, "co": "gauc" }, { "x": 454.2, "sever": -255.1, "co": "seno" }, { "x": 287.1, "sever": -312.6, "co": "seno" },
+    { "x": 332.9, "sever": -160.4, "co": "gril" }, { "x": 543.1, "sever": 16.5, "co": "seno" }, { "x": -292.8, "sever": 582.6, "co": "vetve" },
+    { "x": 172.2, "sever": 311.3, "co": "seno" }
+  ],
+  "veci": {
+    "vetve": "hromada suchých větví", "kontejner": "kontejner se starým papírem", "gauc": "vyhozený gauč", "gril": "zapomenutý gril", "seno": "balík sena"
+  },
+  "texty": {
+    "hori": "Hoří {co}! {ulice}. Nikomu nic není, ale hasiči by se hodili.",
+    "cil": "Požár",
+    "zavolat": "Zavolat hasiče",
+    "volas": "„Hasiči, linka 150!“ Voláš stručně a jasně: co hoří a kde. +{mince} mincí",
+    "samiVolaji": "Někdo z okna už zavolal hasiče. Jedou!",
+    "vzit": "Vzít hadici",
+    "pustit": "Pustit hadici",
+    "mas": "Držíš hadici! Otoč se k ohni, voda míří sama.",
+    "kratka": "Dál hadice nedosáhne. Hasiči si ji vzali zpátky.",
+    "horko": "Uf, horko! Od ohně radši dál.",
+    "uhaseno": "Uhašeno! Hasiči děkují za klid a pořádek.",
+    "uhasenoPomoc": "Uhašeno i díky tobě! +{mince} mincí. Uhašených požárů: {kolik}",
+    "cviceni": "Cvičný poplach! {co} hoří naoko, hasiči jedou doopravdy."
+  },
+  "velitel": {
+    "prijezd": ["Hadice ven! A opatrně na záhonky!", "Tak jo, chlapi a holky, voda!", "Klid, tohle zvládneme do svačiny."],
+    "hasi": ["Víc doleva! To druhé doleva!", "Pěkně dospod plamenů!", "Kdo má volné ruce, ať vezme hadici!", "Voda je mokrá, vše v pořádku!"],
+    "konec": ["Hotovo! Kdo dá kafe?", "Uhašeno. Hadice se suší samy, my ne.", "Dobrá práce! Jedeme domů."]
+  },
+  "vendelin": {
+    "volba": "Uděláme cvičný poplach?",
+    "odpoved": "Cvičný? Na to jsem čekal celý týden! Támhle na trávě mám připravenou hromadu větví. Parta je zrovna na projížďce, tak uvidíš, jak rychle přijede.",
+    "jdeme": "Spusť to!",
+    "nejde": "Teď ne, ještě se nám suší hadice. Zkus to za chvíli."
+  }
+}

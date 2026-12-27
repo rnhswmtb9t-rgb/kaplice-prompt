@@ -47,7 +47,7 @@ const bunka = (hex: string) => slep(kvadr(6, 2.4, 2.4, 0, 1.4, 0, hex), kvadr(6.
 
 const kolo = (ram: string) => () => slep(vJednom(modelKola(ram).skupina));
 
-const TVARY: Record<string, () => THREE.BufferGeometry> = {
+export const TVARY: Record<string, () => THREE.BufferGeometry> = {
   ...SPORT, ...PUMPA, ...AREAL, ...SIDLISTE, ...PLAC, ...PIVOVAR,
   autobus: () => autobus('#dfe3e4'), autobusZeleny: () => autobus('#5fae3c'), stojan: NAMESTI.stojan,
   kosBeton: () => slep(valec(0.3, 0.32, 0.8, 0, 9, '#8f8b84'), valec(0.24, 0.24, 0.02, 0.8, 9, '#33363a')),

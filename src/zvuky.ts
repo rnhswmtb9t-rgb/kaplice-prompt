@@ -51,6 +51,12 @@ export const motor = (ktery: number, vyska: number, sila: number) => hraj((z, t)
   const m = motory[ktery] ??= (() => { const o = z.createOscillator(), p = z.createOscillator(), h = z.createGain(), f = z.createBiquadFilter(); o.type = 'sawtooth'; p.type = 'square'; f.type = 'lowpass'; f.frequency.value = 900; h.gain.value = 0; o.connect(f); p.connect(f); f.connect(h).connect(z.destination); o.start(); p.start(); return { o, p, h }; })();
   m.o.frequency.setTargetAtTime(vyska, t, 0.05); m.p.frequency.setTargetAtTime(vyska * 0.502, t, 0.05); m.h.gain.cancelScheduledValues(t); m.h.gain.setTargetAtTime(sila, t, 0.06); m.h.gain.setTargetAtTime(0, t + 0.3, 0.08);
 });
+// Šumění vody nebo praskání ohně. Volá se každý snímek, samo utichne.
+let sumeni: { f: BiquadFilterNode; h: GainNode } | null = null;
+export const sum = (sila: number, vyska: number) => hraj((z, t) => {
+  sumeni ??= (() => { const n = z.sampleRate, b = z.createBuffer(1, n, n), d = b.getChannelData(0), s = z.createBufferSource(), f = z.createBiquadFilter(), h = z.createGain(); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; s.buffer = b; s.loop = true; f.type = 'bandpass'; f.Q.value = 0.6; h.gain.value = 0; s.connect(f).connect(h).connect(z.destination); s.start(); return { f, h }; })();
+  sumeni.f.frequency.setTargetAtTime(vyska, t, 0.1); sumeni.h.gain.cancelScheduledValues(t); sumeni.h.gain.setTargetAtTime(sila, t, 0.08); sumeni.h.gain.setTargetAtTime(0, t + 0.3, 0.1);
+});
 // Klavír v hotelu: n = o kolik půltónů výš než střední C.
 export const tonKlaviru = (n: number, za = 0) => hraj((z, t) => { const f = 261.63 * 2 ** (n / 12); ton(z, t + za, 'triangle', f, f, 0.7, 0.14); ton(z, t + za, 'sine', f * 2, f * 2, 0.35, 0.05); });
 export const fanfara = () => hraj((z, t) => [[523, 0], [659, 0.12], [784, 0.24], [1047, 0.4]].forEach(([f, d]) => ton(z, t + d, 'square', f, f, 0.22, 0.05)));
