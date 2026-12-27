@@ -143,7 +143,7 @@ Značky aut, loga a jména firem se do hry nepřenášejí, místo nich jen obec
 | 9520 | Výjezd mezi paneláky: vpravo štít v oranžové, lososové a žluté, na konci krémový panelák s korálovými poli a balkony, vzadu oranžovohnědý | č. 774 a 773 vpravo, č. 775 na konci, č. 772 vzadu |
 | 9521 | Ulice Míru na západ: vpravo šedý panelák se zelenými poli a tmavým pruhem, břízy, příčný práh | č. 745 a 744 (116172107, 116172759) |
 | 9522 | Panelák z cihlových pásků v okrové a žluté, tmavočervené balkony, zakulacená stříška nahoře | č. 772 (116173142) |
-| 9523 | Konec ulice Míru: třípatrová budova dole bílá a nahoře tmavě šedá, vedle bílá se stříškami nad okny, betonové sloupky u brány, dva stožáry | č. 366 (116172124), k čemu slouží [OVĚŘIT] |
+| 9523 | Konec ulice Míru: třípatrová budova dole bílá a nahoře tmavě šedá, vedle bílá se stříškami nad okny, betonové sloupky u brány, dva stožáry | č. 366 (116172124), domov pro seniory (potvrdil autor) |
 | 9524 | Českobudějovická od severu: tlusté stříbrné potrubí na sloupech přes silnici, zaparkovaný zájezdový autobus, plechový plot, žlutá buňka, dílna | potrubí 1383633585, č. 667 (116172675) |
 | 9525 | Vlevo šedý neomítnutý dům s kamennou zdí a brankou, oranžový, barevné garáže, růžový dům; vpravo tmavý laťkový plot a za ním vraky aut | č. 317 (116172799), 374, 329, 326; vpravo sběrný dvůr |
 | 9526 | Vpravo starý pivovar s dřevěným štítem a oprýskanou zdí, žlutý dům s bílými rohy a červenou střechou; vlevo řada malých garáží a les | č. 409 (116172574), č. 268 (116172221) |
@@ -155,6 +155,22 @@ Značky aut, loga a jména firem se do hry nepřenášejí, místo nich jen obec
 | 9532 | Šedobéžový panelák s červenými poli a balkony, vzadu modrošedá garáž a obchod s potravinami | č. 498 a 499 (116173132, 1207842255) |
 | 9533 | Nízká budova s nápisy POTRAVINY a RESTAURACE, polepená výloha, parkoviště se stromky, vpravo vysoký panelák s červenými balkony | č. 512 a 513 (116172830), č. 511 (116172925) |
 | 9534, 9535 | Točna s modrošedými garážemi a hnědými vraty, schody dolů, za garážemi bílý dům s tmavou střechou a dřevěným přístřeškem, zadní strana obchodu | garáže u (-375, 280), č. 925 (844157966) |
+| 9536 | Stará Vyhlídka do kopce: vpravo dlouhý panelák krémový, žlutooranžový a žlutorůžový, vlevo za břízou béžový se zelenými balkony, dál starorůžový | č. 508 až 504 (116172110, 1207842256, 116172339, 1207842257, 116172658) vpravo, č. 500 až 503 vlevo |
+| 9537 | Průhled mezi paneláky: dům s hnědou mansardovou střechou a šedými balkony, klepadla na koberce, oranžový koš, vpravo žlutý s červeným přízemím | č. 509 a 510 (116172890, 116172470), č. 529 (116172766), vpravo č. 500 |
+| 9538 | Béžový panelák se světle zelenými pruhy, sytě zelenými balkony a oranžovým přízemím, číslo 500 nad vchodem, popelnice | č. 500 a 501 (116173284, 116173562) |
+| 9539 | Starorůžový panelák s vínovými pruhy a mléčnými balkony; vpravo žlutý s růžovými poli | č. 502 a 503 (116173021, 116173838) vlevo, č. 505 a 504 vpravo |
+| 9540 | Oranžovožlutý panelák za břízou, řada parkujících aut, malá bílá trafostanice, vzadu žlutorůžový věžák s anténou | č. 524 a 525 (1207842258, 116172203), věžák č. 542 (116172488) |
+| 9541 | Žlutý panelák s hnědošedým přízemím, dva odskočené štíty s velkými čísly 522 a 523, parkoviště | č. 522 a 523 (116173402, 390979471), vpravo č. 541 |
+| 9542 | Věžák oranžový, žlutozelený a šedý s číslem 541, za ním béžový 543, vpravo trafostanice a žlutorůžový věžák | č. 541 (116172601), č. 543 (116172698), č. 542 (116172488) |
+| 9543 | Ulice na jih: vlevo č. 525, za ním bílý dům se žlutými poli a tmavě červenou mansardou s vikýři, vpravo broskvovošedý panelák s červeným přízemím | č. 526 až 528 (116173492, 116172999, 116173515), č. 519 a 518 (116172837, 116173052) |
+| 9544 | Šedý panelák se světle zelenými pruhy a číslem 517, za ním krémový, vlevo řeznictví a dřevěné ohrádky na popelnice | č. 517 a 516 (116172715, 116172282), č. 515 (116172678), č. 530 |
+| 9545 | Řeznictví: nízký krémový dům na sloupech, bíložlutooranžový pás s kreslenou krávou a prasetem, venku výdejní automat, záhon z kamínků s balvany | č. 530 (116172580), vzadu č. 509 a 510 |
+| 9546 | Výdejna plynových lahví z bílých cihel, bílý domek s mříží a výdejem balíků, vzadu poutač supermarketu, jeřáb a nové bytovky | domky u (-567, 257): 116172970, 116173804 |
+| 9547 | Druhý supermarket: dlouhý bílý dům s červenohnědou taškovou střechou, šedý plechový štít nad vchodem, červené sloupy, parkoviště | č. 734 (116172740) |
+| 9548 | Pohled z parkoviště na supermarket č. 924: bílá hala s modrými plakáty, zídka, vzadu č. 509, č. 496 a barevný věžák s anténami | č. 924 (1268830656), č. 511 (116172925) |
+| 9549 | Rampa druhého supermarketu s červenými vraty a žlutočernými pruhy, zídka se zábradlím, vzadu ZŠ Fantova | č. 734, směr ke škole 116172607 |
+| 9550 | Parkoviště u druhého supermarketu, dvouramenné lampy, žlutá věžička obložená kamenem, zeď výdejny plynu, světlý panelák se zelenými pruhy | věžička 390979452, č. 515 a 514 (116172678, 390979472) |
+| 9551 | Druhý supermarket od hlavní silnice: prosklená autobusová zastávka, svodidla, šedý štít, šrafování na silnici | zastávka 820415420, č. 734 |
 
 Autor k ulici Kostelní: žlutý oprýskaný dům č. 75 nechat, jak je, a napsat na něj KANCL. Vánoční světýlka zatím ne. Naproti kavárně stojí ve hře vymyšlený hotel KORUNA.
 
@@ -193,3 +209,5 @@ Podlaží v Kostelní podle fotek (mapa je má místy špatně): 3 mají č. 123
 - Velká budova s oranžovou střechou za řekou (č. 102) je **neobydlené sídlo pod Blančákem**. Autor tam chce do budoucna udělat **lázně**.
 - Světle zelený dům v Malšském údolí (č. 113) byl dřív **úřad**, teď jsou v něm **obyčejné byty**.
 - Fotky 9520–9535: konec sídliště, potom Českobudějovická kolem sběrného dvora a pivovaru, od supermarketu na starou Vyhlídku. Skutečné názvy supermarketu, pivovaru, restaurace, autobusu, optiky a dílen do hry nepatří. Vymyšlená jména pro supermarket (č. 924), pivovar (č. 409) a restauraci (č. 512) vybere autor `[OVĚŘIT]`.
+- Fotky 9536–9551: stará Vyhlídka a druhý supermarket. Značky obou supermarketů, řeznictví, plynu, výdejny balíků, automatu na led a reklamy na štítech do hry nepatří. Vymyšlená jména pro č. 734 a řeznictví v č. 530 vybere autor `[OVĚŘIT]`.
+- Lázně v sídle č. 102: autor nechce tabuli s oznámením, postaví se rovnou lázně.

@@ -116,8 +116,10 @@ Značky: `[ ]` čeká, `[x]` hotovo a ověřeno, 🛑 potřebuje odpověď nebo 
 - [ ] Konec ulice Míru: šedozelený a cihlový panelák, č. 366 (9520–9523)
 - [ ] Českobudějovická od severu: potrubí přes silnici, sběrný dvůr s vraky, pivovar, komíny, vila u mostu (9524–9529)
 - [ ] Stará Vyhlídka: supermarket č. 924, paneláky 496 až 499, potraviny s restaurací, garáže (9530–9535)
+- [ ] Stará Vyhlídka: paneláky č. 500 až 529 a 541 až 543 ve správných barvách a s čísly, řeznictví, trafostanice (9536–9545)
+- [ ] Druhý supermarket č. 734 s parkovištěm a zastávkou, výdejna plynu, věžička (9546–9551)
 - [ ] 🛑 Cesta kolem řeky a sídliště: schválení autora
-- [ ] Do budoucna: z neobydleného sídla pod Blančákem (č. 102) udělat lázně
+- [ ] Potom: lázně v neobydleném sídle pod Blančákem (č. 102), rovnou celé a bez předběžné tabule (rozhodl autor)
 
 ### Velký úklid města (zadal autor 26. 12. 2026 večer, má přednost před zbytkem várky)
 - [x] Zkouška, která sama projde celé město: díry a schody v silnicích, nenavazující silnice, překážky ve vozovce, věci trčící do silnice nebo z domů
