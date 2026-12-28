@@ -1,0 +1,35 @@
+{
+  "popis": "BISTRO v Českobudějovické. Vnitřek i lidé jsou vymyšlení.",
+  "jmeno": "Bistro LOTOS",
+  "dvere": {"x": -129.54, "z": -114.86, "u": -1.47},
+  "posun": [-6, 0],
+  "rozmer": [11, 8.4, -2],
+  "lista": "#b23a48",
+  "barvy": {"podlaha": "#a86a44", "spara": "#86502f", "stena": "#f6ecd6", "pas": "#2f7a5a", "pozadi": "#0f1712"},
+  "nabytek": [
+    ["pult", 2.4, -1.7, 0, {"w": 4, "hex": "#2f7a5a", "hex2": "#d9a85a"}], ["hrnecPolevka", 0.6, -3.7, 0], ["sporak", 2.2, -3.7, 0], ["ponk", 4, -3.8, 0, {"bez": 1, "w": 1.8}], ["lednice", -4.8, -3.75, 0, {"w": 1}], ["koralkovyZaves", -1.2, -4.17, 0], ["stolek", -3.6, -1.4, 0], ["stolicka", -3.6, -0.55, 0], ["stolicka", -3.6, -2.2, 0], ["stolek", -3.6, 1.7, 0], ["stolicka", -3.6, 2.5, 0], ["stolicka", -4.4, 1.7, -90], ["stolek", 3.4, 1.6, 0], ["stolicka", 3.4, 2.4, 0], ["stolicka", 2.6, 1.6, -90], ["lampion", -3.6, -1.4, 0], ["lampion", -3.6, 1.7, 0, {"hex": "#e0a02f"}], ["lampion", 3.4, 1.6, 0], ["lampion", 0.6, 0.4, 0, {"hex": "#e0a02f"}], ["kytka", 4.9, 3.6, 0, {"v": 1.5}], ["kytka", -4.9, 3.6, 0, {"v": 1.3}], ["obraz", -5.47, 0.2, 90, {"w": 1.8, "v": 1, "barvy": ["#8fc0b0", "#4f8a5a", "#d8607c"]}], ["okno", 5.47, 1.2, -90]
+  ],
+  "napisy": [["LOTOS", 2.4, 2.75, -4.16, 2.2, 0.48, "#b23a48", "#ffe9b0"], ["POLÉVKA LÉČÍ.\nDRUHÁ POLÉVKA TAKY.", -3.5, 2.7, -4.16, 2.7, 0.7, "#fffaf0", "#2f7a5a"]],
+  "lide": [
+    {"id": "lien", "jmeno": "Paní Lien", "hlas": 235, "x": 1.6, "z": -2.6, "u": 180, "obleceni": {"vrch": "#2f7a5a", "vlasy": "#1f1a18", "strih": "culik", "doplnky": ["zastera"]}, "hlasky": ["Vývar se táhne dvanáct hodin. Jíst se smí i rychleji.", "Koriandr ano, nebo ne? Podle toho poznám povahu.", "Pálivé máme mírné, střední a pro místní."]},
+    {"id": "srkal", "jmeno": "Pan Srkal", "hlas": 140, "x": -3.6, "z": -2.18, "u": 180, "obleceni": {"vrch": "#c8a04a", "vlasy": "#6a5a4a", "vous": "knir"}, "hlasky": ["Srkat se má! Říkala to paní Lien. Konečně to smím.", "Hůlkami jím už lépe. Dnes jen dvě nudle na košili."], "sedi": true, "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den! Polévku, nudle, nebo obojí?", "Vítejte, posaďte se. Hůlky, nebo vidličku? Obojí je v pořádku."],
+  "noc": "Vývar se vaří i v noci. Hlídám ho já i měsíc.",
+  "reci": [
+    [["srkal", "Srrrrk!"], ["lien", "Výborně, pane Srkale. Teď trochu tišeji."]],
+    [["lien", "Ještě chilli?"], ["srkal", "Už slyším barvy. Tak ano."]]
+  ],
+  "nabidka": [
+    {"id": "vyvar", "jmeno": "Vývar s nudlemi", "cena": 7, "druh": "miska", "barva": "#c98a3a", "dousek": ["Horký, voňavý, hluboký.", "Srk! To je pochvala.", "Bylinky, limetka, klid."], "konec": "Dno misky. Je na něm namalovaný lotos.", "barva2": "#7fbf4a", "teply": true, "rychlost": 20},
+    {"id": "nudleW", "jmeno": "Smažené nudle", "cena": 7, "druh": "talir", "barva": "#c98a4a", "dousek": ["Křupavá zelenina!", "Nudle jsou dlouhé jako prázdniny."], "konec": "Ani nudle nezbyla.", "barva2": "#6fae4a"},
+    {"id": "zavitky", "jmeno": "Křupavé závitky", "cena": 5, "druh": "talir", "barva": "#d9a05a", "dousek": ["Křup!", "Omáčka na bradě."], "konec": "Dva závitky, dvě vteřiny.", "barva2": "#e8543a"},
+    {"id": "jasminC", "jmeno": "Jasmínový čaj", "cena": 3, "druh": "hrnek", "barva": "#d9d08a", "dousek": ["Voní jako zahrada po dešti."], "konec": "Klid v hrnku.", "teply": true}
+  ],
+  "objednat": {"x": 2.6, "z": -0.75, "w": 0.8},
+  "cinnosti": [
+    {"co": "hra", "x": 1.8, "z": -0.75, "r": 0.9, "text": "Uhlídat wok", "kdo": "lien", "komentare": ["Zeleninu jsme dali na kompost. S úctou.", "Dobrý začátek. Nudle odpustily.", "Krásně! Křupavé a nic nehoří.", "Mistrovské! Plamen tě poslouchá."], "popis": {"hra": "teplota", "nadpis": "Oheň a wok", "barva": "#c8d9a9", "odmena": [5, 10, 16], "jak": "Drž prst a plamen zesílí, pusť a zeslábne. Udržuj žár v zeleném poli, každá surovina chce jiný.", "data": {"cas": 12, "prahy": [0.35, 0.55, 0.74], "konec": "Žár seděl na {kolik} %. Talíř jde na stůl!", "faze": [{"jmeno": "Cibulka a zázvor", "stred": 0.45, "sirka": 0.23, "rada": "Jen zavonět, nespálit."}, {"jmeno": "Zelenina", "stred": 0.76, "sirka": 0.19, "rada": "Teď prudce! Ať zůstane křupavá."}, {"jmeno": "Nudle a omáčka", "stred": 0.58, "sirka": 0.19, "rada": "Zjemnit a promíchat."}]}}, "w": 1},
+    {"co": "drobnost", "x": -0.6, "z": -3.3, "r": 0.85, "text": "Projít korálkovým závěsem", "zvuk": "cink", "vety": ["Cink cink cink. Vznešený příchod. Do kuchyně se ale nesmí.", "Jeden korálek zůstal ve vlasech. Sluší ti.", "Za závěsem voní badyán a někdo si zpívá."]},
+    {"co": "rozhovor", "x": 3.4, "z": -0.75, "r": 0.8, "text": "Popovídat si s paní Lien", "kdo": "lien", "uvod": ["Ráda poradím. O jídle i o počasí."], "konec": "Tak zase někdy", "otazky": [["Co si mám dát?", "Vývar s nudlemi. Venku fouká, uvnitř se zahřejete."], ["Jak se drží hůlky?", "Spodní stojí, horní se hýbe. Jako v dobrém manželství. Prohazujte se."], ["Je to hodně pálivé?", "Pro mě ne. Pro pana Srkala taky ne. Ale podívejte se, jak je červený."]]}
+  ]
+}

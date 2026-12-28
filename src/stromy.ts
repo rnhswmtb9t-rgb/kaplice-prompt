@@ -11,8 +11,13 @@ export async function nactiListi(anizotropie: number) {
 }
 
 // tvar = strom z karet, dalka = fotka stromu, která se točí za kamerou, tráva = trs u země
-export const LISTI_V = `attribute vec4 misto; attribute float uhel; uniform float uCasV, uDruhL, uTravaDo; varying vec2 vList; varying vec4 vDil; varying float vKus;\n`;
+export const LISTI_V = `attribute vec4 misto; attribute float uhel; uniform float uCasV, uDruhL, uTravaDo; varying vec2 vList; varying vec4 vDil; varying float vKus;\n#ifdef KERE\nattribute vec4 odstin; varying vec3 vOdstin;\n#endif\n`;
 const VITR = /* glsl */`
+#ifdef KERE                                                  // keře a kytky slepené na svých místech: stačí je rozechvět
+  vKus = odstin.a; vOdstin = odstin.rgb; vList = uv; vDil = color; vec3 transformed = position, listN = normal;
+  transformed.xz += vec2(0.8, 0.6) * color.b * 0.035 * (sin(uCasV * 1.3 + position.x * 0.21 + position.z * 0.13) + 0.5 * sin(uCasV * 2.7 + position.x * 0.4));
+  transformed += color.r * color.b * 0.012 * vec3(sin(uCasV * 3.1 + position.x * 7.0 + position.y * 9.0), sin(uCasV * 3.7 + position.z * 8.0), cos(uCasV * 2.9 + position.y * 9.0));
+#else
   float us = sin(uhel), uc = cos(uhel); vKus = fract(misto.x * 0.731 + misto.z * 0.317); vList = uv; vDil = color; vec3 transformed, listN = normal;
   float vlna = sin(uCasV * 1.3 + misto.x * 0.21 + misto.z * 0.13) + 0.5 * sin(uCasV * 2.7 + misto.x * 0.4);      // poryv jde přes náměstí
   if (uDruhL > 0.5 && uDruhL < 1.5) {                        // daleký strom: obrázek otočený ke kameře
@@ -23,16 +28,26 @@ const VITR = /* glsl */`
     float vys = uDruhL > 1.5 ? 2.5 * vDil.b : position.y * position.y; transformed.xz += vec2(0.8, 0.6) * vlna * 0.012 * misto.w * vys;
     float tr = uDruhL > 1.5 ? 0.0 : vDil.r * vDil.b; transformed += tr * 0.0065 * misto.w * vec3(sin(uCasV * 3.1 + position.x * 37.0 + position.y * 51.0 + uhel), sin(uCasV * 3.7 + position.z * 43.0 + uhel), cos(uCasV * 2.9 + position.y * 47.0));
   }
-  transformed += misto.xyz;`;
+  transformed += misto.xyz;
+#endif`;
 const BARVA = /* glsl */`
   bool list = vDil.r > 0.5; vec4 lt = texture2D(uListi, vList); float al = 1.0;
   if (list) {
     vec2 ld = fwidth(vList) * vec2(2048.0, 1024.0); al = lt.a * (1.0 + 0.22 * max(0.0, log2(max(ld.x, ld.y))));      // v dálce by listy řídly, tak je zesílíme
     al = clamp((al - 0.45) / max(fwidth(al), 0.06) + 0.5, 0.0, 1.0); if (al < 0.05) discard; if (uDruhL < 1.5) vyrez(1.7);
     diffuseColor.rgb = lt.rgb * mix(vec3(0.72, 0.84, 0.72), vec3(0.98, 0.9, 0.66), vKus) * (0.36 + 0.68 * vDil.g);
+    #ifdef KERE
+    diffuseColor.rgb *= vOdstin * 2.0;
+    #endif
   } else {                                                   // kůra: hnědá rozpraskaná, bříza bílá s tmavými proužky
-    vec2 u = vec2(vList.x * 1.0, vList.y * 3.2); diffuseColor.rgb = pow(uKura, vec3(2.2)) * povrch(u, 6.0, 0.9) * (0.35 + 0.65 * vDil.g);
-    if (uKura.g > 0.7) diffuseColor.rgb *= 1.0 - 0.8 * step(0.86, nah(floor(vec2(vList.x * 3.0 + 7.0, vList.y * 60.0)))) * step(0.3, fract(vList.y * 60.0));
+    vec2 u = vec2(vList.x * 1.0, vList.y * 3.2); 
+    #ifdef KERE
+    vec3 kura = vOdstin; if (uDruhL < 1.5) vyrez(1.7);
+    #else
+    vec3 kura = uKura;
+    #endif
+    diffuseColor.rgb = pow(kura, vec3(2.2)) * povrch(u, 6.0, 0.9) * (0.35 + 0.65 * vDil.g);
+    if (kura.g > 0.7) diffuseColor.rgb *= 1.0 - 0.8 * step(0.86, nah(floor(vec2(vList.x * 3.0 + 7.0, vList.y * 60.0)))) * step(0.3, fract(vList.y * 60.0));
   }
   diffuseColor.a = al;`;
 const NORMALA = '#include <normal_fragment_maps>\nif (vDil.r > 0.5) normal = normalize((viewMatrix * vec4(vListN, 0.0)).xyz);';
@@ -45,16 +60,16 @@ const PROSVIT = /* glsl */`
   }
 `;
 
-export function latkaListi(druh: 0 | 1 | 2, kura: string) {
+export function latkaListi(druh: 0 | 1 | 2, kura: string, kere = false) {
   const c = new THREE.Color().setStyle(kura, THREE.LinearSRGBColorSpace), uniformy = { uCasV: spolecne.uCas, uDruhL: { value: druh }, uTravaDo, uListi, uKura: { value: new THREE.Vector3(c.r, c.g, c.b) } };
-  const m = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, alphaToCoverage: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.ZeroFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor }); m.defines = { USE_UV: '' }; m.userData.uniformy = uniformy; ocaruj(m, 'listi');
+  const m = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, alphaToCoverage: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.ZeroFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor }); m.defines = kere ? { USE_UV: '', KERE: '' } : { USE_UV: '' }; m.userData.uniformy = uniformy; ocaruj(m, 'listi');
   const zaklad = m.onBeforeCompile;
   m.onBeforeCompile = (s, r) => {
     zaklad.call(m, s, r);
     s.vertexShader = 'varying vec3 vListN; attribute vec4 color;\n' + LISTI_V + s.vertexShader.replace('#include <begin_vertex>', `${VITR}\nvListN = listN;`);
-    s.fragmentShader = 'varying vec3 vListN; varying vec2 vList; varying vec4 vDil; varying float vKus; uniform sampler2D uListi; uniform vec3 uKura; uniform float uDruhL;\n' + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>\n${BARVA}`).replace('#include <normal_fragment_maps>', NORMALA).replace('//PROSVIT', PROSVIT);
+    s.fragmentShader = '#ifdef KERE\nvarying vec3 vOdstin;\n#endif\nvarying vec3 vListN; varying vec2 vList; varying vec4 vDil; varying float vKus; uniform sampler2D uListi; uniform vec3 uKura; uniform float uDruhL;\n' + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>\n${BARVA}`).replace('#include <normal_fragment_maps>', NORMALA).replace('//PROSVIT', PROSVIT);
   };
-  const d = new THREE.MeshDepthMaterial({ side: THREE.DoubleSide }); d.defines = { USE_UV: '' };
+  const d = new THREE.MeshDepthMaterial({ side: THREE.DoubleSide }); d.defines = kere ? { USE_UV: '', KERE: '' } : { USE_UV: '' };
   d.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, uniformy); s.vertexShader = 'attribute vec4 color;\n' + LISTI_V + s.vertexShader.replace('#include <begin_vertex>', VITR);
     s.fragmentShader = 'varying vec2 vList; varying vec4 vDil; uniform sampler2D uListi;\n' + s.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nif (vDil.r > 0.5 && texture2D(uListi, vList).a < 0.4) discard;');

@@ -5,7 +5,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import * as B from './mapa/barvy.mjs';
 import { hranol, postavDum } from './mapa/budovy.mjs';
-import { postavNamesti } from './mapa/pruceli.mjs';
+import { DVERE_PRUCELI, postavNamesti } from './mapa/pruceli.mjs';
 import { ID_KOSTELY, postavKostely } from './mapa/kostely.mjs';
 import { DLAZBA_TERASY, DLAZBA_U_LINECKE, ID_KNIHOVNA, ID_KULTURAK, ID_STRECHY, postavKulturak, postavNastupiste, srovnejTeren, VYSKA_TERASY } from './mapa/mista.mjs';
 import { DLAZBA_PRUJEZDU, postavDvur, vyrizniPrujezdy } from './mapa/dvur.mjs';
@@ -24,7 +24,9 @@ const HLOUBKA_VODY = 1.2;
 
 const cti = async (co) => JSON.parse(await readFile(new URL(`../data/${co}.json`, import.meta.url)));
 const NAMESTI = { ...await cti('namesti-domy'), ...await cti('mista-domy'), ...await cti('novohradska-domy') }, { stromy: STROMKY, bezLamp, lampy: NOVE_LAMPY, jehlicnany: SMRKY, plochy: PLOCHY } = await cti('mista-veci');
-PLOCHY.barevne = []; PLOCHY.bezPruhu = []; PLOCHY.navrsi = []; PLOCHY.bezCar = []; PLOCHY.bezChodniku = []; PLOCHY.bezLamp = []; const BAZENY = []; const SKOLY = await cti('skoly-domy'); for (const co of ['linecka-domy', 'ceskobudejovicka-domy', 'kostelni-domy', 'nove-domovy-domy', 'omlenicka-domy', 'oval-domy', 'omlenicka-dal-domy', 'belidlo-domy', 'sumavska-domy', 'siroka-domy', 'pivovarska-domy', 'udoli-domy', 'sidliste-domy', 'habadej-domy', 'stara-domy', 'lazne-domy', 'obchvat-domy', 'pohorska-dal-domy']) { const d = await cti(co); SKOLY.budovy.push(...d.bloky); SKOLY.bezStromu.push(...d.bezStromu); Object.assign(NAMESTI, d.domy); STROMKY.push(...d.stromy ?? []); BAZENY.push(...d.bazeny ?? []); for (const [k, v] of Object.entries(d.plochy ?? {})) PLOCHY[k].push(...v); }
+PLOCHY.barevne = []; PLOCHY.bezPruhu = []; PLOCHY.navrsi = []; PLOCHY.bezCar = []; PLOCHY.bezChodniku = []; PLOCHY.bezLamp = []; const BAZENY = []; const SKOLY = await cti('skoly-domy'); for (const co of ['linecka-domy', 'ceskobudejovicka-domy', 'kostelni-domy', 'nove-domovy-domy', 'omlenicka-domy', 'oval-domy', 'omlenicka-dal-domy', 'belidlo-domy', 'sumavska-domy', 'siroka-domy', 'pivovarska-domy', 'udoli-domy', 'sidliste-domy', 'habadej-domy', 'stara-domy', 'lazne-domy', 'obchvat-domy', 'pohorska-dal-domy', 'provozovny-domy']) { const d = await cti(co); SKOLY.budovy.push(...d.bloky); SKOLY.bezStromu.push(...d.bezStromu); Object.assign(NAMESTI, d.domy); STROMKY.push(...d.stromy ?? []); BAZENY.push(...d.bazeny ?? []); for (const [k, v] of Object.entries(d.plochy ?? {})) PLOCHY[k].push(...v); }
+// Cedule, dveře a výlohy provozoven přidané na domy, které jsou popsané v jiných souborech
+for (const [id, q] of Object.entries((await cti('provozovny-domy')).doplnky)) { const dum = NAMESTI[id], d = q.kde ? dum.boky[q.kde] : dum; d.prizemi = [...(d.prizemi ?? []).map((k) => q.vymen?.[k[1]] ?? k), ...q.pridej ?? []]; d.napisy = [...d.napisy ?? [], ...q.napisy ?? []]; for (const k of ['markyza', 'markyza2', 'dvere', 'ramVylohy']) if (q[k]) d[k] = q[k]; }
 const hranice = JSON.parse(await readFile(new URL('../data/hranice-sveta.json', import.meta.url))).body;
 const { tvary, podleId, relace, body } = await nactiOsm();
 const HRBITOV = await cti('hrbitov'); for (const id of HRBITOV.pesiny) podleId.get(id).znacky.barva = '#b3ab9d';      // na hřbitově jsou šotolinové cesty
@@ -489,6 +491,7 @@ let text = Buffer.from(JSON.stringify(hlava)); text = Buffer.concat([text, Buffe
 const zac = Buffer.alloc(4); zac.writeUInt32LE(text.length);
 const vse = gzipSync(Buffer.concat([zac, text, ...kusy]), { level: 9 });
 await writeFile(new URL('../data/mesto.mapa', import.meta.url), vse);
+if (process.env.DVERE) await writeFile(process.env.DVERE, JSON.stringify(DVERE_PRUCELI));
 
 const pocet = (k) => dily.reduce((a, d) => a + (d[k].indexy.length + d[k].stredni.length + d[k].drobne.length) / 3, 0);
 console.log('Domy podle zdroje výšky:', souhrn);

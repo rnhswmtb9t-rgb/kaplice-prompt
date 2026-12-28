@@ -1,0 +1,30 @@
+{
+  "popis": "BANKA na náměstí, č. p. 206. Vnitřek, lidé i banka samotná jsou vymyšlení.",
+  "jmeno": "BANKA",
+  "dvere": {"x": -1.22, "z": 24.51, "u": 0.11},
+  "rozmer": [12.5, 9.2, 0],
+  "lista": "#2f6a8c",
+  "barvy": {"podlaha": "#c9cdd0", "spara": "#a9afb3", "stena": "#f2f1ec", "pas": "#2f6a8c", "pozadi": "#0f1c24"},
+  "nabytek": [
+    ["bankPult", -0.6, -1.9, 0, {"w": 6.4, "n": 3}], ["trezor", 4.9, -3.8, 0], ["regal", -4.4, -4.25, 0, {"w": 2.8, "veci": "slozky", "hex": "#c9ccce", "n": 4}], ["regal", 0.6, -4.25, 0, {"w": 3, "veci": "slozky", "hex": "#c9ccce", "n": 4}], ["mriz", 4.6, -2.4, 0, {"w": 2.9}], ["cekarna", -4, 3.9, 180, {"n": 4, "hex": "#2f6a8c"}], ["psaci", 4.5, 1.3, 0], ["zidle", 4.5, 2.2, 0], ["kytka", -5.7, 1.4, 0], ["kytka", 5.7, 4.1, 0], ["sloup", -3.4, 1, 0, {"v": 3.1, "r": 0.2}], ["sloup", 2.4, 1, 0, {"v": 3.1, "r": 0.2}], ["automat", -5.6, -0.2, 90, {"hex": "#2f6a8c"}], ["hodiny", -2, -4.57, 0, {"y": 2.7}], ["koberec", 0, 2, 0, {"w": 2.4, "d": 3, "hex": "#2f6a8c", "hex2": "#d9b44a"}]
+  ],
+  "napisy": [["PRASÁTKO", 0.6, 2.75, -4.56, 2.8, 0.48, "#2f6a8c", "#ffffff"], ["ÚSPORY ROSTOU\nI VE SPÁNKU", -6.21, 2.4, -2.2, 2.2, 0.7, "#fffaf0", "#2f6a8c", 90], ["TREZOR", 4.9, 2.75, -4.56, 1.4, 0.34, "#4a5560", "#ffffff"]],
+  "lide": [
+    {"id": "prasatko", "jmeno": "Paní Prasátková", "hlas": 230, "x": -2.7, "z": -2.7, "u": 180, "obleceni": {"vrch": "#2f6a8c", "vlasy": "#c98f4a", "strih": "mikado", "triko": "kosile"}, "hlasky": ["Mince k minci. Tak začínala i kašna.", "Úrok je jako kynuté těsto. Nesmí se na něj koukat."]},
+    {"id": "procento", "jmeno": "Pan Procento", "hlas": 150, "x": -0.6, "z": -2.7, "u": 180, "obleceni": {"vrch": "#4a5560", "vlasy": "#2c2622", "triko": "kosile", "doplnky": ["kravata"]}, "hlasky": ["Podepište tady, tady a tady. A tady jen pro radost.", "Mám pro vás výhodnou nabídku. Pro mě výhodnou."]},
+    {"id": "hlidac", "jmeno": "Strážce Klíček", "hlas": 110, "x": 3.3, "z": -1.2, "u": 150, "obleceni": {"vrch": "#33456b", "vlasy": "#8a8478", "vous": "knir", "pokryvka": "ksiltovka", "barva2": "#26314a"}, "hlasky": ["Trezor hlídám já. Mě hlídá manželka.", "Od roku devadesát se nic neztratilo. Kromě propisky."], "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den, vítejte v PRASÁTKU. Vkládat, vybírat, nebo se jen ohřát?", "Vítejte! Propiska je na řetízku. Trezor ne."],
+  "noc": "V noci mince spí. Tedy leží.",
+  "reci": [
+    [["procento", "Paní Prasátková, kdo snědl úrok?"], ["prasatko", "Inflace. Měla hlad."]],
+    [["hlidac", "Kdo tam?"], ["prasatko", "To jsem já, Klíčku. Sedím tu od rána."]]
+  ],
+  "cinnosti": [
+    {"co": "sporeni", "x": -2.7, "z": -0.9, "w": 1.4, "r": 0.9, "text": "Spořit mince", "kdo": "prasatko", "urok": 0.04, "nejvic": 400, "castky": [10, 50], "nic": "Zatím tu nic nemáte. Vložte pár mincí a každou hodinu o kousek přibydou. I když zrovna nehrajete.", "mas": "Máte tu {vklad} mincí a úrok k tomu dělá {urok}. Co s tím?", "vlozit": "Vložit {kolik}", "vybrat": "Vybrat vše ({kolik})", "konec": "Jen se dívám", "plno": "Víc už se do prasátka nevejde. Praskal by mu čumák.", "vlozeno": ["Cink! Prasátko spokojeně chrochtlo.", "Uloženo. Teď hlavně trpělivost."], "vybrano": "Tady to je: {kolik} mincí, z toho {urok} je úrok. Přepočítejte si to venku."},
+    {"co": "hra", "x": 0.7, "z": -0.9, "r": 0.9, "text": "Pomoct u přepážky", "kdo": "procento", "komentare": ["Pokladna nesouhlasí. Se vším.", "Pár lidí odešlo spokojených. Pár jen odešlo.", "Rychlé prsty! Skoro bych se bál.", "Na korunu přesně! Tohle neumí ani náš počítač."], "popis": {"hra": "pokladna", "nadpis": "Drobné, prosím", "barva": "#a9c8d8", "odmena": [5, 10, 16], "jak": "Zákazník zaplatil a čeká drobné. Klepej na mince, až dají přesně tolik, kolik má dostat. Kdo přidá moc, ztratí dvě vteřiny.", "data": {"cas": 60, "prahy": [4, 8, 13], "konec": "Vráceno správně: {kolik}×. Kasa se klaní.", "zakaznici": ["Pan Baron", "Paní Kůrková", "Student Hladovka", "Pan Hladový", "Turista Mapička", "Paní Svíčková"], "veci": ["Propiska na řetízku", "Kalendář s kozou", "Výpis z účtu", "Zlatá obálka", "Sáček na mince", "Razítko na památku"], "dobre": ["Sedí to!", "Děkuji, přesně.", "Na chlup!", "Příště zase k vám."], "moc": ["To je moc! Berte zpátky.", "Tolik ne, já jsem poctivý člověk."], "rada": "Skládej drobné tak, aby seděly.", "veta": "{vec} za {cena}. Platím {dal}.", "zpet": "Vzít minci zpátky"}}, "w": 1},
+    {"co": "hra", "x": 4.7, "z": -1.35, "r": 0.9, "text": "Trezor na zkoušku", "kdo": "hlidac", "komentare": ["Zavřeno. Aspoň vidíš, že dobře hlídám.", "Otevřeno. Dělej, že jsem se nedíval.", "To bylo rychlé. Mám ti ukázat výstupní dveře?", "Tohle nahlásím! Jako rekord."], "popis": {"hra": "trezor", "nadpis": "Zkouška trezoru", "barva": "#8fa4b0", "odmena": [6, 12, 20], "jak": "Klíček si nepamatuje kód a chce vědět, jestli trezor drží. Otáčej kolečkem, a když cvakne a zachvěje se, chvilku drž.", "data": {"cas": 75, "prahy": [70, 42, 24], "konec": "Otevřeno za {cas}. Uvnitř spí porcelánové prasátko.", "pozde": "Trezor vydržel. Klíček si oddechl.", "rady": ["Pomalu otáčej. Žluté kapky nahoře ukazují číslo. Poslouchej cvaknutí.", "První sedí! Teď druhé.", "Poslední. Klíček přestal dýchat."]}}, "w": 0.8},
+    {"co": "drobnost", "x": -4.6, "z": -0.2, "r": 0.9, "text": "Automat na mince", "zvuk": "cink", "vety": ["Automat se ptá: „Opravdu?“ Dlouho. Důrazně.", "Vypadl lístek: „Zkuste štěstí u přepážky.“", "Automat zahrál melodii a nic nevydal. Aspoň něco."]},
+    {"co": "rozhovor", "x": 4.5, "z": 0.35, "r": 0.9, "text": "Prohlédnout si smlouvu", "kdo": "procento", "uvod": ["Smlouva má čtyřicet stran. Písmo je malé, ale srdce velké."], "konec": "Tak zase někdy", "otazky": [["Co se píše úplně dole?", "„Kdo to dočetl sem, má u nás bonbon.“ Ještě nikdo nepřišel."], ["Půjčíte mi?", "Rádi. Kolik nám vrátíte?"], ["Co je to úrok?", "Mince, které přijdou samy, když ty první necháte chvíli na pokoji."]]}
+  ]
+}

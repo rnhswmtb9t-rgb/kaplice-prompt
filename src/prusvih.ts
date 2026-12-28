@@ -6,7 +6,7 @@ import type { Graf } from './graf';
 import { naHrbitove } from './hrbitov';
 import type { Mapa } from './mapa';
 import { Postava, OBLEK } from './postava';
-import { modelKola } from './tvary';
+import { modelKola } from './stroje';
 import { Vozidlo } from './vozidlo';
 
 const HONI_OD = 40, MINCE = 'kaplice-mince';
@@ -70,7 +70,7 @@ export class Prusvih {
       else if (this.chyta > 0.9) this.chyt();
     } else if (this.stav === 'odjizdi' && ((this.odjezd += dt) > 14 || d > 60)) { this.stav = 'klid'; this.ukaz(false); }
     if (this.stav !== 'klid') {
-      j.dopocti(cast, dt); this.kolo.skupina.position.copy(j.kde); this.kolo.skupina.rotation.copy(j.otoceni); for (const k of this.kolo.kola) k.rotation.x = -j.draha / 0.34;
+      j.dopocti(cast, dt); this.kolo.skupina.position.copy(j.kde); this.kolo.skupina.rotation.copy(j.otoceni); for (const k of this.kolo.kola) k.rotation.x = -j.draha / 0.34; this.kolo.kliky!.rotation.x = -j.draha * 1.7;
       this.postava.naKole(this.kolo.skupina, j.draha, j.v > 0.5, Math.min(j.kde.y, this.mapa.vyska(j.kde.x, j.kde.z) + 0.05));
     }
   }

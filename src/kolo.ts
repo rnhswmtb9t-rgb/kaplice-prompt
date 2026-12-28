@@ -2,7 +2,7 @@
 import type { Chodci } from './chodci';
 import type { Jizda } from './jizda';
 import type { Pamet } from './pamet';
-import { modelKola } from './tvary';
+import { modelKola } from './stroje';
 import { zvonek } from './zvuky';
 
 export interface Vybava { ram: string; dily: string[] }

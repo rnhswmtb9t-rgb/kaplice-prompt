@@ -1,0 +1,34 @@
+{
+  "popis": "BUFET na náměstí v domě č. p. 45. Vnitřek i lidé jsou vymyšlení.",
+  "jmeno": "BUFET",
+  "dvere": {"x": 19.59, "z": -32.73, "u": -2.97},
+  "rozmer": [10.5, 8.2, -2],
+  "lista": "#8a5a2a",
+  "barvy": {"podlaha": "#d8d2c0", "spara": "#b0a890", "stena": "#f6ecd0", "pas": "#c08a3a", "pozadi": "#1d1509"},
+  "nabytek": [
+    ["vitrina", 0.6, -1.8, 0, {"w": 2.6}], ["pult", 3.2, -1.8, 0, {"w": 2.4, "hex": "#c08a3a", "hex2": "#f3ead2"}], ["vaha", -0.2, -1.8, 0, {"y": 1.36}], ["sporak", 0.2, -3.7, 0], ["ponk", 2, -3.7, 0, {"bez": 1, "w": 1.8}], ["lednice", 4.3, -3.75, 0, {"w": 1.2, "veci": "lahve"}], ["stolek", -3.4, -1.6, 0, {"r": 0.4}], ["stolek", -3.4, 0.9, 0, {"r": 0.4}], ["stolek", 2.6, 1.7, 0, {"r": 0.4}], ["okno", -5.22, 0.5, 90], ["obraz", -5.22, -1.9, 90], ["kos", 4.8, 3.5, 0], ["kytka", -4.8, -3.6, 0], ["hodiny", -1.8, -4.07, 0, {"y": 2.5}], ["zarivka", 1.4, 0, 0, {"w": 2.6}]
+  ],
+  "napisy": [["BUFET", 1.5, 2.72, -4.06, 2.2, 0.52, "#8a5a2a", "#fff3d6"], ["DNES ŘÍZEK.\nVČERA TAKY.", -3.7, 2.3, -4.06, 1.9, 0.75, "#2f3b34", "#f3f0e2"], ["CHLEBÍČKY JSOU\nTAKY JEN LIDI", 5.21, 2.3, 0.6, 2, 0.7, "#fffaf0", "#8a5a2a", -90]],
+  "lide": [
+    {"id": "rizkova", "jmeno": "Paní Řízková", "hlas": 220, "x": 1.8, "z": -2.75, "u": 180, "obleceni": {"vrch": "#f6f3ea", "vlasy": "#a8743a", "strih": "kudrny", "doplnky": ["zastera"]}, "hlasky": ["Klepat, obalit, usmažit. V životě je to stejný.", "Salát je čerstvý. Dělala jsem ho s láskou a s majonézou.", "Kdo chce vidličku, ať řekne. Kdo chce dvě, ať zaplatí."]},
+    {"id": "stojici", "jmeno": "Pan Chlebíček", "hlas": 120, "x": -4, "z": -1.15, "u": -60, "obleceni": {"vrch": "#5d7a5a", "vlasy": "#a7a39b", "strih": "plesata", "vous": "knir"}, "hlasky": ["Stojím tu od deseti. Svačina přešla v oběd.", "Chlebíček se jí na dvakrát. Nebo na jednou, když se nikdo nedívá."], "dal": 1}
+  ],
+  "pozdrav": ["Dobrý! Řízek, sekaná, nebo jen přijít na teplo?", "Pojďte dál, chlebíčky už se ptaly."],
+  "noc": "V noci mám jen studený řízek. Ten je nejlepší.",
+  "reci": [
+    [["stojici", "Paní Řízková, ten chlebíček se na mě kouká."], ["rizkova", "Tak mu zavřete vajíčko."]],
+    [["rizkova", "Kolik deka vlašáku?"], ["stojici", "Kolik se vejde."]]
+  ],
+  "nabidka": [
+    {"id": "rizek", "jmeno": "Řízek s chlebem", "cena": 7, "druh": "talir", "barva": "#c98a3a", "dousek": ["Křup.", "Větší než talíř. Jak má být.", "Okurka na závěr."], "konec": "Zbyl drobek. Ten je pro vrabce.", "barva2": "#7a9a4a", "rychlost": 15},
+    {"id": "chlebicek", "jmeno": "Obložený chlebíček", "cena": 4, "druh": "talir", "barva": "#e8b0a0", "dousek": ["Vajíčko, šunka, okurka, oslava."], "konec": "Zmizel na dvě kousnutí.", "barva2": "#f0d060"},
+    {"id": "sekana", "jmeno": "Sekaná v housce", "cena": 5, "druh": "toast", "barva": "#b5764a", "dousek": ["Hořčice! Kde je? Na tričku."], "konec": "Dobré. A nikdo se neptá, co v tom je."},
+    {"id": "cajB", "jmeno": "Čaj s citronem", "cena": 3, "druh": "hrnek", "barva": "#b5682a", "dousek": ["V hrnku s kytičkou. Povinně."], "konec": "Ohřáto.", "teply": true}
+  ],
+  "objednat": {"x": 3.5, "z": -0.85, "w": 1.2},
+  "cinnosti": [
+    {"co": "hra", "x": 1.9, "z": -0.85, "r": 0.85, "text": "Naklepat řízky", "kdo": "rizkova", "komentare": ["To není řízek, to je krajka.", "Půlka masa je na stropě. Ale snaha!", "Hezky rovnoměrně! Ty máš rytmus.", "Slyšíte to? Takhle má znít neděle!"], "popis": {"hra": "rytmus", "nadpis": "Nedělní řízky", "barva": "#e8c98a", "odmena": [4, 8, 14], "jak": "Bílý kruh se stahuje k terči. Klepni paličkou přesně, když se ho dotkne.", "data": {"opakovani": 12, "prahy": [0.35, 0.6, 0.82], "konec": "Body: {kolik} z {z}. Sousedi vědí, že bude řízek.", "super": ["PLESK!", "KŘEHKÝ!", "JAK OD MAMINKY!", "TO JE NEDĚLE!"], "dobre": "Dobrý", "vedle": "Do prkýnka"}}, "w": 0.6},
+    {"co": "drobnost", "x": 0, "z": -0.85, "r": 0.8, "text": "Prohlédnout chlebíčky", "zvuk": "tuk", "vety": ["Jeden má vajíčko na oko. Mrklo.", "Šunka je srolovaná do růžičky. Víc romantiky dneska nebude.", "Okurka se drží na okraji. Statečně."], "kdo": "rizkova"},
+    {"co": "rozhovor", "x": -3, "z": 0, "r": 0.8, "text": "Mluvit s panem Chlebíčkem", "kdo": "stojici", "uvod": ["Tady se stojí. Sedět se dá doma."], "konec": "Tak zase někdy", "otazky": [["Co je tu nejlepší?", "Řízek v chlebu. A nejlepší je druhý den, na lavičce u kašny."], ["Chodíte sem často?", "Já? Jen ve dny, které končí na den."], ["Co je nového?", "Koza Amálka se prý přihlásila do hospody. A vzali ji."]]}
+  ]
+}

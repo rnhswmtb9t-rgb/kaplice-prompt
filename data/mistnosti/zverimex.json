@@ -1,0 +1,28 @@
+{
+  "popis": "ZVERIMEX v hale KREDENC. Místo je podle OpenStreetMap, vnitřek a jména jsou vymyšlené.",
+  "jmeno": "ZVERIMEX",
+  "dvere": {"x": -884.4, "z": 971.19, "u": 2.05},
+  "rozmer": [12, 9, -1],
+  "lista": "#3f7a4a",
+  "barvy": {"podlaha": "#c2b490", "spara": "#a19371", "stena": "#f2f0dc", "pas": "#6fae7a", "pozadi": "#0f1a12"},
+  "nabytek": [
+    ["pult", 3.6, -1.8, 0, {"w": 2.8, "hex": "#3f7a4a", "hex2": "#e8c24a"}], ["regal", 3.8, -4.15, 0, {"w": 3.2, "veci": "krabice", "hex": "#a8744a", "n": 4, "barvy": ["#e8c24a", "#8a6a44", "#6fae4a", "#d8703a"]}], ["akvarium", -4.2, -3.9, 0], ["akvarium", -1.8, -3.9, 0], ["regal", 0.8, -4.15, 0, {"w": 2.6, "veci": "plechovky", "hex": "#a8744a", "n": 4}], ["papousek", -4.9, 0.2, 60], ["bedna", -4.2, 2.4, 0], ["bedna", -3.4, 2.6, 15], ["kytka", -5.4, 3.9, 0, {"v": 1.4}], ["kytka", 0.6, 0.9, 0, {"v": 0.9}], ["kytka", 5.3, 3.9, 0, {"v": 1.5}], ["stolek", 3, 1.8, 0], ["globus", 3, 1.8, 0, {"y": 0.74}], ["zarivka", 0, -0.4, 0, {"w": 3.6}], ["obraz", 5.97, 0.4, -90, {"w": 1.8, "v": 1.1, "barvy": ["#8fc5e8", "#e8a03a", "#4f8a5a"]}]
+  ],
+  "napisy": [["ZVERIMEX", 0.8, 2.72, -4.46, 2.8, 0.46, "#3f7a4a", "#ffffff"], ["NEKLEPAT NA SKLO.\nRYBY MAJÍ OTEVŘENO.", -3.2, 2.6, -4.46, 3, 0.62, "#fffaf0", "#2f6f7f"]],
+  "lide": [
+    {"id": "tlapka", "jmeno": "Paní Tlapková", "hlas": 240, "x": 3.6, "z": -2.7, "u": 180, "obleceni": {"vrch": "#6fae7a", "vlasy": "#b0703a", "strih": "kudrny", "doplnky": ["zastera"]}, "hlasky": ["Papoušek umí tři slova. Všechna tři jsou „dej“.", "Křeček? Ten se neprodává. Ten tu vede účetnictví.", "Zlatá rybka plní přání. Tedy jedno: jíst."]},
+    {"id": "kocickar", "jmeno": "Pan Mourek", "hlas": 128, "x": -0.2, "z": -1.6, "u": 170, "obleceni": {"vrch": "#8a7a5a", "vlasy": "#7a7468", "vous": "knir", "pokryvka": "baret", "barva2": "#5a6a4a"}, "hlasky": ["Kočka chce jiné granule. Napsala mi to na koberec.", "Doma mám pána. Je chlupatý a jmenuje se Mourek. Ne, to jsem já."], "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den! Hladit se smí. Hlavně prodavačku ne.", "Vítejte. Kdo tu kváká? To bylo rádio. Snad."],
+  "noc": "Zvířata spí. Kromě křečka, ten dělá uzávěrku.",
+  "reci": [
+    [["kocickar", "Máte myš?"], ["tlapka", "K počítači, nebo ke kočce?"]],
+    [["tlapka", "Papoušku, řekni něco hezkého."], ["kocickar", "Dej! Pardon, to jsem byl já."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": -3, "z": -2.5, "r": 1, "text": "Nakrmit rybky podle chuti", "kdo": "tlapka", "komentare": ["Rybky objednaly pizzu.", "Něco snědly. Něco vyplivly na sklo.", "Pěkně! Bubliny štěstí.", "Ryby ti zamávaly. Ploutví, samozřejmě."], "popis": {"hra": "trideni", "nadpis": "Kdo co jí?", "barva": "#a9d8d8", "odmena": [4, 9, 16], "jak": "Pro pejska, pro kočku, nebo pro rybičku? Přečti lístek a klepni na správnou misku. Za chybu mizí dvě vteřiny.", "data": {"cas": 45, "prahy": [8, 16, 24], "konec": "Správně nakrmeno: {kolik}. Zverimex spokojeně funí.", "kose": [{"jmeno": "Pes", "barva": "#8a5a2a"}, {"jmeno": "Kočka", "barva": "#c8703a"}, {"jmeno": "Rybka", "barva": "#2f7fa8"}], "veci": [["Kost na žvýkání", 0], ["Vodítko pět metrů", 0], ["Míček k aportování", 0], ["Granule Věrný", 0], ["Boudička", 0], ["Košík pro hlídače", 0], ["Škrabadlo", 1], ["Klubíčko", 1], ["Kapsička s lososem", 1], ["Písek do bedýnky", 1], ["Myška na provázku", 1], ["Dvířka do dveří, malá", 1], ["Vločky do vody", 2], ["Zámeček na dno", 2], ["Vzduchování s bublinkami", 2], ["Rostlinka do akvária", 2], ["Kamínky na dno", 2], ["Síťka", 2]]}}, "w": 2.6},
+    {"co": "drobnost", "x": -4, "z": 0.2, "r": 0.85, "text": "Promluvit na papouška", "zvuk": "zvonek", "vety": ["„Dej!“ „Co?“ „Dej!“", "Papoušek naklonil hlavu a řekl tvým hlasem: „No tohle.“", "„Tý tý tý!“ Umí i strážníka."], "odpovi": "tlapka", "odpoved": "Včera uměl i ceník."},
+    {"co": "drobnost", "x": 2.8, "z": 2.9, "r": 0.7, "text": "Hledat křečka", "zvuk": "tuk", "vety": ["Křeček je za globusem. Dělá, že čte.", "Křeček má plné tváře. Účtenek.", "Křeček ti podal tlapku. Obchod uzavřen."]},
+    {"co": "rozhovor", "x": 3.6, "z": -0.65, "r": 0.8, "text": "Poradit se o zvířatech", "kdo": "tlapka", "uvod": ["Kdo u vás doma velí?"], "konec": "Tak zase někdy", "otazky": [["Kočka", "Tak to je v pořádku. Kupte jí, co chce."], ["Pes", "Dvakrát denně ven a jednou denně gauč."], ["Nikdo, hledám kamaráda", "Zkuste útulek. Ti nejlepší kamarádi čekají tam."], ["Koza", "Amálka? Té rohlík. A nic nepodepisujte."]]}
+  ]
+}

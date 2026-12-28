@@ -5,14 +5,16 @@ import { TVARY as VENKU } from './mista';
 import { koule, valec } from './napoje';
 import type { Tvar } from './pokoj';
 import { celeAuto } from './auta';
-import { barva, kvadr, modelKola, slep, tyc, vJednom } from './tvary';
+import { barva, kvadr, slep, tyc, vJednom } from './tvary';
+import { modelKola } from './stroje';
+import { NABYTEK_OBCHODU, VECI_OBCHODU } from './nabytek-obchody';
 
 export interface Par { w?: number; d?: number; v?: number; y?: number; n?: number; r?: number; hex?: string; hex2?: string; barvy?: string[]; veci?: string }
-type Kus = { tvar: (q: Par) => Tvar; zed?: (q: Par) => [number, number, number] };
+export type Kus = { tvar: (q: Par) => Tvar; zed?: (q: Par) => [number, number, number] };
 const DREVO = '#a8744a', TMAVE = '#7a5134', KOV = '#8d9296', BILA = '#f6f3ea', CERNA = '#2c2d33', LISTY = ['#6f9a55', '#5f8a4a', '#86ad62'];
-const kotouc = (r: number, v: number, x: number, y: number, z: number, hex: string, n = 14) => barva(new THREE.CylinderGeometry(r, r, v, n).translate(x, y + v / 2, z), hex);
+const kotouc = (r: number, v: number, x: number, y: number, z: number, hex: string, n = 14) => barva(new THREE.CylinderGeometry(r, r, v, Math.max(n, r > 0.15 ? 24 : 14)).translate(x, y + v / 2, z), hex);
 const naZdi = (r: number, v: number, x: number, y: number, z: number, hex: string, n = 16) => barva(new THREE.CylinderGeometry(r, r, v, n).rotateX(Math.PI / 2).translate(x, y, z), hex);
-const el = (r: number, s: [number, number, number], x: number, y: number, z: number, hex: string, d = 1) => barva(new THREE.IcosahedronGeometry(r, d).scale(...s).translate(x, y, z), hex);
+const el = (r: number, s: [number, number, number], x: number, y: number, z: number, hex: string, d = 1) => barva(new THREE.IcosahedronGeometry(r, d + 1).scale(...s).translate(x, y, z), hex);
 const nohy = (w: number, d: number, v: number, hex: string, t = 0.06) => [-1, 1].flatMap((a) => [-1, 1].map((b) => kvadr(t, v, t, a * (w / 2 - t), v / 2, b * (d / 2 - t), hex)));
 const rada = <X>(n: number, f: (i: number) => X) => Array.from({ length: n }, (_, i) => f(i));
 const dolu = (g: Tvar, y: number) => g.translate(0, y, 0);
@@ -31,8 +33,9 @@ const VECI: Record<string, (i: number, hex: string) => Tvar> = {
   lekarnicka: (i, h) => slep(kvadr(0.13, 0.16, 0.07, 0, 0.08, 0, BILA), kvadr(0.132, 0.05, 0.072, 0, 0.05 + (i % 2) * 0.05, 0, h)),
   pneu: () => slep(...rada(3, (j) => barva(new THREE.TorusGeometry(0.2, 0.09, 6, 14).rotateX(Math.PI / 2).translate(0, 0.09 + j * 0.16, 0), '#2a2b2f'))),
   helma: (_, h) => slep(barva(new THREE.SphereGeometry(0.13, 10, 6, 0, Math.PI * 2, 0, 1.7).translate(0, 0.03, 0), h), kotouc(0.16, 0.02, 0, 0.01, 0.02, h), kvadr(0.05, 0.05, 0.02, 0, 0.12, 0.12, '#f0c545')),
+  ...VECI_OBCHODU,
 };
-const obsah = (q: Par, w: number, y: number, r: number, z = 0) => { const k = VECI[q.veci ?? 'krabice'], roz = ({ knihy: 0.27, slozky: 0.29, hadry: 0.32, pneu: 0.62, krabice: 0.29, boty: 0.32, helma: 0.36 } as Record<string, number>)[q.veci ?? 'krabice'] ?? 0.19, n = Math.max(1, Math.floor((w - 0.1) / roz)), b = q.barvy ?? PESTRE; return rada(n, (i) => ((i * 5 + r * 3) % 13 === 6 && n > 5 ? null : k(i + r, b[(i * 3 + r) % b.length]).rotateY(((i * 7 + r) % 5 - 2) * 0.03).translate((i - (n - 1) / 2) * roz, y, z))).filter((g): g is Tvar => !!g); };
+const obsah = (q: Par, w: number, y: number, r: number, z = 0) => { const k = VECI[q.veci ?? 'krabice'], roz = ({ knihy: 0.27, slozky: 0.29, hadry: 0.32, pneu: 0.62, krabice: 0.29, boty: 0.32, helma: 0.36, chleba: 0.33, hodiny: 0.27, radia: 0.33, mice: 0.3, hrnce: 0.36, casopisy: 0.23, bryle: 0.28 } as Record<string, number>)[q.veci ?? 'krabice'] ?? 0.19, n = Math.max(1, Math.floor((w - 0.1) / roz)), b = q.barvy ?? PESTRE; return rada(n, (i) => ((i * 5 + r * 3) % 13 === 6 && n > 5 ? null : k(i + r, b[(i * 3 + r) % b.length]).rotateY(((i * 7 + r) % 5 - 2) * 0.03).translate((i - (n - 1) / 2) * roz, y, z))).filter((g): g is Tvar => !!g); };
 const skrinka = (w: number, v: number, d: number, hex: string, n = Math.max(1, Math.round(w / 0.55))) => slep(kvadr(w, v, d, 0, v / 2, 0, hex), ...rada(n, (i) => slep(kvadr(w / n - 0.05, v - 0.14, 0.02, (i + 0.5) * w / n - w / 2, v / 2 + 0.02, d / 2 + 0.005, `#${new THREE.Color(hex).multiplyScalar(1.08).getHexString()}`), kvadr(0.03, 0.12, 0.03, (i + 0.86) * w / n - w / 2, v * 0.55, d / 2 + 0.02, KOV))));
 
 export const NABYTEK: Record<string, Kus> = {
@@ -65,7 +68,7 @@ export const NABYTEK: Record<string, Kus> = {
   hodiny: { tvar: ({ y = 2.4, r = 0.24, hex = CERNA }) => slep(naZdi(r, 0.05, 0, y, 0.03, hex, 20), naZdi(r - 0.03, 0.055, 0, y, 0.03, BILA, 20), kvadr(0.02, r * 0.6, 0.01, 0, y + r * 0.3, 0.065, CERNA), kvadr(r * 0.45, 0.02, 0.01, r * 0.22, y, 0.065, CERNA)) },
   obraz: { tvar: ({ w = 1, v = 0.75, y = 1.8, barvy = ['#8fbcd0', '#6f9a55', '#e0a93f'], hex = '#c9a04a' }) => slep(kvadr(w + 0.12, v + 0.12, 0.04, 0, y, 0, hex), kvadr(w, v, 0.045, 0, y, 0.005, barvy[0]), barva(new THREE.CircleGeometry(v * 0.4, 10, 0, Math.PI).translate(-w * 0.15, y - v / 2, 0.031), barvy[1]), barva(new THREE.CircleGeometry(v * 0.28, 10, 0, Math.PI).translate(w * 0.2, y - v / 2, 0.033), `#${new THREE.Color(barvy[1]).multiplyScalar(0.85).getHexString()}`), barva(new THREE.CircleGeometry(v * 0.12, 10).translate(w * 0.28, y + v * 0.24, 0.031), barvy[2])) },
   krabice: { zed: () => [0.9, 0.9, 0.7], tvar: ({ hex = '#c79a5f' }) => slep(...([[-0.2, 0, 0, 0.5, 0.42], [0.28, 0, 0.05, 0.38, 0.34], [-0.12, 0.42, 0.02, 0.4, 0.32]] as const).map(([x, y, z, w, v], i) => slep(kvadr(w, v, w * 0.9, x, y + v / 2, z, i % 2 ? '#b98a50' : hex), kvadr(0.07, v + 0.004, w * 0.9 + 0.006, x, y + v / 2, z, '#e6cf9a')))) },
-  bedna: { zed: () => [0.7, 0.6, 0.6], tvar: ({ hex = '#b98a55' }) => slep(kvadr(0.66, 0.5, 0.56, 0, 0.25, 0, TMAVE), ...[0.08, 0.25, 0.42].map((y) => kvadr(0.7, 0.13, 0.6, 0, y, 0, hex))) },
+  bedna: { zed: () => [0.7, 0.6, 0.6], tvar: ({ hex = '#b98a55', barvy }) => slep(...(barvy ? rada(12, (i) => barva(new THREE.IcosahedronGeometry(0.085, 1).translate(-0.24 + (i % 4) * 0.16, 0.53 + ((i * 7) % 3) * 0.012, -0.17 + Math.floor(i / 4) * 0.17), barvy[(i * 5) % barvy.length])) : []), kvadr(0.66, 0.5, 0.56, 0, 0.25, 0, TMAVE), ...[0.08, 0.25, 0.42].map((y) => kvadr(0.7, 0.13, 0.6, 0, y, 0, hex))) },
   kos: { zed: () => [0.4, 0.5, 0.4], tvar: ({ hex = '#5c6166' }) => slep(valec(0.2, 0.15, 0.48, 0, hex, 10), kotouc(0.17, 0.02, 0, 0.45, 0, CERNA)) },
   vesak: { zed: () => [0.5, 1.7, 0.5], tvar: () => slep(valec(0.03, 0.03, 1.75, 0, TMAVE, 6), kotouc(0.24, 0.04, 0, 0, 0, TMAVE, 8), ...rada(4, (i) => tyc([0, 1.62, 0], [Math.cos(i * 1.57) * 0.2, 1.75, Math.sin(i * 1.57) * 0.2], 0.018, TMAVE)), kvadr(0.34, 0.75, 0.14, 0.18, 1.25, 0.05, '#4d6a86'), barva(new THREE.SphereGeometry(0.13, 8, 5, 0, 6.3, 0, 1.5).translate(-0.17, 1.72, 0), '#8a5a38')) },
   stojanSaty: { zed: (q) => [q.w ?? 1.8, 1.5, 0.5], tvar: ({ w = 1.8, barvy = PESTRE }) => slep(tyc([-w / 2, 1.5, 0], [w / 2, 1.5, 0], 0.022, KOV), ...[-1, 1].flatMap((s) => [tyc([s * w / 2, 0.05, 0], [s * w / 2, 1.5, 0], 0.022, KOV), kvadr(0.05, 0.05, 0.5, s * w / 2, 0.04, 0, KOV)]), ...rada(Math.floor(w / 0.14), (i) => { const x = -w / 2 + 0.12 + i * 0.14, h = barvy[(i * 3) % barvy.length], v = 0.62 + (i % 3) * 0.12; return slep(kvadr(0.06, v, 0.4, x, 1.4 - v / 2, 0, h), kvadr(0.05, 0.32, 0.12, x, 1.18, 0.25, h), kvadr(0.05, 0.32, 0.12, x, 1.18, -0.25, h)); })) },
@@ -82,7 +85,7 @@ export const NABYTEK: Record<string, Kus> = {
   zebrik: { tvar: ({ v = 2.4 }) => slep(...[-0.24, 0.24].map((x) => tyc([x, 0, 0.1], [x, v + 0.7, -0.1], 0.03, KOV)), ...rada(Math.floor(v / 0.3), (i) => tyc([-0.24, 0.28 + i * 0.3, 0.08 - i * 0.02], [0.24, 0.28 + i * 0.3, 0.08 - i * 0.02], 0.02, KOV))) },
   hadice: { zed: () => [0.7, 0.4, 0.7], tvar: () => slep(...rada(4, (i) => barva(new THREE.TorusGeometry(0.28 - i * 0.05, 0.045, 5, 14).rotateX(Math.PI / 2).translate(0, 0.05 + (i % 2) * 0.08, 0), i % 2 ? '#d9cba4' : '#c8b98c')), kvadr(0.12, 0.07, 0.07, 0.3, 0.13, 0.05, '#d9b44a')) },
   // --- dílny a sport ---
-  kolo: { zed: () => [0.35, 1, 1.4], tvar: ({ hex = '#4d97b8' }) => vJednom(modelKola(hex).skupina) },
+  kolo: { zed: () => [0.35, 1, 1.4], tvar: ({ hex = '#4d97b8' }) => vJednom(modelKola(hex, [], true).skupina) },
   auto: { zed: () => [1.7, 1.4, 3.9], tvar: ({ hex = '#b5532f', y = 0 }) => dolu(celeAuto('hatch', hex), y) },
   zvedak: { zed: () => [0.3, 2.4, 0.4], tvar: () => slep(kvadr(0.28, 2.3, 0.34, 0, 1.15, 0, '#c0483a'), kvadr(0.5, 0.06, 0.6, 0, 0.03, 0, CERNA), kvadr(0.9, 0.08, 0.12, 0.45, 0.42, 0, '#5c6166')) },
   ponk: { zed: (q) => [q.w ?? 2, 0.95, 0.65], tvar: ({ w = 2 }) => slep(kvadr(w, 0.09, 0.65, 0, 0.86, 0, DREVO), ...nohy(w, 0.6, 0.82, TMAVE, 0.1), kvadr(w - 0.2, 0.05, 0.5, 0, 0.25, 0, DREVO), kvadr(0.2, 0.14, 0.24, -w * 0.36, 0.98, 0.16, '#4a5560'), kvadr(0.3, 0.05, 0.05, -w * 0.36, 1.06, 0.2, KOV), kvadr(0.44, 0.22, 0.24, w * 0.3, 1.02, -0.1, '#c0483a'), kvadr(0.2, 0.03, 0.03, w * 0.3, 1.16, -0.1, KOV), tyc([-0.1, 0.92, 0.1], [0.25, 0.92, 0.2], 0.016, KOV), tyc([0.02, 0.92, -0.1], [0.2, 0.92, 0], 0.02, '#e0a93f')) },
@@ -130,4 +133,5 @@ export const NABYTEK: Record<string, Kus> = {
   varhany: { zed: () => [2.4, 2, 0.8], tvar: () => slep(kvadr(2.4, 1.1, 0.7, 0, 0.55, 0, '#7a5134'), kvadr(1.2, 0.08, 0.36, 0, 0.8, 0.46, '#6a452c'), kvadr(1.1, 0.03, 0.26, 0, 0.86, 0.48, BILA), kvadr(1.1, 0.03, 0.2, 0, 0.98, 0.38, BILA), ...rada(15, (i) => { const x = -1.05 + i * 0.15, k = Math.abs(i - 7) / 7, v = 2.3 - k * 1.1 + (i % 2) * 0.1; return slep(valec(0.062, 0.062, v, 1.1, '#c9cfd2', 8).translate(x, 0, -0.1), barva(new THREE.ConeGeometry(0.062, 0.14, 8).rotateX(Math.PI).translate(x, 1.12, -0.1), '#8d9296'), kvadr(0.05, 0.05, 0.02, x, 1.4, -0.03, CERNA)); }), ...[-1.16, 1.16].map((x) => kvadr(0.1, 1.9, 0.6, x, 1.9, 0, '#7a5134'))) },
   sloup: { zed: () => [0.7, 4, 0.7], tvar: ({ v = 5, r = 0.3, hex = '#e4dccb' }) => slep(kvadr(r * 2.5, 0.3, r * 2.5, 0, 0.15, 0, '#cfc6b4'), valec(r, r * 1.06, v - 0.6, 0.3, hex, 12), kvadr(r * 2.6, 0.24, r * 2.6, 0, v - 0.2, 0, '#cfc6b4')) },
   svicnik: { zed: () => [1.3, 1, 0.5], tvar: () => slep(kvadr(1.3, 0.05, 0.5, 0, 0.85, 0, CERNA), ...nohy(1.2, 0.4, 0.85, CERNA, 0.04), kvadr(1.24, 0.02, 0.44, 0, 0.885, 0, '#d9c08a')) },
+  ...NABYTEK_OBCHODU,
 };

@@ -1,0 +1,28 @@
+{
+  "popis": "VEČERKA v Masné. Místo je podle OpenStreetMap, vnitřek a jména jsou vymyšlené.",
+  "jmeno": "VEČERKA",
+  "dvere": {"x": 68.93, "z": 77.97, "u": 1.83},
+  "rozmer": [10.5, 8.2, -1.4],
+  "lista": "#3f7a4a",
+  "barvy": {"podlaha": "#c4c9c4", "spara": "#a2a8a2", "stena": "#f2efe2", "pas": "#7aa888", "pozadi": "#0f1712"},
+  "nabytek": [
+    ["pult", -3.2, -1.6, 0, {"w": 2.6, "hex": "#3f7a4a", "hex2": "#e8c24a"}], ["regal", -3.4, -3.75, 0, {"w": 3, "veci": "lahve", "hex": "#a8744a", "n": 4}], ["lednice", -0.8, -3.7, 0, {"w": 1.4}], ["regal", 1.6, -3.75, 0, {"w": 2.8, "veci": "plechovky", "hex": "#a8744a", "n": 4}], ["regal", 4.1, -3.75, 0, {"w": 2, "veci": "chleba", "hex": "#a8744a", "n": 4}], ["regal", 2, -0.6, 0, {"w": 2.8, "v": 1.4, "n": 3, "veci": "krabice", "hex": "#a8744a"}], ["bedna", 4.5, 0.6, 0, {"barvy": ["#d8483a", "#f0a030", "#6fae4a"]}], ["bedna", 4.5, 1.6, 0, {"barvy": ["#e8c24a", "#6fae4a", "#d8483a"]}], ["krabice", 4.4, 3.2, 10], ["zarivka", 0, 0, 0, {"w": 3}], ["hodiny", -1.7, -4.07, 0, {"y": 2.7}], ["televize", -5, 1.4, 90, {"w": 1}]
+  ],
+  "napisy": [["OTEVŘENO, KDYŽ SPÍTE", 0.6, 2.72, -4.06, 3.8, 0.44, "#3f7a4a", "#ffffff"], ["NA DLUH JEN\nÚSMĚV", -5.21, 2.5, -1.6, 2, 0.7, "#e8c24a", "#2b2a33", 90]],
+  "lide": [
+    {"id": "nocnik2", "jmeno": "Prodavač Ponocný", "hlas": 150, "x": -3.2, "z": -2.5, "u": 180, "obleceni": {"vrch": "#3f7a4a", "vlasy": "#26211d", "vous": "strniste"}, "hlasky": ["Máme otevřeno, dokud neusnu. Tedy pořád.", "Droždí, baterky, mražený hrášek. Noční klasika.", "Ráno? To znám jen z vyprávění."]},
+    {"id": "nespavec", "jmeno": "Pan Nespavec", "hlas": 125, "x": 0.4, "z": -2.5, "u": 170, "obleceni": {"vrch": "#6a7a9a", "vlasy": "#8a7a66", "strih": "jezek"}, "hlasky": ["Přišel jsem pro mléko. Před hodinou.", "Doma tikají hodiny. Tady aspoň bručí lednice."], "dal": 1}
+  ],
+  "pozdrav": ["Dobrý večer! I kdyby bylo poledne.", "Vítejte ve večerce. Co došlo?"],
+  "noc": "Teď je tu největší provoz. Tedy vy.",
+  "reci": [
+    [["nespavec", "Kolik je hodin?"], ["nocnik2", "Pozdě. Nebo brzo. Záleží, odkud jdete."]],
+    [["nocnik2", "Ještě něco?"], ["nespavec", "Ještě chvilku."]]
+  ],
+  "cinnosti": [
+    {"co": "nabidka", "x": -2.4, "z": -0.65, "r": 1, "text": "Nakoupit na poslední chvíli", "nadpis": "VEČERKA", "polozky": [{"id": "rohlik", "zbozi": "rohlik", "jmeno": "Rohlík ze včerejška", "cena": 1, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "mleko", "zbozi": "mleko", "jmeno": "Mléko BÉÉÉ", "cena": 4, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "malinovka", "zbozi": "malinovka", "jmeno": "Malinovka", "cena": 4, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "bzuc", "zbozi": "bzuc", "jmeno": "BZUČ, ať nespíš", "cena": 12, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "cokolada", "zbozi": "cokolada", "jmeno": "Čokoláda na smutek", "cena": 6, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "toaletak", "zbozi": "toaletak", "jmeno": "Toaletní papír ZÁCHRANA", "cena": 7, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "zmrzlina", "zbozi": "zmrzlina", "jmeno": "Zmrzlina", "cena": 5, "druh": "", "barva": "", "dousek": [], "konec": ""}], "w": 0.9},
+    {"co": "hra", "x": 0.4, "z": -1.5, "r": 0.8, "text": "Najít, co došlo doma", "kdo": "nocnik2", "komentare": ["Odešli s prázdnou. Vrátí se zítra.", "Něco domů donesli. Třeba to upečou i bez mouky.", "Pěkně! Půlnoční koláč je zachráněn.", "Víte, kde co je, líp než já! Nechcete klíče?"], "popis": {"hra": "hledani", "nadpis": "Došlo nám…", "barva": "#c0d9c5", "odmena": [5, 10, 16], "jak": "Zákazníci v pyžamu shánějí věci na poslední chvíli. Najdi, co chtějí, a klepni na to. Za omyl mizí tři vteřiny.", "data": {"cas": 55, "kol": 10, "kdo": ["Pán v pyžamu shání:", "Maminka v bačkorách prosí:", "Pan Nespavec chce:", "Student před zkouškou hledá:", "Paní s natáčkami potřebuje:", "Hlas zpod kapuce žádá:"], "konec": "Zachráněných domácností: {kolik} za {cas} vteřin.", "pozde": "Už svítá. Zachráněných domácností: {kolik}.", "veci": [["mleko", "Mléko do kaše"], ["toaletak", "Toaletní papír. Rychle."], ["naplast", "Náplast"], ["caj", "Čaj na nervy"], ["cokolada", "Čokoládu, neptej se"], ["rohlik", "Rohlík k snídani"], ["bzuc", "Něco proti spaní"], ["voda", "Vodu"], ["mydlo", "Mýdlo"], ["syr", "Sýr na noční toust"], ["mrkev", "Mrkev pro sněhuláka"], ["zmrzlina", "Zmrzlinu k filmu"], ["bonbony", "Bonbony pro návštěvu"], ["jogurt", "Jogurt na zítra"], ["n-budik", "Budík. A silný."], ["malinovka", "Malinovku pro děti"]]}}, "w": 0.8},
+    {"co": "drobnost", "x": -1, "z": -2.5, "r": 0.6, "text": "Poslouchat ledničku", "zvuk": "svist", "vety": ["Bručí v tónu F. Uklidňuje to.", "Lednička se zachvěla a řekla: „Mražený hrášek.“", "Uvnitř svítí světýlko. Prý i když zavřeš."]},
+    {"co": "rozhovor", "x": -3.8, "z": -0.65, "r": 0.6, "text": "Povídat si, když nejde spát", "kdo": "nocnik2", "uvod": ["Tady nikdo nespí. Povídejte."], "konec": "Tak zase někdy", "otazky": [["Nejde mi usnout", "Počítejte kozy. Když se jedna otočí a podívá se na vás, jste skoro tam."], ["Kdo sem chodí v noci?", "Pekař ve tři, studenti v jednu a ticho mezi tím."], ["Nebojíte se tu?", "Bojím. Že dojde droždí."]]}
+  ]
+}

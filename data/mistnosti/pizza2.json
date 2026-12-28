@@ -1,0 +1,35 @@
+{
+  "popis": "PIZZERIE v Nových domkách. Místo je podle OpenStreetMap, vnitřek a jména jsou vymyšlené.",
+  "jmeno": "PIZZERIE Proti proudu",
+  "dvere": {"x": -281.95, "z": 321.26, "u": -2.42},
+  "rozmer": [13, 9.4, 0],
+  "lista": "#a8332a",
+  "barvy": {"podlaha": "#b07a52", "spara": "#8c5e3d", "stena": "#f6ead0", "pas": "#3f8a4a", "pozadi": "#141009"},
+  "nabytek": [
+    ["pec", -4.6, -3.6, 0], ["pult", -1.6, -2, 0, {"w": 3.4, "hex": "#3f6a3a", "hex2": "#d9c9a8"}], ["ponk", -1.6, -4.2, 0, {"bez": 1, "w": 2.4}], ["lednice", 1, -4.2, 0, {"w": 1.2}], ["fotbalek", 4.6, -2.6, 0], ["stul", -4.4, 1.4, 0, {"w": 1.6, "d": 0.9}], ["zidle", -4.8, 2.3, 0], ["zidle", -4, 2.3, 0], ["zidle", -4.4, 0.55, 180], ["stul", 2.4, 1.2, 0, {"w": 1.6, "d": 0.9}], ["zidle", 2, 2.1, 0], ["zidle", 2.8, 2.1, 0], ["zidle", 2.4, 0.35, 180], ["stul", 5, 2, 0, {"w": 1.4, "d": 0.9}], ["zidle", 5, 2.85, 0], ["zidle", 5, 1.15, 180], ["lampa", -4.4, 1.4, 0, {"hex": "#3f8a4a"}], ["lampa", 2.4, 1.2, 0, {"hex": "#a8332a"}], ["lampa", 5, 2, 0, {"hex": "#3f8a4a"}], ["lampa", -0.4, -0.4, 0, {"hex": "#a8332a"}], ["krabice", -6, -0.6, 0], ["kytka", -6, 4.1, 0, {"v": 1.3}], ["obraz", -6.47, 1, 90, {"w": 1.8, "v": 1.1, "barvy": ["#8fc5d8", "#4f8a5a", "#f0c545"]}]
+  ],
+  "napisy": [["PROTI PROUDU", -1.4, 2.75, -4.66, 3.2, 0.5, "#a8332a", "#fff3df"], ["TĚSTO SE HÁZÍ\nNAHORU, NE NA HOSTY", 6.46, 2.5, 0, 2.7, 0.72, "#fffaf0", "#3f6a3a", -90]],
+  "lide": [
+    {"id": "korka", "jmeno": "Pizzař Kůrka", "hlas": 140, "x": -2.2, "z": -2.9, "u": 180, "obleceni": {"vrch": "#fbf7ee", "vlasy": "#2f2622", "vous": "knir", "pokryvka": "kuchar", "doplnky": ["zastera"]}, "hlasky": ["Těsto točím na prstě. Jednou jsem vytočil i strop.", "Ananas? Ano. Ne. Ano. Doma o tom nemluvíme.", "Pec má čtyři sta stupňů. Já po směně taky."]},
+    {"id": "rozvazka", "jmeno": "Rozvozce Zkratka", "hlas": 185, "x": -0.6, "z": -0.2, "u": 160, "obleceni": {"vrch": "#a8332a", "vlasy": "#8a5a3a", "pokryvka": "ksiltovka", "barva2": "#3f6a3a"}, "hlasky": ["Znám všechny zkratky. Dvě z nich vedou i zpátky.", "Jednou jsem dovezl pizzu dřív, než ji objednali."], "dal": 1},
+    {"id": "nenasyta", "jmeno": "Teta Nenasytová", "hlas": 220, "x": 2.4, "z": 0.37, "u": 180, "obleceni": {"vrch": "#7a5a8a", "vlasy": "#c9b9a8", "strih": "kudrny"}, "hlasky": ["Já jen ochutnám. Celou.", "Kraje si nechávám nakonec. Jako román."], "sedi": true, "dal": 1}
+  ],
+  "pozdrav": ["Ciao! Tedy nazdar! Hlad, nebo chuť?", "Vítejte Proti proudu. Voda teče dolů, sýr do stran."],
+  "noc": "Poslední pizza je vždycky ta nejlepší.",
+  "reci": [
+    [["rozvazka", "Kam s touhle?"], ["korka", "Nové domky."], ["rozvazka", "To je přes ulici."], ["korka", "Tak zkratkou."]],
+    [["nenasyta", "Ještě jednu, prosím."], ["korka", "Pizzu?"], ["nenasyta", "Stránku jídelníčku."]]
+  ],
+  "nabidka": [
+    {"id": "margarita", "jmeno": "Pizza MARKÉTA", "cena": 8, "druh": "talir", "barva": "#e8b04a", "dousek": ["Sýr se táhne až k uchu!", "Křupe kraj.", "Bazalka voní jako prázdniny."], "konec": "Zbyly drobky ve tvaru Itálie.", "barva2": "#d8432f", "teply": true},
+    {"id": "ctyri", "jmeno": "Pizza čtyři druhy sýra a pátý omylem", "cena": 10, "druh": "talir", "barva": "#f0d27a", "dousek": ["Jeden sýr zpívá, druhý ho doprovází.", "Táhne se to, táhne…"], "konec": "Prázdno. A trochu smutno.", "barva2": "#e8a03a", "teply": true},
+    {"id": "limoP", "jmeno": "Citronáda s mátou", "cena": 4, "druh": "sklenice", "barva": "#e9e06a", "dousek": ["Kyselo! Dobře!"], "konec": "Zbyla máta."},
+    {"id": "dezert", "jmeno": "Tiramisu z hrnku", "cena": 5, "druh": "hrnicek", "barva": "#7a4a30", "dousek": ["Měkké jako peřina."], "konec": "Lžička cinkla o dno."}
+  ],
+  "objednat": {"x": -2.4, "z": -0.95, "w": 1},
+  "cinnosti": [
+    {"co": "hra", "x": -0.8, "z": -0.95, "r": 0.75, "text": "Skládat pizzy", "kdo": "korka", "komentare": ["Zákazníci si dali chleba.", "Jedna pizza dobrá, druhá překvapivá.", "Výborně! Kůrka i Kůrka jsou spokojení.", "Neapol volá! Chtějí tě zpátky!"], "popis": {"hra": "pizza", "nadpis": "Pizza proti proudu", "barva": "#a9d0c0", "odmena": [6, 12, 18], "jak": "Přečti si objednávku a naskládej na pizzu přesně tolik kousků. Pak s ní do pece. Čtyři zákazníci, čas běží.", "data": {"cas": 85, "kol": 4, "prahy": [2, 3, 4], "konec": "Spokojených zákazníků: {kolik} z {z}.", "prisady": [["sunka", "Šunka"], ["houby", "Houby"], ["olivy", "Olivy"], ["rajce", "Rajče"], ["kukurice", "Kukuřice"], ["brambora", "Brambora"]], "zakaznici": ["Pan z Nových domků", "Paní od potoka", "Parta z hřiště", "Cyklista Šlápota", "Pan Hladový", "Teta z návštěvy"], "dobre": ["Voní až k mostu!", "Tohle je ono!", "Dám si druhou!"], "spatne": "Tohle jsem si neobjednal. Ale vypadá to zajímavě.", "pec": "Do pece!", "znovu": "Nové těsto"}}, "w": 0.6},
+    {"co": "hra", "x": 4.6, "z": -1.45, "r": 0.85, "text": "Zahrát stolní fotbal", "kdo": "rozvazka", "komentare": ["Příště hraju poslepu, ať je to fér.", "Drama! Skoro jako liga.", "Pěkně! Ta střela šla zkratkou.", "Mistr světa z Nových domků!"], "popis": {"hra": "fotbalek", "nadpis": "Fotbálek se Zkratkou", "barva": "#c5d9b5", "odmena": [5, 10, 16], "jak": "Tahem posouváš všechny svoje červené hráče naráz. Míč se od nich odráží do brány soupeře. Vyhrává pět gólů, nebo kdo jich má víc po 75 vteřinách.", "data": {"souper": "Zkratka", "do": 5, "cas": 75, "remiza": "Remíza {ja}:{on}. Pizza se půlí.", "vyhra": "Vyhráno {ja}:{on}! Teta Nenasytová zatleskala vidličkou.", "prohra": "Prohra {ja}:{on}. Zkratka znal zkratku k brance."}}, "w": 1},
+    {"co": "drobnost", "x": -4.4, "z": -2.1, "r": 0.8, "text": "Kouknout do pece", "zvuk": "svist", "vety": ["Žhne to tam jako v srpnu na náměstí.", "Sýr bublá. Je to hypnotické.", "Kůrka zvedá okraje. Pizza i pizzař."]}
+  ]
+}

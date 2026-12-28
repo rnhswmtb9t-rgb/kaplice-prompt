@@ -1,0 +1,29 @@
+{
+  "popis": "POČÍTAČE v domě vedle radnice. Servis s herním koutkem je uvnitř vymyšlený.",
+  "jmeno": "POČÍTAČE",
+  "dvere": {"x": 43.06, "z": 19.95, "u": 0.1},
+  "posun": [10, 0],
+  "rozmer": [11, 8.4, 1.6],
+  "lista": "#a8342c",
+  "barvy": {"podlaha": "#5a6068", "spara": "#454a52", "stena": "#d9dee0", "pas": "#a8342c", "pozadi": "#0c0d12"},
+  "nabytek": [
+    ["pult", 3.2, -1.4, 0, {"w": 2.8, "hex": "#a8342c", "hex2": "#2c2d33"}], ["regal", 3.2, -3.85, 0, {"w": 3, "veci": "krabice", "hex": "#4a5560", "n": 4, "barvy": ["#4a5560", "#a8342c", "#5db0e8", "#c9ccca"]}], ["ponk", 0, -3.6, 0, {"w": 2}], ["naradiZed", 0, -4.17, 0, {"w": 2}], ["herniAutomat", -4.5, -3.5, 20], ["herniAutomat", -3.3, -3.6, 0, {"hex": "#a8342c", "hex2": "#8fd0f0"}], ["pocitac", -4.7, -0.4, 90], ["pocitac", -4.7, 1.8, 90, {"hex2": "#8fd0f0"}], ["zidle", -3.8, -0.4, 90], ["zidle", -3.8, 1.8, 90], ["stolek", 1.2, 1.6, 0], ["zidle", 1.2, 2.4, 0], ["zidle", 0.35, 1.6, -90], ["krabice", 4.8, 2, -90], ["krabice", 4.7, 3.2, -80], ["zarivka", 0, 0, 0, {"w": 3.4}], ["hodiny", -1.6, -4.17, 0, {"y": 2.7}]
+  ],
+  "napisy": [["POČÍTAČE", 3.2, 2.7, -4.16, 2.6, 0.48, "#a8342c", "#ffffff"], ["ZKUSTE TO VYPNOUT\nA ZAPNOUT", 5.46, 2.4, -0.4, 2.4, 0.75, "#26272d", "#7fe0a0", -90], ["HERNÍ KOUTEK", -3.9, 2.65, -4.16, 2.2, 0.4, "#4a3a7a", "#ffe08a"]],
+  "lide": [
+    {"id": "bit", "jmeno": "Technik Bit", "hlas": 170, "x": 3.2, "z": -2.3, "u": 180, "obleceni": {"vrch": "#26272d", "vlasy": "#6a4a30", "vous": "bradka", "triko": "mikina", "doplnky": ["brylky"]}, "hlasky": ["Zkusili jste to vypnout a zapnout? A zásuvku?", "Virus? Ne, to je jen drobek pod klávesnicí.", "Heslo „heslo“ není heslo. Je to pozvánka."]},
+    {"id": "hrac", "jmeno": "Hráč Pařmen", "hlas": 185, "x": -3.82, "z": 1.8, "u": 90, "obleceni": {"vrch": "#5d9a55", "vlasy": "#3a2a22", "strih": "hribek", "pokryvka": "celenka"}, "hlasky": ["Ještě pět minut. Říkám to od středy.", "Slunce? To je ta velká lampa venku?"], "sedi": true, "dal": 1}
+  ],
+  "pozdrav": ["Čau! Zlobí ti to? Nám taky.", "Vítej. Než se systém načte, dej si partičku."],
+  "noc": "V noci jsou aktualizace. Nerušit.",
+  "reci": [
+    [["hrac", "Bite, spadlo mi to!"], ["bit", "Na zem, nebo systém?"], ["hrac", "Oboje."]],
+    [["bit", "Kdy naposled jsi byl venku?"], ["hrac", "Verze 1.2."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": -4, "z": -2.55, "r": 1, "text": "Hrát AMÁLKA SKÁČE", "kdo": "bit", "komentare": ["Konec hry. Vhoďte minci a špetku naděje.", "Koza žije v tabulce! Skoro na konci.", "Pěkné skóre! Pařmen zvedl hlavu od monitoru.", "Nový rekord automatu! Vypneme ho, ať to tam zůstane."], "popis": {"hra": "skokan", "nadpis": "Amálka skáče", "barva": "#b3a6dc", "odmena": [4, 9, 16], "jak": "Stará hra na starém automatu. Klepnutím koza skočí, podržením skočí výš. Přeskakuj překážky a sbírej rohlíky.", "data": {"nadpis": "AMÁLKA SKÁČE", "rekord": "BÉÉÉ!", "prahy": [70, 170, 320], "konec": "Skóre {kolik} bodů, rohlíků: {rohliku}. Koza si odfrkla.", "rada": "Klepni = skok. Podrž = vyšší skok.", "narazy": ["Au. To byla lavička.", "Koza se zamotala. Nic jí není, je z bodů.", "Bác! Kdo to sem postavil?"]}}, "w": 1.4},
+    {"co": "hra", "x": 0, "z": -2.65, "r": 0.95, "text": "Opravit základní desku", "kdo": "bit", "komentare": ["Kouř jde ven oknem. Dobře, že je otevřené.", "Funguje to! Jen ukazuje obraz vzhůru nohama.", "Hezky! Čisté spoje, žádné jiskry.", "Tohle bych nezvládl rychleji ani já. A já to rozbil."], "popis": {"hra": "obvod", "nadpis": "Spoje na desce", "barva": "#8a9aa8", "odmena": [5, 10, 16], "jak": "Klepnutím otočíš spoj. Propoj zdroj se všemi světýlky, ať nikde nezůstane volný konec.", "data": {"pole": [[4, 4], [4, 5]], "prahy": [160, 90, 55], "konec": "Opraveno za {cas}. Počítač zahrál písničku.", "rada": ["Začni od zdroje uprostřed.", "Teď ta složitější deska."]}}, "w": 1},
+    {"co": "drobnost", "x": 2.4, "z": -0.45, "r": 0.7, "text": "Vypnout to a zapnout", "zvuk": "cvak", "vety": ["Fungovalo to! Nikdo neví, co bylo rozbité.", "Počítač se ptá, jestli to myslíš vážně.", "Zmáčknout, počkat deset vteřin, věřit. Hotovo."], "odpovi": "bit", "odpoved": "A za to beru pětistovku."},
+    {"co": "rozhovor", "x": -2.8, "z": 0.7, "r": 0.8, "text": "Mluvit s Pařmenem", "kdo": "hrac", "uvod": ["Mluv, ale nestůj mi před obrazovkou."], "konec": "Tak zase někdy", "otazky": [["Co hraješ?", "Simulátor chůze po náměstí. Je to skoro jako naživo."], ["Chceš jít ven?", "Venku je špatná grafika. Moc lidí a nedají se přeskočit."], ["Jaké je tvoje skóre?", "Vysoké. Spánek nízký. Rovnováha."]]}
+  ]
+}

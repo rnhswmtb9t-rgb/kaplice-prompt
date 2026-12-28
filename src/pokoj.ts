@@ -4,7 +4,9 @@ import * as THREE from 'three';
 import { Figurka } from './figurka';
 import type { Fyzika } from './fyzika';
 import type { Mapa } from './mapa';
-import { barva, dil, slep } from './tvary';
+import { barva, slep, zblizka } from './tvary';
+import { zatky } from './zatky';
+import { kus, mapaStinu, rozsvit, type Svetlost } from './vnitrni';
 
 export type Tvar = THREE.BufferGeometry;
 export interface Misto { x: number; z: number; r: number; text: () => string | null; udelej: () => void; w?: number; otoc?: number }      // w = jak je místo široké (třeba podél regálu)
@@ -21,11 +23,13 @@ export function cedulka(text: string, w: number, v: number, pozadi: string, pism
 }
 export class Pokoj {
   readonly scena = new THREE.Scene(); readonly skupina = new THREE.Group(); readonly mista: Misto[] = []; readonly prichody: Record<string, { x: number; z: number; u: number }> = {}; readonly odstup: number; readonly okraj: number; readonly lide: Nekdo[] = [];
+  readonly svetlost: Svetlost;      // stíny pod nábytkem a lampy
   private kusy: Tvar[] = []; private pevne: Tvar[] = []; private zem = { vyska: () => PATRO } as unknown as Mapa;
 
   // stred = kam se místnost na mapě „pověsí“, s × h = šířka a hloubka. Dveře jsou v přední stěně (k +z) v místě dvere.
   constructor(readonly stred: { x: number; z: number }, readonly s: number, readonly h: number, readonly dvere: number, barvy: { podlaha: string; spara: string; stena: string; pas: string; pozadi: string }, nast: Nastaveni | number = {}) {
     const n0: Nastaveni = typeof nast === 'number' ? { dlazdice: nast } : nast, dlazdice = n0.dlazdice ?? 1, VS = n0.vyska ?? VYSKA_STEN, [sb, ss, nb, nz, ns] = n0.svetla ?? ['#fff1dc', 1.55, '#fff8ee', '#cdb79c', 2.1]; this.odstup = n0.odstup ?? 8.5; this.okraj = n0.okraj ?? (s > 20 ? 4.5 : 1.5);
+    zblizka.ano = true; const lamp = Math.max(1, Math.min(6, Math.round(s / 3.6))); this.svetlost = { stred, s, h, stin: null, lampy: Array.from({ length: lamp }, (_, i) => [(i + 0.5) * s / lamp - s / 2, Math.min(VS, 3.4) - 0.55, -h * (i % 2 ? 0.05 : 0.22), 0.62 * Math.min(1, ns / 2.1) ** 1.5]) };
     this.scena.background = new THREE.Color(barvy.pozadi); this.scena.fog = new THREE.Fog('#fff', 900, 1500);
     const slunce = new THREE.DirectionalLight(sb, ss), nebe = new THREE.HemisphereLight(nb, nz, ns), k = Math.max(s, h) / 2 + 2, c = slunce.shadow;
     slunce.position.set(stred.x + 5, PATRO + 17, stred.z + 8); slunce.target.position.set(stred.x, PATRO, stred.z); slunce.castShadow = true; c.mapSize.set(1024, 1024); c.bias = -0.0013; Object.assign(c.camera, { left: -k, right: k, top: k, bottom: -k, near: 2, far: 45 }); c.camera.updateProjectionMatrix();
@@ -38,7 +42,7 @@ export class Pokoj {
     const steny: Tvar[] = [];
     for (const [u, w, d] of [[0, s, h / 2], [Math.PI, s, h / 2], [Math.PI / 2, h, s / 2], [-Math.PI / 2, h, s / 2]]) for (const [y, v, hex, o] of [[VS / 2, VS, barvy.stena, 0], [0.5, 1, barvy.pas, 0.01], [0.06, 0.12, barvy.spara, 0.02], [1.02, 0.05, barvy.spara, 0.02]] as const) steny.push(barva(new THREE.PlaneGeometry(w, v).translate(0, y, -d + o).rotateY(u), hex));
     if (!n0.bezDveri) for (const [x, w, v, y, hex, o] of [[dvere, 1.7, 2.4, 1.2, '#4c4740', 0.03], [dvere, 1.5, 2.25, 1.13, '#bfe0ea', 0.04], [dvere, 0.06, 2.25, 1.13, '#4c4740', 0.05]] as const) steny.push(barva(new THREE.PlaneGeometry(w, v).rotateY(Math.PI).translate(x, y, h / 2 - o), hex));
-    const m = dil(slep(...zem)), n = dil(slep(...steny)); m.castShadow = n.castShadow = false; this.skupina.add(m, n);
+    const m = kus(slep(...zem), 'podlaha', dlazdice), n = kus(slep(...steny), 'stena'); this.skupina.add(m, n);
     this.dej(slep(barva(new THREE.BoxGeometry(1.7, 0.025, 1).translate(0, 0.012, 0), '#5b4a3a'), barva(new THREE.BoxGeometry(1.5, 0.03, 0.8).translate(0, 0.012, 0), '#8a7458')), dvere, h / 2 - 0.7);
     this.pevne.push(new THREE.BoxGeometry(s + 6, 1, h + 6).translate(0, -0.5, 0)); for (const [x, z, a, b] of [[-s / 2 - 0.5, 0, 1, h + 2], [s / 2 + 0.5, 0, 1, h + 2], [0, -h / 2 - 0.5, s + 2, 1], [0, h / 2 + 0.5, s + 2, 1]]) this.pevne.push(new THREE.BoxGeometry(a, 5, b).translate(x, 2.5, z));
   }
@@ -57,10 +61,14 @@ export class Pokoj {
   // Překážka bez vzhledu, třeba schod nebo postel. y = od jaké výšky.
   zed(x: number, z: number, a: number, v: number, b: number, y = 0) { this.pevne.push(new THREE.BoxGeometry(a, v, b).translate(x, y + v / 2, z)); }
   // Všechno slepí do jednoho kusu a řekne fyzice, kudy se neprojde.
-  hotovo(fyzika?: Fyzika) {
-    this.skupina.add(dil(slep(...this.kusy))); const b: number[] = [], n: number[] = [];
+  hotovo(fyzika?: Fyzika, zacpat = false) {
+    if (zacpat) this.pevne.push(...zatky(this.pevne, this.s, this.h, this.dvere));
+    zblizka.ano = false; const vse = slep(...this.kusy); this.svetlost.stin = mapaStinu(vse, this.s, this.h); this.skupina.add(kus(vse, 'veci')); const b: number[] = [], n: number[] = [];
     for (const g of this.pevne) { const o = b.length / 3, a = g.getAttribute('position'), i = g.getIndex()!; for (let k = 0; k < a.count; k++) b.push(a.getX(k) + this.stred.x, a.getY(k) + PATRO, a.getZ(k) + this.stred.z); for (let k = 0; k < i.count; k++) n.push(i.getX(k) + o); }
     fyzika?.pridejTvar(new Float32Array(b), new Uint32Array(n)); this.kusy = this.pevne = [];
   }
+  // Místo obvyklých světel u stropu lampy tam, kde v místnosti opravdu visí. x, výška, z a síla
+  lampy(...l: [number, number, number, number][]) { this.svetlost.lampy = l.slice(0, 6); }
+  rozsvit() { rozsvit(this.svetlost, PATRO); }
   uvnitr(p: { x: number; z: number }) { return { x: p.x - this.stred.x, z: p.z - this.stred.z }; }
 }

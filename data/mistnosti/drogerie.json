@@ -1,0 +1,30 @@
+{
+  "popis": "DROGERIE v Novohradské. Místo je podle OpenStreetMap, vnitřek a jména jsou vymyšlené.",
+  "jmeno": "DROGERIE",
+  "dvere": {"x": 61.11, "z": -40.22, "u": -2.94},
+  "posun": [-3, -10],
+  "rozmer": [11, 8.4, 1.6],
+  "lista": "#3f8a5a",
+  "barvy": {"podlaha": "#dfe4e2", "spara": "#bfc8c4", "stena": "#fafbf7", "pas": "#8ac0a0", "pozadi": "#101a15"},
+  "nabytek": [
+    ["pult", -3.4, -1.6, 0, {"w": 2.6, "hex": "#8ac0a0", "hex2": "#fbfcfc"}], ["regal", -3.6, -3.85, 0, {"w": 3, "veci": "lahve", "hex": "#f2f5f4", "n": 4}], ["regal", -0.2, -3.85, 0, {"w": 3, "veci": "kelimky", "hex": "#f2f5f4", "n": 4}], ["regal", 3.3, -3.85, 0, {"w": 3.2, "veci": "krabice", "hex": "#f2f5f4", "n": 4, "barvy": ["#f0a5b5", "#8ac0a0", "#a9cfe0", "#f5d35a"]}], ["regal", 1.8, -0.6, 0, {"w": 2.8, "v": 1.4, "n": 3, "veci": "lahve", "hex": "#f2f5f4"}], ["regal", 5.15, 1.2, -90, {"w": 2.6, "veci": "kelimky", "hex": "#f2f5f4", "n": 4}], ["zrcadloZed", -5.46, 1.2, 90, {"w": 1.6}], ["stolek", -4.7, 1.2, 0, {"r": 0.34}], ["kos", -5, 3.6, 0], ["kytka", 4.9, 3.6, 0], ["zarivka", 0, 0.4, 0, {"w": 3.6}]
+  ],
+  "napisy": [["DROGERIE", -0.2, 2.7, -4.16, 2.6, 0.44, "#3f8a5a", "#ffffff"], ["ČISTOTA PŮL ZDRAVÍ.\nPĚNA TA DRUHÁ PŮLKA.", 3.3, 2.72, -4.16, 3, 0.62, "#fffaf0", "#3f8a5a"]],
+  "lide": [
+    {"id": "penova", "jmeno": "Paní Pěnová", "hlas": 245, "x": -3.4, "z": -2.5, "u": 180, "obleceni": {"vrch": "#8ac0a0", "vlasy": "#4a2e24", "strih": "dlouhe"}, "hlasky": ["Tenhle šampon je na suché, mastné i zamilované vlasy.", "Krém proti vráskám. A proti pondělí, ale to je jen můj tip.", "Prosím nestříkat všechny tři voňavky naráz."]},
+    {"id": "vonavka", "jmeno": "Pan Kolínský", "hlas": 130, "x": 3.2, "z": -2.6, "u": 170, "obleceni": {"vrch": "#7a5a8a", "vlasy": "#6a5a4a", "vous": "bradka"}, "hlasky": ["Čichám jedenáctou. Už necítím ani tu první.", "Tahle voní jako les. Tahle jako les po jarmarku."], "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den! Cítíte to? To jsou broskve, levandule a pan Kolínský.", "Vítejte. Bublinám zdar."],
+  "noc": "Večer tu voní nejvíc. Není tu nikdo, kdo by to vyčichal.",
+  "reci": [
+    [["vonavka", "Cítíte vanilku?"], ["penova", "Cítím čtyři vanilky a okurku."]],
+    [["penova", "Pane Kolínský, to je osvěžovač vzduchu."], ["vonavka", "Proto tak osvěžuje!"]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": 0.2, "z": -2.65, "r": 0.95, "text": "Doplnit regály", "kdo": "penova", "komentare": ["Zubní pasta je v prádle. Aspoň bude voňavé.", "Dobrý začátek. Kartáčky si našly přátele.", "Pěkně srovnáno! Paní Pěnová si utřela slzu.", "Regály jak z katalogu! Fotíme to."], "popis": {"hra": "trideni", "nadpis": "Každému své místo", "barva": "#bfe0cc", "odmena": [4, 9, 16], "jak": "Na vlasy, na zuby, nebo na prádlo? Přečti lístek a klepni na správnou poličku. Za chybu mizí dvě vteřiny.", "data": {"cas": 45, "prahy": [8, 16, 24], "konec": "Správně zařazeno: {kolik}. Všechno voní, jak má.", "kose": [{"jmeno": "Na vlasy", "barva": "#c8703a"}, {"jmeno": "Na zuby", "barva": "#2f7fa8"}, {"jmeno": "Na prádlo", "barva": "#7a5a9a"}], "veci": [["Šampon s kopřivou", 0], ["Hřeben jemný", 0], ["Kondicionér Hedvábná koza", 0], ["Natáčky po tetě", 0], ["Lak na účes, vichřice", 0], ["Gumičky do vlasů", 0], ["Kartáček měkký", 1], ["Pasta s mátou", 1], ["Ústní voda", 1], ["Zubní nit", 1], ["Kelímek na protézu", 1], ["Kartáček dětský, s ježkem", 1], ["Prací prášek", 2], ["Aviváž Louka po dešti", 2], ["Odstraňovač skvrn", 2], ["Kolíčky", 2], ["Škrob na límečky", 2], ["Mýdlo s jelenem na skvrny", 2]]}}, "w": 1.6},
+    {"co": "drobnost", "x": 3.4, "z": -2.2, "r": 0.8, "text": "Zkusit voňavku", "zvuk": "svist", "vety": ["Pššt. Teď voníš jako kytice, co spadla do moře.", "Pššt. Kýchnutí. Pan Kolínský přikývl.", "Pššt. Tahle voní draze. A taky je."], "odpovi": "vonavka", "odpoved": "Aha! Ta je ode mě oblíbená."},
+    {"co": "drobnost", "x": -4, "z": 1.2, "r": 0.7, "text": "Podívat se do zrcadla", "zvuk": "tuk", "vety": ["Vlasy: trčí. Úsměv: na místě.", "Zrcadlo je leštěné tak, že je v něm vidět zítřek.", "Kousek pěny za uchem. Odkud?"]},
+    {"co": "nabidka", "x": -2.7, "z": -0.65, "r": 1, "text": "Koupit drogerii", "nadpis": "DROGERIE", "polozky": [{"id": "mydlo", "zbozi": "mydlo", "jmeno": "Mýdlo ŽÁBA", "cena": 4, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "toaletak", "zbozi": "toaletak", "jmeno": "Toaletní papír MRÁČEK", "cena": 6, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "naplast", "zbozi": "naplast", "jmeno": "Náplast s ježkem", "cena": 3, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "slunBryle", "zbozi": "slunBryle", "jmeno": "Brýle FRAJER", "cena": 25, "druh": "", "barva": "", "dousek": [], "konec": ""}], "w": 0.8},
+    {"co": "rozhovor", "x": -4.2, "z": -0.65, "r": 0.6, "text": "Nechat si poradit", "kdo": "penova", "uvod": ["Co vás trápí? Vlasy, pleť, nebo okna?"], "konec": "Tak zase někdy", "otazky": [["Vlasy", "Umýt, učesat, nesahat. A na střih zajděte do matcha baru."], ["Pleť", "Voda, spánek a krém. To poslední prodávám, první dvě jsou zdarma."], ["Okna", "Ocet a noviny. Ale to jste neslyšeli ode mě."]]}
+  ]
+}

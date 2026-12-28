@@ -1,0 +1,30 @@
+{
+  "popis": "ELEKTRO na náměstí, č. p. 209. Prodejna uvnitř je vymyšlená.",
+  "jmeno": "ELEKTRO",
+  "dvere": {"x": 37.18, "z": 20.57, "u": 0.1},
+  "posun": [2, 0],
+  "rozmer": [11.5, 8.8, 0],
+  "lista": "#2c3e5a",
+  "barvy": {"podlaha": "#a9b0b5", "spara": "#8a9298", "stena": "#eef1f2", "pas": "#2c3e5a", "pozadi": "#0d131c"},
+  "nabytek": [
+    ["pult", 3.4, -1.6, 0, {"w": 2.8, "hex": "#2c3e5a", "hex2": "#c9ccce"}], ["televize", -2.2, -4.05, 0, {"w": 4.8}], ["lednice", 1.3, -4, 0, {"w": 1, "veci": "kelimky"}], ["regal", 3.9, -4.05, 0, {"w": 3, "veci": "radia", "hex": "#c9ccce", "n": 4}], ["pracka", -5.35, -0.6, 90, {"n": 3}], ["pohovka", -2.2, 0.4, 0, {"hex": "#5d7a8a"}], ["koberec", -2.2, -1.3, 0, {"w": 3.4, "d": 2, "hex": "#4a5560", "hex2": "#8fb0c4"}], ["sporak", 5.3, 1.8, -90], ["klavir", -4.4, 3.9, 180, {"hex": "#2c2d33"}], ["zarivka", -2, 0, 0, {"w": 3}], ["zarivka", 3, 0, 0, {"w": 2}], ["kytka", 5.2, 3.9, 0], ["krabice", 2.2, 3.7, 10], ["krabice", 3.2, 3.8, -14]
+  ],
+  "napisy": [["ELEKTRO", -2.2, 2.6, -4.36, 2.8, 0.5, "#2c3e5a", "#ffffff"], ["ZÁSUVKA NENÍ\nHRAČKA", 5.71, 2.4, -0.6, 2, 0.7, "#f0c545", "#2b2a33", -90]],
+  "lide": [
+    {"id": "ohm", "jmeno": "Pan Ohm", "hlas": 160, "x": 3.4, "z": -2.5, "u": 180, "obleceni": {"vrch": "#2f6a8c", "vlasy": "#5a4a3a", "triko": "kosile", "doplnky": ["brylky"]}, "hlasky": ["Odpor je zbytečný. Tedy, je tady. Tady v krabičce.", "Televize má osmdesát programů. Na všech se vaří.", "Bez proudu je to jen drahý stůl."]},
+    {"id": "divak", "jmeno": "Divák Gaučový", "hlas": 130, "x": -1.75, "z": 0.4, "u": 0, "obleceni": {"vrch": "#7a5a4a", "vlasy": "#8a7a66", "vous": "strniste"}, "hlasky": ["Já si jen zkouším televizi. Třetím dnem.", "Tiše, teď bude reklama. Ta je nejlepší."], "sedi": true, "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den! Hledáte něco do zásuvky, nebo rovnou zásuvku?", "Vítejte v ELEKTRU. Všechno bliká, nic nehoří."],
+  "noc": "Všechno je vypnuté. Skoro. Slyšíte tu lednici?",
+  "reci": [
+    [["divak", "Přepněte to, prosím."], ["ohm", "Pane, to je výloha."]],
+    [["ohm", "Ten pán na gauči je k prodeji?"], ["divak", "Já jsem v ceně."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": 2.7, "z": -0.65, "r": 0.9, "text": "Zapojit dráty", "kdo": "ohm", "komentare": ["Vypadly pojistky. I ty moje.", "Svítí to. Tedy občas.", "Výborně! Žádný kouř, samé světlo.", "Bleskurychle! A bez blesku. Klobouk dolů."], "popis": {"hra": "obvod", "nadpis": "Ať se svítí", "barva": "#a9c0d0", "odmena": [5, 10, 16], "jak": "Klepnutím otočíš dílek drátu. Spoj zásuvku se všemi žárovkami, ať nikde nezůstane volný konec. (Doma do zásuvek nesahat!)", "data": {"pole": [[3, 4], [4, 5]], "prahy": [150, 80, 45], "konec": "Zapojeno za {cas}. Celá ulice svítí!", "rada": ["Začni u zásuvky uprostřed.", "Teď větší kus. Hledej rohy, ty mají jen dvě možnosti."]}}, "w": 0.9},
+    {"co": "hra", "x": -4.4, "z": 2.85, "r": 0.9, "text": "Zkusit klávesy ve slevě", "kdo": "ohm", "komentare": ["To byl návod k obsluze?", "Poznal jsem to! Skoro.", "Hezké! Divák si přidal hlasitost.", "Bravo! Sleva se ruší, tohle je koncert."], "popis": {"hra": "klavir", "nadpis": "Klávesy ve slevě", "barva": "#9fb0c0", "odmena": [3, 6, 10], "jak": "Noty padají shora. Klepni na klávesu ve chvíli, kdy nota dorazí ke žluté čáře.", "data": {"vyber": "Co zahrajeme?", "hraj": "Klepni na klávesu, když nota dopadne na žlutou čáru.", "jentak": "Jen tak si hrát", "konec": "Zahráno {kolik} z {z} tónů. Potlesk z devíti televizí.", "prahy": [0.4, 0.65, 0.88], "pisne": [{"jmeno": "Skákal pes", "doba": 0.42, "noty": [[7, 1], [7, 1], [4, 2], [7, 1], [7, 1], [4, 2], [7, 1], [7, 1], [9, 1], [7, 1], [7, 2], [5, 2], [5, 1], [5, 1], [2, 2], [5, 1], [5, 1], [2, 2], [5, 1], [5, 1], [7, 1], [5, 1], [5, 2], [4, 2]]}, {"jmeno": "Kočka leze dírou", "doba": 0.46, "noty": [[0, 1], [2, 1], [4, 1], [5, 1], [7, 2], [7, 2], [9, 2], [9, 2], [7, 4], [9, 2], [9, 2], [7, 4], [5, 1], [5, 1], [5, 1], [5, 1], [4, 2], [4, 2], [2, 1], [2, 1], [2, 1], [2, 1], [7, 4], [5, 1], [5, 1], [5, 1], [5, 1], [4, 2], [4, 2], [2, 1], [2, 1], [2, 1], [2, 1], [0, 4]]}]}}},
+    {"co": "drobnost", "x": -2.6, "z": -2.6, "r": 1, "text": "Přepnout televizi", "zvuk": "cvak", "vety": ["Na jedničce: počasí. Bude.", "Na dvojce: kuchař solí. Už pět minut.", "Na trojce: dokument o kašnách. Napínavý.", "Na čtyřce: záznam porady. S reprízou."], "odpovi": "divak", "odpoved": "Hej! Tam zrovna dávali finále.", "w": 2.4},
+    {"co": "drobnost", "x": -4.3, "z": -0.6, "r": 0.9, "text": "Otevřít pračku", "zvuk": "bouch", "vety": ["Uvnitř je ponožka. Jedna. Odkud, to nikdo neví.", "Pračka zahrála vítěznou melodii. Nic neprala.", "Buben se zatočil. Vítr z toho je příjemný."], "w": 1.4, "otoc": 90},
+    {"co": "nabidka", "x": 4.3, "z": -0.65, "r": 1, "text": "Koupit drobnost", "nadpis": "ELEKTRO", "polozky": [{"id": "haliruska", "zbozi": "haliruska", "jmeno": "Žárovička za pár haléřů", "cena": 1, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "slunBryle", "zbozi": "slunBryle", "jmeno": "3D brýle (skoro)", "cena": 25, "druh": "", "barva": "", "dousek": [], "konec": ""}], "w": 0.6}
+  ]
+}

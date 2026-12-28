@@ -1,0 +1,30 @@
+{
+  "popis": "SPORT na náměstí, č. p. 40. Prodejna uvnitř je vymyšlená.",
+  "jmeno": "SPORT",
+  "dvere": {"x": -48.24, "z": -25.01, "u": -1.42},
+  "posun": [-3, 3],
+  "rozmer": [11.5, 8.8, 1.4],
+  "lista": "#2f5fa0",
+  "barvy": {"podlaha": "#b9c2c8", "spara": "#98a2a9", "stena": "#f2f5f6", "pas": "#4a5fa0", "pozadi": "#121a2b"},
+  "nabytek": [
+    ["pult", 3.6, -1.6, 0, {"w": 2.8, "hex": "#4a5fa0", "hex2": "#2b3550"}], ["regal", 3.4, -4.05, 0, {"w": 3.6, "veci": "boty", "hex": "#c9ccce", "n": 4}], ["regal", -0.6, -4.05, 0, {"w": 3, "veci": "mice", "hex": "#c9ccce", "n": 3}], ["regal", -4.2, -4.05, 0, {"w": 2.6, "veci": "helma", "hex": "#c9ccce", "n": 4}], ["figurina", -4.9, -1.4, 60, {"hex": "#c8303a", "hex2": "#26272d"}], ["figurina", -4.9, 0.4, 80, {"hex": "#3f9a4a", "hex2": "#f0ead8"}], ["stul", -1.4, 1, 0, {"w": 2.7, "d": 1.5, "v": 0.76, "hex": "#2f6a8c"}], ["zrcadloZed", 5.72, 1.6, -90, {"w": 2.2}], ["lavice", -3.9, 3.6, 180, {"w": 1.8}], ["kos", 5.2, 3.8, 0], ["zarivka", -1.5, 0, 0, {"w": 3}], ["zarivka", 3, 0, 0, {"w": 2}], ["hodiny", 1.4, -4.37, 0, {"y": 2.7}]
+  ],
+  "napisy": [["SPORT", -0.6, 2.85, -4.36, 2.4, 0.42, "#2f5fa0", "#ffffff"], ["POHYB JE ŽIVOT.\nGAUČ JE TAKY FAJN.", -5.71, 2.4, -0.4, 2.3, 0.75, "#f0c545", "#2b2a33", 90]],
+  "lide": [
+    {"id": "pohyb", "jmeno": "Prodavač Pohybák", "hlas": 170, "x": 3.6, "z": -2.5, "u": 180, "obleceni": {"vrch": "#3f9a4a", "vlasy": "#5a3a26", "strih": "jezek", "triko": "dres"}, "hlasky": ["Tyhle boty běhají samy. Jen je musíš dohnat.", "Každý den deset tisíc kroků. Já je dávám mezi regály.", "Míč je kulatý. Reklamace neuznáváme."]},
+    {"id": "pinec", "jmeno": "Slečna Pinková", "hlas": 255, "x": -1.4, "z": -0.4, "u": 180, "obleceni": {"vrch": "#e0b13f", "vlasy": "#2a211d", "strih": "culik", "triko": "triko"}, "hlasky": ["Dám si s tebou partičku. Slibuju, že to bude rychlé.", "Raketa drží v ruce tak, jak ji držíš ty."]}
+  ],
+  "pozdrav": ["Nazdar! Běháš, nebo jen rychle chodíš?", "Vítej ve SPORTU! Rozcvička je u regálu."],
+  "noc": "Večer se cvičí nejlíp. Nikdo to nevidí.",
+  "reci": [
+    [["pohyb", "Pinková, zase někde létá míček!"], ["pinec", "To není můj. Můj by trefil."]],
+    [["pinec", "Co máš dneska k obědu?"], ["pohyb", "Kliky."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": -1.4, "z": 2.3, "r": 1, "text": "Zahrát si stolní tenis", "kdo": "pinec", "komentare": ["Míček je pod regálem. Zase.", "Slušná výměna! Raketu držíš dobrou stranou.", "Ty máš ruku! Příště bez tréninku nepřijdu.", "Skvěle! Čekala jsem turistu, a přišel mistr."], "popis": {"hra": "rytmus", "nadpis": "Pinkání", "barva": "#a9d0e0", "odmena": [4, 8, 14], "jak": "Míček letí tam a zpátky. Klepni přesně ve chvíli, kdy se kruh dotkne terče.", "data": {"opakovani": 14, "prahy": [0.35, 0.6, 0.82], "konec": "Body: {kolik} z {z}. Míček potřebuje pauzu.", "super": ["SMEČ!", "ESO!", "PINK!", "ČISTÁ RÁNA!"], "dobre": "Přes síť", "vedle": "Do sítě"}}, "w": 1.6},
+    {"co": "drobnost", "x": 4.7, "z": 1.6, "r": 1, "text": "Vyzkoušet boty", "zvuk": "svist", "vety": ["O pět centimetrů vyšší. A o hodně rychlejší. V zrcadle.", "Pískají. To je prý vlastnost.", "Levá je pravá a pravá je levá. Znovu."], "odpovi": "pohyb", "odpoved": "Projdi se! Teď si je představ v dešti."},
+    {"co": "rozhovor", "x": -3.6, "z": -0.2, "r": 0.8, "text": "Poradit se s figurínou", "kdo": "pohyb", "uvod": ["Ta ti neodpoví. Zeptej se radši mě."], "konec": "Tak zase někdy", "otazky": [["Kde se tu dá sportovat?", "Na oválu u školy, na hřišti Sparťáku, na minigolfu u koupaliště. A do schodů na Blančák."], ["Jak běhat rychleji?", "Skoč do POSILOVNY v Široké, nebo do rehabilitace. Pak venku chvíli letíš."], ["Co nosí figurína?", "To, co se neprodalo. Ale nese to statečně."]]},
+    {"co": "nabidka", "x": 4.6, "z": -0.65, "r": 1, "text": "Koupit výbavu", "nadpis": "SPORT", "polozky": [{"id": "voda", "zbozi": "voda", "jmeno": "Voda MOKRÁ", "cena": 2, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "bzuc", "zbozi": "bzuc", "jmeno": "BZUČ, nápoj na nohy", "cena": 12, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "slunBryle", "zbozi": "slunBryle", "jmeno": "Brýle FRAJER", "cena": 25, "druh": "", "barva": "", "dousek": [], "konec": ""}], "w": 0.6},
+    {"co": "drobnost", "x": -2.4, "z": -3.2, "r": 0.9, "text": "Hodit na koš", "zvuk": "tuk", "vety": ["Koš tu není. Trefa do regálu se počítá za dva.", "Míč se odrazil od pultu, od stropu a od Pohybáka.", "Čistě! Padlo to rovnou do krabice s botami."]}
+  ]
+}

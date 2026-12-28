@@ -5,7 +5,7 @@ const $ = (id: string) => document.getElementById(id)!;
 export interface Odpoved { text: string; udelej: () => void }
 
 export class Rozhovor {
-  otevreny = false; priOtevreni = () => {}; private text = ''; private kolik = 0; private hlas = 200; private volby: Odpoved[] = [];
+  otevreny = false; priOtevreni = () => {}; priPsani = () => {}; private text = ''; private kolik = 0; private hlas = 200; private volby: Odpoved[] = [];
   constructor(private zvuky: () => boolean, private zmena: (otevreny: boolean) => void) {
     // Klepnutí na text ho dopíše najednou.
     $('rozhovor').addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('button')) this.dopis(); });
@@ -21,7 +21,7 @@ export class Rozhovor {
   private dopis() { this.kolik = this.text.length; $('rozhovor-text').textContent = this.text; }
   obnov(dt: number) {
     if (!this.otevreny || this.kolik >= this.text.length) return;
-    const pred = Math.floor(this.kolik); this.kolik = Math.min(this.text.length, this.kolik + dt * 48); const po = Math.floor(this.kolik); if (po === pred) return;
+    this.priPsani(); const pred = Math.floor(this.kolik); this.kolik = Math.min(this.text.length, this.kolik + dt * 48); const po = Math.floor(this.kolik); if (po === pred) return;
     $('rozhovor-text').textContent = this.text.slice(0, po);
     if (this.zvuky() && Math.floor(po / 4) !== Math.floor(pred / 4) && /[\p{L}]/u.test(this.text[po - 1] ?? '')) slabika(this.hlas);
   }

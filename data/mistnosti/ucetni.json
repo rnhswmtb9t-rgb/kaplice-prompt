@@ -1,0 +1,28 @@
+{
+  "popis": "ÚČETNÍ KANCELÁŘ v Nových Domovech. Vnitřek i lidé jsou vymyšlení.",
+  "jmeno": "ÚČETNÍ KANCELÁŘ",
+  "dvere": {"x": -256.21, "z": 61.47, "u": -1.07},
+  "rozmer": [11, 8.4, 0],
+  "lista": "#2b3f66",
+  "barvy": {"podlaha": "#a89a80", "spara": "#887b63", "stena": "#f0ede2", "pas": "#5a6a8a", "pozadi": "#11151f"},
+  "nabytek": [
+    ["pocitac", -2.6, -1.4, 180], ["pocitac", 2.4, -1.4, 180, {"hex2": "#f0d27a"}], ["regal", -3.6, -3.85, 0, {"w": 3, "veci": "slozky", "hex": "#6a5a44", "v": 2.4, "n": 5}], ["regal", -0.4, -3.85, 0, {"w": 3, "veci": "slozky", "hex": "#6a5a44", "v": 2.4, "n": 5}], ["regal", 3.2, -3.85, 0, {"w": 3.4, "veci": "slozky", "hex": "#6a5a44", "v": 2.4, "n": 5}], ["krabice", -4.7, -1.6, 30], ["krabice", -4.8, -0.4, -10], ["krabice", 4.8, -1.4, 12], ["krabice", 4.7, 0.2, -20], ["zidle", -2.6, -0.3, 0], ["zidle", 2.4, -0.3, 0], ["stolek", -3.6, 2.2, 0], ["kreslo", -4.5, 2.6, 60, {"hex": "#5a6a8a"}], ["kos", 0, -1.2, 0], ["kytka", 4.8, 3.6, 0, {"v": 0.7}], ["okno", -5.47, 0.9, 90], ["hodiny", 5.47, 0.8, -90], ["zarivka", 0, -0.6, 0, {"w": 3}]
+  ],
+  "napisy": [["MÁ DÁTI", -2.6, 2.78, -4.16, 2, 0.4, "#2b3f66", "#ffffff"], ["DAL", 2.4, 2.78, -4.16, 1.4, 0.4, "#8a3a2a", "#ffffff"], ["ÚČTENKU, PROSÍM.\nI OD ÚČTENKY.", 5.46, 2.4, 2.6, 2.4, 0.7, "#fffaf0", "#2b3f66", -90]],
+  "lide": [
+    {"id": "scitkova", "jmeno": "Paní Sčítková", "hlas": 215, "x": -2.6, "z": -2.4, "u": 180, "obleceni": {"vrch": "#5a6a8a", "vlasy": "#7a6a5a", "strih": "drdol", "triko": "kosile", "doplnky": ["brylky"]}, "hlasky": ["Dva a dva jsou čtyři. Před zdaněním.", "Čísla nelžou. Jen občas mlží.", "Chybí mi koruna. Hledám ji od roku dva tisíce."]},
+    {"id": "odcital", "jmeno": "Pan Odčítal", "hlas": 135, "x": 2.4, "z": -2.4, "u": 180, "obleceni": {"vrch": "#8a7a5a", "vlasy": "#3a2e28", "vous": "bradka", "triko": "kosile", "doplnky": ["kravata"]}, "hlasky": ["Já jen odečítám. Hlavně dny do dovolené.", "Tahle složka je z padesátých let. Pořád ji řešíme."]}
+  ],
+  "pozdrav": ["Dobrý den. Máte účtenky? Všechny? I tu z cukrárny?", "Vítejte. Prosím nekýchat, je tu osm set lístečků."],
+  "noc": "Na konci čtvrtletí se tu nespí.",
+  "reci": [
+    [["scitkova", "Pane Odčítale, nesedí nám to."], ["odcital", "Tak ať stojí."]],
+    [["odcital", "Kde je faktura za okurky?"], ["scitkova", "Snědli jsme ji. Tedy, okurky."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": -2.6, "z": 0.65, "r": 0.85, "text": "Spočítat účtenky", "kdo": "scitkova", "komentare": ["Vyšla nám nula. Aspoň něco kulatého.", "Něco sedí. Něco si jen přisedlo.", "Pěkně! Finanční úřad by zatleskal.", "Bez chyby! Kalkulačka se urazila a odešla."], "popis": {"hra": "kviz", "nadpis": "Rychlé počty", "barva": "#c5cbdc", "odmena": [5, 10, 16], "jak": "Šest příkladů z běžného života. Klepni na správný výsledek.", "data": {"kolik": 6, "prahy": [3, 5, 6], "konec": "Správně {kolik} z {z}. Sečteno, podtrženo.", "dobre": "Sedí to!", "spatne": "Nesedí. Správně je: {co}", "otazky": [["Tři rohlíky po dvou mincích", "6 mincí", "5 mincí", "32 mincí"], ["Platíš dvacetimincí, nákup stál 13", "Vrátí 7", "Vrátí 8", "Vrátí se nálada"], ["Dvě kávy po čtyřech a koláč za pět", "13 mincí", "12 mincí", "14 mincí"], ["Pizza za devět na tři lidi. Kolik každý?", "3 mince", "4 mince", "Nejvíc ten hladový"], ["Sleva půlka z třiceti", "15 mincí", "20 mincí", "10 mincí"], ["Čtyři kola u auta, dvě auta", "8 kol", "6 kol", "9 i s volantem"], ["Sto minus třicet pět", "65", "75", "55"], ["Šest krabic po šesti vejcích", "36 vajec", "30 vajec", "Omeleta"], ["Sedm dní po třech svačinách", "21 svačin", "24 svačin", "18 svačin"], ["Padesát mincí na pět lidí", "10 každému", "5 každému", "15 každému"], ["Osm nohou má pavouk. A dva?", "16 nohou", "12 nohou", "18 nohou"], ["Půl kila je kolik deka?", "50 deka", "5 deka", "500 deka"]]}}, "w": 1},
+    {"co": "drobnost", "x": 1.4, "z": -2.7, "r": 0.7, "text": "Vytáhnout náhodnou složku", "zvuk": "tuk", "vety": ["„Okurky 1974–1981, neuzavřeno.“", "Ve složce je další složka. A v ní lísteček: „viz jiná složka“.", "Vypadl pohled z Jugoslávie. Mají se dobře."]},
+    {"co": "drobnost", "x": -3.8, "z": -0.8, "r": 0.7, "text": "Nahlédnout do krabice", "zvuk": "tuk", "vety": ["Účtenky. Pod nimi účtenky. Na dně svačina.", "Krabice s nápisem „Důležité“. Je prázdná.", "Krabice s nápisem „Krabice“. Přesné."]},
+    {"co": "rozhovor", "x": 2.4, "z": 0.65, "r": 0.8, "text": "Zeptat se pana Odčítala", "kdo": "odcital", "uvod": ["Ptejte se rychle. Máme uzávěrku. Vždycky máme uzávěrku."], "konec": "Tak zase někdy", "otazky": [["Kolik je daň z úsměvu?", "Zatím nula. Ale neříkejte to nahlas."], ["Co je to rozvaha?", "Ta chvíle, než podepíšete."], ["Baví vás to?", "Víte, co je krásné? Když se dva sloupce rovnají. To se vám sevře hrdlo."]]}
+  ]
+}

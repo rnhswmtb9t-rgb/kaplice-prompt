@@ -20,6 +20,10 @@ export const spolecne = {
   uPovrchy: { value: null as THREE.Texture | null }, // osm povrchů: omítka, tašky, dlaždice, kostky, asfalt, tráva, kůra, žula
   uSvetlo: { value: null as THREE.Texture | null },  // kolik oblohy je vidět u země, ve výšce očí a oken; čtvrtý kanál = výška země
   uSvetloD: { value: null as THREE.Texture | null }, // totéž hruběji pro celé město (u země, u oken)
+  uVnitr: { value: 0 },                            // 1 = hráč je uvnitř domu
+  uPokoj: { value: new THREE.Vector3() }, uPokojM: { value: new THREE.Vector2(1, 1) },      // střed a poloviční rozměry místnosti
+  uKontakt: { value: null as THREE.Texture | null }, // stíny pod nábytkem
+  uSvit: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) },      // lampy v místnosti: x, y, z, síla
   uSvetloDM: { value: new THREE.Vector4(0, 0, 1, 1) },
   uSvetloM: { value: new THREE.Vector4(1, 0, 0, 1) },
 };
@@ -29,7 +33,8 @@ const HLAVICKA_F = /* glsl */`
 varying vec3 vSvet;
 uniform float uCas, uNoc, uOkna, uVyrez; uniform vec3 uObloha, uHrac; uniform sampler2D uLampy; uniform vec4 uMapa, uReflektor; uniform vec2 uReflSmer;
 float sviti = 0.0; float vyskaNad = 0.0;
-uniform highp sampler2DArray uPovrchy; uniform sampler2D uSvetlo, uSvetloD; uniform float uNovy, uJemne; uniform vec4 uSvetloM, uSvetloDM;
+uniform highp sampler2DArray uPovrchy; uniform sampler2D uSvetlo, uSvetloD; uniform float uNovy, uNovyVsude, uJemne; uniform vec4 uSvetloM, uSvetloDM;
+uniform float uVnitr; uniform vec3 uPokoj; uniform vec2 uPokojM; uniform sampler2D uKontakt; uniform vec4 uSvit[6]; float lesk = 0.12;
 float novy = 0.0, voda = 0.0, skloM = 0.0, naZemi = 0.0; vec2 naklon = vec2(0.0);
 // Vezme povrch z obrázku: vrátí světlost a zapamatuje si, kam se ploška naklání.
 float povrch(vec2 uv, float vrstva, float hloubka) { vec3 t = texture(uPovrchy, vec3(uv, vrstva)).rgb; naklon = (t.gb * 2.0 - 1.0) * hloubka * novy; return mix(1.0, t.r * 2.0, novy); }
@@ -57,7 +62,18 @@ const NEROVNOSTI = /* glsl */`#include <normal_fragment_maps>
   }`;
 const KONEC_F = /* glsl */`
   //PROSVIT
-  if (novy > 0.0) {
+  if (uVnitr > 0.5) {
+    vec3 L = vSvet - uPokoj, N = normalize(normal * mat3(viewMatrix)); vec2 kraj = uPokojM - abs(L.xz);
+    if (uNovyVsude > 0.0 && min(kraj.x, kraj.y) > -0.6 && L.y > -0.5) {
+      kraj = max(kraj, 0.0); float y = max(L.y, 0.0), ao = (1.0 - 0.32 * exp(-kraj.x * 3.0) * (1.0 - abs(N.x))) * (1.0 - 0.32 * exp(-kraj.y * 3.0) * (1.0 - abs(N.z))) * (1.0 - 0.36 * exp(-y * 3.4) * (1.0 - abs(N.y))); vec2 k = texture2D(uKontakt, L.xz / (uPokojM * 2.0) + 0.5).rg;
+      ao *= y < 0.06 ? 1.0 - 0.6 * max(k.r, k.g * 0.55) : 1.0 - 0.34 * k.g * smoothstep(0.8, 0.15, y) * (1.0 - max(0.0, N.y));
+      vec3 V = normalize(cameraPosition - vSvet); float sv = 0.0, le = 0.0;
+      for (int i = 0; i < 6; i++) { if (uSvit[i].w <= 0.0) break; vec3 d = uSvit[i].xyz - L; float q = dot(d, d), u = uSvit[i].w / (1.0 + q * 0.5); d /= sqrt(q); sv += u * (0.3 + 0.7 * max(0.0, dot(N, d))); le += u * pow(max(0.0, dot(N, normalize(d + V))), 70.0); }
+      if (skloM > 0.01) lesk = 0.7; float F = pow(1.0 - max(0.0, dot(N, V)), 4.0);
+      vec3 noveS = reflectedLight.directDiffuse * mix(1.0, ao, 0.4) * 0.95 + reflectedLight.indirectDiffuse * ao * 0.84 + diffuseColor.rgb * sv * mix(0.55, 1.0, ao) * vec3(1.0, 0.8, 0.56) + (le * vec3(1.0, 0.86, 0.66) * 2.2 + F * vec3(0.5, 0.48, 0.44)) * lesk * ao + totalEmissiveRadiance;
+      outgoingLight = mix(outgoingLight, noveS, uNovyVsude);
+    }
+  } else if (novy > 0.0) {
     // Měkké stíny z Blenderu: v koutech, pod okapy a mezi domy je vidět míň oblohy, proto je tam tmavěji.
     vec3 N = normalize(cross(dFdx(vSvet), dFdy(vSvet))); float ob = 1.0, jemne = clamp((188.0 - max(abs(vSvet.x), abs(vSvet.z))) / 14.0, 0.0, 1.0);
     if (jemne < 1.0) { vec2 o = texture2D(uSvetloD, (vSvet.xz + N.xz * 0.9 - uSvetloDM.xy) * uSvetloDM.zw).rg; float h = naZemi > 0.5 ? 0.0 : max(MIN_VYSKA, vyskaNad); ob = mix(mix(o.r, o.g, min(1.0, h * 0.25)), 1.0, smoothstep(4.0, 9.0, h)); }
@@ -74,7 +90,7 @@ const KONEC_F = /* glsl */`
       vec3 odraz = mix(mix(mix(vec3(0.3, 0.25, 0.19), vec3(0.17, 0.22, 0.15), voda), vec3(0.02), uNoc), uObloha * 1.25, smoothstep(0.02, mix(0.3, 0.1, voda), R.y + 0.05 * (1.0 - lak) * sin(floor(R.x * 14.0) * 2.7)));
       outgoingLight = mix(outgoingLight, odraz, skloM * novy * F);
       #if NUM_DIR_LIGHTS > 0
-        outgoingLight += directionalLights[0].color * pow(max(dot(R, directionalLights[0].direction * mat3(viewMatrix)), 0.0), 260.0) * skloM * novy * mix(0.55, 0.35, lak);
+        outgoingLight += directionalLights[0].color * pow(max(dot(R, directionalLights[0].direction * mat3(viewMatrix)), 0.0), 420.0) * skloM * novy * mix(0.3, 0.35, lak);
       #endif
     }
   }
@@ -87,7 +103,7 @@ const KONEC_F = /* glsl */`
   outgoingLight = mix(outgoingLight, vec3(1.0, 0.72, 0.34), sviti);
   #include <opaque_fragment>`;
 
-type Druh = 'mesto' | 'naZemi' | 'rozsev' | 'bezne' | 'dil' | 'pevne' | 'lide' | 'listi';      // dil = obarvený předmět, pevne = předmět, který se nehýbe, lide = chodci
+type Druh = 'mesto' | 'naZemi' | 'rozsev' | 'bezne' | 'dil' | 'pevne' | 'lide' | 'listi' | 'veci' | 'stena' | 'podlaha';      // dil = obarvený předmět, pevne = předmět, který se nehýbe, lide = chodci
 
 // Kreslení na stěny. vOkna = (kde na stěně, výška, šířka stěny, výška po okap), vDruh = (druh, náhoda, štít, dveře).
 const STENY = /* glsl */`
@@ -233,6 +249,24 @@ const MATERIAL = /* glsl */`
     diffuseColor.rgb *= 1.0 + 0.09 * skvrny(q * 0.11);
   }`;
 
+// Vnitřky: dřevo má léta, dlaždice jsou každá trochu jiná a lesknou se, na zdi je jemná omítka
+const UVNITR_VECI = /* glsl */`
+  if (vColor.a < 0.95 && vColor.a > 0.5) skloM = vColor.a < 0.86 ? 1.0 : 0.42;
+  else if (novy > 0.0 && vColor.a > 0.95) {
+    vec2 q = naStene(); vec3 c = diffuseColor.rgb; float nej = max(c.r, max(c.g, c.b)), sat = (nej - min(c.r, min(c.g, c.b))) / max(nej, 0.001), blizko = smoothstep(0.02, 0.003, fwidth(q.x) + fwidth(q.y));
+    if (c.r > c.g * 1.25 && c.g > c.b * 1.15 && nej < 0.62) { diffuseColor.rgb *= (povrch(q.yx * vec2(1.5, 0.32) + floor(vSvet.y * 1.3) * 0.37, 6.0, 0.16) * 0.42 + 0.6) * (1.0 + 0.06 * blizko * sin((q.y + 0.006 * sin(q.x * 7.0)) * 210.0 + 3.0 * sin(q.x * 2.1))); lesk = 0.22; }
+    else if (sat < 0.12 && nej > 0.12 && nej < 0.42) lesk = 0.45;                 // kov
+    else { diffuseColor.rgb *= mix(1.0, povrch(q / 0.8, 0.0, 0.18), 0.28); lesk = 0.12; }
+  }`;
+const UVNITR_STENA = /* glsl */`
+  if (novy > 0.0) { vec2 q = naStene(); float dole = step(vSvet.y - uPokoj.y, 1.05); diffuseColor.rgb *= mix(1.0, povrch(q / 1.5, 0.0, 0.3 - 0.18 * dole), 0.55 - 0.3 * dole) * (1.0 + 0.035 * skvrny(q * 0.16)); lesk = 0.05 + 0.13 * dole; }`;
+const UVNITR_PODLAHA = /* glsl */`
+  if (novy > 0.0) {
+    vec2 q = vSvet.xz - uPokoj.xz + uPokojM; float i = floor(q.x / uPrkno);
+    if (uPrkno < 0.9) { float j = nah(vec2(i, 3.0)), usek = floor((q.y + j * 2.4) / 2.4), kus = nah(vec2(i, usek + 7.0)); vec2 f = abs(fract(vec2(q.y + j * 2.4, 0.0) / 2.4) - 0.5); diffuseColor.rgb *= (povrch(vec2(q.x * 1.7 + kus * 5.0, q.y * 0.3 + kus * 3.0), 6.0, 0.14) * 0.4 + 0.62) * (0.88 + 0.24 * kus) * (1.0 - 0.45 * smoothstep(0.4965, 0.499, f.x)); lesk = 0.3; }
+    else { float kus = nah(vec2(i, floor(q.y) + 11.0)); diffuseColor.rgb *= mix(1.0, povrch(q / 1.1 + kus * 4.0, 7.0, 0.1), 0.35) * (0.94 + 0.12 * kus); lesk = 0.5; }
+  }`;
+
 export function ocaruj(m: THREE.Material, druh: Druh) {
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, spolecne, m.userData.uniformy);
@@ -260,7 +294,8 @@ export function ocaruj(m: THREE.Material, druh: Druh) {
     if (druh === 'pevne') f = f.replace('#include <color_fragment>', `#include <color_fragment>\n${MATERIAL}`);
     if (druh === 'dil' || druh === 'pevne') f = f.replace('#include <color_fragment>', '#include <color_fragment>\nif (vColor.a < 0.5) sviti = uNoc; else if (vColor.a < 0.95) skloM = vColor.a < 0.86 ? 1.0 : 0.42;      // sklo a lak se lesknou');
     if (druh === 'lide') v = '#define S_NORMALOU\n' + LIDE_V + v.replace('#include <begin_vertex>', LIDE_BOD).replace('vColor.rgb = pow(', 'vColor.rgb = udel.y < 0.5 ? bKuze : udel.y < 1.5 ? bVrch : udel.y < 2.5 ? bSpodek : udel.y < 3.5 ? bVlasy : vColor.rgb;\nvColor.rgb = pow(');
-    if (druh !== 'bezne') f = f.replace('#include <color_fragment>', '#include <color_fragment>\nnovy = uNovy;');
+    if (druh === 'veci' || druh === 'stena' || druh === 'podlaha') f = f.replace('#include <color_fragment>', `#include <color_fragment>\n${{ veci: UVNITR_VECI, stena: UVNITR_STENA, podlaha: UVNITR_PODLAHA }[druh]}`).replace('varying vec3 vSvet;', 'varying vec3 vSvet; uniform float uPrkno;');
+    if (druh !== 'bezne') f = f.replace('#include <color_fragment>', `#include <color_fragment>\nnovy = ${druh === 'veci' || druh === 'stena' || druh === 'podlaha' ? 'uNovyVsude' : 'uNovy'};`);
     s.vertexShader = v; s.fragmentShader = `#define MIN_VYSKA ${druh === 'mesto' ? '0.0' : '1.6'}\n` + f.replace('#include <normal_fragment_maps>', NEROVNOSTI).replace('#include <opaque_fragment>', KONEC_F);
   };
   m.customProgramCacheKey = () => druh;

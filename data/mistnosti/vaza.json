@@ -1,0 +1,35 @@
+{
+  "popis": "HOSPODA U VÁZY v Českobudějovické. Místo je podle OpenStreetMap, vnitřek a jména jsou vymyšlené.",
+  "jmeno": "Hospoda U VÁZY",
+  "dvere": {"x": -97.03, "z": -127.97, "u": 2.94},
+  "rozmer": [13, 9.6, 1],
+  "lista": "#4a2c1c",
+  "barvy": {"podlaha": "#7a5638", "spara": "#5b3f28", "stena": "#e4d0a8", "pas": "#4a2c1c", "pozadi": "#110a06"},
+  "nabytek": [
+    ["pult", -3.6, -2.4, 0, {"w": 4.6, "hex": "#4a2c1c", "hex2": "#b98a55"}], ["regal", -3.6, -4.45, 0, {"w": 4, "veci": "sklenice", "hex": "#4a2c1c", "n": 4}], ["sudLezici", -0.2, -4.2, 0], ["klavir", 3.4, -4.2, 0], ["stul", 3.8, -0.8, 0, {"w": 1.8, "d": 0.9}], ["lavice", 3.8, -1.7, 0, {"w": 1.7}], ["lavice", 3.8, 0.1, 180, {"w": 1.7}], ["stul", -4.4, 1.6, 0, {"w": 1.8, "d": 0.9}], ["lavice", -4.4, 0.7, 0, {"w": 1.7}], ["lavice", -4.4, 2.5, 180, {"w": 1.7}], ["stul", 4.2, 2.9, 0, {"w": 1.5, "d": 0.9}], ["zidle", 3.8, 2.05, 180], ["zidle", 4.6, 2.05, 180], ["vaza", 0.4, -0.4, 0], ["lampa", 3.8, -0.8, 0], ["lampa", -4.4, 1.6, 0], ["lampa", 4.2, 2.9, 0], ["lampa", -3.6, -0.6, 0], ["obraz", -6.47, 0, 90, {"w": 1.6, "v": 1}], ["obraz", 6.47, 1, -90, {"w": 1.6, "v": 1, "barvy": ["#d9b88a", "#8a5a3a", "#7a3a2a"]}], ["hodiny", 2.2, -4.77, 0, {"y": 2.6}], ["vesak", -1.6, 4.1, 0]
+  ],
+  "napisy": [["U VÁZY", -3.6, 2.8, -4.76, 2.4, 0.44, "#4a2c1c", "#ffe9b0"], ["TÉ VÁZY SE\nNEDOTÝKAT!", 0.4, 2.5, -4.76, 2, 0.62, "#a8332a", "#ffffff"]],
+  "lide": [
+    {"id": "vazny", "jmeno": "Hospodský Vážný", "hlas": 105, "x": -3.8, "z": -3.4, "u": 180, "obleceni": {"vrch": "#5a4a3a", "vlasy": "#6a625a", "vous": "knir", "doplnky": ["zastera"]}, "hlasky": ["Té vázy se nikdo nedotýká. Je po dědovi. Děda je v ní… měl drobné.", "Nesměju se. To je jen křeč.", "Pivo točím nadvakrát. Život taky."]},
+    {"id": "harmonika", "jmeno": "Muzikant Měchula", "hlas": 140, "x": 2.1, "z": -2.9, "u": 200, "obleceni": {"vrch": "#7a3a2a", "vlasy": "#4a3a2e", "vous": "bradka", "pokryvka": "baret", "barva2": "#2f3b34"}, "hlasky": ["Hraju od ucha. Druhé ucho je na zadní straně.", "Zahraju cokoliv. Když to bude Kočka leze dírou."], "dal": 1},
+    {"id": "kecal", "jmeno": "Pan Povídal", "hlas": 118, "x": 3.8, "z": -1.68, "u": 180, "obleceni": {"vrch": "#5d7a5a", "vlasy": "#c9c1b4", "strih": "plesata", "vous": "plnovous"}, "hlasky": ["Kdysi jsem chytil kapra, co znal moje jméno.", "To je pravda. To ostatní ne."], "sedi": true, "dal": 1}
+  ],
+  "pozdrav": ["Dobrý. Sedněte si. Kousek od té vázy, prosím.", "Vítejte U Vázy. Pomalu. Ještě pomaleji."],
+  "noc": "Večer se hraje a zpívá. Váza se zvedá na polici.",
+  "reci": [
+    [["kecal", "A pak ten kapr řekl—"], ["vazny", "Nic neřekl."], ["kecal", "Protože měl plnou pusu!"]],
+    [["harmonika", "Co zahrajeme?"], ["vazny", "Něco tichého. Kvůli váze."]]
+  ],
+  "nabidka": [
+    {"id": "vyspa", "jmeno": "Pivo VÁZOVÁ jedenáctka", "cena": 4, "druh": "pullitr", "barva": "#d9982a", "dousek": ["Točené nadvakrát.", "Pěna drží jak omítka."], "konec": "Prázdný. Hospodský přikývl. Skoro.", "alko": true, "pena": true},
+    {"id": "kofola2", "jmeno": "Bylinková limonáda", "cena": 3, "druh": "pullitr", "barva": "#3a1f16", "dousek": ["Bublinky lechtají v nose."], "konec": "Řidič může jet dál.", "pena": true},
+    {"id": "gulasV", "jmeno": "Guláš s pěti knedlíky", "cena": 8, "druh": "talir", "barva": "#8a3a22", "dousek": ["Hustý jako večerní mlha.", "Čtvrtý knedlík je nejlepší."], "konec": "Vytřeno. Pátý knedlík padl.", "barva2": "#f0ead8", "teply": true},
+    {"id": "tvaruzky", "jmeno": "Tvarůžky s chlebem", "cena": 5, "druh": "talir", "barva": "#e0b84a", "dousek": ["Voní… výrazně.", "Vedlejší stůl se odstěhoval."], "konec": "Snězeno. Okno zůstává otevřené.", "barva2": "#c99a5a"}
+  ],
+  "objednat": {"x": -3.6, "z": -1.4, "w": 2},
+  "cinnosti": [
+    {"co": "hra", "x": 3.4, "z": -3, "r": 0.9, "text": "Zahrát v hospodě", "kdo": "harmonika", "komentare": ["Hosté zaplatili. A odešli.", "Půlka hospody zpívala. Druhá půlka něco jiného.", "Pěkně! Hospodský skoro pohnul koutkem.", "Bouře potlesku! Váza se zachvěla, ale stojí!"], "popis": {"hra": "klavir", "nadpis": "Hospodské piano", "barva": "#c9a98a", "odmena": [4, 8, 14], "jak": "Noty padají shora. Klepni na klávesu ve chvíli, kdy nota dorazí ke žluté čáře.", "data": {"vyber": "Co zahrajeme?", "hraj": "Klepni na klávesu, když nota dopadne na žlutou čáru.", "jentak": "Jen tak si hrát", "konec": "Zahráno {kolik} z {z} tónů. Půllitry bouchají do stolu.", "prahy": [0.4, 0.65, 0.88], "pisne": [{"jmeno": "Skákal pes", "doba": 0.42, "noty": [[7, 1], [7, 1], [4, 2], [7, 1], [7, 1], [4, 2], [7, 1], [7, 1], [9, 1], [7, 1], [7, 2], [5, 2], [5, 1], [5, 1], [2, 2], [5, 1], [5, 1], [2, 2], [5, 1], [5, 1], [7, 1], [5, 1], [5, 2], [4, 2]]}, {"jmeno": "Kočka leze dírou", "doba": 0.46, "noty": [[0, 1], [2, 1], [4, 1], [5, 1], [7, 2], [7, 2], [9, 2], [9, 2], [7, 4], [9, 2], [9, 2], [7, 4], [5, 1], [5, 1], [5, 1], [5, 1], [4, 2], [4, 2], [2, 1], [2, 1], [2, 1], [2, 1], [7, 4], [5, 1], [5, 1], [5, 1], [5, 1], [4, 2], [4, 2], [2, 1], [2, 1], [2, 1], [2, 1], [0, 4]]}]}}, "w": 0.9},
+    {"co": "drobnost", "x": 0.4, "z": 0.6, "r": 0.7, "text": "Sáhnout na vázu", "zvuk": "cink", "vety": ["Zakymácela se! Zachytil ji včas pan Povídal. Tentokrát.", "Váza je hladká, studená a uvnitř něco cinklo.", "Hospodský se nadechl. A nevydechl, dokud ruka nešla zpátky."], "odpovi": "vazny", "odpoved": "RUCE. DOLŮ."},
+    {"co": "rozhovor", "x": 3.8, "z": 1.0, "r": 0.8, "text": "Poslouchat pana Povídala", "kdo": "kecal", "uvod": ["Sedni si a drž se stolu. Tohle nevymyslíš."], "konec": "Tak zase někdy", "otazky": [["Jak bylo s tím kaprem?", "Táhl mě od koupaliště až k mostu. Pak mi podal ploutev a řekl: „Dneska ne, Povídale.“"], ["Co je v té váze?", "Říká se, že mapa k pokladu. Nebo děda. Nebo kastlík na drobné."], ["Kde je Kašna?", "Na náměstí. To je taky pravda, vidíš? Občas mi to uklouzne."]]}
+  ]
+}

@@ -174,10 +174,14 @@ Všechno uvnitř (lidé, nápisy, názvy, činnosti) je vymyšlené, není podle
 - [x] Voda: vlnky, odraz oblohy, kruhy a cákání, plavání kraulem
 - [x] Vchody: zelený rám a cedulka se jménem, návod v mobilu a na úvodní obrazovce
 - [x] Automatická kvalita má pět stupňů, poslední vypne nové povrchy
-- [ ] Jízda autem a na motorce, hezčí motorka
-- [ ] Vnitřky v novém vzhledu
+- [x] Jízda autem, na motorce a na kole: houpání na pérách, naklánění, prach, hezčí motorka a kolo (`nastroje/blender/kola.py`)
+- [x] Vnitřky v novém vzhledu: lampy, stíny pod nábytkem, omítka a dlažba (`src/vnitrni.ts`)
 - [ ] Zvířata a drobný život (ptáci, motýli, psi), hezčí květiny, keře a kašna
-- [ ] Nové vnitřky u míst s nápisem, chybějící hospody a obchody (jen s vymyšlenými názvy)
+- [x] Vnitřky u míst s nápisem: 24 nových (banka, pojišťovna, hodinářství, elektro, počítače, sport, optika, vinotéka, bazar, sedací soupravy, dětské oblečení, opravna, čistírna peří, hospoda s kuželnou, pracovní potřeby, účetní, bistro, rehabilitace, domov pro seniory, školka, obchodní středisko a další)
+- [x] Chybějící provozovny podle OpenStreetMap: pekárna, domácí potřeby, drogerie, burgrárna, trafika, večerka, dvě pizzerie, hospoda U VÁZY, železářství, zverimex, potraviny v Pohorské (`data/provozovny-domy.json`, názvy vymyšlené)
+- [x] Nové minihry: pexeso, burger do nebe, Amálka skáče, dráty, kuželky, drobné na pokladně, míchání barev; spoření v bance, posouvání času v hodinářství, lakování auta a motorky
+- [x] Úzké kouty mezi nábytkem se samy zacpou, aby se v nich hráč nezasekl (`src/zatky.ts`)
+- [ ] Průčelí provozoven bez autorovy fotky ověřit (v datech označeno [OVĚŘIT])
 - [ ] 🛑 Nový vzhled: schválení autora
 
 ### Mise vybrané autorem

@@ -79,7 +79,8 @@ export class Rozhrani {
   kazani(text: string, pokuta: string, slib: string) { $('straznik-slib').textContent = slib; $('straznik-text').textContent = text; $('straznik-pokuta').textContent = pokuta; $('straznik').hidden = false; this.otevreno = true; }
   // Bublina s textem nad hlavou někoho ve hře.
   private bub: { kde: { x: number; y: number; z: number }; cas: number } | null = null; private b = new Vector3();
-  bublina(text: string, kde: { x: number; y: number; z: number }, cas = 2.6) { this.casHlasky = Math.min(this.casHlasky, 0.01); $('bublina').textContent = text; this.bub = { kde, cas }; }
+  priBubline: (kde: { x: number; y: number; z: number }, cas: number) => void = () => {};
+  bublina(text: string, kde: { x: number; y: number; z: number }, cas = 2.6) { this.priBubline(kde, Math.min(cas, 0.4 + text.length * 0.055)); this.casHlasky = Math.min(this.casHlasky, 0.01); $('bublina').textContent = text; this.bub = { kde, cas }; }
   schovejBublinu() { this.bub = null; $('bublina').hidden = true; }
   obnovBublinu(dt: number, oko: PerspectiveCamera) {
     const e = $('bublina'); let je = false;

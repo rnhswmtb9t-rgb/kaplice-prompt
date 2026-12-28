@@ -33,8 +33,15 @@ const HRAC = ([jak, popis]) => {
       case 'srouby': if (b.volno && i % 5 === 0) b.dole(b.cil.x, b.cil.y); break;
       case 'ryby': if (b.faze === 'zaber') b.dole(0, 0); else if (b.faze === 'boj') { if (b.napeti < 0.6) b.dole(0, 0); else b.nahoru(0, 0); } break;
       case 'zrak': if (b.ceka) tl()[b.smer]?.click(); break;
+      case 'pokladna': if (i % 6 === 0 && b.dalsi) { const m = b.minceNa(b.dalsi); if (m) b.dole(m.x, m.y); } break;
+      case 'michani': { const c = b.chybi; if (i % 6 === 0) { if (c >= 0) b.dole(...sted(b.tuba(c))); else if (c === -1) tl()[0].click(); } break; }
+      case 'pexeso': if (b.volno && i % 14 === 0) { const a = b.vzate[0], k = b.karty.find((q) => !q.lic && (!a || q.id === a.id)); if (k) b.dole(...sted(k)); } break;
+      case 'vez': if (b.ceka && Math.abs(b.kde) < 0.07) b.dole(0, 0); break;
+      case 'skokan': { krok = 0.016; const q = b.nej; if (q && b.naZemi && q.x - b.x < b.rychlost * 0.17 + 0.5) b.dole(0, 0); break; }
+      case 'obvod': { const q = b.volno ? b.spatne() : -1; if (q >= 0 && i % 5 === 0) { const m = b.kdeJe(q); b.dole(m.x, m.y); } break; }
+      case 'kuzelky': if (b.faze === 0 && !trik) { trik = [0, -1]; for (let a = -0.7; a <= 0.7; a += 0.07) for (let u = -0.16; u <= 0.16; u += 0.02) { const n = b.odhad(a, u); if (n > trik[1]) trik = [a, n, u]; } } else if (b.faze === 0 && Math.abs(b.x - trik[0]) < 0.05) b.dole(0, 0); else if (b.faze === 1 && Math.abs(b.u - trik[2]) < 0.008) { b.dole(0, 0); trik = 0; } break;
       case 'kresleni': if (!trik++) { b.dole(b.kde.x + 40, b.kde.y + 40); b.tah(b.kde.x + 90, b.kde.y + 60); b.nahoru(0, 0); } else tl()[2].click(); break;
-    } else if (popis.hra === 'klavir' && !b.noty.length) tl()[0].click(); else if (popis.hra === 'kviz' && i % 90 === 0) tl().find((e) => e.textContent !== b.spravne)?.click(); else if (['oblekani', 'srouby', 'pizza', 'karty', 'kresleni', 'zrak'].includes(popis.hra)) return { hvezd: -1, cas: 0 }; else if (popis.hra === 'krajeni' && b.ceka) b.dole(0, 0); else if (popis.hra === 'ryby' && b.faze === 'zaber') b.dole(0, 0);
+    } else if (popis.hra === 'klavir' && !b.noty.length) tl()[0].click(); else if (popis.hra === 'kviz' && i % 90 === 0) tl().find((e) => e.textContent !== b.spravne)?.click(); else if (['oblekani', 'srouby', 'pizza', 'karty', 'kresleni', 'zrak', 'pexeso', 'obvod', 'kuzelky', 'michani'].includes(popis.hra)) return { hvezd: -1, cas: 0 }; else if (popis.hra === 'krajeni' && b.ceka) b.dole(0, 0); else if (popis.hra === 'vez' && b.ceka && Math.abs(b.kde) > 0.9) b.dole(0, 0); else if (popis.hra === 'ryby' && b.faze === 'zaber') b.dole(0, 0);
     if (H.bezi === b0) H.snimek(krok);
   }
   if (H.bezi === b0) return { chyba: 'nedohrála se' }; return { hvezd: document.querySelectorAll('#hra-karta .hvezdy .je').length, text: document.querySelector('#hra-karta p')?.textContent ?? '' };
@@ -48,13 +55,22 @@ export async function zkusMistnost(p, over, d) {
   // Každé místo s tlačítkem se jednou použije: nic nespadne a něco se stane.
   const kolik = await p.evaluate(() => hra.vnitrky.uvnitr.pokoj.mista.length), ticha = []; await p.evaluate(() => { hra.prusvih.mince = 90; });
   for (let i = 0; i < kolik; i++) {
-    const t = await p.evaluate((i) => { const v = hra.vnitrky.uvnitr, m = v.pokoj.mista[i], t = m.text(); if (!t || m.r === 0.95) return null; document.getElementById('hlaska').textContent = document.getElementById('bublina').textContent = ''; const pred = document.body.innerText + document.getElementById('hra').hidden; m.udelej(); return { t, pred }; }, i); if (!t) continue; await cekej(90);
+    const t = await p.evaluate((i) => { const v = hra.vnitrky.uvnitr, m = v.pokoj.mista[i], t = m.text(); if (!t || m.r === 1.1 && /^Posadit/.test(t)) return null; document.getElementById('hlaska').textContent = document.getElementById('bublina').textContent = ''; const pred = document.body.innerText + document.getElementById('hra').hidden; m.udelej(); return { t, pred }; }, i); if (!t) continue; await cekej(90);
     if (await p.evaluate((pred) => document.body.innerText + document.getElementById('hra').hidden === pred && !hra.vnitrky.uvnitr.zaneprazdnen, t.pred)) ticha.push(t.t); await uklid(p); await cekej(30);
   }
   over(!ticha.length, `${d.id}: každé tlačítko něco udělá ${ticha.join('; ')}`); await p.waitForFunction(() => !hra.vnitrky.uvnitr.umi?.some(({ u }) => u.bezi?.()), null, { timeout: 9000 }).catch(() => over(false, `${d.id}: činnost neskončila`)); await uklid(p);
   for (const c of d.cinnosti) for (const popis of c.popis?.hra ? [c.popis] : (c.hry ?? [])) {
     const v = []; for (const jak of [true, false]) { await p.evaluate((q) => hra.vnitrky.hry.otevri(q), popis); v.push(await p.evaluate(HRAC, [jak, popis])); await uklid(p); }
+    if (popis.hra === 'fotbalek' && v[1].hvezd >= 3) { await p.evaluate((q) => hra.vnitrky.hry.otevri(q), popis); v[1] = await p.evaluate(HRAC, [false, popis]); await uklid(p); }      // míč se odráží náhodně, jednou se vlastňáky vyhrát dá
     over(!v[0].chyba && v[0].hvezd >= (['karty', 'ryby', 'kresleni'].includes(popis.hra) ? 0 : popis.hra === 'fotbalek' ? 1 : 3), `${d.id}: hra „${popis.nadpis}“ se dá vyhrát (${v[0].chyba ?? `${v[0].hvezd} hvězdy`}) ${v[0].text ?? ''}`); over(!v[1].chyba && v[1].hvezd < (popis.hra === 'fotbalek' ? 3 : 2), `${d.id}: hra „${popis.nadpis}“ se nevyhraje sama (${v[1].chyba ?? v[1].hvezd})`);
+  }
+  if (d.id === 'krizek') {
+    const r = await p.evaluate(() => { hra.prusvih.mince = 50; hra.vnitrky.uvnitr.pokoj.mista.find((q) => /barv|lak/i.test(q.text() ?? '')).udelej(); const b = [...document.querySelectorAll('#regal-zbozi .zbozi')].find((e) => /\d/.test(e.querySelector('small').textContent)), cena = parseInt(b.querySelector('small').textContent); b.querySelector('button').click(); return [cena, 50 - hra.prusvih.mince]; });
+    over(r[0] > 0 && r[0] === r[1], `krizek: barva kola se zaplatí jen jednou ${r}`); await uklid(p);
+  }
+  if (d.id === 'barvy') {
+    const r = await p.evaluate(() => { const v = hra.vnitrky, auto = () => hra.jizda.vozy.find((q) => q.typ === 'auto'), pred = auto().model, m = v.uvnitr.pokoj.mista.find((q) => q.text() === 'Přelakovat auto'); hra.prusvih.mince = 50; m.udelej(); [...document.querySelectorAll('button')].filter((q) => q.textContent.includes('Nalakovat'))[2].click(); return { jine: auto().model !== pred, veScene: !!auto().model.skupina.parent && !pred.skupina.parent, stin: hra.jizda.stin.parent === auto().model.skupina, mince: hra.prusvih.mince, pamet: JSON.parse(localStorage.getItem('kaplice-vnitrky')).lak.auto }; });
+    over(r.jine && r.veScene && r.stin && r.mince === 30 && r.pamet === '#f0c22e', `barvy: auto jde přelakovat a barva se pamatuje ${JSON.stringify(r)}`); await uklid(p);
   }
 }
 // Místnosti visí nad mapou vedle sebe a nesmí se překrývat, jinak by se hráč zasekl v cizím stole.

@@ -9,7 +9,7 @@ const STREDNI = 280;      // dál se nekreslí balkony, měly by jen pár bodů
 const DETAIL = 130;       // do téhle vzdálenosti se kreslí i chodníky a bílé čáry
 
 interface Ctvrtka { x: number; z: number; sit: THREE.Mesh; od: number; drobne: number; konec: number }
-interface Dlazdice { x: number; z: number; zaklad: THREE.Mesh; povrch: THREE.Mesh; povrchy: THREE.Mesh[]; ctvrtky: Ctvrtka[]; jemne: [number, number]; hrube: [number, number]; dalka: [number, number]; detail: number; konec: number; celkem: number }
+interface Dlazdice { y: number; x: number; z: number; zaklad: THREE.Mesh; povrch: THREE.Mesh; povrchy: THREE.Mesh[]; ctvrtky: Ctvrtka[]; jemne: [number, number]; hrube: [number, number]; dalka: [number, number]; detail: number; konec: number; celkem: number }
 
 export class Mesto {
   drobnosti = 25;   // do téhle vzdálenosti od kraje dlaždice se kreslí i hrany říms, parapetů a prken
@@ -110,8 +110,9 @@ export class Mesto {
       const kvadr = new THREE.Box3(), v = new THREE.Vector3(); for (const i of x) kvadr.expandByPoint(v.fromArray(V, i * 3)); g.boundingSphere = kvadr.getBoundingSphere(new THREE.Sphere());
       const o = new THREE.Mesh(g, naZemi); o.position.copy(pov.position); o.scale.copy(pov.scale); o.updateMatrixWorld(); o.matrixAutoUpdate = false; o.renderOrder = 1; o.receiveShadow = true; o.visible = false; this.skupina.add(o); return o;
     });
+    let y = 0; for (let i = 1; i < body.length; i += 3) y += body[i] / body.length * 3 / 100;      // průměrná výška země
     this.dlazdice.push({
-      x: cx, z: cz, zaklad, povrch: pov, povrchy, ctvrtky, detail: zapis.detail, konec: zapis.konec, celkem: povrch.indexy.length,
+      y, x: cx, z: cz, zaklad, povrch: pov, povrchy, ctvrtky, detail: zapis.detail, konec: zapis.konec, celkem: povrch.indexy.length,
       jemne: [D, jemny.length + H], hrube: [dJ, H + hruby.length], dalka: [dJ + zapis.domy.m, H - zapis.domy.m + hruby.length],
     });
 
@@ -133,7 +134,8 @@ export class Mesto {
         c.sit.visible = blizko && c.konec > c.od; if (!blizko) continue;
         const w = Math.hypot(Math.max(0, Math.abs(kam.x - c.x) - pul / 2), Math.max(0, Math.abs(kam.z - c.z) - pul / 2)), od = w < this.drobnosti ? c.od : c.drobne; c.sit.geometry.setDrawRange(od, c.konec - od);
       }
-      d.povrch.visible = v < this.dohled * 0.6 && d.celkem > 0 && v >= DETAIL; for (const o of d.povrchy) o.visible = v < DETAIL;
+      // Vzdálené silnice jsou ze země schované za domy, kreslí se proto jen při pohledu z kopce.
+      d.povrch.visible = v < Math.min(this.dohled * 0.6, 330 + 14 * Math.max(0, kam.y - d.y)) && d.celkem > 0 && v >= DETAIL; for (const o of d.povrchy) o.visible = v < DETAIL;
       const [od, pocet] = v < this.jemnyTeren ? d.jemne : v < STREDNI ? d.hrube : d.dalka;
       d.zaklad.geometry.setDrawRange(od, pocet);
       d.povrch.geometry.setDrawRange(d.detail, d.konec - d.detail);

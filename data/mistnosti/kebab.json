@@ -1,0 +1,34 @@
+{
+  "popis": "KEBAB na náměstí v domě č. p. 43. Vnitřek i lidé jsou vymyšlení.",
+  "jmeno": "KEBAB",
+  "dvere": {"x": -5.22, "z": -28.7, "u": -2.99},
+  "posun": [-4, 0],
+  "rozmer": [10.5, 8.2, 0],
+  "lista": "#a8442a",
+  "barvy": {"podlaha": "#c9b08a", "spara": "#a98f68", "stena": "#f7ead2", "pas": "#a8442a", "pozadi": "#241008"},
+  "nabytek": [
+    ["pult", 0, -1.9, 0, {"w": 6, "hex": "#a8442a", "hex2": "#f0d9a8"}], ["kebabRozen", -1.9, -3.5, 0], ["sporak", 0.2, -3.65, 0], ["lednice", 3.2, -3.75, 0, {"w": 1.2}], ["ponk", 1.8, -3.75, 0, {"bez": 1, "w": 1.4}], ["stolek", -3.9, 1.2, 0], ["stolicka", -3.9, 2, 0], ["stolicka", -3.1, 1.2, 90], ["stolek", 3.8, 1.2, 0], ["stolicka", 3.8, 2, 0], ["stolicka", 3, 1.2, -90], ["okno", -5.22, 1.2, 90], ["okno", 5.22, 1.2, -90], ["kytka", 4.7, 3.5, 0], ["kos", -4.8, 3.6, 0], ["zarivka", 0, -0.2, 0, {"w": 3}], ["obraz", -5.22, -1.9, 90, {"w": 1.4, "barvy": ["#8fbcd0", "#e0c08a", "#c8553d"]}]
+  ],
+  "napisy": [["KEBAB", 0, 2.7, -4.06, 2.4, 0.55, "#a8442a", "#fff2d8"], ["OMÁČKA: BÍLÁ, ČERVENÁ,\nOBĚ, NEBO ODVÁŽNÁ", 3.3, 2.62, -4.06, 2.5, 0.7, "#2b2a33", "#ffe08a"]],
+  "lide": [
+    {"id": "rozen", "jmeno": "Mistr Rožeň", "hlas": 130, "x": -1.2, "z": -2.75, "u": 180, "obleceni": {"vrch": "#f6f3ea", "vlasy": "#26211d", "vous": "knir", "doplnky": ["zastera"]}, "hlasky": ["Všechno? Všechno. A s čím nechceš všechno?", "Rožeň se točí, svět se točí, jen já stojím.", "Pálivá je tahle. Tahle je pálivější. A o té třetí se nemluví."]},
+    {"id": "nocnik", "jmeno": "Student Hladovka", "hlas": 165, "x": 3.8, "z": 1.98, "u": 0, "obleceni": {"vrch": "#5d7a9a", "vlasy": "#7a4a2a", "strih": "hribek", "triko": "mikina"}, "hlasky": ["Tohle je snídaně. Nebo večeře. Podle toho, kdy vstávám.", "Učím se na zkoušku. Teorie omáček."], "sedi": true, "dal": 1}
+  ],
+  "pozdrav": ["Ahoj! Jeden se vším?", "Vítej! Rožeň už tě vyhlížel."],
+  "noc": "V noci chutná dvakrát. To je vědecky ověřené.",
+  "reci": [
+    [["nocnik", "Dá se to sníst bez umazání?"], ["rozen", "Jednomu se to povedlo. Neměl hlad."]],
+    [["rozen", "Cibuli?"], ["nocnik", "Mám rande."], ["rozen", "Takže dvojitou."]]
+  ],
+  "nabidka": [
+    {"id": "kebabP", "jmeno": "Kebab v placce", "cena": 8, "druh": "tortilla", "barva": "#d9b06a", "dousek": ["Omáčka teče. Loket taky.", "Křup, salát.", "Poslední sousto bývá nejlepší."], "konec": "Snědeno. Tričko přežilo. Jen těsně.", "rychlost": 20},
+    {"id": "kebabT", "jmeno": "Kebab na talíři", "cena": 9, "druh": "talir", "barva": "#a8643a", "dousek": ["S vidličkou? Elegantní.", "Hranolka navíc!"], "konec": "Talíř prázdný, břicho plné.", "barva2": "#7fbf4a"},
+    {"id": "ajran", "jmeno": "Jogurtový nápoj", "cena": 3, "druh": "sklenice", "barva": "#f6f4ee", "dousek": ["Slaný. Bílý. Zachraňuje jazyk."], "konec": "Pusa uhašena."}
+  ],
+  "objednat": {"x": 0.4, "z": -0.95, "w": 1.4},
+  "cinnosti": [
+    {"co": "hra", "x": -2.2, "z": -0.95, "r": 0.9, "text": "Hlídat rožeň", "kdo": "rozen", "komentare": ["Zvenku uhel, uvnitř led. Umění, ale nejí se.", "Jedlé. Kočka od vedle souhlasí.", "Pěkně do zlatova! Máš na to cit.", "Mistrovský rožeň! Fronta sahá až ke kašně."], "popis": {"hra": "teplota", "nadpis": "Rožeň do zlatova", "barva": "#e0a07a", "odmena": [5, 10, 16], "jak": "Drž prst a plamen zesílí, pusť a zeslábne. Udržuj teplotu v zeleném poli.", "data": {"cas": 12, "prahy": [0.35, 0.55, 0.74], "konec": "Teplota seděla na {kolik} %. Krájíme!", "faze": [{"jmeno": "Rozpálit", "stred": 0.62, "sirka": 0.23, "rada": "Nejdřív pořádně rozpálit."}, {"jmeno": "Dozlatova", "stred": 0.44, "sirka": 0.2, "rada": "Teď pomalu, ať se to nepřipeče."}, {"jmeno": "Křupavá kůrka", "stred": 0.8, "sirka": 0.18, "rada": "A na závěr do křupava!"}]}}, "w": 1.2},
+    {"co": "drobnost", "x": 2.5, "z": -0.95, "r": 0.75, "text": "Ochutnat odvážnou omáčku", "zvuk": "srk", "vety": ["Nejdřív nic. Pak všechno. Pak voda.", "Uši ti svítí. V zimě by to byla výhoda.", "Slyšíš barvy. Zelená je v tónu C."], "odpovi": "rozen", "odpoved": "Mléko je vpravo. Říkám to všem."},
+    {"co": "rozhovor", "x": 3.4, "z": 0.2, "r": 0.8, "text": "Přisednout ke studentovi", "kdo": "nocnik", "uvod": ["Sedni si, ubrousky jsou tamhle. Budou potřeba."], "konec": "Tak zase někdy", "otazky": [["Co studuješ?", "Život. A geografii. Vím, kde je tenhle kebab."], ["Kde se dá v noci jíst?", "Tady. A KAPKA na Omlenické jede nonstop."], ["Dáš mi kousnout?", "Ne. Ale můžeš si přivonět."]]}
+  ]
+}

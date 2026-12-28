@@ -33,6 +33,7 @@ button:active { transform: translateY(2px); } button:focus-visible { outline: 3p
 #ladeni { position: fixed; z-index: 7; left: calc(8px + var(--l)); top: calc(8px + var(--t)); margin: 0; padding: 8px 10px; background: rgb(0 0 0 / .65); color: #b8f5b0; font: 12px/1.4 ui-monospace, monospace; border-radius: 6px; pointer-events: none; }
 
 @media (orientation: landscape) { #ulice { top: calc(16px + var(--t)); max-width: calc(100vw - 420px); } #hlaska { top: calc(72px + var(--t)); } }
+@media (orientation: landscape) { .uvnitr #ulice { left: calc(18px + var(--l)); translate: none; max-width: calc(50vw - 40px); } }      /* uvnitř nesmí cedule zakrývat zadní stěnu */
 #preskocit { position: fixed; z-index: 3; right: calc(16px + var(--r)); bottom: calc(20px + var(--b)); background: rgb(246 238 219 / .9); }
 .vetsi .panel, .vetsi #ulice, .vetsi #hlaska, .vetsi #preskocit { zoom: 1.22; }
 .levak #skok { right: auto; left: calc(22px + var(--l)); }

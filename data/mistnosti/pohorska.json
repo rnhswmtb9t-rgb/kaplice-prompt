@@ -1,0 +1,27 @@
+{
+  "popis": "POTRAVINY v Pohorské. Místo je podle OpenStreetMap, vnitřek a jména jsou vymyšlené.",
+  "jmeno": "POTRAVINY U Cihel",
+  "dvere": {"x": 433.95, "z": 406.32, "u": 1.31},
+  "rozmer": [9.5, 7.8, 0],
+  "lista": "#3f7a3a",
+  "barvy": {"podlaha": "#b98f62", "spara": "#96714a", "stena": "#f3ecd8", "pas": "#7fa870", "pozadi": "#11160f"},
+  "nabytek": [
+    ["pult", 2.4, -1.4, 0, {"w": 2.6, "hex": "#6a4a30", "hex2": "#e8c24a"}], ["vaha", 1.7, -1.4, 0, {"y": 1.02}], ["regal", 2.6, -3.55, 0, {"w": 3, "veci": "chleba", "hex": "#8a6040", "n": 4}], ["regal", -0.5, -3.55, 0, {"w": 2.8, "veci": "plechovky", "hex": "#8a6040", "n": 4}], ["regal", -3.3, -3.55, 0, {"w": 2.4, "veci": "lahve", "hex": "#8a6040", "n": 4}], ["lednice", -4.25, -1.2, 90, {"w": 1.2}], ["bedna", -3.8, 1, 0, {"barvy": ["#d8483a", "#6fae4a", "#d8483a"]}], ["bedna", -3.8, 1.9, 0, {"barvy": ["#f0a030", "#e8c24a", "#f0a030"]}], ["kocarek", 3.8, 2.4, -120], ["kos", -4.2, 3.2, 0], ["lampa", 2.4, 0.3, 0], ["lampa", -1.4, 0.5, 0]
+  ],
+  "napisy": [["POTRAVINY U CIHEL", -0.5, 2.72, -3.86, 3.4, 0.42, "#3f7a3a", "#ffffff"]],
+  "lide": [
+    {"id": "cihlova", "jmeno": "Paní Cihlová", "hlas": 220, "x": 3, "z": -2.3, "u": 180, "obleceni": {"vrch": "#7fa870", "vlasy": "#c9b9a8", "strih": "drdol", "doplnky": ["zastera"]}, "hlasky": ["Šunky deset deka, nebo tak, aby bylo?", "Znám tu každého. A co kdo jí.", "Chleba je z náměstí. Voní sem celou cestou."]},
+    {"id": "souseda", "jmeno": "Soused Odnaproti", "hlas": 130, "x": -1.3, "z": -1.9, "u": 165, "obleceni": {"vrch": "#5d6f8a", "vlasy": "#8a7f74", "vous": "strniste", "pokryvka": "ksiltovka", "barva2": "#6a7a5a"}, "hlasky": ["Jdu jen pro mouku. Popovídat si. A pro mouku.", "Dneska už podruhé. Zapomněl jsem peněženku. A mouku."], "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den! To jste vy? Já věděla, že přijdete.", "Vítejte. Dveře drhnou, zato srdce ne."],
+  "noc": "Zavíráme v šest. Ale zaklepejte.",
+  "reci": [
+    [["souseda", "Máte mouku?"], ["cihlova", "Tu, co jste si koupil ráno?"], ["souseda", "Tak popovídat."]],
+    [["cihlova", "Slyšel jste to o váze?"], ["souseda", "Té se nikdo nedotýká!"]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": 1.5, "z": -0.4, "r": 0.7, "text": "Ukrojit od oka", "kdo": "cihlova", "komentare": ["To bylo od ucha.", "Skoro. Kočka děkuje za zbytek.", "Pěkné oko! Váha jen přikyvuje.", "Na deko! To umíme jen my dvě… my dva… my."], "popis": {"hra": "krajeni", "nadpis": "Deset deka od oka", "barva": "#d6c9a0", "odmena": [5, 10, 16], "jak": "Nůž jezdí po šunce sem a tam. Klepni ve chvíli, kdy ukrojíš přesně tolik deka, kolik zákazník chce.", "data": {"zakaznici": ["Soused Odnaproti", "Paní Tašková", "Pan Povídal", "Děti pro babičku", "Řidič autobusu"], "chteji": [10, 15, 20, 25, 30, 12, 18], "prahy": [6, 10, 13], "konec": "Body: {kolik} z {z}. Paní Cihlová to zapsala do sešitu.", "presne": ["Na deko přesně!", "Jak z váhy!", "To je oko!"], "skoro": ["Skoro. Zbytek je pro kočku.", "O kousek, ale vezmou to."], "vedle": ["To je spíš na svatbu.", "Tohle je vzorek, ne porce."]}}, "w": 0.4},
+    {"co": "nabidka", "x": 3, "z": -0.4, "r": 1, "text": "Nakoupit u paní Cihlové", "nadpis": "POTRAVINY U CIHEL", "polozky": [{"id": "chleba", "zbozi": "chleba", "jmeno": "Chleba PECEN", "cena": 6, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "mleko", "zbozi": "mleko", "jmeno": "Mléko BÉÉÉ", "cena": 4, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "jablko", "zbozi": "jablko", "jmeno": "Jablko ze zahrady", "cena": 1, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "syr", "zbozi": "syr", "jmeno": "Sýr DÍRA", "cena": 7, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "malinovka", "zbozi": "malinovka", "jmeno": "Malinovka", "cena": 4, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "zmrzlina", "zbozi": "zmrzlina", "jmeno": "Zmrzlina", "cena": 5, "druh": "", "barva": "", "dousek": [], "konec": ""}], "w": 0.6},
+    {"co": "rozhovor", "x": -1.3, "z": -0.7, "r": 0.8, "text": "Popovídat si se sousedem", "kdo": "souseda", "uvod": ["No konečně někdo! Tedy, dobrý den."], "konec": "Tak zase někdy", "otazky": [["Co je tu nového?", "Dali mi ceduli na cihly. Vypadá to skoro jako obchod. Ono to je obchod!"], ["Kudy na náměstí?", "Pořád po silnici za tou vůní chleba."], ["Nezapomněl jste něco?", "Mouku! Děkuju. …A peněženku."]]}
+  ]
+}

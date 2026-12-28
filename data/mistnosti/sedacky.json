@@ -1,0 +1,29 @@
+{
+  "popis": "SEDACÍ SOUPRAVY v Kostelní. Prodejna uvnitř je vymyšlená.",
+  "jmeno": "SEDACÍ SOUPRAVY",
+  "dvere": {"x": 100.88, "z": 19.86, "u": 0.03},
+  "posun": [2, 0],
+  "rozmer": [13.5, 9.6, 0],
+  "lista": "#2b3a5a",
+  "barvy": {"podlaha": "#b98a5f", "spara": "#946b46", "stena": "#f3ead8", "pas": "#2b3a5a", "pozadi": "#10141d"},
+  "nabytek": [
+    ["velkaPohovka", -4.2, -3.6, 180, {"w": 3, "hex": "#b5654a"}], ["velkaPohovka", -4.2, -0.6, 0, {"w": 3, "hex": "#5d7a8a", "hex2": "#e0b13f"}], ["velkaPohovka", 0.4, -3.6, 180, {"w": 2.4, "hex": "#6a8a5a", "hex2": "#fff3df"}], ["velkaPohovka", 3.4, 1.6, -90, {"w": 2.6, "hex": "#8a5a8a", "hex2": "#f0c5cf"}], ["kreslo", 0.9, -0.8, 15, {"hex": "#c8a04a"}], ["kreslo", -5.6, 2.7, 60, {"hex": "#a8443a"}], ["stolek", -4.2, -2.1, 0, {"r": 0.4}], ["koberec", -4.2, -2.1, 0, {"w": 3.6, "d": 2.4, "hex": "#33475f", "hex2": "#e8c24a"}], ["koberec", 0.5, -2.2, 0, {"w": 3, "d": 2, "hex": "#7a3f34", "hex2": "#f0d9a8"}], ["pult", 4.9, -3.4, -40, {"w": 2.2, "hex": "#2b3a5a", "hex2": "#e8c24a"}], ["lampa", -4.2, -2.1, 0], ["lampa", 0.5, -2.2, 0, {"hex": "#c8553d"}], ["lampa", 4, 1.6, 0, {"hex": "#8fb0c4"}], ["kytka", -6.2, -4.2, 0, {"v": 1.4}], ["kytka", 2.4, -4.2, 0], ["obraz", -6.72, 0.4, 90, {"w": 1.8, "v": 1.1}], ["okno", 6.72, 0, -90], ["hodiny", 3.4, -4.77, 0, {"y": 2.6}]
+  ],
+  "napisy": [["SEDNI SI", -4.2, 2.4, -4.76, 2.8, 0.52, "#2b3a5a", "#e8c24a"], ["LEHNI SI", 0.4, 2.4, -4.76, 2.4, 0.52, "#7a3f34", "#f0d9a8"], ["VSTÁVÁNÍ\nNENÍ V CENĚ", 6.71, 2.6, 2.6, 2.2, 0.75, "#e8c24a", "#2b3a5a", -90]],
+  "lide": [
+    {"id": "polstar", "jmeno": "Pan Polštář", "hlas": 128, "x": 4.3, "z": -4, "u": 150, "obleceni": {"vrch": "#c8a04a", "vlasy": "#6a4a30", "vous": "knir"}, "hlasky": ["Sedačka se nekupuje očima. Kupuje se zadkem.", "Rozkládací? Ano. Skládací? To už méně.", "Tahle je tak měkká, že v ní máme dva zákazníky z března."]},
+    {"id": "chrapal", "jmeno": "Pan Chrápal", "hlas": 105, "x": 0.4, "z": -3.55, "u": 180, "obleceni": {"vrch": "#5d7a5a", "vlasy": "#a89a86", "strih": "plesata", "vous": "plnovous"}, "hlasky": ["Chrrr… beru ji… chrrr…", "Ještě pět minut. Zkouším, jestli drží celou noc."], "sedi": true, "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den. Posaďte se. Kamkoli. To je celý smysl.", "Vítejte! Boty nechte, starosti odložte u pultu."],
+  "noc": "V noci? To se teprve zkoušejí postele.",
+  "reci": [
+    [["polstar", "Pane Chrápale, už je úterý."], ["chrapal", "Které?"]],
+    [["chrapal", "Máte i deku?"], ["polstar", "To už bychom byli hotel."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": -4.2, "z": 0.75, "r": 1, "text": "Skákat na pohovce", "kdo": "polstar", "komentare": ["Pružiny si oddechly. Ty taky.", "Ujde to. Polštář doletěl k lampě.", "Pěkně pružné! Pohovka i ty.", "Vesmírná výška! Kosmonauti kupují u nás."], "popis": {"hra": "rytmus", "nadpis": "Zkouška pružin", "barva": "#c9b9a0", "odmena": [4, 8, 14], "jak": "Bílý kruh se stahuje k terči. Klepni přesně, když se ho dotkne, a odraz bude nejvyšší.", "data": {"opakovani": 12, "prahy": [0.35, 0.6, 0.82], "konec": "Body: {kolik} z {z}. Pružiny prošly zkouškou.", "super": ["DO STROPU!", "JUHŮ!", "PÉROVÁNÍ!", "LETÍŠ!"], "dobre": "Hop", "vedle": "Žuch"}}, "w": 2},
+    {"co": "drobnost", "x": 0.4, "z": -2.4, "r": 0.9, "text": "Vzbudit pana Chrápala", "zvuk": "zvonek", "vety": ["„Eh? Ano, beru. Zabalte mi ji. I se mnou.“", "Otevřel jedno oko. Zavřel obě.", "„Tiše, zrovna se mi zdá, že spím.“"], "kdo": "chrapal"},
+    {"co": "rozhovor", "x": 4, "z": -2.3, "r": 0.95, "text": "Vybrat sedačku", "kdo": "polstar", "uvod": ["Jaká má být?"], "konec": "Tak zase někdy", "otazky": [["Měkká", "Ta červená vlevo. Jen s sebou vezměte lano, ať vás vytáhnou."], ["Tvrdá", "Ta je venku a říká se jí lavička."], ["Levná", "Tahle stolička. Podušku si domyslete."], ["Pro celou rodinu", "Pětimístná. Hádat se budete o ovladač, ne o místo."]]},
+    {"co": "drobnost", "x": 2.6, "z": 2.2, "r": 0.8, "text": "Hledat drobné mezi polštáři", "zvuk": "cink", "vety": ["Tři drobky, jedna sponka, půl tužky. Bohatství.", "Něco tam je! Je to tvoje ruka.", "Mince! Aha, knoflík. Zlatý, ale knoflík."]}
+  ]
+}

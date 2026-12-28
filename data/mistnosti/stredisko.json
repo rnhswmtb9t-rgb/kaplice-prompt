@@ -1,0 +1,30 @@
+{
+  "popis": "OBCHODNÍ STŘEDISKO na sídlišti. Vnitřek i lidé jsou vymyšlení.",
+  "jmeno": "Obchodní středisko",
+  "dvere": {"x": -217.07, "z": -649.08, "u": -0.63},
+  "rozmer": [15, 10.5, 0],
+  "lista": "#b8443a",
+  "barvy": {"podlaha": "#c9cfd2", "spara": "#a9b0b4", "stena": "#f2efe6", "pas": "#b8443a", "pozadi": "#14171a"},
+  "nabytek": [
+    ["regal", -5.6, -4.9, 0, {"w": 3.2, "veci": "plechovky", "hex": "#d5d9dc", "n": 4}], ["regal", -2.2, -4.9, 0, {"w": 3.2, "veci": "kelimky", "hex": "#d5d9dc", "n": 4}], ["lednice", 0.4, -4.8, 0, {"w": 1.5}], ["regal", 3.2, -4.9, 0, {"w": 3.2, "veci": "chleba", "hex": "#c9a06a", "n": 4}], ["regal", -4.6, -1.2, 0, {"w": 3.4, "veci": "krabice", "hex": "#d5d9dc", "v": 1.4, "n": 3}], ["regal", -4.6, 1.4, 0, {"w": 3.4, "veci": "lahve", "hex": "#d5d9dc", "v": 1.4, "n": 3}], ["pult", 4.4, -0.6, -90, {"w": 3, "hex": "#b8443a", "hex2": "#8d9296"}], ["bedna", 0.6, -1.4, 0, {"barvy": ["#d8483a", "#6fae4a", "#f0a030"]}], ["bedna", 1.5, -1.4, 0, {"barvy": ["#6fae4a", "#e8c24a", "#6fae4a"]}], ["automat", 6.9, -3.4, -90, {"hex": "#b8443a"}], ["kos", 6.7, 3.6, 0], ["lavice", -2, 4.6, 180, {"w": 2}], ["zarivka", -3, -1, 0, {"w": 4}], ["zarivka", 3, -1, 0, {"w": 3}], ["krabice", -6.6, 3.6, 20]
+  ],
+  "napisy": [["STŘEDISKO", -3.9, 2.78, -5.21, 3.2, 0.48, "#b8443a", "#ffffff"], ["ČERSTVÉ PEČIVO\n(ráno)", 3.2, 2.75, -5.21, 2.8, 0.66, "#fffaf0", "#b8443a"], ["FRONTA JE SPOLEČENSKÁ UDÁLOST", -7.46, 2.5, 0, 4.2, 0.42, "#f0c545", "#2b2a33", 90]],
+  "lide": [
+    {"id": "pokladni", "jmeno": "Pokladní Pípalová", "hlas": 235, "x": 5.4, "z": -0.6, "u": -90, "obleceni": {"vrch": "#b8443a", "vlasy": "#8a4a2a", "strih": "drdol", "doplnky": ["zastera"]}, "hlasky": ["Píp. Píp. Taštičku? Píp.", "Kartičku máte? Ani já ne.", "Rohlíky jste počítal, nebo hádal?"]},
+    {"id": "babka", "jmeno": "Paní Tašková", "hlas": 215, "x": -1.6, "z": -3.6, "u": 170, "obleceni": {"vrch": "#7a5a8a", "vlasy": "#d9d4ca", "strih": "kudrny"}, "hlasky": ["Mléko dám dozadu, tam je čerstvější. Všichni to víme.", "Kdysi tu byla i cukrárna. A já měla pas."], "dal": 1},
+    {"id": "skladnik", "jmeno": "Skladník Paleta", "hlas": 140, "x": 0.9, "z": -2.6, "u": 190, "obleceni": {"vrch": "#4a6a8a", "vlasy": "#4a3a30", "vous": "strniste"}, "hlasky": ["Tohle přivezli ráno, odpoledne už to tu není.", "Kde máme droždí? Tam, kde nebylo včera."], "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den! Košíky jsou u dveří. Tedy byly.", "Vítejte na středisku. Slyšeli jste už tu novinku?"],
+  "noc": "Večer sem chodí jen droždí a studenti.",
+  "reci": [
+    [["babka", "Kde máte vajíčka?"], ["skladnik", "Vedle vánočních ozdob."], ["babka", "Logicky."]],
+    [["pokladni", "Další, prosím!"], ["babka", "Já jen jednu věc. A tuhle. A ještě támhletu."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": 3.3, "z": -0.6, "r": 0.9, "text": "Zaskočit za pokladní", "kdo": "pokladni", "komentare": ["Manko dvě stě. Ale úsměv máte pěkný.", "Fronta je po dveře. Ale nadává slušně.", "Hezky! Skoro jsem stihla kafe.", "Rychlejší než já! To nikde neříkejte."], "popis": {"hra": "pokladna", "nadpis": "Píp a drobné", "barva": "#e6b9b0", "odmena": [5, 10, 16], "jak": "Zákazník platí a čeká drobné. Klepej na mince, až dají přesně tolik, kolik má dostat. Kdo přidá moc, ztratí dvě vteřiny.", "data": {"cas": 60, "prahy": [4, 8, 13], "konec": "Obsloužených zákazníků: {kolik}. Fronta se rozešla vyprávět si jinam.", "zakaznici": ["Paní Tašková", "Pan z třetího patra", "Student Hladovka", "Maminka s kočárkem", "Děda s kšiltovkou", "Paní od výtahu"], "veci": ["Deset rohlíků", "Mléko BÉÉÉ", "Droždí a svíčky", "Konzerva pro kočku", "Brambory", "Prášek na praní"], "dobre": ["Děkuju, sedí to.", "Na korunu!", "Vy jste tu nová síla?", "Hezký den!"], "moc": ["To je moc, já jsem počítala!", "Tolik mi nedlužíte."], "rada": "Skládej drobné tak, aby seděly.", "veta": "{vec} za {cena}. Dávám {dal}.", "zpet": "Vzít minci zpátky"}}, "w": 1.4, "otoc": 90},
+    {"co": "nabidka", "x": -1.6, "z": -3.7, "r": 1, "text": "Nakoupit na středisku", "nadpis": "OBCHODNÍ STŘEDISKO", "polozky": [{"id": "rohlik", "zbozi": "rohlik", "jmeno": "Rohlík KŘUPAN", "cena": 1, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "mleko", "zbozi": "mleko", "jmeno": "Mléko BÉÉÉ", "cena": 4, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "mrkev", "zbozi": "mrkev", "jmeno": "Mrkev, svazek", "cena": 3, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "toaletak", "zbozi": "toaletak", "jmeno": "Toaletní papír MRÁČEK", "cena": 6, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "mydlo", "zbozi": "mydlo", "jmeno": "Mýdlo", "cena": 4, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "zvejkacka", "zbozi": "zvejkacka", "jmeno": "Žvýkačka", "cena": 2, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "jablko", "zbozi": "jablko", "jmeno": "Jablko", "cena": 2, "druh": "", "barva": "", "dousek": [], "konec": ""}], "w": 1.4},
+    {"co": "rozhovor", "x": 1.9, "z": -2.7, "r": 0.8, "text": "Zeptat se skladníka", "kdo": "skladnik", "uvod": ["Rychle, mám tu paletu a ta nepočká."], "konec": "Tak zase někdy", "otazky": [["Kde je droždí?", "Třetí regál, dole, za konzervami. Nebo doma u paní Taškové."], ["Co se tu nejvíc prodává?", "Rohlíky, novinky a stížnosti na výtah."], ["Jaké to je na sídlišti?", "Každý zná každého podle kroků na schodech."]]},
+    {"co": "drobnost", "x": 6, "z": -3.4, "r": 0.8, "text": "Zmáčknout automat", "zvuk": "cink", "vety": ["Automat zabručel a vydal světlo. Jen světlo.", "Číslo B4: „vyprodáno“. Číslo B5: „taky“.", "Vypadla mince, kterou tam někdo hodil v létě. Automat se tváří dotčeně."]},
+    {"co": "drobnost", "x": 1, "z": -0.5, "r": 0.7, "text": "Vybrat si rajče", "zvuk": "tuk", "vety": ["Tohle je moc měkké. Tohle moc tvrdé. Tohle na tebe kouká.", "Paní Tašková přikývla. Dobrá volba.", "Vyndat zespodu a všechno se sesype. Klasika."]}
+  ]
+}

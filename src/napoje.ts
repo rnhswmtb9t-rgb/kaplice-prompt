@@ -1,13 +1,13 @@
 // Pití a jídlo do ruky a na stůl: hrnky, sklenice, talíře. Všechno se skládá z jednoduchých tvarů a dá se postupně dopít.
 import * as THREE from 'three';
 import type { Tvar } from './pokoj';
-import { barva, kvadr, slep, tyc } from './tvary';
+import { barva, kvadr, slep, tyc, zblizka } from './tvary';
 
 // druh = v čem se to podává, rychlost = kolik vteřin se pak běhá rychleji, alko = potom se chvíli neřídí, zbozi = zabalí se do batohu
 export interface Polozka { id: string; jmeno: string; cena: number; druh: string; barva: string; barva2?: string; dousek: string[]; konec: string; rychlost?: number; pena?: boolean; alko?: boolean; teply?: boolean; zbozi?: string }
-export const valec = (r0: number, r1: number, v: number, y: number, hex: string, n = 10) => barva(new THREE.CylinderGeometry(r0, r1, v, n).translate(0, y + v / 2, 0), hex), koule = (r: number, x: number, y: number, z: number, hex: string) => barva(new THREE.IcosahedronGeometry(r, 1).translate(x, y, z), hex);
+export const valec = (r0: number, r1: number, v: number, y: number, hex: string, n = 10) => barva(new THREE.CylinderGeometry(r0, r1, v, zblizka.ano ? Math.max(n, 14) : n).translate(0, y + v / 2, 0), hex), koule = (r: number, x: number, y: number, z: number, hex: string) => barva(new THREE.IcosahedronGeometry(r, zblizka.ano ? 2 : 1).translate(x, y, z), hex);
 export const BILA = '#fbf7ee', MODRA = '#8fb0c4', SKLO = '#dcecef';
-export const JIDLO = ['talir', 'tortilla', 'parek', 'toast', 'popcorn'];
+export const JIDLO = ['talir', 'tortilla', 'parek', 'toast', 'popcorn', 'burger'];
 
 // Nádobí s obsahem. plno = kolik v něm ještě zbývá (0 až 1).
 export function tvarNapoje(n: Polozka, plno = 1): Tvar {
@@ -19,6 +19,7 @@ export function tvarNapoje(n: Polozka, plno = 1): Tvar {
   if (n.druh === 'miska') return slep(valec(0.15, 0.13, 0.012, 0, BILA, 12), barva(new THREE.CylinderGeometry(0.115, 0.06, 0.075, 12, 1, true).translate(0, 0.05, 0), n.barva2 ?? '#c9604a'), valec(0.07, 0.06, 0.02, 0.012, n.barva2 ?? '#c9604a', 12), ...(plno > 0 ? [valec(0.07 + 0.038 * plno, 0.06, 0.02 + 0.045 * plno, 0.02, n.barva, 12), ...[0, 1, 2, 3].map((i) => kvadr(0.022, 0.015, 0.022, Math.cos(i * 1.8) * 0.05, 0.045 + 0.045 * plno, Math.sin(i * 1.8) * 0.05, i % 2 ? '#e58230' : '#6fae5a'))] : []), tyc([0.05, 0.05, 0], [0.17, 0.15, 0.04], 0.008, '#b9bec2'));
   if (n.druh === 'tortilla') { const d = 0.26 * plno, b: Tvar[] = [valec(0.16, 0.12, 0.02, 0, BILA, 12)]; if (plno > 0) b.push(barva(new THREE.CylinderGeometry(0.05, 0.042, d, 9).rotateZ(Math.PI / 2).translate(-0.13 + d / 2, 0.065, 0), '#ecd09a'), barva(new THREE.CylinderGeometry(0.04, 0.04, 0.012, 7).rotateZ(Math.PI / 2).translate(-0.13 + d, 0.065, 0), n.barva), kvadr(0.02, 0.03, 0.04, -0.12 + d, 0.085, 0.01, '#6fae5a'), kvadr(0.02, 0.03, 0.03, -0.12 + d, 0.05, -0.02, '#c8402f')); return slep(...b); }
   if (n.druh === 'parek') { const d = 0.26 * plno; return plno > 0 ? slep(barva(new THREE.CylinderGeometry(0.043, 0.043, d, 8).rotateZ(Math.PI / 2).translate(-0.13 + d / 2, 0.045, 0), '#d9a252'), barva(new THREE.CylinderGeometry(0.024, 0.024, d + 0.03, 7).rotateZ(Math.PI / 2).translate(-0.12 + d / 2, 0.075, 0), n.barva), kvadr(d * 0.9, 0.008, 0.012, -0.13 + d / 2, 0.1, 0, '#f0c23a')) : valec(0.05, 0.06, 0.006, 0, '#fbf7ee', 6); }
+  if (n.druh === 'burger') { const c: Tvar[] = [valec(0.16, 0.12, 0.02, 0, BILA, 12)]; let y = 0.02; for (const [r, v, hex] of [[0.085, 0.03, '#d9924a'], [0.095, 0.012, n.barva2 ?? '#7fbf4a'], [0.088, 0.034, n.barva], [0.094, 0.01, '#f5b93a'], [0.082, 0.014, '#d8432f']] as [number, number, string][]) { if (plno > 0) c.push(valec(r, r, v, y, hex, 12)); y += v; } if (plno > 0.6) c.push(barva(new THREE.SphereGeometry(0.088, 12, 5, 0, 6.3, 0, 1.57).scale(1, 0.62, 1).translate(0, y, 0), '#d9924a')); return slep(...c); }
   if (n.druh === 'toast') { const b: Tvar[] = [valec(0.16, 0.12, 0.02, 0, BILA, 12)], kus = (x: number, u: number) => slep(...[[0.03, n.barva], [0.052, '#f4c94a'], [0.066, '#e08a8a'], [0.085, n.barva]].map(([y, hex], i) => barva(new THREE.CylinderGeometry(0.095, 0.095, i % 3 ? 0.012 : 0.022, 3).rotateY(u).translate(x, y as number, 0), hex as string))); if (plno > 0) b.push(kus(-0.05, 0.4)); if (plno > 0.6) b.push(kus(0.06, 1.45)); return slep(...b); }
   if (n.druh === 'popcorn') return slep(valec(0.075, 0.055, 0.16, 0, n.barva2 ?? '#c8402f', 8), ...[0, 1, 2, 3].map((i) => kvadr(0.028, 0.15, 0.012, Math.cos(i * 1.57) * 0.064, 0.08, Math.sin(i * 1.57) * 0.064, '#fbf7ee').rotateY(0)), ...(plno > 0 ? Array.from({ length: Math.ceil(14 * plno) }, (_, i) => barva(new THREE.IcosahedronGeometry(0.028, 0).translate(Math.cos(i * 2.4) * 0.018 * Math.sqrt(i), 0.165 + (i % 3) * 0.018 * plno, Math.sin(i * 2.4) * 0.018 * Math.sqrt(i)), i % 3 ? n.barva : '#f2d98a')) : []));
   // Ledová matcha: dole mléko nebo jahody (barva2), nahoře zelená, led a brčko

@@ -1,0 +1,30 @@
+{
+  "popis": "OPTIKA v Novohradské. Vnitřek i lidé jsou vymyšlení.",
+  "jmeno": "OPTIKA",
+  "dvere": {"x": 53.7, "z": -38.79, "u": -2.96},
+  "posun": [10, 0],
+  "rozmer": [10.5, 8.2, 1.8],
+  "lista": "#2f7fa8",
+  "barvy": {"podlaha": "#dfe6ea", "spara": "#bcc8ce", "stena": "#fafcfc", "pas": "#2f7fa8", "pozadi": "#0f1c24"},
+  "nabytek": [
+    ["pult", 2.6, -1.6, 0, {"w": 2.8, "hex": "#f2f5f6", "hex2": "#2f7fa8"}], ["brylePanel", -3.4, -4.05, 0, {"w": 2.8}], ["brylePanel", -0.3, -4.05, 0, {"w": 2.8}], ["brylePanel", -5.2, -0.8, 90, {"w": 2.8}], ["pismena", 3.4, -4.07, 0], ["kreslo", 3.6, 1.4, 0, {"hex": "#2f7fa8"}], ["stolek", -1.6, 0.6, 0, {"hex": "#f2f5f6"}], ["zidle", -1.6, 1.4, 0], ["zidle", -2.4, 0.6, -90], ["zrcadloZed", 5.2, 1.6, -90, {"w": 1.8}], ["kytka", 4.7, -3.5, 0], ["zarivka", 0, 0, 0, {"w": 3}], ["hodiny", 1.7, -4.07, 0, {"y": 2.5}]
+  ],
+  "napisy": [["OPTIKA", -1.8, 2.7, -4.06, 2.6, 0.5, "#2f7fa8", "#ffffff"], ["VIDÍTE TO?\n(já taky ne)", -5.21, 2.6, 1.9, 1.9, 0.7, "#fffaf0", "#2f7fa8", 90]],
+  "lide": [
+    {"id": "cocka", "jmeno": "Optik Čočka", "hlas": 155, "x": 2.6, "z": -2.4, "u": 180, "obleceni": {"vrch": "#f6f8f8", "vlasy": "#4a3a30", "triko": "kosile", "doplnky": ["bryle"]}, "hlasky": ["Lepší jedna, nebo dva? A teď? A teď zase jedna?", "Svět je rozmazaný. My ho jen zaostřujeme.", "Tyhle obroučky vám přidají deset bodů moudrosti."]},
+    {"id": "mlhova", "jmeno": "Paní Mlhová", "hlas": 215, "x": -2.42, "z": 0.6, "u": -90, "obleceni": {"vrch": "#8ab0c0", "vlasy": "#9a8a7a", "strih": "kudrny"}, "hlasky": ["Dobrý den, pane doktore! Aha. Kytka.", "Brýle hledám už týden. Mám je na čele, že?"], "sedi": true, "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den! Čtěte spodní řádek. Ano, to jsou dveře.", "Vítejte, hned na vás uvidíme."],
+  "noc": "V noci vidí nejlíp sovy. Ty k nám nechodí.",
+  "reci": [
+    [["mlhova", "Kolik prstů ukazuju?"], ["cocka", "Paní Mlhová, to se ptám já."]],
+    [["cocka", "Obroučky kulaté, nebo hranaté?"], ["mlhova", "Hlavně s okny."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": 3.6, "z": -0.35, "r": 0.9, "text": "Změřit zrak na dálku", "kdo": "cocka", "komentare": ["Doporučuji brýle. A vodicí zábradlí.", "Na blízko výborné. Na dálku tušení.", "Skoro orlí! Orlice, řekněme.", "Čteš i to, co je na druhé straně. Klobouk dolů."], "popis": {"hra": "zrak", "nadpis": "Tabule pro ostříže", "barva": "#b9dcea", "odmena": [4, 8, 14], "jak": "Kam ukazují nožičky písmena E? Klepni na správný směr. Písmeno se pořád zmenšuje.", "data": {"kol": 12, "prahy": [6, 9, 11], "konec": "Správně {kolik} z {z} řádků.", "rada": "Kam ukazují nožičky?", "smery": ["Doprava", "Dolů", "Doleva", "Nahoru"]}}},
+    {"co": "drobnost", "x": -1.8, "z": -3, "r": 1, "text": "Zkoušet brýle", "zvuk": "cvak", "vety": ["Kulaté: vypadáš, že víš, kde je knihovna.", "Kočičí: vypadáš, že jsi z filmu. Z toho druhého dílu.", "Bez skel: nikdo nic nepozná. Ani ty."], "odpovi": "cocka", "odpoved": "Ty ti sluší! Nebo je to odraz?", "w": 3.6},
+    {"co": "drobnost", "x": 4.3, "z": 2.4, "r": 0.8, "text": "Kouknout do zrcadla", "zvuk": "tuk", "vety": ["Jsi tam. Ostře.", "Zrcadlo mrklo. Nebo ty? Těžko říct.", "Zblízka je vidět všechno. Poodstup."]},
+    {"co": "nabidka", "x": 2, "z": -0.65, "r": 1, "text": "Koupit brýle", "nadpis": "OPTIKA", "polozky": [{"id": "slunBryle", "zbozi": "slunBryle", "jmeno": "Brýle FRAJER", "cena": 25, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "shHvezdy", "zbozi": "shHvezdy", "jmeno": "Hvězdné brýle", "cena": 30, "druh": "", "barva": "", "dousek": [], "konec": ""}], "w": 0.9},
+    {"co": "rozhovor", "x": -1, "z": 1.9, "r": 0.75, "text": "Pomoct paní Mlhové", "kdo": "mlhova", "uvod": ["Vy jste ten sympatický věšák, že?"], "konec": "Tak zase někdy", "otazky": [["Máte brýle na čele!", "No vidíte! Tedy, já vidím! Děkuji, zlato."], ["Co hledáte?", "Brýle. Ale abych je našla, potřebuju brýle. Znáte to."], ["Kudy ven?", "Za tím velkým světlým obdélníkem. Snad."]]}
+  ]
+}

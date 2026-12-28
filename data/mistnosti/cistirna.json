@@ -1,0 +1,29 @@
+{
+  "popis": "ČISTÍRNA PEŘÍ. Vnitřek i lidé jsou vymyšlení.",
+  "jmeno": "ČISTÍRNA PEŘÍ",
+  "dvere": {"x": 180.4, "z": 79.42, "u": 1.97},
+  "rozmer": [10.5, 8.2, 1.4],
+  "lista": "#2f7fc0",
+  "barvy": {"podlaha": "#cfdde6", "spara": "#adc0cc", "stena": "#f6f9fa", "pas": "#7fb0d0", "pozadi": "#0e1a24"},
+  "nabytek": [
+    ["pracka", -2.6, -3.75, 0, {"n": 5}], ["pult", 3, -1.6, 0, {"w": 2.6, "hex": "#7fb0d0", "hex2": "#fbfcfc"}], ["regal", 3.2, -3.75, 0, {"w": 2.8, "veci": "hadry", "hex": "#f2f5f6", "n": 4, "barvy": ["#fbfcfc", "#a9cfe0", "#f0c5cf", "#d9e5b9"]}], ["susak", -3.9, 0.2, 90, {"w": 2.4}], ["susak", -3.9, 2.8, 90, {"w": 2}], ["zehlak", -0.8, -1.2, 0], ["hromadaHadru", 0.2, 1.6, 20, {"barvy": ["#fbfcfc", "#e9eef2", "#fff6e0"]}], ["hromadaHadru", -1.6, 2.4, -10, {"barvy": ["#fbfcfc", "#f2ede0", "#e9eef2"]}], ["okno", 5.22, 0.4, -90], ["kytka", 4.7, 3.6, 0], ["zarivka", 0, 0, 0, {"w": 3.4}], ["hodiny", 1.1, -4.07, 0, {"y": 2.6}]
+  ],
+  "napisy": [["ČISTÍRNA PEŘÍ", -2.6, 2.5, -4.06, 3, 0.46, "#2f7fc0", "#ffffff"], ["PEŘINY SPÍ, VY MŮŽETE", 3.2, 2.7, -4.06, 2.8, 0.36, "#fffaf0", "#2f7fc0"]],
+  "lide": [
+    {"id": "pericko", "jmeno": "Paní Peříčková", "hlas": 240, "x": 3, "z": -2.5, "u": 180, "obleceni": {"vrch": "#f2f5f6", "vlasy": "#d9b98a", "strih": "drdol", "doplnky": ["zastera"]}, "hlasky": ["Peří je lehké. Peřina ne. V tom je celá filozofie.", "Kýchla jsem v roce devadesát osm. Peří hledáme dodnes.", "Vypráno, vyfoukáno, vyčechráno. Jen vyspáno musíte sami."]},
+    {"id": "polovicka", "jmeno": "Pan Ponožkář", "hlas": 145, "x": -1.6, "z": -2.5, "u": 170, "obleceni": {"vrch": "#c8a04a", "vlasy": "#5a4636", "vous": "strniste"}, "hlasky": ["Dal jsem tam dvanáct ponožek. Vyšlo jich jedenáct a jeden šátek.", "Tahle pračka se směje. Podívejte se jí do očí."], "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den! Peřina, polštář, nebo flek s příběhem?", "Vítejte. Dýchejte nosem, létá peří."],
+  "noc": "V noci perou jen svědomití.",
+  "reci": [
+    [["polovicka", "Ztratila se mi ponožka!"], ["pericko", "Neztratila. Osamostatnila se."]],
+    [["pericko", "Tohle je od borůvek?"], ["polovicka", "To je od radosti."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": 0.7, "z": 0.4, "r": 0.95, "text": "Roztřídit prádlo", "kdo": "pericko", "komentare": ["Teď je všechno růžové. Tak bude růžové léto.", "Bílé skoro bílé. To se vysvětlí osvětlením.", "Pěkně! Ponožky si našly cestu.", "Takhle rovně to nemám ani já v komoře!"], "popis": {"hra": "trideni", "nadpis": "Bílé k bílému", "barva": "#c5dbe8", "odmena": [4, 9, 16], "jak": "Co kam patří? Přečti lístek a klepni na správný koš. Za chybu mizí dvě vteřiny.", "data": {"cas": 45, "prahy": [8, 16, 24], "konec": "Roztříděných kusů: {kolik}. Pračky děkují.", "kose": [{"jmeno": "Bílé", "barva": "#8a9aa6"}, {"jmeno": "Barevné", "barva": "#c8553d"}, {"jmeno": "Do pračky ne!", "barva": "#4a5a6a"}], "veci": [["Bílý ubrus po babičce", 0], ["Povlečení, čisté svědomí", 0], ["Kuchařská zástěra", 0], ["Doktorský plášť", 0], ["Bílé ponožky (kdysi)", 0], ["Svatební košile", 0], ["Červené tričko", 1], ["Zelené montérky", 1], ["Modrý ručník", 1], ["Fialové tepláky", 1], ["Žlutá pláštěnka strýce", 1], ["Dres Sparťáku", 1], ["Mobil v kapse", 2], ["Živý kaktus", 2], ["Rohlík se šunkou", 2], ["Účtenka ze včerejška", 2], ["Budík", 2], ["Koza Amálka", 2]]}}},
+    {"co": "drobnost", "x": -3.6, "z": -2.7, "r": 0.8, "text": "Koukat do pračky", "zvuk": "svist", "vety": ["Točí se to. Točí se to. Točí se to. Je to krásné.", "Kolem proplula ponožka a zamávala.", "Program tři: hodina a půl. Nejlepší film ve městě."], "w": 1.2},
+    {"co": "drobnost", "x": -0.8, "z": -0.45, "r": 0.7, "text": "Přejet žehličkou", "zvuk": "svist", "vety": ["Páááára! Košile je rovná. Život pořád ne.", "Vyžehlen byl i lísteček s cenou.", "Sklad jako břitva. Pozor na prsty!"]},
+    {"co": "drobnost", "x": -2.9, "z": 0.9, "r": 0.85, "text": "Projít mezi prostěradly", "zvuk": "svist", "vety": ["Bílo, bílo, bílo… a pan Ponožkář.", "Voní to jako nedělní ráno.", "Hra na ducha. Nikdo se nelekl."]},
+    {"co": "rozhovor", "x": 3.7, "z": -0.65, "r": 0.75, "text": "Poradit se o skvrně", "kdo": "pericko", "uvod": ["Od čeho je?"], "konec": "Tak zase někdy", "otazky": [["Od kebabu", "Aha, bílá, nebo ostrá? Bílá pustí. Ostrá zůstane jako vzpomínka."], ["Od trávy", "To je znak dobrého dne. Nechte ji tam."], ["Nevím", "Neznámý flek. Nejzajímavější případy."]]}
+  ]
+}

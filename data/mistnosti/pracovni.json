@@ -1,0 +1,29 @@
+{
+  "popis": "PRACOVNÍ POTŘEBY v Novohradské. Prodejna uvnitř je vymyšlená.",
+  "jmeno": "PRACOVNÍ POTŘEBY",
+  "dvere": {"x": 137.46, "z": -35.07, "u": -0.4},
+  "rozmer": [11, 8.4, 0],
+  "lista": "#2f5b86",
+  "barvy": {"podlaha": "#9aa0a0", "spara": "#7c8282", "stena": "#eceae0", "pas": "#e0932f", "pozadi": "#12161a"},
+  "nabytek": [
+    ["pult", 3.2, -1.6, 0, {"w": 2.8, "hex": "#e0932f", "hex2": "#2f5b86"}], ["regal", 3.2, -3.85, 0, {"w": 3.2, "veci": "helma", "hex": "#8d9296", "n": 4, "barvy": ["#f0c545", "#f0c545", "#fbf7ee", "#e0702f"]}], ["regal", -0.4, -3.85, 0, {"w": 2.8, "veci": "boty", "hex": "#8d9296", "n": 4, "barvy": ["#2c2d33", "#5a4636", "#2c2d33"]}], ["regal", -3.9, -3.85, 0, {"w": 2.8, "veci": "hadry", "hex": "#8d9296", "n": 4, "barvy": ["#e0932f", "#2f5b86", "#3f7a4a"]}], ["figurina", -4.4, -1.2, 60, {"hex": "#e0932f", "hex2": "#33456b"}], ["figurina", -4.4, 0.6, 80, {"hex": "#2f5b86", "hex2": "#2f5b86"}], ["zebrik", 4.9, 1.2, -90], ["naradiZed", 5.46, 2.8, -90, {"w": 2}], ["hadice", -4.6, 2.6, 0], ["krabice", 1.8, 3.4, 10], ["stojanSaty", -1.6, 1.2, 0, {"barvy": ["#e0932f", "#f0e03a", "#2f5b86"]}], ["zarivka", 0, 0, 0, {"w": 3.4}]
+  ],
+  "napisy": [["PRACOVNÍ POTŘEBY", -0.4, 2.72, -4.16, 3.6, 0.44, "#2f5b86", "#ffffff"], ["PRÁCE KVAPNÁ,\nPŘILBA VHODNÁ", -5.46, 2.6, 1.6, 2.4, 0.72, "#f0c545", "#2b2a33", 90]],
+  "lide": [
+    {"id": "montera", "jmeno": "Prodavač Montér", "hlas": 140, "x": 3.2, "z": -2.5, "u": 180, "obleceni": {"vrch": "#e0932f", "vlasy": "#5a4636", "vous": "knir", "pokryvka": "prilba", "barva2": "#f0c545"}, "hlasky": ["Rukavice jsou na obě ruce. Prodávám je po dvou.", "Tyhle montérky mají jedenáct kapes. V jedné je svačina.", "Přilba sluší každému. Hlavně když něco padá."]},
+    {"id": "stavar", "jmeno": "Mistr Šalina", "hlas": 115, "x": -2.6, "z": -2.5, "u": 170, "obleceni": {"vrch": "#2f5b86", "vlasy": "#8a7a66", "vous": "strniste", "pokryvka": "prilba", "barva2": "#fbf7ee"}, "hlasky": ["Beru dvoje boty. Do jedněch jsem včera nalil beton.", "Na stavbě u školy se kope. Hlavně do sebe navzájem."], "dal": 1}
+  ],
+  "pozdrav": ["Zdar! Na co to bude, na hlavu, na ruce, nebo na parádu?", "Vítejte. Reflexní vesta zdarma k úsměvu. Vesty došly."],
+  "noc": "Noční směna? Reflexní věci máte vlevo.",
+  "reci": [
+    [["stavar", "Máte levák?"], ["montera", "Mám dva. Jeden je pravej."]],
+    [["montera", "Kde máš přilbu?"], ["stavar", "Na hlavě."], ["montera", "Aha. Splýváš."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": 0.8, "z": -2.6, "r": 0.9, "text": "Vybavit partu", "kdo": "montera", "komentare": ["Parta má boty na rukou. Ale drží pohromadě.", "Půlka lidí je oblečená správně. Druhá zajímavě.", "Pěkně! Bezpečnostní technik se usmál. Poprvé.", "Celá stavba bez puchýře! Máš tu práci."], "popis": {"hra": "trideni", "nadpis": "Kam to patří?", "barva": "#e8c9a0", "odmena": [4, 9, 16], "jak": "Hlava, ruce, nebo nohy? Přečti lístek a klepni na správné místo. Za chybu mizí dvě vteřiny.", "data": {"cas": 45, "prahy": [8, 16, 24], "konec": "Správně rozdáno: {kolik}. Stavba může začít.", "kose": [{"jmeno": "Na hlavu", "barva": "#d9a52f"}, {"jmeno": "Na ruce", "barva": "#2f5b86"}, {"jmeno": "Na nohy", "barva": "#6a4a36"}], "veci": [["Přilba žlutá", 0], ["Ochranné brýle", 0], ["Sluchátka proti šéfovi", 0], ["Kulich pod přilbu", 0], ["Čelovka", 0], ["Rouška na prach", 0], ["Rukavice kožené", 1], ["Rukavice gumové", 1], ["Hodinky odolné", 1], ["Náplast na palec", 1], ["Rukavice bez prstů", 1], ["Holínky", 2], ["Boty s ocelovou špičkou", 2], ["Tlusté ponožky", 2], ["Montérky", 2], ["Chrániče kolen", 2], ["Tkaničky, dva metry", 2]]}}, "w": 1},
+    {"co": "drobnost", "x": 4.3, "z": 2.5, "r": 0.85, "text": "Zkusit žebřík", "zvuk": "tuk", "vety": ["Tři příčky nahoru. Výhled na regál s botami.", "Žebřík se zachvěl. Nebo ty.", "Odsud je vidět celá prodejna. Tedy i s Montérem."]},
+    {"co": "drobnost", "x": -3.4, "z": 0.2, "r": 0.8, "text": "Potřást si s figurínou", "zvuk": "tuk", "vety": ["Pevný stisk. Studená povaha.", "Figurína má rukavice. Bezpečnost především.", "Neodpověděla. Má pauzu."]},
+    {"co": "nabidka", "x": 2.5, "z": -0.65, "r": 1, "text": "Koupit výbavu", "nadpis": "PRACOVNÍ POTŘEBY", "polozky": [{"id": "naplast", "zbozi": "naplast", "jmeno": "Náplast na palec", "cena": 3, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "caj", "zbozi": "caj", "jmeno": "Čaj do termosky", "cena": 5, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "chleba", "zbozi": "chleba", "jmeno": "Svačina PECEN", "cena": 6, "druh": "", "barva": "", "dousek": [], "konec": ""}], "w": 0.8},
+    {"co": "rozhovor", "x": 3.9, "z": -0.65, "r": 0.7, "text": "Poradit se s Montérem", "kdo": "montera", "uvod": ["Co stavíme?"], "konec": "Tak zase někdy", "otazky": [["Dům", "Tak dvě přilby, čtyři rukavice a jednoho strýce, co tomu rozumí."], ["Nic", "Na nic stačí obyčejné boty."], ["Jak nepřijít o prsty?", "Počítat je. Před prací a po práci. Musí to vyjít stejně."]]}
+  ]
+}

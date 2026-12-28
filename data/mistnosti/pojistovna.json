@@ -1,0 +1,29 @@
+{
+  "popis": "POJIŠŤOVNA na náměstí, č. p. 207. Vnitřek je vymyšlený, pojistky taky.",
+  "jmeno": "POJIŠŤOVNA",
+  "dvere": {"x": 10.6, "z": 23.6, "u": 0.1},
+  "posun": [3, 10],
+  "rozmer": [10.5, 8.2, 1.6],
+  "lista": "#6a4a8a",
+  "barvy": {"podlaha": "#b9b0a0", "spara": "#968d7e", "stena": "#f4f0e8", "pas": "#8a78a8", "pozadi": "#17121e"},
+  "nabytek": [
+    ["psaci", -2, -1.6, 0, {"hex": "#c9a06a"}], ["pocitac", 2.2, -1.6, 180, {"hex": "#c9a06a"}], ["zidle", -2.9, -0.4, 0], ["zidle", -1.3, -0.4, 0], ["zidle", 2.2, -0.3, 0], ["regal", -3.2, -3.75, 0, {"w": 3, "veci": "slozky", "hex": "#8a78a8", "n": 4}], ["regal", 3, -3.75, 0, {"w": 2.6, "veci": "slozky", "hex": "#8a78a8", "n": 4}], ["kytka", 0.4, -3.6, 0, {"v": 1.3}], ["pohovka", -4.6, 1.8, 90, {"hex": "#8a78a8"}], ["stolek", -4.5, 3.5, 0, {"r": 0.36}], ["obraz", 5.22, -0.8, -90, {"w": 1.6, "v": 1}], ["okno", -5.22, -1.4, 90], ["hodiny", 0.4, -4.07, 0, {"y": 2.6}], ["vesak", 4.7, 3.5, 0]
+  ],
+  "napisy": [["CO KDYBY", -3.2, 2.75, -4.06, 2.4, 0.46, "#6a4a8a", "#ffffff"], ["POJISTÍME I KOZU", 3, 2.75, -4.06, 2.6, 0.4, "#fffaf0", "#6a4a8a"], ["CO SE NESTALO,\nTO JE NAŠE PRÁCE", 5.21, 2.5, 1.5, 2.4, 0.7, "#f0c545", "#2b2a33", -90]],
+  "lide": [
+    {"id": "cokdyby", "jmeno": "Pan Cokdyby", "hlas": 140, "x": -2, "z": -2.4, "u": 180, "obleceni": {"vrch": "#6a4a8a", "vlasy": "#7a5a3a", "triko": "kosile", "doplnky": ["kravata", "bryle"]}, "hlasky": ["Co kdyby spadl strop? Nespadne. Ale co kdyby?", "Jsem pojištěný i proti pojištění.", "Nosím dva páry šlí a opasek."]},
+    {"id": "jistotova", "jmeno": "Slečna Jistotová", "hlas": 245, "x": 2.2, "z": -2.5, "u": 180, "obleceni": {"vrch": "#c9a0b8", "vlasy": "#3a2a22", "strih": "drdol"}, "hlasky": ["Klid. Statisticky se dnes nic nestane.", "Vyplňte rod, příjmení a oblíbenou obavu."]}
+  ],
+  "pozdrav": ["Dobrý den! Zavřel se za vámi dobře deštník? Tedy dveře?", "Vítejte. Posaďte se. Opatrně. Ta židle je pojištěná."],
+  "noc": "V noci je riziko nižší. Všichni spí.",
+  "reci": [
+    [["cokdyby", "Co kdyby přišla koza?"], ["jistotova", "Paragraf sedm. Okus a rozhořčení."]],
+    [["jistotova", "Pane kolego, vaše káva se blíží k okraji."], ["cokdyby", "Volejte likvidátora!"]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": -2.1, "z": -0.35, "r": 0.75, "text": "Vyplnit rizikový dotazník", "kdo": "cokdyby", "komentare": ["Vy se pojišťovat nemusíte. Vy jste riziko.", "Středně opatrná povaha. To se dá pojistit.", "Výborně! Rozhlížíte se i v koupelně, že?", "Bezchybné! Takhle opatrný je jen můj kaktus."], "popis": {"hra": "kviz", "nadpis": "Co uděláš, když…", "barva": "#cbb9dc", "odmena": [4, 9, 15], "jak": "Šest nebezpečných situací. Vyber tu nejrozumnější odpověď.", "data": {"kolik": 6, "prahy": [3, 5, 6], "konec": "Rozumných odpovědí: {kolik} z {z}. Zapsáno trojmo.", "dobre": "Rozumné!", "spatne": "To bychom neproplatili. Správně je: {co}", "otazky": [["Venku začala bouřka. Kam se schovat?", "Do domu", "Pod osamělý strom", "Na rozhlednu"], ["Jdeš přes silnici. Co nejdřív?", "Rozhlédnout se", "Zavřít oči", "Zazpívat"], ["Koupíš si helmu na kolo. Kam s ní?", "Na hlavu", "Na řídítka", "Do vitríny"], ["Ve vedlejším domě hoří. Komu zavoláš?", "Hasičům na 150", "Kamarádovi na gril", "Nikomu, dívám se"], ["Někdo se zranil. Které číslo?", "155", "007", "1 000 000"], ["Vypil jsi pivo. Čím domů?", "Pěšky", "Autem, pomalu", "Na motorce, rychle"], ["Neznáš houbu. Co s ní?", "Nechat ji v lese", "Ochutnat", "Dát ji sousedovi"], ["Zamrzl rybník. Jdeš na led?", "Jen když je opravdu silný", "Hned první den", "Poskočit na zkoušku"], ["Pes na zahradě vrčí. Co uděláš?", "Nechám ho být", "Zavrčím taky", "Pohladím ho přes plot"], ["Přišla zpráva „vyhráváš milion, pošli heslo“. Co s ní?", "Smazat", "Poslat heslo", "Poslat dvě hesla"]]}}, "w": 1},
+    {"co": "rozhovor", "x": 2.2, "z": 0.55, "r": 0.8, "text": "Sjednat pojistku", "kdo": "jistotova", "uvod": ["Máme pojištění na všechno. Co vás trápí?"], "konec": "Tak zase někdy", "otazky": [["Pojistit se proti koze", "Hotovo. Když vám koza sní svačinu, dostanete lítost v plné výši."], ["Pojistit se proti pondělí", "To je katastrofický balíček. Vyplácí se v úterý."], ["Pojistit se proti strážníkovi", "Proti Klimešovi nepojišťujeme. Ten vás stejně dohoní."], ["Co mě to bude stát?", "Podpis. A klidné spaní. To první chceme my, to druhé dostanete vy."]]},
+    {"co": "drobnost", "x": 4.2, "z": -0.8, "r": 0.95, "text": "Prohlédnout obraz", "zvuk": "tuk", "vety": ["Obraz „Loď před tím“. Vedle visí rám „Loď potom“. Je prázdný.", "Na obraze je klidné moře. Pojištěné.", "Namaloval ho klient, kterému se nic nestalo. Nudou."]},
+    {"co": "kniha", "x": -3.4, "z": 3, "r": 0.85, "text": "Číst leták ze stolku", "nadpis": "Leták CO KDYBY", "barva": "#6a4a8a", "strany": ["CO KDYBY\npřehled našich balíčků\n\nZÁKLAD: co kdyby pršelo\nPLUS: co kdyby pršelo dovnitř\nEXTRA: co kdyby pršely žáby", "ČASTÉ DOTAZY\n\nUž se mi někdy něco stalo?\nTo nám řekněte vy.\n\nProplatíte mi rozbitý hrnek?\nAno, polovinou hrnku.", "VÝLUKY\n\nPojištění se nevztahuje na meteority, tchyně a pátky třináctého. Pátky dvanáctého jsou v ceně."]}
+  ]
+}

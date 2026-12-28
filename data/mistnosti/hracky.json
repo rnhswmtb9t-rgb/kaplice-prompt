@@ -1,0 +1,29 @@
+{
+  "popis": "HRAČKY na náměstí, č. p. 35. Obchod je uvnitř vymyšlený.",
+  "jmeno": "HRAČKY",
+  "dvere": {"x": -47.18, "z": -1.96, "u": -1.45},
+  "rozmer": [11.5, 8.8, -2.4],
+  "lista": "#3f7fb5",
+  "barvy": {"podlaha": "#f0d9a0", "spara": "#d0b070", "stena": "#fdf3df", "pas": "#3f9ab5", "pozadi": "#14242e"},
+  "nabytek": [
+    ["pult", 3.2, -1.4, 0, {"w": 3, "hex": "#d8483a", "hex2": "#f0c545"}], ["regal", -4.2, -4.05, 0, {"w": 2.8, "veci": "krabice", "hex": "#5d9a55", "n": 4}], ["regal", -1.2, -4.05, 0, {"w": 2.6, "veci": "krabice", "hex": "#e0b13f", "n": 4}], ["regal", 3.4, -4.05, 0, {"w": 3.4, "veci": "krabice", "hex": "#d8607c", "n": 4}], ["medved", 5, 1.6, -70], ["koberec", 0.4, 1.4, 0, {"w": 3.4, "d": 2.4, "hex": "#3f7fb5", "hex2": "#f0c545"}], ["kostky", -0.4, 1.2, 15], ["houpaciKun", 1.7, 1.5, -35], ["stolek", -4.4, 1.6, 0, {"hex": "#d8607c"}], ["stolicka", -4.4, 2.4, 0, {"hex": "#3f7fb5"}], ["stolicka", -3.6, 1.6, 90, {"hex": "#5d9a55"}], ["okno", -5.72, 1.4, 90], ["okno", 5.72, -1, -90], ["vlacek", -4.6, -1.4, 0], ["hodiny", 1.1, -4.37, 0, {"y": 2.7}]
+  ],
+  "napisy": [["HRAČKY", 0.2, 3, -4.36, 2.4, 0.4, "#d8483a", "#fff6e0"], ["NESAHAT!\n(dobře, trochu)", 5.71, 2.5, 1.4, 1.9, 0.75, "#fffaf0", "#3f7fb5", -90]],
+  "lide": [
+    {"id": "kostka", "jmeno": "Pan Kostka", "hlas": 175, "x": 3.2, "z": -2.3, "u": 180, "obleceni": {"vrch": "#e0b13f", "vlasy": "#8a5a36", "vous": "bradka", "doplnky": ["motylek"]}, "hlasky": ["Hračky jsou od nula do devadesáti devíti. Pak už jen s doprovodem.", "Medvěd není na prodej. Je tu zaměstnaný.", "Stavebnice chybí jeden dílek. Vždycky. Je to výrobní tajemství."]},
+    {"id": "mala", "jmeno": "Týnka", "hlas": 320, "x": -3.5, "z": 1.62, "u": 90, "obleceni": {"vrch": "#d8607c", "vlasy": "#c98f4a", "strih": "culiky"}, "hlasky": ["Já si jen hraju. Maminka nakupuje už hodinu. Prý hodinky.", "Tenhle medvěd se jmenuje Ferda. Říkal mi to."], "sedi": true, "dal": 1}
+  ],
+  "pozdrav": ["Vítej! Dospělí taky smí. Hlavně dospělí.", "Pojď dál a pozor na vláček, má přednost."],
+  "noc": "V noci hračky ožívají. Tedy pracují. Tedy spí. Zapomeň na to.",
+  "reci": [
+    [["mala", "Pane Kostko, kolik stojí ten nejdražší?"], ["kostka", "Medvěd? Ten stojí celý den."]],
+    [["kostka", "Kdo rozházel puzzle?"], ["mala", "Ferda."], ["kostka", "Medvěd zase mlčí."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": 1.9, "z": -0.45, "r": 0.85, "text": "Zahrát si pexeso", "kdo": "kostka", "komentare": ["Nevadí. Kartičky si taky nepamatují tebe.", "Dobře! Hlava jako sýr PAN DÍRA, ale jede.", "Výborně! Slon by záviděl.", "Tohle je paměť! Kde mám klíče od skladu?"], "popis": {"hra": "pexeso", "nadpis": "Pexeso pana Kostky", "barva": "#8fc0d8", "odmena": [4, 8, 14], "jak": "Otáčej kartičky po dvou a hledej stejné. Čím míň pokusů, tím víc hvězd.", "data": {"paru": 8, "prahy": [26, 19, 14], "veci": ["n-klice", "n-destnik", "n-mic", "n-hodinky", "n-zuby", "n-kytara", "n-kaktus", "n-budik", "n-kachnicka", "n-ksiltovka", "h-helma", "zmrzlina", "jablko", "mrkev", "kulich", "slamak", "motylek", "kvSlunecnice"], "rada": "Klepni na dvě kartičky.", "konec": "Všechny dvojice nalezeny na {kolik} pokusů.", "shoda": ["Dvojice!", "Mám je!", "Tak ty k sobě patří.", "Paráda!"], "vedle": ["Tak tyhle se neznají.", "Skoro. Vlastně vůbec.", "Zapamatuj si, kde byly."]}}, "w": 0.4},
+    {"co": "drobnost", "x": 4.2, "z": 0.9, "r": 0.9, "text": "Obejmout medvěda", "zvuk": "tuk", "vety": ["Medvěd je měkký. Trochu ti položil tlapu na rameno. Nebo ne?", "Voní po cukroví. Kdo tu jí cukroví?", "Objetí za nula mincí. Nejlepší cena ve městě."]},
+    {"co": "drobnost", "x": 1.6, "z": 2.6, "r": 0.8, "text": "Zhoupnout se na koni", "zvuk": "cvak", "vety": ["Hyjé! Kůň zavrzal. Ty taky.", "Jízda vedla na Divoký západ a zpátky.", "Koník je pro děti do třiceti kil. Mlčí, ale trpí."], "odpovi": "mala", "odpoved": "Teď já!"},
+    {"co": "drobnost", "x": -4.4, "z": -0.4, "r": 0.95, "text": "Pustit vláček", "zvuk": "zvonek", "vety": ["Húúú! Vlak odjel na čas. To by chtěly i dráhy.", "Vláček objel kolečko a nic neřekl. Dálkový spoj.", "Vláček zastavil u krabice. Stanice Krabice, přestup na regál."]},
+    {"co": "nabidka", "x": 4.2, "z": -0.45, "r": 1, "text": "Koupit hračku", "nadpis": "Hračky", "polozky": [{"id": "pytlikStesti", "zbozi": "pytlikStesti", "jmeno": "Pytlík PŘEKVÁPKO", "cena": 4, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "shKorunka", "zbozi": "shKorunka", "jmeno": "Papírová koruna", "cena": 12, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "bonbony", "zbozi": "bonbony", "jmeno": "Bonbony MENTOLÍN", "cena": 4, "druh": "", "barva": "", "dousek": [], "konec": ""}], "w": 0.6}
+  ]
+}

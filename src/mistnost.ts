@@ -46,7 +46,7 @@ export class Mistnost extends Podnik {
       const f = CINNOSTI[c.co]; if (!f) throw new Error(`Neznámá činnost: ${c.co}`); const u = f(this, c); this.umi.push({ d: c, u });
       p.misto(c.x, c.z, c.r ?? 1, u.text ?? (() => c.text), () => u.udelej(), c.w, rad(c.otoc)); for (const q of u.dalsi ?? []) p.misto(q.x, q.z, q.r ?? 1, q.text, q.udelej, q.w, rad(q.otoc));
     }
-    p.hotovo(fyzika);
+    p.hotovo(fyzika, true);
   }
 
   // --- pomůcky pro činnosti ---
@@ -60,7 +60,7 @@ export class Mistnost extends Podnik {
   zavriRozhovor() { this.s.rozhovor.zavri(); }
   zaplat(kolik: number) { const { prusvih, ui } = this.s; if (prusvih.mince < kolik) { ui.hlaska(spolecne.chudy.replace('{kolik}', String(kolik)), 4); return false; } prusvih.vydelej(-kolik); this.zvuk(cink); return true; }
   hra(popis: Popis, hotovo?: (v: Vysledek | null) => void) { this.s.hry.otevri(popis, hotovo); }
-  // Karta s obrázky na výběr (barvy kola, pozadí fotek, semínka…)
+  // Karta s obrázky na výběr (barvy kola, pozadí fotek, semínka…). Cenu strhne sama, `udelej` už platit nesmí.
   vyberZ(nadpis: string, veci: NaVyber[], hex = this.lista, stav = '') {
     this.otevreno = true; $('regal').hidden = false; $('regal-mince').textContent = String(this.s.prusvih.mince); $('regal-jmeno').textContent = nadpis; $('regal').style.setProperty('--regal', hex); $('regal-stav').textContent = stav;
     $('regal-zbozi').replaceChildren(...veci.map((n) => { const e = document.createElement('div'), o = document.createElement('img'), j = document.createElement('b'), c = document.createElement('small'), b = document.createElement('button'); e.className = 'zbozi'; e.dataset.id = n.id; o.src = n.obrazek; o.alt = ''; j.textContent = n.jmeno; c.textContent = n.cena ? this.T.cena.replace('{kolik}', String(n.cena)) : spolecne.zdarma; b.textContent = n.tl ?? spolecne.vybrat; b.setAttribute('aria-label', `${b.textContent}: ${n.jmeno}`); b.onclick = () => { if (n.cena && !this.zaplat(n.cena)) return; this.zavri(); n.udelej(); }; e.append(o, j, c, b); return e; }));

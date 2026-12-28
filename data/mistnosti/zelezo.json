@@ -1,0 +1,29 @@
+{
+  "popis": "ŽELEZÁŘSTVÍ v Omlenické. Místo je podle OpenStreetMap, vnitřek a jména jsou vymyšlené.",
+  "jmeno": "ŽELEZÁŘSTVÍ",
+  "dvere": {"x": -710.09, "z": 387.93, "u": -0.67},
+  "rozmer": [11.5, 8.8, -1],
+  "lista": "#8a3a2a",
+  "barvy": {"podlaha": "#94908a", "spara": "#76726c", "stena": "#ece4d2", "pas": "#8a3a2a", "pozadi": "#120f0d"},
+  "nabytek": [
+    ["pult", 2.6, -1.8, 0, {"w": 3.4, "hex": "#5a3a26", "hex2": "#8d9296"}], ["regal", 3, -4.05, 0, {"w": 4.2, "veci": "krabice", "hex": "#6a5a4a", "v": 2.4, "n": 5, "barvy": ["#8a6a44", "#b98a55", "#8a6a44", "#d9b88a"]}], ["naradiZed", -1.4, -4.37, 0, {"w": 3}], ["ponk", -1.4, -3.85, 0, {"bez": 1, "w": 2.4}], ["regal", -4.5, -4.05, 0, {"w": 2, "veci": "plechovky", "hex": "#6a5a4a", "n": 4}], ["regal", -5.4, -0.8, 90, {"w": 3, "veci": "krabice", "hex": "#6a5a4a", "n": 4, "barvy": ["#8d9296", "#b98a55", "#c8553d"]}], ["hadice", -4.6, 2.6, 0], ["zebrik", 5.3, 1, -90], ["bedna", 4.8, 3.2, 0], ["sud", 3.8, 3.5, 0], ["kos", -3.6, 3.8, 0], ["zarivka", -1.4, -0.6, 0, {"w": 2.6}], ["zarivka", 2.8, -0.6, 0, {"w": 2.4}], ["hodiny", 0.6, -4.37, 0, {"y": 2.6}]
+  ],
+  "napisy": [["ŠROUBEK KE ŠROUBKU", 2.8, 2.85, -4.36, 3.4, 0.38, "#8a3a2a", "#ffffff"], ["MÁM DVĚ LEVÉ RUCE?\nMÁME DVA LEVÉ KLÍČE.", 5.71, 2.5, -1.4, 3, 0.7, "#fffaf0", "#8a3a2a", -90]],
+  "lide": [
+    {"id": "matice", "jmeno": "Železář Matička", "hlas": 118, "x": 2.6, "z": -2.7, "u": 180, "obleceni": {"vrch": "#5a6a7a", "vlasy": "#8a8074", "vous": "plnovous", "doplnky": ["brylky", "zastera"]}, "hlasky": ["Šroubek M6? Druhá zásuvka, třetí přihrádka, čtvrtá zleva. Poslepu.", "Dvanáctka klíč je vždycky ta, co chybí.", "Hřebík na kusy, řetěz na metry, rady zdarma."]},
+    {"id": "sroubek2", "jmeno": "Paní Kladívková", "hlas": 225, "x": -2.7, "z": -2.5, "u": 170, "obleceni": {"vrch": "#c8703a", "vlasy": "#6a3a24", "strih": "mikado"}, "hlasky": ["Muž věší obraz. Už třetí den. Vezmu radši lepidlo.", "Potřebuju díru. Vrtačku nechci, jen tu díru."], "dal": 1}
+  ],
+  "pozdrav": ["Zdar! Co se rozbilo?", "Vítejte v železářství. Voní to tu olejem a rozumem."],
+  "noc": "V noci šroubky počítám. Usínám u osmi stovek.",
+  "reci": [
+    [["sroubek2", "Máte hřebík na obraz?"], ["matice", "Jak těžký?"], ["sroubek2", "Obraz, nebo muž?"]],
+    [["matice", "Komu chybí matička?"], ["sroubek2", "Mně ne, ta mi volá denně."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": -0.5, "z": -2.7, "r": 0.95, "text": "Třídit šroubky", "kdo": "matice", "komentare": ["Teď je v každé krabičce všechno. Demokraticky.", "Dobrý základ. Zbytek dotřídím po Vánocích.", "Pěkně! Ani jedna matička nezůstala sama.", "Mistr třídění! Zásuvky zpívají."], "popis": {"hra": "trideni", "nadpis": "Do správné zásuvky", "barva": "#d9b9a5", "odmena": [4, 9, 16], "jak": "Šroubuje se, zatlouká, nebo řeže? Přečti lístek a klepni na správnou zásuvku. Za chybu mizí dvě vteřiny.", "data": {"cas": 45, "prahy": [8, 16, 24], "konec": "Správně roztříděno: {kolik}. Zásuvky se dají zavřít.", "kose": [{"jmeno": "Šroubovat", "barva": "#2f5b86"}, {"jmeno": "Zatloukat", "barva": "#8a5a2a"}, {"jmeno": "Řezat", "barva": "#a8332a"}], "veci": [["Matička osmička", 0], ["Klíč dvanáctka (zázrak!)", 0], ["Křížový šroubovák", 0], ["Vrut do dřeva", 0], ["Hák se závitem", 0], ["Imbus", 0], ["Hřebík stovka", 1], ["Kladivo", 1], ["Skobička", 1], ["Palice", 1], ["Hřebíček na obraz", 1], ["Kolík ke stanu", 1], ["Pila ocaska", 2], ["Pilka na železo", 2], ["Kleště štípačky", 2], ["Nůžky na plech", 2], ["Lupenková pilka", 2], ["Odlamovací nůž", 2]]}}, "w": 1.6},
+    {"co": "hra", "x": 1.6, "z": -0.7, "r": 0.8, "text": "Zkusit zaseknutý zámek", "kdo": "matice", "komentare": ["Zámek jedna, ty nula.", "Povolil! Uvnitř byl klíč. Od něj.", "Hezká práce. Ruce máš z citu, ne z levandule.", "Takhle rychle to neumí ani klíč!"], "popis": {"hra": "trezor", "nadpis": "Zaseklý visák", "barva": "#a9b4bc", "odmena": [5, 10, 16], "jak": "Otáčej kolečkem, a když cvakne a zachvěje se, chvilku drž. Tři cvaknutí a zámek povolí.", "data": {"cas": 75, "prahy": [70, 42, 24], "konec": "Otevřeno za {cas}. Matička ho hned zase zamkl.", "pozde": "Zámek odolal. Matička ho vystaví ve výloze.", "rady": ["Pomalu otáčej. Žluté kapky nahoře ukazují číslo. Poslouchej cvaknutí.", "První povolilo! Teď druhé.", "Poslední. Nedýchej na to."]}}, "w": 0.6},
+    {"co": "rozhovor", "x": 3.6, "z": -0.7, "r": 0.7, "text": "Poradit se se železářem", "kdo": "matice", "uvod": ["Povídej, co se děje."], "konec": "Tak zase někdy", "otazky": [["Kape kohoutek", "Těsnění. Dvě koruny a půl dne nadávání."], ["Vrzají dveře", "Olej do pantů. Nebo si pusť hudbu."], ["Obraz visí křivě", "Nakloň hlavu. Zdarma."]]},
+    {"co": "drobnost", "x": -4.4, "z": -0.8, "r": 0.8, "text": "Zahrabat rukou v hřebících", "zvuk": "cink", "vety": ["Šššššš. Zvuk, za který by se mělo platit.", "V krabici byl jeden zlatý. Aha, mosazný.", "Po ruce zůstal pach dílny. Poctivý."], "w": 1.4, "otoc": 90},
+    {"co": "nabidka", "x": -4.5, "z": -2.8, "r": 1, "text": "Koupit drobnost", "nadpis": "ŽELEZÁŘSTVÍ", "polozky": [{"id": "naplast", "zbozi": "naplast", "jmeno": "Náplast (k hřebíkům)", "cena": 3, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "haliruska", "zbozi": "haliruska", "jmeno": "Matička za haléř", "cena": 1, "druh": "", "barva": "", "dousek": [], "konec": ""}], "w": 0.6}
+  ]
+}

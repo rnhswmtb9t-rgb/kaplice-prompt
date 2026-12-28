@@ -1,0 +1,29 @@
+{
+  "popis": "BARVY A OMÍTKY v Omlenické. Vnitřek a lidé jsou vymyšlení.",
+  "jmeno": "BARVY A OMÍTKY",
+  "dvere": {"x": -669.6, "z": 312.34, "u": 0.56},
+  "rozmer": [12, 9, 0],
+  "lista": "#c8553d",
+  "barvy": {"podlaha": "#a9aeb0", "spara": "#8a9093", "stena": "#f4efe2", "pas": "#5a8ab0", "pozadi": "#13161a"},
+  "nabytek": [
+    ["pult", 3.4, -1.8, 0, {"w": 2.8, "hex": "#5a8ab0", "hex2": "#f0c545"}], ["regal", 4, -4.15, 0, {"w": 3.2, "veci": "plechovky", "hex": "#d5d9dc", "n": 4}], ["regal", 0.6, -4.15, 0, {"w": 3.2, "veci": "plechovky", "hex": "#d5d9dc", "n": 4}], ["regal", -2.8, -4.15, 0, {"w": 3.2, "veci": "plechovky", "hex": "#d5d9dc", "n": 4}], ["ponk", -4.6, -1.2, 90, {"w": 2.4}], ["zebrik", -5.4, 1.6, 90], ["sud", 5.2, 1.4, 0], ["sud", 5.2, 2.3, 0], ["krabice", 5, 3.7, 10], ["krabice", -4.8, 3.5, -10], ["stolek", -1, 0.2, 0], ["zarivka", 0, 0, 0, {"w": 3.6}], ["zarivka", -3.6, -1, 0, {"w": 2}]
+  ],
+  "napisy": [["MÍCHÁME NA POČKÁNÍ", -1, 2.75, -4.46, 3.6, 0.46, "#c8553d", "#ffffff"], ["POZOR,\nMOŽNÁ ČERSTVĚ NATŘENO", 5.96, 2.5, -0.4, 2.9, 0.72, "#f0c545", "#2b2a33", -90]],
+  "lide": [
+    {"id": "odstin", "jmeno": "Míchač Odstín", "hlas": 165, "x": -3.5, "z": -1.2, "u": 90, "obleceni": {"vrch": "#f2f5f6", "vlasy": "#8a5a3a", "pokryvka": "ksiltovka", "barva2": "#f0c545", "doplnky": ["zastera"]}, "hlasky": ["Tahle modrá se jmenuje Malše po dešti.", "Bílá není jen bílá. Mám jich čtrnáct a hádají se.", "Žlutá a modrá dají zelenou. A mně radost."]},
+    {"id": "stetkova", "jmeno": "Paní Štětková", "hlas": 240, "x": 3.4, "z": -2.7, "u": 180, "obleceni": {"vrch": "#5a8ab0", "vlasy": "#c98f4a", "strih": "culik"}, "hlasky": ["Kolik plechovek? Vezměte o jednu víc. Vždycky chybí jedna.", "Váleček na strop, štětec na rohy a noviny na podlahu."]},
+    {"id": "kutilek", "jmeno": "Pan Vzorník", "hlas": 130, "x": 0, "z": -2.3, "u": 175, "obleceni": {"vrch": "#7a8a5a", "vlasy": "#6a5a4a", "vous": "strniste"}, "hlasky": ["Manželka chce „něco mezi broskví a pískem, ale studeněji“.", "Držím vzorník a ztrácím vůli."], "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den! Jaký odstín má váš den?", "Vítejte. Neopírejte se o zeď. Ani o tu druhou."],
+  "noc": "V noci jsou všechny barvy černé. Ušetříme.",
+  "reci": [
+    [["kutilek", "To je broskev, nebo losos?"], ["stetkova", "To je „Ranní meruňka“."], ["kutilek", "Pomoc."]],
+    [["odstin", "Kdo mi sáhl do bílé?"], ["stetkova", "Teď je to slonová kost. Zdražíme."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": -2.6, "z": -0.3, "r": 0.8, "text": "Namíchat odstín", "kdo": "odstin", "komentare": ["Vyšla hnědá. Vždycky vyjde hnědá.", "Skoro! Na garáž dobré.", "Krásně! Oko malíře.", "Přesně! Mám strach, že mi vezmete práci."], "popis": {"hra": "michani", "nadpis": "Trefit odstín", "barva": "#d6d0e0", "odmena": [5, 10, 16], "jak": "Zákazník přinesl vzorek. Přidávej kapky barev do kbelíku, až bude odstín stejný, a pak dej Hotovo.", "data": {"recepty": [["Ranní meruňka", [1, 2, 0, 2, 0]], ["Kaplická tráva", [0, 3, 1, 0, 0]], ["Malše po dešti", [0, 1, 3, 2, 0]], ["Růžový dům", [1, 0, 0, 3, 0]], ["Cihla u kovárny", [3, 1, 0, 0, 1]], ["Šeřík u školy", [1, 0, 1, 3, 0]], ["Myslivecká zelená", [0, 2, 2, 0, 1]], ["Pomeranč z bedny", [1, 2, 0, 0, 0]], ["Holubí šeď", [0, 0, 1, 3, 1]]], "kol": 4, "prahy": [5, 8, 11], "konec": "Body za přesnost: {kolik} z {z}. Kbelíky jsou prázdné, zástěra plná.", "rada": "Klepáním přidávej kapky. Čím blíž vzorku, tím líp.", "hodnoceni": ["To je jiná barva i jiný pokoj.", "Z dálky by to šlo.", "Skoro k nerozeznání!", "Přesně ono!"], "hotovo": "Hotovo!", "vylit": "Vylít kbelík"}}, "w": 0.8},
+    {"co": "lak", "x": 2.7, "z": -0.8, "w": 0.8, "r": 0.9, "text": "Přelakovat auto", "kdo": "stetkova", "cena": 20, "motorka": [4.3, -0.8], "textMotorka": "Přelakovat motorku", "nadpis": {"auto": "Jakou barvu na auto?", "motorka": "Jakou barvu na motorku?"}, "mas": "Tuhle máš", "lakovat": "Nalakovat", "barvy": [["#4d97b8", "Malše"], ["#f07f1a", "Oranžová KOTLINA"], ["#c8322a", "Hasičská"], ["#f0c22e", "Hořčice"], ["#3f8a4a", "Lesní"], ["#2b2d33", "Uhel"], ["#f2efe6", "Smetana"], ["#e07aa0", "Růžový dům"], ["#6a4a9a", "Švestka"], ["#8fd0c0", "Koupaliště"]], "hotovo": ["Hotovo! Dvě vrstvy a jedna moucha.", "Lesklé jako nové. Venku se podívejte, stojí tam, kde jste ho nechali.", "Zaschne do večera. Zatím se neopírejte."]},
+    {"co": "drobnost", "x": 0.1, "z": -1.2, "r": 0.7, "text": "Poradit s odstínem", "zvuk": "tuk", "vety": ["„Broskev!“ „Vážně?“ „Ne, ale ať už to máme za sebou.“", "Prst ukázal naslepo. Pan Vzorník plakal úlevou.", "„A co kdybyste nechali zeď zdí?“ Pan Vzorník tě objal."], "kdo": "kutilek"},
+    {"co": "drobnost", "x": 4.2, "z": 1.9, "r": 0.8, "text": "Zaklepat na sudy", "zvuk": "bouch", "vety": ["Bum. Plný. Bum. Taky plný. Bílé je dost pro celé město.", "Ze sudu vykoukla bublina a rozmyslela si to."]}
+  ]
+}

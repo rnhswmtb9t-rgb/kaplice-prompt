@@ -65,7 +65,7 @@ if (['vnitrky', 'podniky', 'bar', 'hospoda', 'kino', 'procedury', 'strih', 'mark
   if (MIST.length) { over(!chyby.length, `konzole bez chyb ${chyby.join(' | ')}`); await prohlizec.close(); process.exit(spatne ? 1 : 0); }
   if (cast !== 'vnitrky' && !MIST.length) {
     const klik = async (re) => { const je = await napis(re); if (je) await p.tap('#dvere-tl'); return je; }, v = (f) => p.evaluate(f), volno = () => v(() => hra.fyzika.jeVolno(hra.h.poloha.x, hra.h.poloha.y + 0.05, hra.h.poloha.z));
-    const vstavani = () => v(() => { const q = hra.vnitrky.uvnitr, { h, fyzika } = hra; return q.pokoj.mista.filter((m) => m.r === 0.95 && /edn|osad/.test(m.text() ?? '')).map((m) => { m.udelej(); q.vstan(); return fyzika.jeVolno(h.poloha.x, h.poloha.y + 0.05, h.poloha.z) && h.poloha.y > 399.9; }); });
+    const vstavani = () => v(() => { const q = hra.vnitrky.uvnitr, { h, fyzika } = hra; return q.pokoj.mista.filter((m) => m.r === 1.1 && /edn|osad/.test(m.text() ?? '')).map((m) => { m.udelej(); q.vstan(); return fyzika.jeVolno(h.poloha.x, h.poloha.y + 0.05, h.poloha.z) && h.poloha.y > 399.9; }); });
     const mistnost = async (id) => { const r = await v(ROBOT), s = await vstavani(); over(!r.ven && !r.zasekl && r.poli > 4 && s.every(Boolean), `${id}: robot prošel ${r.poli} míst, vstát jde ze všech ${s.length} míst ${r.zasekl}`); };
     if (cast === 'podniky') {
     // hotel: pokoj, výtah, spaní
@@ -145,7 +145,7 @@ if (['vnitrky', 'podniky', 'bar', 'hospoda', 'kino', 'procedury', 'strih', 'mark
   await p.evaluate(() => { hra.vnitrky.venHned(); hra.prusvih.mince = 20; hra.vnitrky.vejdiHned('kavarna'); }); await jdi(-2.3, -1.5); await napis('Objednat'); await p.tap('#dvere-tl'); await kousek('#regal'); await p.tap('.zbozi[data-id=espreso] button'); s = await stav(); over(s.mince === 14, 'káva je zaplacená');
   await jdi(-0.7, 1.2); await napis('Posadit'); await p.tap('#dvere-tl'); over(await napis('Upít'), 'v kavárně se dá posadit'); await p.tap('#dvere-tl'); await cekej(1500); await p.tap('#dvere-tl'); await cekej(300); over(await p.evaluate(() => !hra.vnitrky.uvnitr.ma && hra.h.bonus > 20), 'káva je dopitá a nohy běží rychleji'); await p.tap('#vstat-tl'); await cekej(300);
   over(await p.evaluate(() => { const { h, vnitrky, fyzika } = hra; return !vnitrky.uvnitr.sedi && fyzika.jeVolno(h.poloha.x, h.poloha.y + 0.05, h.poloha.z); }), 'ze židle se dá vstát na volné místo');
-  const vstavani = await p.evaluate(() => { const v = hra.vnitrky.uvnitr, { h, fyzika } = hra; return v.pokoj.mista.filter((m) => m.r === 0.95).map((m) => { m.udelej(); v.vstan(); return fyzika.jeVolno(h.poloha.x, h.poloha.y + 0.05, h.poloha.z); }); }); over(vstavani.length === 4 && vstavani.every(Boolean), `vstát jde ze všech ${vstavani.length} míst`);
+  const vstavani = await p.evaluate(() => { const v = hra.vnitrky.uvnitr, { h, fyzika } = hra; return v.pokoj.mista.filter((m) => m.r === 1.1 && /edn|osad/.test(m.text() ?? "")).map((m) => { m.udelej(); v.vstan(); return fyzika.jeVolno(h.poloha.x, h.poloha.y + 0.05, h.poloha.z); }); }); over(vstavani.length === 4 && vstavani.every(Boolean), `vstát jde ze všech ${vstavani.length} míst`);
   const ulozeno = await p.evaluate(() => { dispatchEvent(new Event('pagehide')); return JSON.parse(localStorage.getItem('kaplice-poloha')); }); over(Math.hypot(ulozeno.x - 58.2, ulozeno.z - 61.7) < 0.1, 'po zavření hry uvnitř se příště začne před dveřmi');
   }
 } else if (cast === 'koza' || cast === 'liga' || cast === 'svetlo' || cast === 'svatba') {

@@ -1,0 +1,35 @@
+{
+  "popis": "HOSPODA u kostela s kuželnou. Vnitřek i lidé jsou vymyšlení.",
+  "jmeno": "Hospoda NA KUŽELKÁCH",
+  "dvere": {"x": 160.9, "z": -8.7, "u": -1.32},
+  "rozmer": [15, 11, -3],
+  "lista": "#6a3a22",
+  "barvy": {"podlaha": "#8a6240", "spara": "#684729", "stena": "#e8d7b4", "pas": "#5a3a26", "pozadi": "#130c07"},
+  "nabytek": [
+    ["kuzelnaDraha", 5.2, -1.6, 0, {"d": 7.2}], ["kouleStojan", 3.5, 1.6, 90], ["pult", -3.4, -3.2, 0, {"w": 4.6, "hex": "#6a4a30", "hex2": "#c99a5a"}], ["regal", -3.4, -5.15, 0, {"w": 4, "veci": "sklenice", "hex": "#5a3a22", "n": 4}], ["sud", -0.4, -3.2, 0], ["sudLezici", 0.6, -4.8, 0], ["stul", -5.4, -0.4, 0, {"w": 1.7, "d": 0.9}], ["lavice", -5.4, 0.5, 0, {"w": 1.7}], ["zidle", -5.4, -1.2, 180], ["stul", -5.4, 2.9, 0, {"w": 1.7, "d": 0.9}], ["lavice", -5.4, 3.8, 0, {"w": 1.7}], ["zidle", -5.4, 2.1, 180], ["stul", 0.2, 0.6, 0, {"w": 1.7, "d": 0.9}], ["zidle", -0.3, 1.45, 0], ["zidle", 0.7, 1.45, 0], ["zidle", 0.2, -0.2, 180], ["lampa", -5.4, -0.4, 0], ["lampa", -5.4, 2.9, 0], ["lampa", 0.2, 0.6, 0], ["lampa", -3.4, -1.4, 0], ["obraz", -7.47, 1.2, 90, {"w": 1.4}], ["okno", -7.47, -2.4, 90], ["hodiny", -0.4, -5.47, 0, {"y": 2.5}], ["vesak", 1.6, 4.7, 0], ["kytka", -7, 4.9, 0]
+  ],
+  "napisy": [["DEVĚT A DOMŮ", 5.2, 2.5, -5.46, 2.8, 0.46, "#6a3a22", "#ffe9b0"], ["NA KUŽELKÁCH", -3.4, 2.72, -5.46, 3, 0.42, "#5a3a22", "#ffe9b0"], ["REKORD: 29 BODŮ\nDRŽÍ: NIKDO NEVÍ", 7.46, 2.5, 1.6, 2.4, 0.72, "#2f3b34", "#f3f0e2", -90]],
+  "lide": [
+    {"id": "kuzelnik", "jmeno": "Hospodský Kužel", "hlas": 120, "x": -3.6, "z": -4.1, "u": 180, "obleceni": {"vrch": "#7a3a2a", "vlasy": "#8a7f74", "strih": "plesata", "vous": "plnovous", "doplnky": ["zastera"]}, "hlasky": ["Pivo, limo, kuželky. V tomhle pořadí se to nedoporučuje.", "Devět kuželek stojí. Desátej jsem já a taky už jen tak tak.", "Kdo shodí všechny, může si je i postavit."]},
+    {"id": "koulova", "jmeno": "Paní Koulová", "hlas": 235, "x": 3.3, "z": -0.2, "u": 150, "obleceni": {"vrch": "#5d7a9a", "vlasy": "#c98f4a", "strih": "culik"}, "hlasky": ["Hážu od čtyřiašedesátého. Koule už mě poslouchá, muž ne.", "Rovně hodit umí každej. Schválně křivě, to je umění."], "dal": 1},
+    {"id": "stamgast1", "jmeno": "Strejda Pěna", "hlas": 110, "x": -5.4, "z": -1.18, "u": 180, "obleceni": {"vrch": "#6a7a5a", "vlasy": "#b5aea2", "vous": "knir", "pokryvka": "ksiltovka"}, "hlasky": ["Já jsem tu jen na jedno. Od čtvrtka.", "Kdysi jsem hodil devítku. Ptej se kohokoli. Všichni zapomněli."], "sedi": true, "dal": 1}
+  ],
+  "pozdrav": ["Nazdar! Hodit, nebo sednout?", "Vítej Na Kuželkách. Hluk je normální, ticho je podezřelé."],
+  "noc": "V noci kuželky spí. Jen je nevzbuď.",
+  "reci": [
+    [["koulova", "Kuželi, zase padla sama!"], ["kuzelnik", "To dělá ta vlhkost."]],
+    [["stamgast1", "Kdysi jsem hodil devítku."], ["koulova", "To byl telefon."]]
+  ],
+  "nabidka": [
+    {"id": "desitka", "jmeno": "Pivo HABADĚJ, desítka", "cena": 4, "druh": "pullitr", "barva": "#e0a93a", "dousek": ["Studené.", "Pěna drží jako beton.", "Do poloviny a zpátky."], "konec": "Prázdno. Kuželky se teď hýbou samy.", "alko": true, "pena": true},
+    {"id": "limoK", "jmeno": "Malinovka z kohoutku", "cena": 3, "druh": "sklenice", "barva": "#c8405a", "dousek": ["Sladká, že brnkne."], "konec": "Dopito. Ruka klidná."},
+    {"id": "utopenec", "jmeno": "Utopenec s cibulí", "cena": 5, "druh": "talir", "barva": "#c8705a", "dousek": ["Kyselý, pálivý, náš.", "Chleba k tomu."], "konec": "Zbyla cibule. Ta počká.", "barva2": "#f0ead8"},
+    {"id": "burty", "jmeno": "Buřty na pivě", "cena": 6, "druh": "talir", "barva": "#b5563a", "dousek": ["Pára až k lampě.", "Omáčka jako od babičky."], "konec": "Vytřeno chlebem.", "barva2": "#e0a93a", "teply": true}
+  ],
+  "objednat": {"x": -3.4, "z": -2.2, "w": 2},
+  "cinnosti": [
+    {"co": "hra", "x": 5.2, "z": 3, "r": 1.1, "text": "Hodit kuželky", "kdo": "koulova", "komentare": ["Koule má dneska vlastní hlavu.", "No vida, pár jich spadlo dobrovolně.", "Pěkná muška! Hážeš skoro jako já po obědě.", "DEVÍTKA! Dneska platí strejda Pěna. Zítra."], "popis": {"hra": "kuzelky", "nadpis": "Devět a domů", "barva": "#d9b98a", "odmena": [5, 10, 17], "jak": "První klepnutí zastaví kouli, druhé vybere směr. Tři kola, v každém dva hody. Kdo shodí všech devět napoprvé, má dva body navíc.", "data": {"kol": 3, "prahy": [9, 16, 22], "konec": "Celkem {kolik} bodů. Kuželky si jdou lehnout.", "rada": ["Klepni, až bude koule na správném místě.", "A teď směr!"], "vse": ["DEVÍTKA!", "VŠECHNY!", "ČISTÝ STŮL!"], "nic": ["Do žlábku.", "Kuželky se smějí.", "Koule šla na procházku."], "kus": "Dole: {kolik}"}}, "w": 1},
+    {"co": "drobnost", "x": 2.7, "z": 1.7, "r": 0.8, "text": "Potěžkat kouli", "zvuk": "bouch", "vety": ["Těžká jako pondělí.", "Koule je hladká a trochu se tě bojí.", "Tahle je pro leváky. Na tu nesahej, brečela by."]},
+    {"co": "rozhovor", "x": -5.4, "z": 1.2, "r": 0.8, "text": "Přisednout ke strejdovi", "kdo": "stamgast1", "uvod": ["Sedni, mládí. Vyprávím jen pravdu. Většinou."], "konec": "Tak zase někdy", "otazky": [["Jak hodit devítku?", "Dej kouli kousek od středu a miř na první kuželku z boku. Rovně doprostřed zbydou dvě v rohu a smějou se."], ["Co je dneska za den?", "Hrací."], ["Kde se dá hrát ještě?", "Šipky v HAFANDĚ, fotbálek U ŽÍZNIVÉ KOZY, karty U KOTLE. Mám to jako kolečko."]]}
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "popis": "Kdo sedává na lavičkách a o čem si povídá. Všichni jsou vymyšlení. Řádky dialogu se střídají, začíná první.",
+  "dvojice": [
+    { "lide": [ { "vrch": "#7a6a94", "vlasy": "#e4e0d8", "strih": "drdol", "kalhoty": "sukne", "spodek": "#5a5060" }, { "vrch": "#5f7352", "vlasy": "#cfcac0", "vous": "knir", "pokryvka": "ksiltovka", "barva2": "#6a5f4a" } ],
+      "reci": [
+        ["Pamatuješ, jak tu nebyly lavičky?", "Pamatuju. Seděli jsme na zemi. A bylo nám dvacet."],
+        ["Holubi dneska chodí pěšky.", "Šetří. Taky mají dražší zrní."],
+        ["Doktor říkal, že mám víc chodit.", "Tak proč sedíme?", "Chodila jsem sem."],
+        ["Kolik je hodin?", "Akorát. Ještě chvilku."],
+        ["Co bude k obědu?", "To, co zbylo od včerejška.", "Včera jsme měli to, co zbylo předevčírem."]
+      ] },
+    { "lide": [ { "vrch": "#d8703a", "vlasy": "#2c2622", "strih": "culik", "spodek": "#2f4a6a" }, { "vrch": "#2f7f8a", "vlasy": "#b9803f", "strih": "mikado", "spodek": "#3a3a44" } ],
+      "reci": [
+        ["Napsal mi!", "Co?", "„Ok.“", "To je vážný."],
+        ["Jdeme na matchu?", "Jdeme. Chutná to sice jako louka, ale fotí se to krásně."],
+        ["Viděla jsi tu kozu?", "Kterou kozu?", "Tak nic. Asi se mi to zdálo."],
+        ["Zítra začnu běhat.", "To jsi říkala včera.", "Včera to byla pravda taky."],
+        ["Hele, na nás kouká holub.", "Nedívej se. Bude chtít rohlík."]
+      ] },
+    { "lide": [ { "vrch": "#3a4a5c", "vlasy": "#4a3a2c", "vous": "plnovous", "spodek": "#4a4034" }, { "vrch": "#a8342c", "vlasy": "#6a4a30", "pokryvka": "ksiltovka", "barva2": "#2f3b46", "vous": "strniste" } ],
+      "reci": [
+        ["V neděli hraje Sparťák.", "Doma?", "Doma. Takže nevím, jestli vyhrajeme, ale párek bude."],
+        ["To byl ale fofr, ten na tom kole.", "Který?", "Ty. Teda on. Jeden z vás."],
+        ["Auto mi zase nechytá.", "Zkus ho pozdravit. Mně to na manželku funguje."],
+        ["Jdeme na jedno?", "Na jedno.", "To jsme říkali i v pátek."],
+        ["Na Blančáku prej zase svítilo.", "To byl měsíc.", "Blikal."]
+      ] },
+    { "lide": [ { "vrch": "#e0b549", "vlasy": "#8c3b22", "strih": "kudrny", "spodek": "#5d4a6a" }, { "vrch": "#8fb08a", "vlasy": "#1f1c1c", "spodek": "#54493f" } ],
+      "reci": [
+        ["Ten nový burger je do nebe.", "Do nebe je i cena?", "Ne, ta je do kapsy."],
+        ["Co to máš?", "Knížku.", "A kde se to zapíná?"],
+        ["Kašna dneska nějak šumí.", "Vyprávět by mohla.", "Radši ať nevypráví."],
+        ["Můžu se tě na něco zeptat?", "No?", "Už jsem se zeptal. Díky."],
+        ["Kdyby Kaplice měla moře…", "Tak by v něm byla studená voda a fronta na párek."]
+      ] }
+  ],
+  "uskok": ["Hej! Tady se sedí!", "Lavička není rampa!", "Ještě že jsme vstali!"]
+}

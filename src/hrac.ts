@@ -84,6 +84,11 @@ export class Hrac {
     const ujeto = Math.hypot(this.poloha.x - this.minula.x, this.poloha.z - this.minula.z) / dt;
     this.rychlost += (ujeto - this.rychlost) * Math.min(1, dt * 14);
     this.marne = sila > 0.4 && ujeto < 0.25 && !o.kolik ? this.marne + dt : 0;
+    // Pojistka proti zaseknutí o hranu: když se tlačí a nejde to, ale kousek šikmo dopředu je volno, postava se tam posune.
+    if (this.marne > 0.35 && this.naZemi && !this.plave) for (const u of [0, 0.5, -0.5, 1, -1]) {
+      const c = Math.cos(u) * 0.1 / sila, n = Math.sin(u) * 0.1 / sila, x = this.poloha.x + smer.x * c - smer.z * n, z = this.poloha.z + smer.z * c + smer.x * n; if (!this.fyzika.jeVolno(x, this.poloha.y + 0.02, z)) continue;
+      this.poloha.x = x; this.poloha.z = z; this.marne = 0; break;
+    }
     if (sila > 0.05) {
       const rozdil = Math.atan2(-smer.x, -smer.z) - this.natoceni;
       this.natoceni += Math.atan2(Math.sin(rozdil), Math.cos(rozdil)) * Math.min(1, dt * 13);

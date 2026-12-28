@@ -1,0 +1,30 @@
+{
+  "popis": "PEKÁRNA na náměstí. Místo je podle OpenStreetMap, vnitřek, jména a zboží jsou vymyšlené.",
+  "jmeno": "PEKÁRNA",
+  "dvere": {"x": -29.86, "z": 28.81, "u": 0.17},
+  "posun": [2, 0],
+  "rozmer": [11, 8.6, 2],
+  "lista": "#b5652a",
+  "barvy": {"podlaha": "#c99a66", "spara": "#a67a4a", "stena": "#fbf0dc", "pas": "#e0a35a", "pozadi": "#1c130b"},
+  "nabytek": [
+    ["pult", 0.6, -1.8, 0, {"w": 2.4, "hex": "#b5652a", "hex2": "#fff3df"}], ["vitrina", 3.4, -1.8, 0, {"w": 2.8, "veci": "zakusky"}], ["regal", 3.2, -3.95, 0, {"w": 3.6, "veci": "chleba", "hex": "#a8744a", "n": 4}], ["regal", -0.2, -3.95, 0, {"w": 2.6, "veci": "chleba", "hex": "#a8744a", "n": 4}], ["pec", -3.9, -3.3, 0], ["ponk", -4.3, -0.4, 90, {"bez": 1, "w": 2}], ["stolek", -3.2, 2.6, 0], ["zidle", -4, 2.6, -90], ["zidle", -2.4, 2.6, 90], ["lampa", 0.6, 0.2, 0], ["lampa", 3.4, 0.2, 0], ["lampa", -3.2, 2.6, 0], ["kytka", 4.9, 3.7, 0]
+  ],
+  "napisy": [["VŮNĚ ZDARMA", 3.2, 2.72, -4.26, 2.8, 0.44, "#b5652a", "#fff3df"], ["VSTÁVÁME VE TŘI,\nABY VY NE", -5.46, 2.5, 2, 2.4, 0.72, "#fffaf0", "#7a3a1c", 90]],
+  "lide": [
+    {"id": "bochnik", "jmeno": "Pekař Bochník", "hlas": 125, "x": 0.6, "z": -2.7, "u": 180, "obleceni": {"vrch": "#fbf7ee", "vlasy": "#7a5236", "vous": "knir", "pokryvka": "kuchar", "doplnky": ["zastera"]}, "hlasky": ["Těsto se musí nechat odpočinout. Já ne.", "Kváskovi je dvanáct let. Příští rok jde do školy.", "Křupe? Tak je živý."]},
+    {"id": "makova", "jmeno": "Paní Maková", "hlas": 240, "x": -3.1, "z": -1.7, "u": 160, "obleceni": {"vrch": "#e0a35a", "vlasy": "#a8653a", "strih": "drdol", "doplnky": ["zastera"]}, "hlasky": ["Sypu mák. A občas i vtipy.", "Koláče počítám na tucty, zákazníky na úsměvy."]}
+  ],
+  "pozdrav": ["Dobré ráno! U nás je ráno pořád.", "Vítejte. Ještě horké, opatrně na prsty."],
+  "noc": "Teď se teprve peče. Zítřek voní už dneska.",
+  "reci": [
+    [["bochnik", "Paní Maková, kde je ten koláč?"], ["makova", "Kontrolovala jsem kvalitu."], ["bochnik", "Celý?"]],
+    [["makova", "Kvásek zase vylezl."], ["bochnik", "Volnost mu nesmíme brát."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": -3.7, "z": -2.0, "r": 0.95, "text": "Upéct várku", "kdo": "bochnik", "komentare": ["Uhlí. Hezké, ale v kamnech ho máme dost.", "Zdola tmavší, shora světlejší. Jako dovolená.", "Zlatá kůrka! Tohle se prodá do sedmi.", "Dokonalé! Kvásek by plakal štěstím."], "popis": {"hra": "teplota", "nadpis": "Ranní várka", "barva": "#f0cf9a", "odmena": [5, 10, 16], "jak": "Drž prst a pec se rozpálí, pusť a zchladne. Udržuj teplotu v zeleném poli, každé pečivo chce jinou.", "data": {"cas": 12, "prahy": [0.35, 0.55, 0.74], "konec": "Teplota seděla na {kolik} %. Křup!", "faze": [{"jmeno": "Chleba", "stred": 0.78, "sirka": 0.2, "rada": "Chleba má rád pořádný žár."}, {"jmeno": "Rohlíky", "stred": 0.6, "sirka": 0.19, "rada": "Uber, ať zůstanou nadýchané."}, {"jmeno": "Koláče", "stred": 0.42, "sirka": 0.21, "rada": "A teď jemně. Tvaroh je citlivka."}]}}, "w": 0.8},
+    {"co": "nabidka", "x": 2.6, "z": -0.7, "r": 1, "text": "Koupit pečivo", "nadpis": "PEKÁRNA", "polozky": [{"id": "rohlik", "zbozi": "rohlik", "jmeno": "Rohlík KŘUPAN", "cena": 1, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "chleba", "zbozi": "chleba", "jmeno": "Chleba PECEN", "cena": 6, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "kolac", "zbozi": "kolac", "jmeno": "Koláč s tvarohem", "cena": 4, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "cokolada", "zbozi": "cokolada", "jmeno": "Čokoláda POLEDNÍ", "cena": 6, "druh": "", "barva": "", "dousek": [], "konec": ""}], "w": 2},
+    {"co": "drobnost", "x": -0.2, "z": -0.75, "r": 0.7, "text": "Přivonět", "zvuk": "svist", "vety": ["Máslo. Skořice. Neděle.", "Vůně tě zvedla o dva centimetry.", "Žaludek zabručel. Bochník přikývl."], "odpovi": "bochnik", "odpoved": "To je vývěsní štít. Lepší nemám."},
+    {"co": "drobnost", "x": -3.4, "z": 0.4, "r": 0.8, "text": "Zadělat těsto", "zvuk": "tuk", "vety": ["Lepí se to na prsty, na zástěru i na strop.", "Těsto řeklo „pfff“. To je dobře.", "Uplácal se bochník. Trochu ti je podobný."], "kdo": "makova"},
+    {"co": "rozhovor", "x": 1.5, "z": -0.7, "r": 0.6, "text": "Zeptat se pekaře", "kdo": "bochnik", "uvod": ["Ptejte se, mám čtyři minuty do dalšího plechu."], "konec": "Tak zase někdy", "otazky": [["V kolik vstáváte?", "Ve tři. Potkávám ty, co jdou teprve spát."], ["Jaké je tajemství chleba?", "Mouka, voda, sůl a nespěchat. To poslední se nedá koupit."], ["Proč má kobliha díru?", "Ta naše nemá. To je urážka."]]}
+  ]
+}

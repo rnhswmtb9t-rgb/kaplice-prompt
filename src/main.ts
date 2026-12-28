@@ -23,6 +23,7 @@ import { Hrac } from './hrac';
 import { Jizda } from './jizda';
 import { Kamera } from './kamera';
 import { Cakance } from './cakance';
+import { Stopy } from './stopy';
 import { nastavPohled } from './vidi';
 import { Kasna } from './kasna';
 import { Ladeni } from './ladeni';
@@ -39,7 +40,7 @@ import { HODINY, KVALITA, nactiVolby } from './nastaveni';
 import { Nastroje } from './nastroje';
 import { Obloha } from './obloha';
 import { Ovladani } from './ovladani';
-import { Postava } from './postava';
+import { Postava, promluv } from './postava';
 import dataPozar from '../data/pozar.json';
 import { Pozar } from './pozar';
 import { Predmety } from './predmety';
@@ -62,12 +63,15 @@ import { spolecne, upecSvetloLamp } from './svetlo';
 import { Telefon } from './telefon';
 import { nactiModely } from './modely';
 import { nastavAuta, parkoviste } from './auta';
+import { nastavStroje } from './stroje';
 import { nastavTvary } from './postava-tvary';
 import { nactiListi, nactiTravu } from './stromy';
 import { Vzhled } from './vzhled';
 import { DVERE, Vnitrky } from './vnitrky';
 import type { Typ, Vozidlo } from './vozidlo';
 import { Zrcadlo } from './zrcadlo';
+import { Zvirata } from './zvirata';
+import { Lavicky } from './lavicky';
 import { motor } from './zvuky';
 
 const ULOZENI = 'kaplice-poloha', KROK = 1 / 60;
@@ -88,11 +92,12 @@ async function spust() {
   kreslic.info.autoReset = false;         // počítáme dohromady obraz i stíny
   const scena = new THREE.Scene(), obloha = new Obloha(scena);
 
-  const [mapa, chodniky, modely] = await Promise.all([Mapa.nacti((c) => ui.nacteno(c * 0.75)), Chodniky.nacti(), nactiModely()]); nastavTvary(modely); nastavAuta(modely);
+  const [mapa, chodniky, modely] = await Promise.all([Mapa.nacti((c) => ui.nacteno(c * 0.75)), Chodniky.nacti(), nactiModely()]); nastavTvary(modely); nastavAuta(modely); nastavStroje(modely);
   mapa.povrch = vyskaDrahy; upecSvetloLamp(mapa);
+  let zelene: (x: number, z: number) => boolean = () => false;      // je tu tráva? (doplní se, až se stáhne nový vzhled)
   const mesto = new Mesto(mapa), rozsev = new Rozsev(mapa); scena.add(mesto.skupina, rozsev.skupina, postavCedule(mapa)); ui.nacteno(0.85);
   const vzhled = new Vzhled(), aniz = Math.min(2, kreslic.capabilities.getMaxAnisotropy());      // nový vzhled se stahuje na pozadí, než dorazí, platí původní
-  void Promise.all([vzhled.nacti(mapa, aniz), nactiTravu(), nactiListi(aniz), obloha.nactiMraky()]).then(([, roste]) => { rozsev.pridejNove(modely, roste, mapa); vzhled.hotovo = true; }).catch((e) => console.warn('Nový vzhled se nenačetl', e));
+  void Promise.all([vzhled.nacti(mapa, aniz), nactiTravu(), nactiListi(aniz), obloha.nactiMraky()]).then(([, roste]) => { zelene = roste; rozsev.pridejNove(modely, roste, mapa); vzhled.hotovo = true; }).catch((e) => console.warn('Nový vzhled se nenačetl', e));
   const fyzika = new Fyzika(mapa, mesto.tvary); await fyzika.spust();
   const h = new Hrac(mapa, fyzika), kamera = new Kamera(fyzika, mapa), postava = new Postava(), prolet = new Prolet(); postava.pridejDo(scena);
   const graf = new Graf(mapa), chodci = new Chodci(mapa, fyzika, chodniky), predmety = new Predmety(mapa, rozsev), prusvih = new Prusvih(mapa, fyzika, graf, scena);
@@ -101,6 +106,9 @@ async function spust() {
   const rekord = new RekordPlacu(mapa), bistro = new Bistro(mapa, fyzika), lazne = new Lazne(mapa), vedeni = new Vedeni(mapa, fyzika); scena.add(vedeni.skupina, rekord.skupina, bistro.skupina, lazne.skupina);
   const kotlina = new Kotlina(mapa, fyzika, ui, () => volby.zvuky); scena.add(kotlina.skupina); const helma = dil(tvarHelmy('#f07f1a')); postava.naHlavu(helma);
   const cakance = new Cakance(); scena.add(cakance.skupina);
+  const stopy = new Stopy(mapa, cakance, (x, z) => vKotline(x, z) || zelene(x, z)); scena.add(stopy.skupina); kotlina.jezdci.prasi = (x, y, z) => stopy.oblak(x, y, z, 'hlina', 1.2, 0.8);
+  const zvirata = new Zvirata(mapa, fyzika, chodci, (x, z) => zelene(x, z)); scena.add(zvirata.skupina);
+  const lavicky = new Lavicky(scena, predmety, (x, z) => mapa.vyska(x, z)); ui.priBubline = (kde, cas) => promluv(kde, cas);
   const zrcadlo = new Zrcadlo(scena, mesto.skupina, [mesto.skupina, rozsev.skupina, jerab.skupina, kasna.skupina, pruceli.skupina]);
 
   let hraje = false;                       // false = běží úvod nebo prolet
@@ -132,7 +140,7 @@ async function spust() {
   };
   const pouzijKvalitu = () => {
     const k = uroven();
-    nastavDohled(); mesto.jemnyTeren = k.teren; mesto.drobnosti = k.drobnosti; rozsev.blizko = k.stromyBlizko; rozsev.daleko = k.stromyDaleko; rozsev.travaDo = k.trava; chodci.pocet = k.chodci;
+    nastavDohled(); mesto.jemnyTeren = k.teren; mesto.drobnosti = k.drobnosti; rozsev.blizko = k.stromyBlizko; rozsev.daleko = k.stromyDaleko; rozsev.travaDo = k.trava; chodci.pocet = k.chodci; zvirata.mnozstvi = k.chodci > 12 ? 1 : 0.5; lavicky.najednou = k.chodci > 12 ? 2 : k.chodci > 7 ? 1 : 0;
     obloha.nastavStiny(k.stin, k.dosahStinu); spolecne.uJemne.value = k.jemne; vzhled.nastav(volby.kvalita === 'auto' && auto === 'uspora' ? 0 : 1);
     velikost(); rozsev.obnov(kamera.oko, true);
   };
@@ -163,6 +171,7 @@ async function spust() {
     zmena: () => { pouzijVolby(); const k = JSON.stringify(volby.kvalita); if (k !== minulaKvalita) { minulaKvalita = k; auto = 'stredni'; smiZvysit = true; pouzijKvalitu(); } },
   });
   const vic = { chodniky, obloha } as Vic, mise = new Mise({ mapa, fyzika, graf, h, jizda, prusvih, ui, scena, postava, kamera, vibruj, zvuky: () => volby.zvuky, vic });
+  mise.rozhovor.priPsani = () => promluv(h.poloha, 0.15, postava, 4);      // kdo zrovna mluví v rozhovoru, hýbe pusou
   const lide = new Lide({ mapa, fyzika, graf, h, jizda, prusvih, ui, scena, postava, kamera, vibruj, zvuky: () => volby.zvuky, mise, chodci, obloha, naHrbitove, vic });
   const nastroje = new Nastroje({ mapa, fyzika, h, jizda, prusvih, ui, scena, postava, kamera, chodci, lide, obloha, naHrbitove, vibruj, zvuky: () => volby.zvuky });
   Object.assign(vic, { lide, nastroje, rozhovor: mise.rozhovor, zahradka: mise.zahradka, majak: mise.majak, mise });
@@ -223,7 +232,7 @@ async function spust() {
       }
       const a = jizda.aktivni?.v ?? null;
       for (const c of chodci.obnov(dt, h.poloha.x, h.poloha.z, a ?? (pozar.vuz as Vozidlo | null))) { if (!a) continue; prusvih.pridej(12); ui.bublina(textyJizda.uskok[Math.floor(Math.random() * textyJizda.uskok.length)], c); }
-      predmety.obnov(dt); prusvih.obnov(dt, { x: h.poloha.x, y: h.poloha.y, z: h.poloha.z, rychlost: h.rychlost }, Math.min(1, zbytek / KROK), kamera.oko);
+      lavicky.obnov(dt, { hrac: h.poloha, vuz: a, hodina: obloha.hodina, mluvit: !mise.bezi, bublina: (t, kde, cas) => ui.bublina(t, kde, cas) }); zvirata.obnov(dt, { h, vuz: a, hodina: obloha.hodina, zvuky: volby.zvuky, bublina: (t, kde) => { if (!mise.bezi) ui.bublina(t, kde, 2); } }); predmety.obnov(dt); prusvih.obnov(dt, { x: h.poloha.x, y: h.poloha.y, z: h.poloha.z, rychlost: h.rychlost }, Math.min(1, zbytek / KROK), kamera.oko);
       // Na plácku za poštou se skoky na kole měří na desetiny a drží se rekord.
       if (jizda.nejdelsiSkok > 1.5 && jizda.aktivni?.typ === 'kolo' && jmenoMista(h.poloha.x, h.poloha.z) === dataPlac.jmeno) { const r = rekord.skok(jizda.nejdelsiSkok); ui.hlaska(r.text, r.rekord ? 3 : 2); if (r.rekord) vibruj(40); }
       else if (jizda.nejdelsiSkok > 5) ui.hlaska(textyJizda.skok.replace('{kolik}', jizda.nejdelsiSkok.toFixed(0)), 2); jizda.nejdelsiSkok = 0;
@@ -244,9 +253,10 @@ async function spust() {
     stovka.obnov(ui.otevreno ? 0 : dt); const cast = Math.min(1, zbytek / KROK), vKde = jizda.obnov(ui.otevreno ? 0 : dt, cast, ovladani.zatacka), kde = vKde ?? h.dopocti(cast), vuz = jizda.aktivni;
     const foto = kamera.foto; postava.ukaz(vuz?.typ !== 'auto' && (!foto || foto.selfie));      // foťákem se díváme očima postavy
     helma.visible = vuz?.typ === 'motorka';
-    if (vuz) { if (vuz.typ === 'motorka') postava.naMotorce(vuz.model.skupina, vuz.v.naZemi ? kde.y : mapa.vyska(kde.x, kde.z), Math.min(1, vuz.v.letel * 4)); else if (vuz.typ === 'kolo') postava.naKole(vuz.model.skupina, vuz.v.draha, ovladani.plyn > 0 && vuz.v.naZemi, Math.min(kde.y, mapa.vyska(kde.x, kde.z) + 0.05)); }
+    if (vuz) { if (vuz.typ === 'motorka') postava.naMotorce(vuz.model.skupina, vuz.v.naZemi ? kde.y : mapa.vyska(kde.x, kde.z), Math.min(1, vuz.v.letel * 4), jizda.rejd(vuz), vuz.v.otoceni.z); else if (vuz.typ === 'kolo') postava.naKole(vuz.model.skupina, vuz.v.draha, ovladani.plyn > 0 && vuz.v.naZemi, Math.min(kde.y, mapa.vyska(kde.x, kde.z) + 0.05), jizda.rejd(vuz), vuz.v.otoceni.z); }
     else postava.obnov(dt, kde, h.natoceni, ui.otevreno ? 0 : h.rychlost, h.naZemi, Math.min(kde.y, h.naZemi ? kde.y : mapa.vyska(kde.x, kde.z)), h.plave, h.vBazenu);
     cakance.obnov(ui.otevreno ? 0 : dt, h, mapa.hladina(h.poloha.x, h.poloha.z), mapa.vyska(h.poloha.x, h.poloha.z), !vuz);
+    stopy.obnov(ui.otevreno ? 0 : dt, vuz, ovladani.plyn, vuz?.typ === 'auto' && ovladani.drzi, kamera.oko);
     stovka.poza(); nastroje.obnov(dt, hraje && !ui.otevreno && !vuz && !h.plave && !stovka.bezi, ui.otevreno);
     if (!vuz) postava.zagestikuluj(ui.otevreno ? 0 : dt); else postava.gesto = null;
     if (ui.otevreno) ovladani.smer = { x: 0, y: 0 };
@@ -261,7 +271,7 @@ async function spust() {
     vykresli(dt); nastroje.fotak.poRenderu(platno);
     if (ladeni.obnov(kreslic, h.poloha) && !ui.otevreno && !document.hidden) hlidejPlynulost();
   });
-  if (ladeni.zapnuto) Object.assign(window, { hra: { vzhled, cakance, THREE: { ShaderMaterial: THREE.ShaderMaterial, DataTexture: THREE.DataTexture, OrthographicCamera: THREE.OrthographicCamera, WebGLRenderTarget: THREE.WebGLRenderTarget, Vector2: THREE.Vector2, DoubleSide: THREE.DoubleSide, RGBAFormat: THREE.RGBAFormat, FloatType: THREE.FloatType }, mesto, scena, chodniky, h, kamera, mapa, fyzika, kreslic, ovladani, obloha, prolet, volby, akce, konecProletu, rozsev, jizda, chodci, predmety, prusvih, graf, ui, kasna, pruceli, mise, zrcadlo, postava, hrbitov, naHrbitove, rekord, telefon, lide, nastroje, vnitrky, pozar, stovka, nabidka, sipky, golf, satnik, kotlina, linka, rybareni, DVERE } });   // pro automatickou zkoušku
+  if (ladeni.zapnuto) Object.assign(window, { hra: { vzhled, cakance, zvirata, lavicky, stopy, THREE: { ShaderMaterial: THREE.ShaderMaterial, DataTexture: THREE.DataTexture, OrthographicCamera: THREE.OrthographicCamera, WebGLRenderTarget: THREE.WebGLRenderTarget, Vector2: THREE.Vector2, DoubleSide: THREE.DoubleSide, RGBAFormat: THREE.RGBAFormat, FloatType: THREE.FloatType }, mesto, scena, chodniky, h, kamera, mapa, fyzika, kreslic, ovladani, obloha, prolet, volby, akce, konecProletu, rozsev, jizda, chodci, predmety, prusvih, graf, ui, kasna, pruceli, mise, zrcadlo, postava, hrbitov, naHrbitove, rekord, telefon, lide, nastroje, vnitrky, pozar, stovka, nabidka, sipky, golf, satnik, kotlina, linka, rybareni, DVERE } });   // pro automatickou zkoušku
   ui.nacteno(1); ui.pripraveno();
   // Uloží hru do telefonu, aby šla otevřít i bez internetu. Až teď, ať se to nepere s načítáním.
   if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => { /* hra funguje i bez toho */ });

@@ -4,7 +4,6 @@ import data from '../data/kotlina.json';
 import { DELKA, krivostV, naDraze, type Misto } from './draha';
 import { jezdecNaMotorce } from './motorka';
 import type { Vzhled } from './postava';
-import { latkaPrachu } from './prach';
 
 interface Kdo { jmeno: string; um: number; lak: string; druha: string; obleceni: object }
 interface Jezdec { kdo: Kdo; m: THREE.Mesh; s: number; o: number; chciO: number; v: number; y: number; vy: number; vzduch: number; sklon: number; naklon: number; kde: THREE.Vector3; cas: number; nej: number; d: number }
@@ -12,14 +11,13 @@ const TIZE = 15, NAPRED = 6, vyber = <T>(p: T[]) => p[Math.floor(Math.random() *
 
 export class Jezdci {
   readonly skupina = new THREE.Group(); readonly vsichni: Jezdec[]; nejbliz: { kde: THREE.Vector3; d: number; v: number; vzduch: boolean } | null = null;
-  private prach: THREE.InstancedMesh; private obl: { x: number; y: number; z: number; t: number }[] = Array.from({ length: 48 }, () => ({ x: 0, y: -99, z: 0, t: 9 })); private kolikaty = 0; private sype = 0; private M = new THREE.Matrix4();
+  private sype = 0; prasi: (x: number, y: number, z: number) => void = () => {};      // obláčky prachu kreslí stopy.ts
 
   constructor() {
     this.vsichni = (data.jezdci as Kdo[]).map((kdo, i) => {
       const m = jezdecNaMotorce(kdo.lak, kdo.druha, kdo.obleceni as Partial<Vzhled>), s = DELKA * (0.1 + i * 0.155), p = naDraze(s); this.skupina.add(m); m.rotation.order = 'YXZ';
       return { kdo, m, s, o: 0, chciO: (i % 3 - 1) * 1.6, v: 9, y: p.y, vy: 0, vzduch: 0, sklon: 0, naklon: 0, kde: new THREE.Vector3(p.x, p.y, p.z), cas: -1, nej: 0, d: 999 };
     });
-    this.prach = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), latkaPrachu(), this.obl.length); this.prach.frustumCulled = false; this.skupina.add(this.prach); this.kresliPrach(0);
   }
 
   // Jak rychle se tu dá jet: podle nejbližší zatáčky, před kterou se musí stihnout zabrzdit.
@@ -49,13 +47,9 @@ export class Jezdci {
       j.d = Math.hypot(p.x - oko.x, j.y - oko.y, p.z - oko.z); j.m.visible = j.d < 330 && j.d > 3.2; j.m.castShadow = j.d < 60; if (!nej || j.d < nej.d) nej = j;
     }
     this.nejbliz = nej && { kde: nej.kde, d: nej.d, v: nej.v, vzduch: nej.vzduch > 0 };
-    if ((this.sype -= dt) < 0) { this.sype = 0.09; for (const j of this.vsichni) if (!j.vzduch && j.v > 7 && j.d < 130) this.oblak(naDraze(j.s - 0.9, j.o), 1); if (hrac && hrac.v > 7) this.oblak(naDraze(hrac.s - 1, hrac.o), 1); }
-    this.kresliPrach(dt);
+    if ((this.sype -= dt) < 0) { this.sype = 0.09; for (const j of this.vsichni) if (!j.vzduch && j.v > 7 && j.d < 130) this.oblak(naDraze(j.s - 0.9, j.o)); }
   }
-  private oblak(p: Misto, kolik: number) { for (let i = 0; i < kolik; i++) { const b = this.obl[this.kolikaty = (this.kolikaty + 1) % this.obl.length]; b.x = p.x + (Math.random() - 0.5) * 0.7; b.y = p.y + 0.15; b.z = p.z + (Math.random() - 0.5) * 0.7; b.t = 0; } }
-  private kresliPrach(dt: number) {
-    this.obl.forEach((b, i) => { b.t += dt; b.y += dt * 0.7; const v = b.t < 0.75 ? Math.sin(Math.min(1, b.t / 0.75) * Math.PI) * (0.16 + b.t * 0.35) : 0; this.M.makeRotationY(i).scale(new THREE.Vector3(v, v, v)).setPosition(b.x, b.y, b.z); this.prach.setMatrixAt(i, this.M); }); this.prach.instanceMatrix.needsUpdate = true;
-  }
+  private oblak(p: Misto, kolik = 1) { while (kolik-- > 0) this.prasi(p.x, p.y, p.z); }
   nejKolo() { const j = this.vsichni.filter((q) => q.nej).sort((a, b) => a.nej - b.nej)[0]; return j ? { jmeno: j.kdo.jmeno, cas: j.nej } : null; }
   hlaska(pesky: boolean) { return vyber(pesky ? data.texty.pesky : data.texty.jezdci); }
 }

@@ -1,24 +1,27 @@
 // Hráčovo kolo a auto: nasedání, vystupování, parkování a světlomety.
 import * as THREE from 'three';
+import { stinPodvozku } from './auta';
 import type { Fyzika } from './fyzika';
 import type { Hrac } from './hrac';
 import { naHrbitove } from './hrbitov';
 import type { Mapa } from './mapa';
 import { spolecne } from './svetlo';
-import { modelMotorky } from './motorka';
-import { modelAuta, modelKola, type Model } from './tvary';
+import { modelKola, modelMotorky } from './stroje';
+import { modelAuta, type Model } from './tvary';
 import { Vozidlo, type Povely, type Typ } from './vozidlo';
 
 const START: Record<Typ, [number, number, number]> = { kolo: [1.5, 20.2, -1.4], auto: [-13, 22.2, -1.4], motorka: [858.6, -429.5, -1.2] };      // na náměstí podél ulice, motorka v Kotlině u tribuny
 const ULOZENI = 'kaplice-vozy', DOSAH = { kolo: 2.4, motorka: 2.6, auto: 3.4 }, MODELY = { kolo: modelKola, auto: modelAuta, motorka: modelMotorky };
-export interface Vuz { typ: Typ; v: Vozidlo; model: Model; rid: number }
+export interface Vuz { typ: Typ; v: Vozidlo; model: Model; rid: number; per?: Peruje }
+interface Peruje { v: number; y: number; vy: number; x: number; z: number; h: number; vh: number }      // jak se karoserie houpe na pérách
 
 export class Jizda {
   readonly vozy: Vuz[]; aktivni: Vuz | null = null; vystupuje = false; nejdelsiSkok = 0; private odskok: THREE.Vector3 | null = null; private odraz = new THREE.Vector3();
 
+  readonly stin = new THREE.Mesh(...stinPodvozku());
   constructor(private mapa: Mapa, private fyzika: Fyzika, private h: Hrac, scena: THREE.Scene) {
     this.vozy = (['kolo', 'auto', 'motorka'] as const).map((typ) => ({ typ, v: new Vozidlo(typ, mapa, fyzika), model: MODELY[typ](), rid: 0 }));
-    for (const v of this.vozy) scena.add(v.model.skupina);
+    for (const v of this.vozy) scena.add(v.model.skupina); this.stin.renderOrder = 2; this.vozy.find((v) => v.typ === 'auto')!.model.skupina.add(this.stin);
     let u: Record<string, number[]> = {}; try { u = JSON.parse(localStorage.getItem(ULOZENI) ?? '{}') ?? {}; } catch { /* poškozené uložení */ }
     for (const v of this.vozy) {
       const m = u[v.typ];
@@ -87,11 +90,19 @@ export class Jizda {
   }
   private kresli(v: Vuz, cast: number, dt: number, zatacka = 0) {
     v.v.dopocti(cast, dt); const m = v.model; m.skupina.position.copy(v.v.kde); m.skupina.rotation.copy(v.v.otoceni);
-    v.rid += (zatacka - v.rid) * Math.min(1, dt * 10); for (const r of m.riditka) r.rotation.y = -v.rid * 0.5; for (const k of m.kola) k.rotation.x = -v.v.draha / 0.34;
+    v.rid += (zatacka - v.rid) * Math.min(1, dt * 10); const uhel = this.rejd(v); for (const r of m.riditka) r.rotation.y = uhel; for (const k of m.kola) k.rotation.x = -v.v.draha / (v.typ === 'motorka' ? 0.355 : v.typ === 'auto' ? 0.32 : 0.34); if (m.kliky) m.kliky.rotation.x = -v.v.draha * 1.7; if (v.typ === 'auto') this.peruj(v, dt);
     if (v.typ !== 'auto' && v !== this.aktivni) m.skupina.rotation.z = 0.16;      // opřené na stojánku
   }
+  // O kolik jsou natočená řídítka: v rychlosti jen málo, jinak by to vypadalo divoce.
+  rejd(v: Vuz) { return -v.rid * (v.typ === 'auto' ? 0.55 : 0.6 - 0.45 * Math.min(1, Math.abs(v.v.v) / 9)); }
+  // Karoserie se při rozjezdu zvedne, při brzdění předkloní, v zatáčce nakloní a po skoku zhoupne. Kola zůstávají na zemi.
+  private peruj(v: Vuz, dt: number) {
+    const p = v.per ??= { v: 0, y: v.v.kde.y, vy: 0, x: 0, z: 0, h: 0, vh: 0 }, t = v.model.telo, omez = (n: number, k: number) => Math.max(-k, Math.min(k, n)); if (!dt) return;
+    const zr = omez((v.v.v - p.v) / dt, 25), vy = omez((v.v.kde.y - p.y) / dt, 12), k = Math.min(1, dt * 7); p.x += (omez(zr * 0.0042, 0.055) - p.x) * k; p.z += (omez(-v.v.toci * v.v.v * 0.0036, 0.075) - p.z) * k;
+    if (v === this.aktivni) p.vh += omez(p.vy - vy, 6) * 0.12; const d = Math.min(dt, 0.033); p.vh += (-190 * p.h - 13 * p.vh) * d; p.h = omez(p.h + p.vh * d, 0.075); p.v = v.v.v; p.y = v.v.kde.y; p.vy = vy; t.rotation.set(p.x, 0, p.z); t.position.y = p.h;
+  }
   obnov(dt: number, cast: number, zatacka: number) {
-    for (const v of this.vozy) { if (v === this.aktivni) this.kresli(v, cast, dt, zatacka); v.model.skupina.visible = Math.hypot(v.v.poloha.x - this.h.poloha.x, v.v.poloha.z - this.h.poloha.z) < 160; if (v !== this.aktivni && dt) this.kresli(v, 1, dt); }
+    for (const v of this.vozy) { if (v === this.aktivni) this.kresli(v, cast, dt, zatacka); if (v.typ === 'auto') this.stin.visible = v.v.naZemi; v.model.skupina.visible = Math.hypot(v.v.poloha.x - this.h.poloha.x, v.v.poloha.z - this.h.poloha.z) < 160; if (v !== this.aktivni && dt) this.kresli(v, 1, dt); }
     const a = this.aktivni, R = spolecne.uReflektor.value; R.w = a ? (a.typ === 'auto' ? 1 : 0.55) : 0;
     if (a) { const { x, y, z } = a.v.kde; R.set(x, y + 0.6, z, R.w); spolecne.uReflSmer.value.set(-Math.sin(a.v.otoceni.y), -Math.cos(a.v.otoceni.y)); }
     return a?.v.kde ?? null;

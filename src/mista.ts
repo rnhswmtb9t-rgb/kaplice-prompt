@@ -18,7 +18,9 @@ import { OBCHVAT, OBCHVAT_PREKAZKY } from './obchvat';
 import { POHORSKA_DAL, POHORSKA_DAL_PREKAZKY } from './pohorska-dal';
 import { STRIH, STRIH_PREKAZKY } from './strih-veci';
 import { UDOLI, UDOLI_PREKAZKY } from './udoli';
-import { barva, pevny, kvadr, modelKola, slep, tyc, vJednom } from './tvary';
+import { barva, pevny, kvadr, slep, tyc, vJednom } from './tvary';
+import { modelKola } from './stroje';
+import { ROSTLINY, kusZelene, zelen } from './zelen';
 
 // Vymyšlený autobus, dlouhý 12 m. Předek míří k −z.
 function autobus(pruh: string) {
@@ -49,7 +51,7 @@ const kruh = (r: number, y: number, tl: number, hex: string) => barva(new THREE.
 // Stavební buňka, dlouhá 6 m podél osy x
 const bunka = (hex: string) => slep(kvadr(6, 2.4, 2.4, 0, 1.4, 0, hex), kvadr(6.1, 0.14, 2.5, 0, 2.64, 0, '#c9ccca'), kvadr(6.04, 0.16, 2.44, 0, 0.26, 0, '#6d7376'), kvadr(0.85, 2, 0.05, -1.8, 1.32, -1.2, '#d6d8d4'), ...[0.2, 1.9].map((x) => kvadr(1.1, 0.85, 0.05, x, 1.65, -1.2, '#3c5566')), ...[-2.6, 2.6].map((x) => kvadr(0.3, 0.4, 2.2, x, 0.1, 0, '#8d8a83')));
 
-const kolo = (ram: string) => () => slep(vJednom(modelKola(ram).skupina));
+const kolo = (ram: string) => () => slep(vJednom(modelKola(ram, [], true).skupina));
 
 export const TVARY: Record<string, () => THREE.BufferGeometry> = {
   ...SPORT, ...PUMPA, ...AREAL, ...SIDLISTE, ...PLAC, ...PIVOVAR, ...UDOLI, ...SBERNA, ...VYHLIDKA, ...LAZNE, ...OBCHVAT, ...POHORSKA_DAL, ...STRIH,
@@ -60,7 +62,7 @@ export const TVARY: Record<string, () => THREE.BufferGeometry> = {
   velkyKvetinac: () => slep(valec(0.55, 0.92, 1.25, 0, 12, '#cf4a2c'), valec(0.98, 0.98, 0.2, 1.2, 12, '#d9573a'), ...kytky(0.85, 1.45, 14, 0.32)),
   kostka: () => slep(kvadr(0.5, 0.46, 0.5, 0, 0.23, 0, '#cfcac1')),
   betonLavice: () => slep(kvadr(2.4, 0.46, 0.55, 0, 0.23, 0, '#cfcac1')),
-  zluteKolo: () => slep(vJednom(modelKola('#e8bf1e').skupina), ...[[0.72, -0.62], [0.95, 0.5]].flatMap(([y, z]) => [kvadr(0.34, 0.2, 0.3, 0, y, z, '#b5653a'), ...kytky(0.18, y + 0.14, 5, 0.1).map((g) => g.translate(0, 0, z))])),
+  zluteKolo: () => slep(vJednom(modelKola('#e8bf1e', [], true).skupina), ...[[0.72, -0.62], [0.95, 0.5]].flatMap(([y, z]) => [kvadr(0.34, 0.2, 0.3, 0, y, z, '#b5653a'), ...kytky(0.18, y + 0.14, 5, 0.1).map((g) => g.translate(0, 0, z))])),
   // Pomník na Farském náměstí: žulový kvádr s tmavou deskou (nápis na desce z fotky nejde přečíst, proto je prázdná)
   pomnik: () => { const k = new THREE.CylinderGeometry(0.62, 0.86, 2, 4).rotateY(Math.PI / 4).scale(1, 1, 0.55).translate(0, 1, 0); return slep(barva(k.toNonIndexed(), '#a59c8e'), kvadr(0.66, 0.95, 0.06, 0, 1.3, -0.3, '#3a3733')); },
   ruze: () => slep(...Array.from({ length: 9 }, (_, i) => { const a = i * 2.4, d = 0.75 * Math.sqrt((i + 0.5) / 9); return barva(new THREE.IcosahedronGeometry(0.3 + (i % 3) * 0.05, 0).translate(d * Math.cos(a), 0.28 + (i % 2) * 0.16, d * Math.sin(a)), i % 3 ? '#d8668b' : '#4d7a3c'); })),
@@ -177,20 +179,22 @@ export class Mista {
   readonly skupina = new THREE.Group(); private kusy: { m: THREE.Mesh; x: number; z: number }[] = [];
   constructor(mapa: Mapa, fyzika: Fyzika) {
     const mat = new THREE.Matrix4(); let c = 0;
-    const kusy = new Map<string, THREE.BufferGeometry[]>();
+    const kusy = new Map<string, THREE.BufferGeometry[]>(), listy = new Map<string, THREE.BufferGeometry[]>();
     for (const misto of [veci.nadrazi, veci.kulturak, veci.farske, veci.kostel, veci.pohorska, veci.belidlo, veci.dvur, veci.novohradska, veci.skoly, veci.poliklinika, veci.staveniste, veci.linecka, veci.ceskobudejovicka, veci.kostelni, veci.noveDomovy, veci.omlenicka, veci.oval, veci.omlenickaDal, veci.bazen, veci.sumavska, veci.siroka, veci.pivovarska, veci.udoli, veci.sidliste, veci.habadej, veci.stara, veci.lazne, veci.obchvat, veci.pohorskaDal]) {
       for (const [co, seznam] of Object.entries(misto.kusy)) {
-        const tvar = LAKY[co] ? new THREE.BufferGeometry() : TVARY[co](), P = PREKAZKY[co], stin = BEZ_STINU.test(co) ? 'bez' : 'stin';
+        const R = ROSTLINY[co], tvar = LAKY[co] || (R && !R.pevne) ? new THREE.BufferGeometry() : R ? R.pevne!() : TVARY[co](), P = PREKAZKY[co], stin = BEZ_STINU.test(co) ? 'bez' : 'stin';
         for (const [x, sever, u, vyska] of seznam as number[][]) {      // čtvrté číslo = pevná výška, třeba pro věci plovoucí na hladině
           const y = vyska ?? mapa.vyska(x, -sever) + 0.03, klic = `${stin},${Math.floor(x / KUS)},${Math.floor(sever / KUS)}`;
           if (P) fyzika.zaparkuj(`misto-${c++}`, { x, y, z: -sever, uhel: u, sirka: P[0], vyska: P[1], delka: P[2] }, P[2] > 5);
           if (LAKY[co]) { parkoviste.pridej(mapa, x, y, -sever, u, LAKY[co], co === 'dodavka' ? 'dodavka' : undefined); continue; }
+          if (R) { const l = klic.slice(klic.indexOf(',') + 1); let g = listy.get(l); if (!g) listy.set(l, g = []); g.push(kusZelene(co, mat.makeRotationY(u).setPosition(x, y, -sever), Math.abs(x * 0.731 + sever * 0.317) % 1)); if (!R.pevne) continue; }
           const kus = tvar.clone().applyMatrix4(mat.makeRotationY(u).setPosition(x, y, -sever)); let g = kusy.get(klic); if (!g) kusy.set(klic, g = []); g.push(kus);
           if (SVAHY.test(co)) { const t = kus.index ? kus.toNonIndexed() : kus, b = Float32Array.from(t.getAttribute('position').array); fyzika.pridejTvar(b, Uint32Array.from({ length: b.length / 3 }, (_, i) => i)); }
         }
       }
     }
     for (const [klic, g] of kusy) { const m = pevny(slep(...g)); m.castShadow = klic.startsWith('stin'); m.geometry.computeBoundingSphere(); const s = m.geometry.boundingSphere!.center; this.skupina.add(m); this.kusy.push({ m, x: s.x, z: s.z }); }
+    for (const g of listy.values()) { const m = zelen(g), s = m.geometry.boundingSphere!.center; this.skupina.add(m); this.kusy.push({ m, x: s.x, z: s.z }); }
   }
   // Zdálky nejsou vidět, tak je telefon nemusí kreslit.
   obnov(oko: THREE.Vector3) { parkoviste.obnov(oko); for (const k of this.kusy) k.m.visible = Math.hypot(oko.x - k.x, oko.z - k.z) < DOHLED; }

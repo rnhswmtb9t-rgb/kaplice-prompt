@@ -1,0 +1,20 @@
+{
+  "popis": "Zvířata ve městě. Souřadnice ve hře (x = východ, z = jih). Hejno holubů obchází kruh kolem místa, kočky mají kolem místa svůj rajón, kachny plavou jen tam, kde je voda.",
+  "holubi": [
+    { "x": 0, "z": 0.6, "od": 3.2, "do": 6.2, "kolik": 11 },
+    { "x": -8, "z": 176, "od": 0, "do": 4.5, "kolik": 7 },
+    { "x": -217, "z": 128, "od": 0, "do": 4, "kolik": 6 },
+    { "x": 214, "z": 60, "od": 0, "do": 4, "kolik": 6 }
+  ],
+  "kocky": [
+    { "x": 47, "z": 70, "barva": "#d98a42" }, { "x": -124, "z": 62, "barva": "#4a4648" }, { "x": -110, "z": -104, "barva": "#efe9dc" },
+    { "x": -385, "z": -230, "barva": "#8e8a86" }, { "x": -200, "z": 100, "barva": "#3a3638" }, { "x": 150, "z": 462, "barva": "#d98a42" },
+    { "x": -540, "z": -280, "barva": "#efe9dc" }, { "x": 108, "z": 20, "barva": "#8e8a86" }, { "x": -640, "z": 380, "barva": "#4a4648" }
+  ],
+  "kachny": [{ "x": 496, "z": -14, "kolik": 6 }, { "x": -780, "z": -132, "kolik": 7 }, { "x": -750, "z": -182, "kolik": 5 }],
+  "psi": ["#b9793f", "#4a4340", "#e6d8ba", "#8b8c90", "#d9a35c"],
+  "hlasky": {
+    "kocka": ["Mňau.", "Mrrr.", "Mňau? Máš rohlík?", "Prrr."],
+    "pes": ["Haf!", "Haf haf!", "Vrrr… tedy haf."]
+  }
+}

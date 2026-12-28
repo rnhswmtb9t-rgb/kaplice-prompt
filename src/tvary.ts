@@ -20,7 +20,16 @@ export function slep(...g: THREE.BufferGeometry[]) {
     o.setAttribute('normal', new THREE.BufferAttribute(q, 4, true)); return o;
   }));
 }
-export const kvadr = (s: number, v: number, h: number, x: number, y: number, z: number, hex: string, sviti = false) => barva(new THREE.BoxGeometry(s, v, h).translate(x, y, z), hex, sviti);
+// Když se staví místnost, dostanou krabice zkosené hrany a kulaté věci víc dílků, protože jsou vidět zblízka.
+export const zblizka = { ano: false };
+export function zkoseny(s: number, v: number, h: number) {
+  const a = [s / 2, v / 2, h / 2], t = Math.min(0.018, Math.min(s, v, h) * 0.22), P: number[] = [], bod = (o: number, x: number[]) => { const q = x.map((n, i) => n * (a[i] - (i === o ? 0 : t))); return q; }, tri = (...b: number[][]) => P.push(...b.flat()), ctyr = (p: number[], q: number[], r: number[], w: number[]) => tri(p, q, r, p, r, w);
+  for (let o = 0; o < 3; o++) for (const z of [-1, 1]) { const u = (o + 1) % 3, w = (o + 2) % 3, B = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([m, n]) => { const x = [0, 0, 0]; x[o] = z; x[u] = m; x[w] = n; return bod(o, x); }); if (z > 0) ctyr(B[0], B[1], B[2], B[3]); else ctyr(B[0], B[3], B[2], B[1]); }
+  for (let o = 0; o < 3; o++) for (const m of [-1, 1]) for (const n of [-1, 1]) { const u = (o + 1) % 3, w = (o + 2) % 3, X = (k: number) => { const x = [0, 0, 0]; x[o] = k; x[u] = m; x[w] = n; return x; }, B = [bod(u, X(-1)), bod(u, X(1)), bod(w, X(1)), bod(w, X(-1))]; if (m * n > 0) ctyr(B[0], B[1], B[2], B[3]); else ctyr(B[0], B[3], B[2], B[1]); }
+  for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) { const q = [x, y, z], B = [bod(0, q), bod(1, q), bod(2, q)]; if (x * y * z > 0) tri(B[0], B[1], B[2]); else tri(B[0], B[2], B[1]); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); return g;
+}
+export const kvadr = (s: number, v: number, h: number, x: number, y: number, z: number, hex: string, sviti = false) => barva((zblizka.ano && Math.min(s, v, h) > 0.024 && Math.max(s, v, h) > 0.2 ? zkoseny(s, v, h) : new THREE.BoxGeometry(s, v, h)).translate(x, y, z), hex, sviti);
 // Kvádr, který se nahoru zužuje (kabina auta).
 const zuzeny = (s: number, v: number, h: number, kx: number, kz: number, y: number, z: number, hex: string) => {
   const g = new THREE.BoxGeometry(s, v, h), p = g.getAttribute('position');
@@ -28,7 +37,7 @@ const zuzeny = (s: number, v: number, h: number, kx: number, kz: number, y: numb
   return barva(g.translate(0, y, z), hex);
 };
 export const tyc = (a: number[], b: number[], r: number, hex: string) => {
-  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), g = new THREE.CylinderGeometry(r, r, A.distanceTo(B), 5);
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), g = new THREE.CylinderGeometry(r, r, A.distanceTo(B), zblizka.ano ? 9 : 5);
   g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize()));
   return barva(g.translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2), hex);
 };
@@ -44,28 +53,13 @@ export function pevny(g: THREE.BufferGeometry) { const m = dil(g); m.material = 
 
 export const popelnice = () => slep(zuzeny(0.52, 0.95, 0.6, 1.12, 1.12, 0.52, 0, '#3f5b48'), kvadr(0.64, 0.08, 0.74, 0, 1.03, 0, '#33493b'), kvadr(0.56, 0.16, 0.12, 0, 0.1, 0.28, '#23272a'));
 
-export interface Model { skupina: THREE.Group; kola: THREE.Object3D[]; riditka: THREE.Object3D[] }
+export interface Model { skupina: THREE.Group; kola: THREE.Object3D[]; riditka: THREE.Object3D[]; telo: THREE.Object3D; kliky?: THREE.Object3D }
 
 // Vymyšlené autíčko z Blenderu. Předek míří k −z.
 export function modelAuta(lak = '#4d97b8', typ: TypAuta = 'hatch'): Model {
-  const skupina = new THREE.Group(), kola: THREE.Object3D[] = [], riditka: THREE.Object3D[] = [], q = MIRY[typ]; skupina.add(dil(tvarAuta(typ, lak)));
+  const skupina = new THREE.Group(), kola: THREE.Object3D[] = [], riditka: THREE.Object3D[] = [], q = MIRY[typ], telo = dil(tvarAuta(typ, lak)); skupina.add(telo);
   for (const z of q.z) for (const s of [-1, 1]) { const o = new THREE.Group(), k = dil(tvarKola(s < 0, q.r / 0.33)); o.position.set(s * q.x, q.r, z); o.add(k); skupina.add(o); kola.push(k); if (z < 0) riditka.push(o); }
-  return { skupina, kola, riditka };
-}
-
-export function modelKola(ram = '#d8483a', dily: string[] = []): Model {
-  const skupina = new THREE.Group(), kola: THREE.Object3D[] = [];
-  skupina.add(dil(slep(
-    tyc([0, 0.34, 0.52], [0, 0.36, 0.05], 0.025, ram), tyc([0, 0.36, 0.05], [0, 0.86, 0.22], 0.03, ram), tyc([0, 0.36, 0.05], [0, 0.82, -0.38], 0.032, ram),
-    tyc([0, 0.76, 0.18], [0, 0.84, -0.38], 0.028, ram), tyc([0, 0.34, 0.52], [0, 0.78, 0.19], 0.02, ram), tyc([0, 0.34, -0.56], [0, 1, -0.36], 0.026, '#555b60'),
-    tyc([-0.27, 1.02, -0.3], [0.27, 1.02, -0.3], 0.022, '#555b60'), kvadr(0.16, 0.06, 0.28, 0, 0.9, 0.24, '#2b2a2e'), kvadr(0.1, 0.1, 0.06, 0, 0.88, -0.45, '#fff3cf', true), kvadr(0.36, 0.03, 0.1, 0, 0.36, 0.05, '#3a3d40'),
-    ...(dily.includes('blatniky') ? [-0.56, 0.52].map((z) => barva(new THREE.CylinderGeometry(0.385, 0.385, 0.1, 12, 1, true, z < 0 ? -0.35 : -0.9, 2.5).rotateZ(Math.PI / 2).translate(0, 0.34, z), ram)).concat([-0.56, 0.52].map((z) => barva(new THREE.CylinderGeometry(0.38, 0.38, 0.1, 12, 1, true, z < 0 ? -0.35 : -0.9, 2.5).scale(-1, 1, 1).rotateZ(Math.PI / 2).translate(0, 0.34, z), ram))) : []),
-    ...(dily.includes('kosik') ? [kvadr(0.36, 0.03, 0.26, 0, 0.86, -0.62, '#a8744a'), ...[-0.17, 0.17].map((x) => kvadr(0.02, 0.22, 0.26, x, 0.96, -0.62, '#b98a55')), ...[-0.12, 0.12].map((z) => kvadr(0.36, 0.22, 0.02, 0, 0.96, -0.62 + z, '#c99a62')), barva(new THREE.IcosahedronGeometry(0.07, 0).translate(0.06, 0.96, -0.6), '#7faf4a')] : []),
-    ...(dily.includes('zvonek') ? [barva(new THREE.SphereGeometry(0.05, 8, 5, 0, Math.PI * 2, 0, 1.6).translate(0.14, 1.04, -0.3), '#f0c545'), barva(new THREE.IcosahedronGeometry(0.014, 0).translate(0.14, 1.095, -0.3), '#c8402f')] : []),
-    ...(dily.includes('vlajka') ? [tyc([0.05, 0.4, 0.56], [0.05, 1.75, 0.66], 0.01, '#e8e4d6'), kvadr(0.015, 0.2, 0.3, 0.05, 1.63, 0.81, '#f0862f'), kvadr(0.02, 0.07, 0.3, 0.05, 1.63, 0.81, '#fff6d8')] : []))));
-  const kolo = slep(barva(new THREE.TorusGeometry(0.31, 0.03, 4, 14).rotateY(Math.PI / 2), '#26282b'), kvadr(0.015, 0.6, 0.02, 0, 0, 0, '#b9bcbc'), kvadr(0.015, 0.02, 0.6, 0, 0, 0, '#b9bcbc'));
-  for (const z of [-0.56, 0.52]) { const k = dil(kolo); k.position.set(0, 0.34, z); skupina.add(k); kola.push(k); }
-  return { skupina, kola, riditka: [] };
+  return { skupina, kola, riditka, telo };
 }
 
 // Dřevěný skokánek: nájezd k −z. Vrací i trojúhelníky pro fyziku.

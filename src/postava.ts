@@ -16,6 +16,14 @@ const kloub = (kam: THREE.Object3D, x: number, y: number, z: number) => { const 
 // Měkký kulatý stín pod nohama, jeden obrázek pro všechny postavy
 let stinovy: THREE.CanvasTexture | null = null;
 const mekky = () => { if (stinovy) return stinovy; const p = document.createElement('canvas'); p.width = p.height = 64; const c = p.getContext('2d')!, g = c.createRadialGradient(32, 32, 2, 32, 32, 31); g.addColorStop(0, '#fff'); g.addColorStop(0.45, '#999'); g.addColorStop(1, '#000'); c.fillStyle = g; c.fillRect(0, 0, 64, 64); return stinovy = new THREE.CanvasTexture(p); };
+// Všechny postavy, které jsou zrovna ve scéně. Když někdo promluví, najde se podle místa a hýbe pusou.
+const vsechny = new Set<Postava>();
+export function promluv(kde: { x: number; y: number; z: number }, cas: number, krome?: Postava, dal = 1.1) {
+  let nej: Postava | null = null, d = dal; for (const p of vsechny) { if (p === krome || !p.telo.visible) continue; const q = p.telo.position, v = Math.hypot(q.x - kde.x, q.z - kde.z); if (Math.abs(q.y - kde.y) < 2.5 && v < d) { d = v; nej = p; } } if (nej) nej.mluvi = Math.max(nej.mluvi, cas);
+}
+// Opravdový stín mají jen lidé poblízku, dál stačí tmavý flíček pod nohama.
+export function stinyLidi(kde: THREE.Vector3) { for (const p of vsechny) p.vrhej(p.telo.position.distanceToSquared(kde) < 26 ** 2); }
+
 export class Postava {
   readonly telo = new THREE.Group();
   readonly trup = new THREE.Bone(); readonly hlava: THREE.Bone; drzi = false; gesto: Hraje | null = null; mluvi = 0; private nohy: THREE.Bone[] = []; private ruce: THREE.Bone[] = []; private lytka: THREE.Bone[] = []; private chodidla: THREE.Bone[] = []; private predlokti: THREE.Bone[] = [];
@@ -64,8 +72,9 @@ export class Postava {
     this.mluvi = Math.max(0, this.mluvi - dt); const m = this.mluvi > 0 ? Math.abs(Math.sin(t * 11) * Math.sin(t * 5.3)) : 0; this.pusa.scale.set(1 - m * 0.2, 1 + m * 2.4, 1); this.oboci.position.y = 0.955 - HLAVA + m * 0.008 + 0.008 * Math.max(0, Math.sin(t * 0.61)) ** 8;
     this.hlava.rotation.y += (klid * 0.34 * Math.sin(t * 0.37) * Math.sin(t * 0.83) - this.trup.rotation.y * 0.6 - this.hlava.rotation.y) * Math.min(1, dt * 5); this.hlava.rotation.x = klid * 0.05 * Math.sin(t * 0.53) + m * 0.04 - this.trup.rotation.x * 0.75;
   }
-  pridejDo(scena: THREE.Scene) { scena.add(this.telo, this.stin); }
-  odeber() { this.telo.removeFromParent(); this.stin.removeFromParent(); this.telo.traverse((m) => { if (m instanceof THREE.Mesh) m.geometry.dispose(); }); this.sit.skeleton.dispose(); this.stin.geometry.dispose(); (this.stin.material as THREE.Material).dispose(); }
+  vrhej(ano: boolean) { this.sit.castShadow = ano; }
+  pridejDo(scena: THREE.Scene) { vsechny.add(this); scena.add(this.telo, this.stin); }
+  odeber() { vsechny.delete(this); this.telo.removeFromParent(); this.stin.removeFromParent(); this.telo.traverse((m) => { if (m instanceof THREE.Mesh) m.geometry.dispose(); }); this.sit.skeleton.dispose(); this.stin.geometry.dispose(); (this.stin.material as THREE.Material).dispose(); }
   ukaz(ano: boolean) { this.telo.visible = this.stin.visible = ano; }
 
   // rychlost v m/s, zeme = výška země pod nohama
@@ -137,20 +146,22 @@ export class Postava {
   }
 
   // Sedí na motorce: nohy na stupačkách, v zatáčce je vidět náklon, ve skoku se zvedne ze sedla.
-  naMotorce(motorka: THREE.Object3D, zeme: number, vzduch: number) {
+  naMotorce(motorka: THREE.Object3D, zeme: number, vzduch: number, rejd = 0, naklon = 0) {
     this.sestav(); this.zije(0.016, 0);
     this.telo.quaternion.copy(motorka.quaternion); this.telo.position.set(0, 0.17 + 0.16 * vzduch, 0.22 + 0.08 * vzduch).applyQuaternion(motorka.quaternion).add(motorka.position);
     this.trup.rotation.set(-0.34 - 0.12 * vzduch, 0, 0); this.trup.position.y = 0.82; this.ruce[0].rotation.z = -0.3; this.ruce[1].rotation.z = 0.3; const y = 0.17 + 0.16 * vzduch, z = 0.22 + 0.08 * vzduch, s = Math.sin(this.trup.rotation.x), c = Math.cos(this.trup.rotation.x);
-    for (const i of [0, 1]) { this.dosah(this.nohy[i], this.lytka[i], 0.42 - y - 0.84, 0.10 - z, KOLENO, KOTNIK - KOLENO, true); this.chodidla[i].rotation.x = -this.nohy[i].rotation.x - this.lytka[i].rotation.x; this.nohy[i].rotation.z = i ? 0.12 : -0.12; this.dosah(this.ruce[i], this.predlokti[i], 1.17 - y - 0.82 - 0.6 * c, -0.42 - z - 0.6 * s, LOKET, 0.27, false, this.trup.rotation.x); }
+    for (const i of [0, 1]) { this.dosah(this.nohy[i], this.lytka[i], 0.42 - y - 0.84, 0.10 - z, KOLENO, KOTNIK - KOLENO, true); this.chodidla[i].rotation.x = -this.nohy[i].rotation.x - this.lytka[i].rotation.x; this.nohy[i].rotation.z = i ? 0.12 : -0.12; this.dosah(this.ruce[i], this.predlokti[i], 1.17 - y - 0.82 - 0.6 * c, -0.42 - z - 0.6 * s - (i ? 0.36 : -0.36) * Math.sin(rejd), LOKET, 0.27, false, this.trup.rotation.x); this.nohy[i].rotation.z += (i ? 1 : -1) * Math.max(0, (i ? -1 : 1) * naklon) * 0.5; }      // v zatáčce vystrčí vnitřní koleno
+    this.trup.rotation.z = naklon * 0.25; this.hlava.rotation.set(0.24, 0, -naklon * 0.7);
     this.stin.position.set(motorka.position.x, zeme + 0.06, motorka.position.z); this.stin.scale.setScalar(1.2);
   }
 
   // Sedí na kole: tělo drží s kolem, nohy šlapou podle ujeté dráhy.
-  naKole(kolo: THREE.Object3D, draha: number, slape: boolean, zeme: number) {
+  naKole(kolo: THREE.Object3D, draha: number, slape: boolean, zeme: number, rejd = 0, naklon = 0) {
     this.telo.quaternion.copy(kolo.quaternion); this.telo.position.set(0, 0.13, 0.2).applyQuaternion(kolo.quaternion).add(kolo.position);
     this.sestav(); this.zije(0.016, 0); void slape; const f = draha * 1.7; this.trup.rotation.set(-0.5, 0, 0); this.trup.position.y = 0.82; const s = Math.sin(-0.5), c = Math.cos(-0.5); this.ruce[0].rotation.z = -0.02; this.ruce[1].rotation.z = 0.02;
     // Chodidla opisují kruh kolem šlapek, ruce drží řídítka.
-    for (const i of [0, 1]) { const q = f + i * Math.PI; this.dosah(this.nohy[i], this.lytka[i], 0.36 + 0.17 * Math.cos(q) + 0.1 - 0.13 - 0.84, 0.05 - 0.17 * Math.sin(q) - 0.2, KOLENO, KOTNIK - KOLENO, true); this.chodidla[i].rotation.x = -this.nohy[i].rotation.x - this.lytka[i].rotation.x - 0.12 + 0.2 * Math.sin(q); this.nohy[i].rotation.z = 0; this.dosah(this.ruce[i], this.predlokti[i], 1.03 - 0.13 - 0.82 - 0.6 * c, -0.3 - 0.2 - 0.6 * s, LOKET, 0.27, false, -0.5); }
+    for (const i of [0, 1]) { const q = f + i * Math.PI; this.dosah(this.nohy[i], this.lytka[i], 0.36 + 0.17 * Math.cos(q) + 0.1 - 0.13 - 0.84, 0.05 - 0.17 * Math.sin(q) - 0.2, KOLENO, KOTNIK - KOLENO, true); this.chodidla[i].rotation.x = -this.nohy[i].rotation.x - this.lytka[i].rotation.x - 0.12 + 0.2 * Math.sin(q); this.nohy[i].rotation.z = 0; this.dosah(this.ruce[i], this.predlokti[i], 1.03 - 0.13 - 0.82 - 0.6 * c, -0.3 - 0.2 - 0.6 * s - (i ? 0.24 : -0.24) * Math.sin(rejd), LOKET, 0.27, false, -0.5); }
+    this.trup.rotation.z = Math.sin(f) * (slape ? 0.025 : 0); this.hlava.rotation.set(0.3, 0, -naklon * 0.7);
     this.stin.position.set(kolo.position.x, zeme + 0.06, kolo.position.z); this.stin.scale.setScalar(1);
   }
 }

@@ -18,7 +18,7 @@ export abstract class Podnik implements Vnitrek {
   constructor(protected s: SvetUvnitr, protected T: TextyPodniku, protected NABIDKA: Polozka[]) {
     const latka = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.35, depthWrite: false }); for (let i = 0; i < 4; i++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.03, 0), latka); this.para.push(m); this.napoj.add(m); }
   }
-  protected sedatko(q: Sedatko, text = this.T.sednout) { this.pokoj.misto(q.x, q.z, 0.95, () => (this.sedi ? null : text), () => this.sedni(q)); }
+  protected sedatko(q: Sedatko, text = this.T.sednout) { this.pokoj.misto(q.x, q.z, 1.1, () => (this.sedi ? null : text), () => this.sedni(q)); }
 
   // Bez stolu drží pití ve vzduchu před sedícím.
   private stul(q: Sedatko) { return q.stul ?? { x: q.x - Math.sin(q.u) * 0.42, z: q.z - Math.cos(q.u) * 0.42, y: 0.78 }; }

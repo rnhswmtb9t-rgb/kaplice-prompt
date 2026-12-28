@@ -1,0 +1,35 @@
+{
+  "popis": "BURGRÁRNA v Horské. Místo je podle OpenStreetMap, vnitřek, jména i jídlo jsou vymyšlené.",
+  "jmeno": "BURGRÁRNA",
+  "dvere": {"x": -126.5, "z": -49.99, "u": 1.77},
+  "rozmer": [12, 9, 0],
+  "lista": "#b8332a",
+  "barvy": {"podlaha": "#8f8f8c", "spara": "#747471", "stena": "#f3ead8", "pas": "#b8332a", "pozadi": "#120d0c"},
+  "nabytek": [
+    ["pult", -2.6, -2, 0, {"w": 4.4, "hex": "#2c2d33", "hex2": "#e8c24a"}], ["gril", -3.6, -3.9, 0], ["ponk", -1.4, -4, 0, {"bez": 1, "w": 2}], ["lednice", 0.6, -4, 0, {"w": 1.1}], ["obraz", 3.6, -4.46, 0, {"w": 2.2, "v": 1.2, "barvy": ["#f0a030", "#7fbf4a", "#7a4426"]}], ["barStolicka", -4, -1, 0], ["barStolicka", -0.9, -1, 0], ["stul", 3.6, -2, 0, {"w": 1.6, "d": 0.9, "hex": "#c9a06a"}], ["lavice", 3.6, -2.9, 0, {"w": 1.6}], ["lavice", 3.6, -1.1, 180, {"w": 1.6}], ["stul", 3.6, 1.8, 0, {"w": 1.6, "d": 0.9, "hex": "#c9a06a"}], ["lavice", 3.6, 0.9, 0, {"w": 1.6}], ["lavice", 3.6, 2.7, 180, {"w": 1.6}], ["stul", -3.8, 2, 0, {"w": 1.6, "d": 0.9, "hex": "#c9a06a"}], ["zidle", -4.2, 2.9, 0], ["zidle", -3.4, 2.9, 0], ["zidle", -3.8, 1.15, 180], ["lampa", 3.6, -2, 0, {"hex": "#b8332a"}], ["lampa", 3.6, 1.8, 0, {"hex": "#b8332a"}], ["lampa", -3.8, 2, 0, {"hex": "#b8332a"}], ["lampa", -2.6, -0.2, 0, {"hex": "#e8c24a"}], ["kos", 5.5, 3.9, 0], ["hodiny", 5.96, 0, -90]
+  ],
+  "napisy": [["KOZÍ BURGER", -2.2, 2.72, -4.46, 3.2, 0.5, "#2c2d33", "#ffe08a"], ["(BEZ KOZY)", 0.55, 2.6, -4.46, 1.4, 0.28, "#b8332a", "#ffffff"], ["UBROUSKŮ\nNENÍ NIKDY DOST", -5.96, 2.5, 1.4, 2.4, 0.72, "#e8c24a", "#2b2a33", 90]],
+  "lide": [
+    {"id": "houska", "jmeno": "Grilař Houska", "hlas": 145, "x": -2.9, "z": -2.95, "u": 180, "obleceni": {"vrch": "#26272d", "vlasy": "#8a4a2a", "strih": "undercut", "vous": "plnovous", "doplnky": ["zastera"]}, "hlasky": ["Maso ze statku, salát ze zahrádky, omáčka z tajemství.", "Vyšší burger? Klidně. Ale zodpovědnost je tvoje.", "Kozí burger se jmenuje po Amálce. Pochvalovala si ho. Ten salát."]},
+    {"id": "kecupova", "jmeno": "Slečna Kečupová", "hlas": 250, "x": 0.6, "z": -0.5, "u": 190, "obleceni": {"vrch": "#b8332a", "vlasy": "#e0b05a", "strih": "culik", "pokryvka": "ksiltovka", "barva2": "#b8332a"}, "hlasky": ["Kečup, hořčici, majonézu? Nebo semafor?", "Ubrousky jsou tam. A tam. A ještě tam."], "dal": 1},
+    {"id": "velkahuba", "jmeno": "Pan Hladový", "hlas": 120, "x": 3.6, "z": -2.88, "u": 180, "obleceni": {"vrch": "#5d7a5a", "vlasy": "#4a3a2a", "vous": "strniste"}, "hlasky": ["Dal jsem si patrový. Vidím přes něj jen strop.", "Druhou ruku bych potřeboval. A třetí."], "sedi": true, "dal": 1}
+  ],
+  "pozdrav": ["Čau! Jeden patrový, nebo rovnou panelák?", "Vítej v burgrárně! Brada napřed, zbytek se přidá."],
+  "noc": "Noční hlad je nejhlubší. Gril ještě hřeje.",
+  "reci": [
+    [["velkahuba", "Jak se to jí?"], ["houska", "Odhodlaně."]],
+    [["kecupova", "Šéfe, došly ubrousky!"], ["houska", "Rozdej jídelní lístky."]]
+  ],
+  "nabidka": [
+    {"id": "kozi", "jmeno": "Kozí burger (bez kozy)", "cena": 9, "druh": "burger", "barva": "#7a4426", "dousek": ["Šťáva teče po bradě!", "Ještě jedno patro.", "Už je vidět protějšek."], "konec": "Dojedeno. Ruce na ubrousky.", "barva2": "#7fbf4a"},
+    {"id": "hranolky", "jmeno": "Hranolky zlaté", "cena": 4, "druh": "kelimek", "barva": "#f0c545", "dousek": ["Křup.", "Poslední jsou nejlepší. Ty spálené."], "konec": "Zbyla sůl a prsty."},
+    {"id": "limoB", "jmeno": "Malinovka s ledem", "cena": 3, "druh": "sklenice", "barva": "#c8405a", "dousek": ["Studí v zubech!"], "konec": "Jen led chrastí."},
+    {"id": "koktejlV", "jmeno": "Vanilkový koktejl", "cena": 5, "druh": "koktejl", "barva": "#f3e3bb", "dousek": ["Brčko se prohýbá.", "Husté jako mlha na Malši."], "konec": "Srrrk. Dno."}
+  ],
+  "objednat": {"x": -3.2, "z": -0.95, "w": 0.6},
+  "cinnosti": [
+    {"co": "hra", "x": -1.9, "z": -0.95, "r": 0.85, "text": "Postavit obří burger", "kdo": "houska", "komentare": ["Říkáme tomu burger naležato.", "Stojí! Trochu jako věž v Pise, ale stojí.", "Pěkná výška! Statik by zapískal.", "MRAKODRAP! Věšíme fotku na zeď."], "popis": {"hra": "vez", "nadpis": "Burger do nebe", "barva": "#e8c9a0", "odmena": [5, 10, 17], "jak": "Vrstva jezdí sem a tam. Klepni, až bude přesně nad ostatními. Kdo ji pustí moc na kraj, tomu se věž sesype.", "data": {"vrstvy": ["maso", "syr", "salat", "rajce", "maso", "cibule", "okurka", "syr", "vajicko", "maso", "salat", "rajce", "syr", "okurka", "vrsek"], "prahy": [6, 11, 15], "konec": "Pater: {kolik} z {z}. Kousnout se do toho dá jen ze žebříku.", "spadlo": "Sesypalo se to! Rychle, ubrousky!", "rada": "Klepni, až bude vrstva přesně nad burgerem.", "presne": ["PŘESNĚ!", "NA MILIMETR!", "JAK PRAVÍTKEM!"], "dobre": ["Drží", "Ujde to", "Trochu křivě"]}}, "w": 0.8},
+    {"co": "rozhovor", "x": 3.6, "z": 0.25, "r": 0.8, "text": "Poradit panu Hladovému", "kdo": "velkahuba", "uvod": ["Mluv, já zatím budu kousat."], "konec": "Tak zase někdy", "otazky": [["Zmáčkněte ho", "Teď je placatý. A já mám kečup v uchu."], ["Snězte ho po patrech", "Geniální! Začnu střechou."], ["Dejte mi kousek", "Ha. Ha ha. Ne."]]},
+    {"co": "drobnost", "x": 1.4, "z": -1.4, "r": 0.8, "text": "Vzít si ubrousek", "zvuk": "svist", "vety": ["Jeden ubrousek. Vyšlo jich čtrnáct.", "Ubrousek s nápisem „Budeš potřebovat další“.", "Zásobník je prázdný. Slečna Kečupová zbledla."], "kdo": "kecupova"}
+  ]
+}

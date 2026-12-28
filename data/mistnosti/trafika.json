@@ -1,0 +1,28 @@
+{
+  "popis": "TRAFIKA kousek od náměstí. Místo je podle OpenStreetMap, vnitřek a jména jsou vymyšlené.",
+  "jmeno": "TRAFIKA",
+  "dvere": {"x": -87.82, "z": 2.16, "u": 0.25},
+  "rozmer": [8.5, 7, 1],
+  "lista": "#2f5f8a",
+  "barvy": {"podlaha": "#b08a60", "spara": "#8c6b47", "stena": "#f1e8d2", "pas": "#6f94b0", "pozadi": "#10151b"},
+  "nabytek": [
+    ["pult", 0.6, -1.4, 0, {"w": 3, "hex": "#2f5f8a", "hex2": "#e8c24a"}], ["regal", -1.4, -3.15, 0, {"w": 2.6, "veci": "casopisy", "hex": "#8a6040", "n": 4}], ["regal", 1.6, -3.15, 0, {"w": 2.8, "veci": "krabice", "hex": "#8a6040", "n": 4, "barvy": ["#d8483a", "#e8c24a", "#2f5f8a", "#6fae4a"]}], ["regal", -3.9, 0.4, 90, {"w": 2.6, "veci": "casopisy", "hex": "#8a6040", "n": 4}], ["regal", 3.9, 0.6, -90, {"w": 2.4, "veci": "casopisy", "hex": "#8a6040", "n": 4}], ["stolicka", 2.6, 2.2, 0], ["kos", -3.6, 2.8, 0], ["lampa", 0.6, 0.6, 0], ["hodiny", -3, -3.47, 0, {"y": 2.6}]
+  ],
+  "napisy": [["NOVINY · KŘÍŽOVKY · KLEPY", 0.6, 2.72, -3.46, 3.4, 0.42, "#2f5f8a", "#ffe08a"]],
+  "lide": [
+    {"id": "novinka", "jmeno": "Trafikant Novinka", "hlas": 120, "x": 0.6, "z": -2.2, "u": 180, "obleceni": {"vrch": "#7a5a3a", "vlasy": "#a89a86", "vous": "knir", "doplnky": ["brylky"]}, "hlasky": ["Dnešní noviny? Včerejší jsou zajímavější, už se ví, jak to dopadlo.", "Křížovka na tři písmena: bručí a sedí v trafice. Já.", "Kdo tu jen listuje, ten doma nemá pevnou vůli."]},
+    {"id": "krizovkar", "jmeno": "Pan Křížovkář", "hlas": 110, "x": 2.6, "z": 2.2, "u": -60, "obleceni": {"vrch": "#5d7a8a", "vlasy": "#d9d4ca", "strih": "plesata", "vous": "plnovous"}, "hlasky": ["Pták na pět písmen. Kos to není. Dva kosi?", "Mám hotovo skoro všechno. Chybí mi jen svislé."], "sedi": true, "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den! Noviny, žvýkačku, nebo novinku?", "Vítejte. Listovat se smí. Jednou."],
+  "noc": "Večerní vydání? To jsem já, vyprávím ho.",
+  "reci": [
+    [["krizovkar", "Řeka v Kaplici, pět písmen?"], ["novinka", "Malše."], ["krizovkar", "To jsem věděl. Jen zkouším tebe."]],
+    [["novinka", "Slyšel jsi to o koze?"], ["krizovkar", "Které? Čtyři písmena?"]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": -0.4, "z": -0.35, "r": 0.8, "text": "Luštit s trafikantem", "kdo": "krizovkar", "komentare": ["Tajenka zní: „zkus to znovu“.", "Půlka hotová. Druhou dolušti noc.", "Výborně! Pan Křížovkář ti podal tužku.", "Celá křížovka! Bez gumy! To se vyvěsí."], "popis": {"hra": "kviz", "nadpis": "Živá křížovka", "barva": "#c5d3dd", "odmena": [4, 9, 15], "jak": "Šest otázek z křížovky. Vyber slovo, které sedí.", "data": {"kolik": 6, "prahy": [3, 5, 6], "konec": "Uhodnuto {kolik} z {z}. Tajenka: RÁD LUŠTÍM.", "dobre": "Sedí!", "spatne": "Nesedí. Mělo tam být: {co}", "otazky": [["Zelené, skáče a kváká", "Žába", "Okurka", "Traktor"], ["Svítí v noci, sedm písmen", "Měsíček", "Kočka", "Lampa a půl"], ["Dělá bé, čtyři písmena", "Koza", "Kráva", "Budík"], ["Padá z nebe a studí", "Sníh", "Hrnec", "Dub"], ["Má ručičky a nemluví", "Hodiny", "Soused", "Vrátnice"], ["Má zuby a nekouše", "Hřeben", "Bernardýn", "Dort"], ["Čím víc suší, tím je mokřejší", "Ručník", "Poušť", "Fén"], ["Má klobouk a nemá hlavu", "Hřib", "Starosta", "Šerif"], ["Běží a nemá nohy", "Voda", "Pes", "Autobus"], ["Má hřbet a nemá břicho", "Kniha", "Kočka", "Velbloud"], ["Chodí a stojí na místě", "Hodiny", "Turista", "Dveře"]]}}, "w": 0.8},
+    {"co": "nabidka", "x": 1.4, "z": -0.35, "r": 1, "text": "Koupit v trafice", "nadpis": "TRAFIKA", "polozky": [{"id": "zvejkacka", "zbozi": "zvejkacka", "jmeno": "Žvýkačka", "cena": 2, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "cokolada", "zbozi": "cokolada", "jmeno": "Čokoláda POLEDNÍ", "cena": 6, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "pytlikStesti", "zbozi": "pytlikStesti", "jmeno": "Pytlík štěstí", "cena": 12, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "bonbony", "zbozi": "bonbony", "jmeno": "Bonbony proti kašli i nudě", "cena": 4, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "voda", "zbozi": "voda", "jmeno": "Voda MOKRÁ", "cena": 2, "druh": "", "barva": "", "dousek": [], "konec": ""}], "w": 0.8},
+    {"co": "kniha", "x": -3, "z": 0.4, "r": 0.8, "text": "Zalistovat v novinách", "nadpis": "KAPLICKÉ KLEPY", "barva": "#2f5f8a", "strany": ["KAPLICKÉ KLEPY\ndnešní vydání\n\nKašna na náměstí opět stříkala vodu. Svědci potvrzují, že mokrou.", "SPORT\n\nSparťák vyhrál. Nebo prohrál. Redaktor se díval na párek v rohlíku.\n\nPOČASÍ\nZítra bude zítra.", "INZERCE\n\nVyměním levou botu za pravou. Zn.: Spěchá, jsem na zastávce.\n\nZtratil se klobouk. Slyší na jméno Karel.", "NA POSLEDNÍ STRÁNCE\n\nFejeton o tom, proč trafikant ví všechno první. (Protože to píše.)"]},
+    {"co": "rozhovor", "x": 1.7, "z": 1.4, "r": 0.8, "text": "Zeptat se na klepy", "kdo": "novinka", "uvod": ["Já nic neříkám. Ale když už se ptáte…"], "konec": "Tak zase někdy", "otazky": [["Co je nového?", "Otevřeli burgrárnu, peče se na náměstí a v bance sedí prasátko. Tohle město jede!"], ["Kdo tu byl dneska?", "Všichni. Každý jen na chvilku. Už jsou tu tři hodiny."], ["Umíte mlčet?", "Umím. Jen mi to nejde."]]}
+  ]
+}

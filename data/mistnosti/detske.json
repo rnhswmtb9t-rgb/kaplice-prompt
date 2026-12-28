@@ -1,0 +1,28 @@
+{
+  "popis": "DĚTSKÉ OBLEČENÍ v Kostelní. Obchod je uvnitř vymyšlený.",
+  "jmeno": "DĚTSKÉ OBLEČENÍ",
+  "dvere": {"x": 88.67, "z": 14.62, "u": -3.09},
+  "rozmer": [10.5, 8.2, 0],
+  "lista": "#4a6d86",
+  "barvy": {"podlaha": "#e6d3b8", "spara": "#c7b193", "stena": "#f6f3ea", "pas": "#8ab0c4", "pozadi": "#141d24"},
+  "nabytek": [
+    ["pult", 3.3, -1.6, 0, {"w": 2.4, "hex": "#8ab0c4", "hex2": "#fbf7ee"}], ["regal", 3.2, -3.75, 0, {"w": 3.2, "veci": "hadry", "hex": "#f2ede0", "n": 4}], ["regal", -0.4, -3.75, 0, {"w": 2.8, "veci": "boty", "hex": "#f2ede0", "n": 4}], ["satyDetske", -3.5, -3.4, 0], ["satyDetske", -3.6, -1.5, 0], ["satyDetske", -0.6, -1.4, 0], ["kocarek", 4.4, 1.4, -60], ["zrcadloZed", -5.22, 1.2, 90, {"w": 1.8}], ["koberec", -2.6, 2, 0, {"w": 2.6, "d": 2, "hex": "#e0a0a8", "hex2": "#fff6e0"}], ["kostky", -2.9, 2, 0], ["medved", 4.5, 3.3, -120], ["zarivka", 0, 0, 0, {"w": 3}], ["hodiny", 1.5, -4.07, 0, {"y": 2.6}]
+  ],
+  "napisy": [["PŘÍŠTÍ MĚSÍC\nUŽ JE TO MALÉ", -3.5, 2.7, -4.06, 2.6, 0.72, "#4a6d86", "#ffffff"], ["OD NULY DO DVANÁCTI", 3.2, 2.7, -4.06, 2.8, 0.36, "#e0a0a8", "#3a2a2f"]],
+  "lide": [
+    {"id": "dupackova", "jmeno": "Paní Dupačková", "hlas": 235, "x": 3.3, "z": -2.5, "u": 180, "obleceni": {"vrch": "#e0a0a8", "vlasy": "#7a5236", "strih": "mikado"}, "hlasky": ["Do toho doroste. Nejpozději ve čtvrtek.", "Kabátek je oboustranný. Vevnitř od jogurtu, venku od bláta.", "Velikost devadesát osm. Ano, to je i výška mého hlasu."]},
+    {"id": "tatka", "jmeno": "Táta Bezradný", "hlas": 140, "x": -1.9, "z": -0.2, "u": 20, "obleceni": {"vrch": "#5d7a5a", "vlasy": "#4a3a2e", "vous": "strniste"}, "hlasky": ["Žena řekla: koupit něco modrého na léto. Má to rukávy. Jsem ztracený.", "Víte, jakou velikost má dítě, které nepostojí?"], "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den! Pro holčičku, pro kluka, nebo pro radost?", "Vítejte. Opatrně, na zemi jsou kostky."],
+  "noc": "Děti spí. Konečně.",
+  "reci": [
+    [["tatka", "Má to zepředu motýlka, nebo je to skvrna?"], ["dupackova", "To bude skvrna. Motýlek uletěl."]],
+    [["dupackova", "Kolik mu je?"], ["tatka", "Asi metr."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": -1.6, "z": -2.5, "r": 0.95, "text": "Obléct neposedu do sněhu", "kdo": "dupackova", "komentare": ["Neposeda utekl. V jedné ponožce.", "Oblečený je. Jen je venku už jaro.", "Výborně! A teď řekne, že potřebuje čůrat.", "Takovou rychlost jsem u nikoho neviděla. Máte jich pět?"], "popis": {"hra": "oblekani", "nadpis": "Neposeda jde ven", "barva": "#d9b9c0", "odmena": [4, 9, 15], "jak": "Klepej na oblečení ve správném pořadí: ponožka, kalhoty, boty, kabát, kulich, rukavice. Každá chyba stojí dvě vteřiny.", "data": {"rada": "Ponožka, kalhoty, boty, kabát, kulich, rukavice. Než uteče!", "prahy": [22, 13, 8], "konec": "Oblečeno za {cas}. Neposeda se ptá, kdy půjdete domů.", "veci": [["ponozka", "Ponožka"], ["kalhoty", "Kalhoty"], ["boty", "Boty"], ["kabat", "Kabát"], ["kulich", "Kulich"], ["rukavice", "Rukavice"]]}}, "w": 1.6},
+    {"co": "rozhovor", "x": -1.7, "z": 0.7, "r": 0.8, "text": "Poradit tátovi", "kdo": "tatka", "uvod": ["Prosím. Cokoli. Já už tu stojím půl hodiny."], "konec": "Tak zase někdy", "otazky": [["Vezměte to modré", "Tohle? To je utěrka. Ale ber to."], ["Zavolejte domů", "Volal jsem. Smáli se."], ["Vezměte o číslo větší", "Geniální. Tím získám dva týdny."]]},
+    {"co": "drobnost", "x": 4, "z": 0.5, "r": 0.9, "text": "Povozit prázdný kočárek", "zvuk": "cvak", "vety": ["Kočárek zatáčí líp než auto.", "Kolečka vržou ukolébavku.", "V kočárku spí jen účtenka."]},
+    {"co": "nabidka", "x": 3.6, "z": -0.65, "r": 1, "text": "Koupit něco malého", "nadpis": "Dětské oblečení", "polozky": [{"id": "ponozka", "zbozi": "ponozka", "jmeno": "Dětská ponožka (jedna)", "cena": 3, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "kulich", "zbozi": "kulich", "jmeno": "Kulich BAMBULA", "cena": 30, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "shUsi", "zbozi": "shUsi", "jmeno": "Králičí uši", "cena": 18, "druh": "", "barva": "", "dousek": [], "konec": ""}], "w": 0.9}
+  ]
+}

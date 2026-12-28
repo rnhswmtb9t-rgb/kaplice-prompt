@@ -1,0 +1,29 @@
+{
+  "popis": "HODINKY na náměstí, č. p. 208. Hodinářství uvnitř je vymyšlené.",
+  "jmeno": "HODINÁŘSTVÍ",
+  "dvere": {"x": 25.26, "z": 21.75, "u": 0.09},
+  "rozmer": [10.5, 8.2, -2],
+  "lista": "#7a5134",
+  "barvy": {"podlaha": "#7a5a3f", "spara": "#5b412c", "stena": "#efe4cb", "pas": "#3e4f7a", "pozadi": "#120e0a"},
+  "nabytek": [
+    ["pult", 2.2, -1.5, 0, {"w": 3.6, "hex": "#7a5134", "hex2": "#3e4f7a"}], ["regal", 2.2, -3.75, 0, {"w": 3, "veci": "hodiny", "hex": "#5a3a26", "n": 4}], ["hodinyStojaci", -0.6, -3.8, 0], ["hodinyStojaci", -1.7, -3.8, 0, {"hex": "#4a2e1e"}], ["hodinyStojaci", 4.6, -3.6, -20, {"hex": "#a8744a"}], ["hodinyZed", -3.7, -4.07, 0, {"w": 2.6, "y": 2.1}], ["hodinyZed", -5.22, -0.6, 90, {"w": 3, "y": 2}], ["ponk", -3.6, -3.6, 0, {"bez": 1, "w": 1.8}], ["hodinyZed", 5.22, 0.6, -90, {"w": 3.4, "y": 2}], ["kreslo", -3.6, 1.6, 30, {"hex": "#3e4f7a"}], ["stolek", -2.4, 2.2, 0, {"r": 0.34}], ["koberec", 0.6, 1.2, 0, {"w": 3, "d": 2, "hex": "#3e4f7a", "hex2": "#d9b44a"}], ["lampa", 2.2, -1.4, 0], ["kytka", 4.7, 3.6, 0]
+  ],
+  "napisy": [["ČAS NEČEKÁ.\nMY ANO.", 2.2, 2.75, -4.06, 2.4, 0.7, "#3e4f7a", "#ffe9b0"]],
+  "lide": [
+    {"id": "tikal", "jmeno": "Hodinář Tikal", "hlas": 115, "x": 2.2, "z": -2.4, "u": 180, "obleceni": {"vrch": "#4a4a5a", "vlasy": "#d9d2c4", "strih": "plesata", "vous": "knir", "doplnky": ["brylky"]}, "hlasky": ["Tik. Promiňte, zvyk.", "Tyhle jdou o pět minut napřed. Jsou nedočkavé.", "Opravil jsem čas. Neděkujte."]},
+    {"id": "pozdni", "jmeno": "Pan Pozdní", "hlas": 145, "x": -3.62, "z": 1.62, "u": 30, "obleceni": {"vrch": "#8a5a4a", "vlasy": "#4a3524", "vous": "strniste"}, "hlasky": ["Jsem tu včas? Poprvé v životě.", "Čekám na hodinky. Ony na mě taky čekaly. Tři roky."], "sedi": true, "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den. Přesně na čas. Na který, to nechám na vás.", "Vítejte. Všechny hodiny ukazují něco jiného. Vyberte si."],
+  "noc": "Po setmění tikají potichu.",
+  "reci": [
+    [["pozdni", "Kolik je hodin?"], ["tikal", "Podle které zdi?"]],
+    [["tikal", "Vaše hodinky jsou hotové."], ["pozdni", "Už? Přijdu zítra, na to nejsem připravený."]]
+  ],
+  "cinnosti": [
+    {"co": "cas", "x": 1.6, "z": -0.55, "w": 1.4, "r": 0.9, "text": "Nařídit čas", "kdo": "tikal", "uvod": ["Mám tu hodiny, podle kterých se řídí celé město. Na kolik je dáme?", "Jedno otočení a venku je jiná doba. Tak kam s ručičkami?"], "konec": "Nechat, jak to je", "casy": [["Ráno, sedm", 7, "Kohouti jsou zmatení, ale poslouchají. Dobré ráno!"], ["Poledne", 12, "Cvak. V bufetu právě začala fronta."], ["Podvečer, sedm", 19, "Hezké světlo. Na Blančák je teď nejlepší chvíle."], ["Hluboká noc", 23, "Šššt. Lampy svítí a město šeptá."]]},
+    {"co": "hra", "x": -2.5, "z": -2.7, "r": 0.95, "text": "Zahrát si s ozubenými kolečky", "kdo": "tikal", "komentare": ["Hodinky teď umí jen pozpátku.", "Tikají! Trochu kulhají, ale tikají.", "Pěkná práce. Ruka jako z oceli, oko jako lupa.", "Přesnost na vteřinu! Vezmu tě do učení."], "popis": {"hra": "trezor", "nadpis": "Oprava kukaček", "barva": "#c9b48a", "odmena": [5, 10, 16], "jak": "Kukačka se zasekla. Otáčej kolečkem, a když cvakne a zachvěje se, chvilku drž. Tři kolečka a bude kukat.", "data": {"cas": 75, "prahy": [70, 42, 24], "konec": "Opraveno za {cas}. Kuku! Kuku! Už to nejde vypnout.", "pozde": "Kukačka usnula. Zkus to znovu, až se vyspí.", "rady": ["Pomalu otáčej. Žluté kapky nahoře ukazují číslo. Poslouchej cvaknutí.", "První kolečko sedí! Teď druhé.", "Poslední. Kukačka už si čechrá peří."]}}, "w": 0.8},
+    {"co": "drobnost", "x": 3.9, "z": 1.4, "r": 1, "text": "Poslouchat tikání", "zvuk": "cvak", "vety": ["Tik, tak, tik, tak, tik. Tak kde je to tak?", "Všechny hodiny odbily najednou. Každé něco jiného.", "Jedny tikají pozadu. Prý mají rády včerejšek."]},
+    {"co": "drobnost", "x": -1.2, "z": -2.8, "r": 0.7, "text": "Zatáhnout za kyvadlo", "zvuk": "zvonek", "vety": ["Bim! Bam! Ve skříni někdo řekl „dále“.", "Kyvadlo se rozhoupalo a s ním i pan Pozdní.", "Odbilo třináct. To se stává jen v pátek."]},
+    {"co": "rozhovor", "x": 3.4, "z": -0.55, "r": 0.8, "text": "Zeptat se na hodinky", "kdo": "tikal", "uvod": ["Ptejte se. Na čas mám času dost."], "konec": "Tak zase někdy", "otazky": [["Proč jdou hodiny na radnici správně?", "Protože se na ně lidé dívají. To hodiny drží v kondici."], ["Kolik stojí čas?", "Nic. Proto s ním všichni plýtvají."], ["Umíte vrátit včerejšek?", "Umím. Ale byl by z něj zítra předvčerejšek."]]}
+  ]
+}

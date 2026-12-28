@@ -119,7 +119,6 @@ export class Vozidlo {
     else {
       const s = Math.sin(uhel), c = Math.cos(uhel), { x, y, z } = this.kde;
       if (this.naZemi && Math.abs(y - this.mapa.vyska(x, z)) < 0.5) chci = Math.atan2(this.mapa.vyska(x + c * 0.75, z - s * 0.75) - this.mapa.vyska(x - c * 0.75, z + s * 0.75), 1.5);
-      chci -= Math.max(-0.09, Math.min(0.09, this.toci * this.v * 0.006));
     }
     this.naklon += (chci - this.naklon) * Math.min(1, dt * 9);
     this.otoceni.set(this.minulySklon + (this.sklon - this.minulySklon) * cast, uhel, this.naklon);

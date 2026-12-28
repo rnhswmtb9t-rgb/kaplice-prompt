@@ -1,0 +1,33 @@
+{
+  "popis": "KAVÁRNA na rohu Pivovarské. Čtenářská kavárna uvnitř je vymyšlená.",
+  "jmeno": "Kavárna U KNIHOMOLA",
+  "dvere": {"x": -42.32, "z": 38.77, "u": -1.48},
+  "rozmer": [11.5, 8.8, -3],
+  "lista": "#5a4632",
+  "barvy": {"podlaha": "#a8794a", "spara": "#80592f", "stena": "#ece2cc", "pas": "#4f6a5a", "pozadi": "#15120d"},
+  "nabytek": [
+    ["pult", 3.2, -1.7, 0, {"w": 3.2, "hex": "#4f6a5a", "hex2": "#c9a06a"}], ["regal", 3.2, -4.05, 0, {"w": 2.6, "veci": "sklenice", "hex": "#5a4632", "v": 1.6, "n": 3}], ["regal", -4.2, -4.05, 0, {"w": 2.8, "veci": "knihy", "hex": "#6a4a30", "v": 2.4, "n": 5}], ["regal", -1.2, -4.05, 0, {"w": 2.8, "veci": "knihy", "hex": "#6a4a30", "v": 2.4, "n": 5}], ["regal", -5.4, -1.6, 90, {"w": 2.6, "veci": "knihy", "hex": "#6a4a30", "v": 2.4, "n": 5}], ["kreslo", -3, 1.9, 20, {"hex": "#8a4a3a"}], ["kreslo", -0.4, 1.9, -20, {"hex": "#4f6a5a"}], ["stolek", -1.7, 1.2, 0, {"r": 0.36}], ["koberec", -1.7, 1.4, 0, {"w": 4, "d": 2.6, "hex": "#7a3f34", "hex2": "#d9b88a"}], ["stolek", 3.4, 1.5, 0], ["zidle", 3.4, 2.35, 0], ["zidle", 4.25, 1.5, 90], ["lampa", -1.7, 1.2, 0], ["lampa", 3.4, 1.5, 0], ["okno", 5.72, 1.3, -90], ["kytka", 5.2, 3.9, 0], ["hodiny", 1, -4.37, 0, {"y": 2.7}], ["globus", 2.2, -1.7, 0, {"y": 1}]
+  ],
+  "napisy": [["TICHO! KNIHY SPÍ", -2.7, 2.85, -4.36, 2.8, 0.38, "#4f6a5a", "#fff6e0"], ["KÁVA A PŘÍBĚHY", 3.2, 2.5, -4.36, 2.4, 0.42, "#5a4632", "#ffe9c0"]],
+  "lide": [
+    {"id": "zalozka", "jmeno": "Paní Záložková", "hlas": 210, "x": 3.2, "z": -2.6, "u": 180, "obleceni": {"vrch": "#4f6a5a", "vlasy": "#6a3a26", "strih": "mikado", "doplnky": ["brylky"]}, "hlasky": ["Kniha se vrací přečtená. Káva se nevrací.", "Čtu tři knihy najednou. Všechny stejnou stranu.", "Tiše prosím. Ta detektivka se zrovna soustředí."]},
+    {"id": "mol", "jmeno": "Pan Knihomol", "hlas": 115, "x": -0.42, "z": 1.9, "u": -20, "obleceni": {"vrch": "#8a7a5a", "vlasy": "#b9b3a6", "vous": "plnovous", "doplnky": ["brylky"]}, "hlasky": ["Psst. Už vím, kdo to byl. Zahradník. Jen nevím, v které knize.", "Dočetl jsem. Začínám odzadu, abych si to pamatoval."], "sedi": true, "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den. Potichu, prosím, kapitola je napínavá.", "Vítejte. Kávu, nebo rovnou kapitolu?"],
+  "noc": "V noci se čte nejlíp. S baterkou.",
+  "reci": [
+    [["mol", "Tohle nemá konec!"], ["zalozka", "Máte slovník, pane Knihomole."]],
+    [["zalozka", "Další kávu?"], ["mol", "Až umře komorník."]]
+  ],
+  "nabidka": [
+    {"id": "espreso", "jmeno": "Káva Kapitola první", "cena": 4, "druh": "hrnek", "barva": "#4a2c1a", "dousek": ["Silná zápletka.", "Hořké finále."], "konec": "Dopito. Pokračování příště.", "teply": true, "rychlost": 10},
+    {"id": "kakao", "jmeno": "Kakao na dobrou noc", "cena": 4, "druh": "hrnek", "barva": "#7a4a2f", "dousek": ["Teplé jako peřina."], "konec": "Víčka těžknou.", "teply": true},
+    {"id": "bábovka", "jmeno": "Bábovka z románu", "cena": 5, "druh": "talir", "barva": "#c98a4a", "dousek": ["Vláčná jako popis krajiny.", "S cukrem místo pointy."], "konec": "Zbyly drobky a dojetí.", "barva2": "#7a4a2a"}
+  ],
+  "objednat": {"x": 3.6, "z": -0.75, "w": 1.4},
+  "cinnosti": [
+    {"co": "hra", "x": -2.7, "z": -3, "r": 1, "text": "Doplňovat přísloví", "kdo": "zalozka", "komentare": ["Příslovím vládne babička. Zajděte za ní.", "Něco sedělo. Moudrost přijde časem.", "Pěkně! Tohle by podepsal i dědeček.", "Bezchybně! Pan Knihomol odložil knihu. To se nestává."], "popis": {"hra": "kviz", "nadpis": "Jak to končí?", "barva": "#d9c9a4", "odmena": [4, 9, 15], "jak": "Vyber správný konec přísloví. Šest otázek, žádný spěch.", "data": {"kolik": 6, "prahy": [3, 5, 6], "konec": "Správně {kolik} z {z}. Zapsáno na okraj stránky.", "dobre": "Správně!", "spatne": "Kdepak. Správně je: {co}", "otazky": [["Kdo jinému jámu kopá…", "sám do ní padá", "má lopatu", "dostane zaplaceno"], ["Bez práce…", "nejsou koláče", "je neděle", "se žije hůř"], ["Ranní ptáče…", "dál doskáče", "spí do osmi", "nesnáší budík"], ["Jablko nepadá…", "daleko od stromu", "samo do koláče", "v úterý"], ["Komu se nelení…", "tomu se zelení", "ten je divný", "ten má trávník"], ["Tichá voda…", "břehy mele", "nic neříká", "je v bazénu"], ["Kovářova kobyla…", "chodí bosa", "nosí tenisky", "má volno"], ["Kdo se směje naposled…", "ten se směje nejlíp", "tomu to nedošlo", "ten zhasíná"], ["Když se kácí les…", "létají třísky", "houbaři pláčou", "je hluk"], ["S jídlem…", "roste chuť", "se nehraje", "se čeká"], ["Lepší vrabec v hrsti…", "nežli holub na střeše", "než rýma", "a kočka v pytli"], ["Host do domu…", "Bůh do domu", "boty dolů", "knedlíky pryč"]]}}, "w": 2.4},
+    {"co": "knihovna", "x": -4.5, "z": -1.6, "r": 0.9, "w": 1.8, "otoc": 90, "text": "Vzít si knížku", "kdo": "zalozka", "uvod": "Půjčuje se jen tady. Která to bude?", "konec": "Jen se dívám", "barva": "#6a4a30", "knihy": [{"nadpis": "Kašna, která uměla mlčet", "strany": ["Na náměstí stála kašna a poslouchala. Slyšela sto tisíc tajemství a neprozradila ani jedno.", "Jednou se jí zeptala holčička: „Kašno, bude mě mít Honzík rád?“\nKašna jen zurčela.", "Holčička to vzala jako ano. Dneska mají tři děti a psa. Kašna o tom ví a mlčí."]}, {"nadpis": "Detektiv Křeček", "strany": ["V domě číslo pět zmizel koláč. Podezřelí byli čtyři. Všichni měli drobky.", "Detektiv Křeček si je prohlédl. Pak si prohlédl plech. Pak si prohlédl sebe v zrcadle.", "„Případ uzavřen,“ řekl s plnou pusou."]}, {"nadpis": "Krátký román", "strany": ["Potkali se na přechodu. On šel tam, ona zpátky.\n\nUprostřed oba řekli „promiňte“ a už nikdy nedošli na druhou stranu."]}]},
+    {"co": "rozhovor", "x": -1.7, "z": 2.6, "r": 0.8, "text": "Zeptat se pana Knihomola", "kdo": "mol", "uvod": ["Šššt. Ale ptej se. Potichu."], "konec": "Tak zase někdy", "otazky": [["Co čtete?", "Jízdní řád. Napínavé. Přestup v Budějovicích jsem nečekal."], ["Poradíte mi knihu?", "Vezmi si tu zelenou. Hodí se k botám."], ["Kolik jste jich přečetl?", "Všechny. Kromě téhle. A tamté. A těch ostatních."]]}
+  ]
+}

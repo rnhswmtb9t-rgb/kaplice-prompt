@@ -1,0 +1,31 @@
+{
+  "popis": "MATEŘSKÁ ŠKOLA na sídlišti. Vnitřek i lidé jsou vymyšlení.",
+  "jmeno": "MATEŘSKÁ ŠKOLA",
+  "dvere": {"x": -310.16, "z": -561.64, "u": -1.41},
+  "rozmer": [12.5, 9.4, 0],
+  "lista": "#e0a02f",
+  "barvy": {"podlaha": "#d9b98a", "spara": "#b8986a", "stena": "#fbf4e0", "pas": "#f0b84a", "pozadi": "#1a1710"},
+  "nabytek": [
+    ["koberec", -3, 1, 0, {"w": 5, "d": 3.6, "hex": "#6fae7a", "hex2": "#fff3df"}], ["kostky", -4.2, 0.6, 0], ["medved", -5.4, 2.6, 60], ["kostky", -2, 2, 30], ["vlacek", -3, -0.2, 0], ["detskyStul", 2.6, -0.8, 0], ["detskyStul", 2.6, 1.8, 0], ["regal", -4, -4.35, 0, {"w": 3, "veci": "krabice", "hex": "#f0ead8", "n": 3, "v": 1.5, "barvy": ["#e8543a", "#5db0e8", "#f5d35a", "#6fae4a"]}], ["regal", -0.6, -4.35, 0, {"w": 3, "veci": "knihy", "hex": "#f0ead8", "n": 3, "v": 1.5}], ["tabule", 3, -4.66, 0, {"w": 2.6}], ["skrinky", 5.7, 0, -90, {"n": 5}], ["houpaciKun", 5, 3.4, -120], ["okno", -6.22, -1.6, 90], ["okno", -6.22, 1, 90], ["lampa", -3, 1, 0, {"hex": "#e8543a"}], ["lampa", 2.6, 0.5, 0, {"hex": "#5db0e8"}], ["kytka", 0.9, -4.2, 0, {"v": 0.6}]
+  ],
+  "napisy": [["TŘÍDA JEŽKŮ", -2.3, 2.6, -4.66, 3.4, 0.5, "#e0a02f", "#3a2a1a"], ["DNES SPÍME\nPO OBĚDĚ", 6.21, 2.4, 2.6, 2.2, 0.72, "#5db0e8", "#ffffff", -90]],
+  "lide": [
+    {"id": "ucitelkaMs", "jmeno": "Paní učitelka Sluníčková", "hlas": 250, "x": 0.6, "z": -2.4, "u": 180, "obleceni": {"vrch": "#f0c545", "vlasy": "#a8653a", "strih": "kudrny"}, "hlasky": ["Kdo má čisté ruce? Dobře, kdo je měl ráno?", "Dvacet dětí, čtyřicet bot, třicet devět nalezeno.", "Teď si budeme hrát na ticho. Kdo vydrží nejdýl?"]},
+    {"id": "honzik", "jmeno": "Honzík", "hlas": 330, "x": -3.4, "z": 1.2, "u": 150, "obleceni": {"vrch": "#5d9ad8", "vlasy": "#8a5a30", "strih": "jezek", "vyska": 0.62}, "hlasky": ["Já už jsem velkej. Mám čtyři a půl.", "Koza dělá bé. A strážník dělá tý tý."], "dal": 1},
+    {"id": "anezka", "jmeno": "Anežka", "hlas": 345, "x": -1.6, "z": 0.8, "u": 200, "obleceni": {"vrch": "#e07a9a", "vlasy": "#3a2620", "strih": "culik", "vyska": 0.6}, "hlasky": ["Postavila jsem hrad. Teď ho zbouráme.", "Nakreslím ti dům. Komín bude mít kouř."], "dal": 1},
+    {"id": "matysek", "jmeno": "Matýsek", "hlas": 325, "x": 3.9, "z": 0.6, "u": -90, "obleceni": {"vrch": "#6fae5a", "vlasy": "#c99a5a", "vyska": 0.6}, "hlasky": ["Jííídlo bude kdy?", "Mám v kapse šneka. Je to tajemství."], "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den! Přezout, umýt ruce a potichu.", "Vítejte u Ježků. Děti, jak se zdraví? NAHLAS ne!"],
+  "noc": "Ve školce je ticho. To se tu za dne nestává.",
+  "reci": [
+    [["honzik", "Paní učitelko, on na mě kouká!"], ["ucitelkaMs", "A jak to víš?"], ["honzik", "Já koukám taky."]],
+    [["matysek", "Už bude svačina?"], ["ucitelkaMs", "Za chvíli."], ["matysek", "A teď?"]],
+    [["anezka", "Já budu princezna."], ["honzik", "A já bagr."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": 2.6, "z": 0.5, "r": 0.9, "text": "Hrát pexeso s dětmi", "kdo": "anezka", "komentare": ["Já jsem našla víc než ty!", "Ty koukáš, ale nevidíš, víš?", "Dobrý! Ale já si to pamatuju líp.", "Tys vyhrál! Dám ti nálepku ježka."], "popis": {"hra": "pexeso", "nadpis": "Pexeso Ježků", "barva": "#f3d9a0", "odmena": [4, 8, 14], "jak": "Otoč dvě kartičky a hledej stejné. Čím míň pokusů, tím víc hvězd.", "data": {"veci": ["jablko", "slamak", "rohlik", "mrkev", "mleko", "kolac", "kulich", "bonbony"], "paru": 6, "prahy": [22, 14, 10], "konec": "Všechno nalezeno na {kolik} pokusů. Děti chtějí ještě!", "rada": "Klepni na dvě kartičky.", "shoda": ["Mám!", "Stejný!", "Jééé!"], "vedle": ["Ne-e.", "Ještě jednou.", "To byla druhá."]}}, "w": 1},
+    {"co": "drobnost", "x": -3, "z": -1.1, "r": 0.8, "text": "Zahoukat na vláček", "zvuk": "zvonek", "vety": ["Húúú! Přestupte na koberec!", "Vláček jede do Budějovic. Stojí ve všech polštářích.", "Vykolejil. Ale jen kvůli šnekovi."], "odpovi": "honzik", "odpoved": "Já jsem průvodčí! Jízdenky prosím!"},
+    {"co": "drobnost", "x": -2.9, "z": 2.3, "r": 0.9, "text": "Postavit věž z kostek", "zvuk": "bouch", "vety": ["Pět pater! Anežka se blíží… čtyři patra… žádné.", "Stojí! Nikdo nedýchejte.", "Věž má komín, okno a uvnitř prý bydlí šnek."], "odpovi": "anezka", "odpoved": "Já jsem jí jenom pohladila!"},
+    {"co": "rozhovor", "x": 0.6, "z": -1.2, "r": 0.8, "text": "Pomoct paní učitelce", "kdo": "ucitelkaMs", "uvod": ["Pomoc? Vás snad seslali svatí!"], "konec": "Tak zase někdy", "otazky": [["Co mám dělat?", "Najděte levou botu. Jakoukoli."], ["Kolik jich tu máte?", "Dvacet. Zní to jako dvě stě."], ["Co děti rády?", "Zmrzlinu, bagry a ptát se proč."], ["Proč?", "Vidíte, a už jste taky ježek."]]}
+  ]
+}

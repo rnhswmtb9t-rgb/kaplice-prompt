@@ -15,6 +15,7 @@ import type { Mise, Svet } from './mise';
 import type { Obloha } from './obloha';
 import { Prosba, type Kdo } from './prosba';
 import type { Odpoved } from './rozhovor';
+import { stinyLidi } from './postava';
 import { barva, slep } from './tvary';
 
 const T = data.texty, ULOZENI = 'kaplice-lide', $ = (id: string) => document.getElementById(id)!, vyber = <X>(a: X[]) => a[Math.floor(Math.random() * a.length)];
@@ -126,7 +127,7 @@ export class Lide {
 
   // Každý snímek. Volá se po misích, aby zadavatel mise měl u tlačítka přednost.
   obnov(dt: number, oko: THREE.PerspectiveCamera, hraje: boolean) {
-    const { h, jizda, mise, ui, chodci } = this.s, k = h.poloha, vuz = jizda.aktivni?.v ?? null, mluvi = mise.rozhovor.otevreny; this.cas += dt; this.pobliz = null; let nej = vuz ? 5 : 3.4, n = 0; const m = new THREE.Matrix4(), barvicka = new THREE.Color();
+    const { h, jizda, mise, ui, chodci } = this.s, k = h.poloha, vuz = jizda.aktivni?.v ?? null, mluvi = mise.rozhovor.otevreny; this.cas += dt; this.pobliz = null; let nej = vuz ? 5 : 3.4, n = 0; const m = new THREE.Matrix4(), barvicka = new THREE.Color(); stinyLidi(k);
     for (const o of this.osoby) {
       // Přesun na jiné místo podle hodin, ale jen když to hráč nevidí a nikdo tam zrovna nejde s prosbou.
       const ma = this.misto(o.d); if ((ma.x !== o.f.doma.x || ma.z !== o.f.doma.z) && !this.prosba && !mluvi && [ma, o.f.doma].every((q) => Math.hypot(q.x - k.x, q.z - k.z) > 90)) o.f.presun(ma);

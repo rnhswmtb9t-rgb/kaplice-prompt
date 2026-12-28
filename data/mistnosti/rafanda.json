@@ -1,0 +1,28 @@
+{
+  "popis": "POTRAVINY vedle hospody HAFANDA. Vnitřek a jména jsou vymyšlené.",
+  "jmeno": "POTRAVINY",
+  "dvere": {"x": -393.16, "z": -248.58, "u": 2.15},
+  "rozmer": [10, 8, 0],
+  "lista": "#a8332a",
+  "barvy": {"podlaha": "#c4bfae", "spara": "#a29d8d", "stena": "#f2ecdc", "pas": "#c8553d", "pozadi": "#17100e"},
+  "nabytek": [
+    ["pult", -2.8, -1.5, 0, {"w": 2.6, "hex": "#a8332a", "hex2": "#f0ead8"}], ["regal", -3, -3.65, 0, {"w": 3, "veci": "krabice", "hex": "#d5d9dc", "n": 4}], ["regal", 0.2, -3.65, 0, {"w": 3, "veci": "lahve", "hex": "#d5d9dc", "n": 4}], ["regal", 3.4, -3.65, 0, {"w": 3, "veci": "chleba", "hex": "#d5d9dc", "n": 4}], ["regal", 1.8, -0.6, 0, {"w": 2.8, "v": 1.4, "n": 3, "veci": "kelimky", "hex": "#d5d9dc"}], ["lednice", 4.5, 0.8, -90, {"w": 1.4}], ["automat", -4.55, 1.6, 90, {"hex": "#a8332a"}], ["bedna", -4.2, 3.1, 0, {"barvy": ["#6fae4a", "#c8d95a", "#d8483a"]}], ["kos", 4.4, 3.2, 0], ["zarivka", 0, 0, 0, {"w": 3.2}]
+  ],
+  "napisy": [["POTRAVINY", 0.2, 2.72, -3.96, 2.8, 0.44, "#a8332a", "#ffffff"], ["NÁKUP NAPŘED,\nHAFANDA POTOM", -4.96, 2.5, -0.8, 2.4, 0.7, "#fffaf0", "#a8332a", 90]],
+  "lide": [
+    {"id": "zbozna", "jmeno": "Prodavačka Zbožíčková", "hlas": 235, "x": -2.8, "z": -2.4, "u": 180, "obleceni": {"vrch": "#c8553d", "vlasy": "#5a3a2a", "strih": "culik", "doplnky": ["zastera"]}, "hlasky": ["Rohlíky jsou čerstvé. Od rána. Tohohle.", "Vedle v HAFANDĚ jdou šipky, tady jdou na odbyt párky."]},
+    {"id": "sipkar", "jmeno": "Šipkař na nákupu", "hlas": 145, "x": 1.7, "z": -2.2, "u": 170, "obleceni": {"vrch": "#3f5a7a", "vlasy": "#6a4a30", "vous": "strniste"}, "hlasky": ["Žena mě poslala pro vejce. Bylo to v neděli.", "Hodím to do košíku. Trefa. Hodím další. Bylo to vejce."], "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den! Taštičku, nebo to poberete?", "Vítejte. Do hospody je to o dveře vedle."],
+  "noc": "Večer sem chodí jen ti, co prohráli v šipkách.",
+  "reci": [
+    [["sipkar", "Kde máte vejce?"], ["zbozna", "Na zemi, od té doby, co házíte."]],
+    [["zbozna", "Zase jste šel do HAFANDY?"], ["sipkar", "Jen kolem. Třikrát."]]
+  ],
+  "cinnosti": [
+    {"co": "nabidka", "x": -2.8, "z": -0.55, "r": 1, "text": "Nakoupit", "nadpis": "POTRAVINY", "polozky": [{"id": "rohlik", "zbozi": "rohlik", "jmeno": "Rohlík KŘUPAN", "cena": 1, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "jogurt", "zbozi": "jogurt", "jmeno": "Jogurt JAHODÁČ", "cena": 3, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "syr", "zbozi": "syr", "jmeno": "Sýr DÍRA", "cena": 7, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "zeli", "zbozi": "zeli", "jmeno": "Hlávka zelí", "cena": 3, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "mleko", "zbozi": "mleko", "jmeno": "Mléko BÉÉÉ", "cena": 4, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "cokolada", "zbozi": "cokolada", "jmeno": "Čokoláda POLEDNÍ", "cena": 6, "druh": "", "barva": "", "dousek": [], "konec": ""}], "w": 1.4},
+    {"co": "hra", "x": 0.2, "z": -2.4, "r": 0.8, "text": "Doplnit zboží", "kdo": "zbozna", "komentare": ["Mražený hrášek je u novin. Teče.", "Něco našlo své místo. Něco si ho teprve hledá.", "Pěkně! Regály se mračí o polovinu míň.", "Výborně! Takhle srovnané to nebylo od otevření."], "popis": {"hra": "trideni", "nadpis": "Kam s tím zbožím?", "barva": "#e6bfae", "odmena": [4, 9, 16], "jak": "Do lednice, do regálu, nebo k zelenině? Přečti lístek a klepni na správné místo. Za chybu mizí dvě vteřiny.", "data": {"cas": 45, "prahy": [8, 16, 24], "konec": "Správně uloženo: {kolik}. Prodavačka si konečně sedla.", "kose": [{"jmeno": "Lednice", "barva": "#2f7fa8"}, {"jmeno": "Regál", "barva": "#8a6040"}, {"jmeno": "Zelenina", "barva": "#3f7a3a"}], "veci": [["Mléko", 0], ["Jogurt", 0], ["Máslo", 0], ["Šunka", 0], ["Tvaroh", 0], ["Smetana ke šlehání", 0], ["Mouka", 1], ["Těstoviny", 1], ["Čaj", 1], ["Sušenky", 1], ["Rýže", 1], ["Konzerva hrášku", 1], ["Mrkev", 2], ["Jablka", 2], ["Zelí", 2], ["Brambory", 2], ["Okurka", 2], ["Cibule", 2]]}}, "w": 1.2},
+    {"co": "drobnost", "x": -3.6, "z": 1.6, "r": 0.8, "text": "Zmáčknout automat", "zvuk": "cink", "vety": ["Cvak. Vypadla limonáda. Tedy víčko od ní.", "Automat bliká: „Hafanda má lepší.“", "Spolkl minci a poděkoval. Slušně vychovaný."]},
+    {"co": "rozhovor", "x": 1.7, "z": 0.4, "r": 0.7, "text": "Poradit šipkařovi", "kdo": "sipkar", "uvod": ["Rychle, než si toho všimne."], "konec": "Tak zase někdy", "otazky": [["Vejce jsou v regálu", "Tady? Já hledal u nápojů. Tam trávím nejvíc času."], ["Jděte domů", "Cestou je HAFANDA. To nejde obejít. Zkoušel jsem to."], ["Jak se hází 501?", "Klid, loket nahoru a na konec dvojitá. Přijď vedle, ukážu ti to."]]}
+  ]
+}

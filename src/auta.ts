@@ -21,6 +21,12 @@ export const tvarKola = (levy: boolean, meritko = 1) => { const g = M['kolo-auta
 // Celé auto v jednom kusu (třeba do dílny)
 export function celeAuto(typ: TypAuta, lak: string) { const q = MIRY[typ]; return slep(tvarAuta(typ, lak), ...[-1, 1].flatMap((s) => q.z.map((z) => tvarKola(s < 0, q.r / 0.33).translate(s * q.x, q.r, z)))); }
 
+// Rozmazaný stín pod podvozkem, stejný pro zaparkovaná auta i pro hráčovo
+export function stinPodvozku(): [THREE.BufferGeometry, THREE.Material] {
+  const k = document.createElement('canvas'); k.width = k.height = 64; const c = k.getContext('2d')!, o = c.createImageData(64, 64), h = (d: number) => { const t = Math.max(0, Math.min(1, d)); return t * t * (3 - 2 * t); };
+  for (let i = 0; i < 4096; i++) { const x = Math.abs((i % 64) - 31.5) / 32, y = Math.abs(Math.floor(i / 64) - 31.5) / 32, v = 255 * h((0.98 - x) / 0.5) * h((0.98 - y) / 0.3); o.data.set([v, v, v, 255], i * 4); } c.putImageData(o, 0, 0);
+  return [new THREE.PlaneGeometry(2.5, 5.1).rotateX(-Math.PI / 2).translate(0, 0.02, 0), new THREE.MeshBasicMaterial({ color: '#000', alphaMap: new THREE.CanvasTexture(k), transparent: true, opacity: 0.6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })];
+}
 interface Stoji { x: number; y: number; z: number; q: THREE.Quaternion; lak: THREE.Color; typ: number }
 export class Auta {
   readonly skupina = new THREE.Group(); private vse: Stoji[] = []; private site: { typ: number; lod: number; m: THREE.InstancedMesh }[] = []; private minule = new THREE.Vector3(1e9);
@@ -35,8 +41,7 @@ export class Auta {
     TYPY.forEach((t, typ) => { const n = this.vse.filter((a) => a.typ === typ).length; if (!n) return; for (const lod of [0, 1, 2]) {
       const kolo = MIRY[t], g = (lod ? M[`${t}${lod > 1 ? '-d' : '-m'}`].clone() : slep(M[t].clone().deleteAttribute('uv'), ...[-1, 1].flatMap((s) => kolo.z.map((z) => tvarKola(s < 0, kolo.r / 0.33).translate(s * kolo.x, kolo.r, z))))), m = new THREE.InstancedMesh(g, material, n);
       g.setAttribute('lak', new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3)); m.castShadow = lod < 2; m.receiveShadow = true; m.frustumCulled = false; m.count = 0; this.site.push({ typ, lod, m }); this.skupina.add(m); } });
-    const k = document.createElement('canvas'); k.width = k.height = 64; const c = k.getContext('2d')!; c.filter = 'blur(6px)'; c.fillStyle = '#fff'; c.fillRect(13, 9, 38, 46); const t = new THREE.CanvasTexture(k);      // rozmazaný stín pod podvozkem
-    this.stiny = new THREE.InstancedMesh(new THREE.PlaneGeometry(2.5, 5.1).rotateX(-Math.PI / 2).translate(0, 0.02, 0), new THREE.MeshBasicMaterial({ color: '#000', alphaMap: t, transparent: true, opacity: 0.55, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }), this.vse.length); this.stiny.frustumCulled = false; this.stiny.renderOrder = 2; this.skupina.add(this.stiny);
+    this.stiny = new THREE.InstancedMesh(...stinPodvozku(), this.vse.length); this.stiny.frustumCulled = false; this.stiny.renderOrder = 2; this.skupina.add(this.stiny);
   }
   obnov(oko: THREE.Vector3) {
     if (!this.site.length) this.postav(); if (pohled.zmena === this.zmena && oko.distanceToSquared(this.minule) < 16) return; this.minule.copy(oko); this.zmena = pohled.zmena; const o = new THREE.Object3D();

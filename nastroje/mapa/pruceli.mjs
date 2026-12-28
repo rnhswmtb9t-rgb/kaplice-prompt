@@ -93,6 +93,8 @@ const PRIZEMI = {
 };
 
 // Okna, přízemí, barevné plochy a nápisy na jedné stěně
+// Kde na průčelích jsou dveře (pro nové podniky: DVERE=dvere.json npm run mapa zapíše jejich místa v souřadnicích hry)
+export const DVERE_PRUCELI = [];
 export function ozdob(R, W, d, n, napisy) {
   for (const [x0, x1, z0, z1, hex, o = 0.03] of d.pole ?? []) R.kvadr(x0 * W, x1 * W, z0, z1, o, hex);
   for (const [x0, x1, z0, z1] of d.cihly ?? []) R.cihly(x0 * W, x1 * W, z0, z1);
@@ -102,7 +104,7 @@ export function ozdob(R, W, d, n, napisy) {
     const xs = r.x ?? Array.from({ length: r.pocet }, (_, i) => (i + 0.5) / r.pocet);
     xs.forEach((x, i) => { const w = r.sirky?.[i] ?? r.w ?? 1.05; if (r.slepe?.includes(i)) { R.kvadr(x * W - w / 2 - 0.1, x * W + w / 2 + 0.1, r.z - 0.1, r.z + r.v + 0.1, 0.05, '#f0dda0'); return; } R.okno(x * W, r.z, w, r.v ?? 1.5, { ...d.styl, ...r.styl, kvetiny: r.kvetiny }); });
   }
-  for (const [co, x, w, v] of d.prizemi ?? []) PRIZEMI[co](R, x * W, w, v, d);
+  for (const [co, x, w, v] of d.prizemi ?? []) { PRIZEMI[co](R, x * W, w, v, d); if (/dvere|prosklene|portal|vrata|vchod/.test(co)) { const q = R.bod(x * W, 0, 0.9), u = Math.atan2(n[1], n[0]) - Math.PI / 2; DVERE_PRUCELI.push({ co, x: +q[0].toFixed(2), z: +(-q[1]).toFixed(2), u: +Math.atan2(Math.sin(u), Math.cos(u)).toFixed(2), napisy: (d.napisy ?? []).map((t) => t[0]).join(', ') }); } }
   for (const [text, x, z, v, barva, pozadi] of d.napisy ?? []) { const q = R.bod(x * W, z, 0.16); napisy.push({ t: text, x: +q[0].toFixed(2), y: +q[1].toFixed(2), z: +q[2].toFixed(2), u: +Math.atan2(n[1], n[0]).toFixed(3), v, b: barva, p: pozadi ?? null }); }
 }
 

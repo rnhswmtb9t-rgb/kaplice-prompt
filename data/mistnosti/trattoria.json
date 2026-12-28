@@ -1,0 +1,35 @@
+{
+  "popis": "TRATTORIA na Bělidle. Místo je podle OpenStreetMap, vnitřek a jména jsou vymyšlené.",
+  "jmeno": "TRATTORIA Mamma Boženka",
+  "dvere": {"x": 268.65, "z": -0.6, "u": -3.12},
+  "rozmer": [12, 9, -1],
+  "lista": "#7a2f24",
+  "barvy": {"podlaha": "#a86a44", "spara": "#86502f", "stena": "#f4e2c0", "pas": "#7a2f24", "pozadi": "#140b08"},
+  "nabytek": [
+    ["sporak", -4.4, -3.9, 0], ["varna", -2.6, -3.8, 0], ["pult", -3.2, -1.9, 0, {"w": 3.6, "hex": "#7a2f24", "hex2": "#d9b88a"}], ["vinnyRegal", 1.4, -4.15, 0, {"w": 2.6}], ["sudLezici", 3.8, -4, 0], ["stul", 2, -1, 0, {"w": 1.6, "d": 0.9}], ["zidle", 1.6, -0.1, 0], ["zidle", 2.4, -0.1, 0], ["zidle", 2, -1.85, 180], ["stul", 4.4, 1.8, 0, {"w": 1.5, "d": 0.9}], ["zidle", 4.4, 2.7, 0], ["zidle", 4.4, 0.95, 180], ["stul", -4, 1.8, 0, {"w": 1.6, "d": 0.9}], ["zidle", -4.4, 2.7, 0], ["zidle", -3.6, 2.7, 0], ["zidle", -4, 0.95, 180], ["lahveStul", 2, -1, 0, {"y": 0.75}], ["lampa", 2, -1, 0, {"hex": "#e0a35a"}], ["lampa", 4.4, 1.8, 0, {"hex": "#e0a35a"}], ["lampa", -4, 1.8, 0, {"hex": "#e0a35a"}], ["obraz", 5.97, -0.6, -90, {"w": 1.8, "v": 1.1, "barvy": ["#8fc5e8", "#c9a06a", "#e8543a"]}], ["okno", -5.97, 0.4, 90], ["kytka", 5.3, -2.6, 0, {"v": 1.3}], ["kytka", -5.3, 3.9, 0]
+  ],
+  "napisy": [["MAMMA BOŽENKA", 1.2, 2.72, -4.46, 3.4, 0.46, "#7a2f24", "#ffe9c0"], ["ŠPAGETY SE NEKRÁJÍ.\nJE TO VIDĚT.", -5.96, 2.5, 2.7, 2.4, 0.7, "#fffaf0", "#7a2f24", 90]],
+  "lide": [
+    {"id": "bozenka", "jmeno": "Mamma Boženka", "hlas": 215, "x": -3.6, "z": -2.8, "u": 180, "obleceni": {"vrch": "#c8553d", "vlasy": "#8a8074", "strih": "drdol", "doplnky": ["zastera"]}, "hlasky": ["Mangia! To znamená „dojez to“.", "Omáčka se vaří šest hodin. Mluví se u ní italsky. Skoro.", "Kdo nedojí, ten umývá. Kdo dojí, dostane přidáno."]},
+    {"id": "motal", "jmeno": "Pan Motal", "hlas": 135, "x": 2, "z": -1.83, "u": 180, "obleceni": {"vrch": "#5d7a8a", "vlasy": "#5a4636", "vous": "knir"}, "hlasky": ["Točím už deset minut. Mám na vidličce celý talíř.", "Tahle špageta nemá konec. Vážně, hledám ho."], "sedi": true, "dal": 1},
+    {"id": "cisnik2", "jmeno": "Číšník Luigi z Omleničky", "hlas": 170, "x": 0.2, "z": 1, "u": 190, "obleceni": {"vrch": "#26272d", "vlasy": "#26201c", "triko": "kosile", "doplnky": ["motylek"]}, "hlasky": ["Buon giorno! Tedy dobrý den. Tedy obojí.", "Dnes doporučuji všechno. Mamma stojí za mnou."], "dal": 1}
+  ],
+  "pozdrav": ["Benvenuti! To je „pojďte dál a zavřete, táhne“.", "Vítejte u Mammy. Posaďte se, nebo vás posadí."],
+  "noc": "Večer svítí svíčky a sýr.",
+  "reci": [
+    [["bozenka", "Luigi, stůl dvě chce sýr!"], ["cisnik2", "Který?"], ["bozenka", "Všechen!"]],
+    [["motal", "Prosím nůžky."], ["bozenka", "CO prosím?!"], ["motal", "Nic. Už nic."]]
+  ],
+  "nabidka": [
+    {"id": "spagety", "jmeno": "Špagety s rajčaty", "cena": 8, "druh": "talir", "barva": "#e8c24a", "dousek": ["Točit, točit, točit… ham!", "Omáčka na nose. Správně.", "Mamma se dívá. Jez."], "konec": "Talíř vytřený chlebem. Mamma přikývla.", "barva2": "#c8402a", "teply": true},
+    {"id": "lasagne", "jmeno": "Lasagne o sedmi patrech", "cena": 10, "druh": "talir", "barva": "#d9903a", "dousek": ["První patro: sýr.", "Třetí patro: taky sýr."], "konec": "Zbourané až do sklepa.", "barva2": "#e8c24a", "teply": true},
+    {"id": "espreso", "jmeno": "Malé espreso", "cena": 3, "druh": "hrnicek", "barva": "#3a2418", "dousek": ["Jedna lžička, dvě oči dokořán."], "konec": "Pryč. Teď počkej, až začne působit.", "teply": true},
+    {"id": "hroznova", "jmeno": "Hroznová šťáva", "cena": 3, "druh": "sklenice", "barva": "#6a2f4a", "dousek": ["Jako víno, jen se po ní smí řídit."], "konec": "Salute!"}
+  ],
+  "objednat": {"x": -4, "z": -0.85, "w": 0.8},
+  "cinnosti": [
+    {"co": "hra", "x": -2.2, "z": -0.85, "r": 0.8, "text": "Uvařit omáčku", "kdo": "bozenka", "komentare": ["Připálené. Říkej tomu „rustico“.", "Jedlé! Babička by kývla. Jednou.", "Bravo! Lžíce stojí sama.", "Perfetto! Mamma pláče. To je jen cibule. Ale trochu i ty."], "popis": {"hra": "teplota", "nadpis": "Šest hodin za půl minuty", "barva": "#e6b9a0", "odmena": [5, 10, 16], "jak": "Drž prst a plamen sílí, pusť a slábne. Udržuj teplotu v zeleném poli, každá chvíle chce jinou.", "data": {"cas": 12, "prahy": [0.35, 0.55, 0.74], "konec": "Omáčka bublala správně z {kolik} %.", "faze": [{"jmeno": "Osmažit cibuli", "stred": 0.68, "sirka": 0.2, "rada": "Dozlatova, ne do uhlova."}, {"jmeno": "Rajčata a víno", "stred": 0.52, "sirka": 0.19, "rada": "Ať to jen probublává."}, {"jmeno": "Táhnout a zpívat", "stred": 0.3, "sirka": 0.2, "rada": "Pomaloučku. A zpívej."}]}}, "w": 0.6},
+    {"co": "rozhovor", "x": 2, "z": 0.75, "r": 0.85, "text": "Pomoct panu Motalovi", "kdo": "motal", "uvod": ["Rada nad zlato. Špagety nad radu."], "konec": "Tak zase někdy", "otazky": [["Točte o lžíci", "Teď mám namotanou i lžíci."], ["Vezměte jich míň", "Míň? U Mammy? Vy jste tu poprvé."], ["Prostě je nasajte", "Srrrk! Funguje to! A teď utřete ten obraz, prosím."]]},
+    {"co": "drobnost", "x": 3.8, "z": -2.7, "r": 0.8, "text": "Zaklepat na sud", "zvuk": "bouch", "vety": ["Ozvalo se „avanti“.", "Sud je prázdný. Mamma tvrdí, že odjakživa.", "Duní to jako operní pěvec."]}
+  ]
+}

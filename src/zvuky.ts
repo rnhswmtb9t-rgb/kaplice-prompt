@@ -84,3 +84,6 @@ export const skolniZvonek = () => hraj((z, t) => { for (let i = 0; i < 34; i++) 
 export const bouch = () => hraj((z, t) => { ton(z, t, 'square', 210, 70, 0.14, 0.12); ton(z, t + 0.02, 'triangle', 900, 240, 0.1, 0.06); });
 export const navijak = () => hraj((z, t) => ton(z, t, 'square', 1500, 1200, 0.015, 0.025));
 export const razitko = () => hraj((z, t) => { ton(z, t, 'triangle', 190, 60, 0.12, 0.35); ton(z, t + 0.01, 'square', 700, 200, 0.04, 0.06); });
+// Pejsek a hejno holubů, které se zvedne ze země
+export const haf = () => hraj((z, t) => { for (const d of [0, 0.2]) { ton(z, t + d, 'sawtooth', 340, 150, 0.1, 0.06); ton(z, t + d, 'square', 620, 260, 0.05, 0.03); } });
+export const tleskotKridel = () => hraj((z, t) => { for (let i = 0; i < 26; i++) ton(z, t + i * 0.036 + Math.random() * 0.02, 'triangle', 320 + Math.random() * 180, 90, 0.035, 0.07 * (1 - i / 30)); });

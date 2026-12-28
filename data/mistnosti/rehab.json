@@ -1,0 +1,29 @@
+{
+  "popis": "REHABILITACE v Českobudějovické. Vnitřek i lidé jsou vymyšlení.",
+  "jmeno": "REHABILITACE",
+  "dvere": {"x": -281.65, "z": -147.03, "u": -0.01},
+  "rozmer": [11.5, 8.8, 0],
+  "lista": "#2f8a7a",
+  "barvy": {"podlaha": "#c9b48f", "spara": "#a8946f", "stena": "#f3f5ee", "pas": "#7fc0ae", "pozadi": "#0f1c1a"},
+  "nabytek": [
+    ["pult", 3.8, -2, 0, {"w": 2.2, "hex": "#7fc0ae", "hex2": "#fbfcfc"}], ["regal", 4, -4.05, 0, {"w": 2.6, "veci": "hadry", "hex": "#f2f5f6", "n": 4, "barvy": ["#fbfcfc", "#a9d9cc", "#fbfcfc", "#d9e5b9"]}], ["lehatko", -4.2, -3.2, 90], ["lehatko", -1.4, -3.2, 90], ["zebriny", -5.7, 0.6, 90], ["zinenka", -3.6, 1.2, 0, {"hex": "#e07a5a"}], ["zinenka", -1.4, 1.2, 0, {"hex": "#5d9ac0"}], ["velkyMic", -4.6, 3.2, 0], ["velkyMic", -3.4, 3.5, 0, {"hex": "#e0b13f"}], ["pas", 1.2, -3.2, 0], ["cekarna", 4, 3.8, 180, {"n": 3, "hex": "#7fc0ae"}], ["kytka", 1.6, 3.9, 0, {"v": 1.3}], ["zrcadloZed", 5.7, 0.8, -90, {"w": 2}], ["zarivka", 0, 0, 0, {"w": 3.4}]
+  ],
+  "napisy": [["REHABILITACE", -2.8, 2.7, -4.36, 3, 0.44, "#2f8a7a", "#ffffff"], ["NAROVNEJTE SE.\nANO, VY.", -5.71, 2.7, 2.9, 2.2, 0.7, "#fffaf0", "#2f8a7a", 90]],
+  "lide": [
+    {"id": "protahla", "jmeno": "Fyzioterapeutka Protáhlá", "hlas": 230, "x": -2.5, "z": -0.6, "u": 170, "obleceni": {"vrch": "#f2f5f6", "vlasy": "#8a5a3a", "strih": "culik"}, "hlasky": ["Kde to bolí? Tady? A teď? No vidíte, teď ano.", "Dýcháme do břicha. Ne do telefonu.", "Rovná záda, rovná povaha."]},
+    {"id": "skripa", "jmeno": "Pan Skřípa", "hlas": 115, "x": 3.6, "z": 0.2, "u": -30, "obleceni": {"vrch": "#8a9aa8", "vlasy": "#b8b0a4", "strih": "plesata", "vous": "knir"}, "hlasky": ["Ohnul jsem se pro tužku. To bylo v úterý.", "V koleni mi předpovídá počasí. Bude vlhko."], "dal": 1},
+    {"id": "recepce", "jmeno": "Slečna Páteřová", "hlas": 250, "x": 3.8, "z": -2.9, "u": 180, "obleceni": {"vrch": "#7fc0ae", "vlasy": "#2f2622", "strih": "mikado"}, "hlasky": ["Objednáte se? Volno máme včera.", "Posaďte se. Ale správně!"]}
+  ],
+  "pozdrav": ["Dobrý den! Ramena dolů, brada nahoru. To je lepší.", "Vítejte. Už z chůze vidím levou kyčel."],
+  "noc": "V noci protahujeme jen směny.",
+  "reci": [
+    [["skripa", "Křuplo to!"], ["protahla", "Výborně. To má."]],
+    [["recepce", "Pane Skřípo, jste na řadě."], ["skripa", "Hned. Tak za deset minut vstanu."]]
+  ],
+  "cinnosti": [
+    {"co": "posila", "x": -1.4, "z": 0.15, "w": 1.2, "r": 0.9, "text": "Protáhnout se do rytmu", "kdo": "protahla", "sila": [20, 40, 60], "ziskano": "Klouby promazány! Venku poběžíš {kolik} s rychleji.", "venku": "Tělo jako pružina! Rychlejší běh na {kolik} s.", "komentare": ["To byla spíš poloha „pes po obědě“.", "Něco povolilo. Snad to byl sval.", "Krásný předklon! Pan Skřípa závidí.", "Gumový člověk! Napíšu o vás do časopisu."], "popis": {"hra": "rytmus", "nadpis": "Nádech a výdech", "barva": "#b5ddd2", "odmena": [4, 8, 14], "jak": "Bílý kruh se stahuje jako dech. Klepni přesně, když se dotkne terče. Za dobré protažení budeš venku chvíli běhat rychleji.", "data": {"opakovani": 10, "prahy": [0.35, 0.6, 0.82], "konec": "Body: {kolik} z {z}. Záda se rovnají sama.", "super": ["KRÁSNĚ!", "AŽ KE ŠPIČKÁM!", "NÁÁÁDECH!", "PRUŽINA!"], "dobre": "Dobře", "vedle": "Au, pomalu"}}},
+    {"co": "drobnost", "x": -4.6, "z": 0.6, "r": 0.9, "text": "Pověsit se na žebřiny", "zvuk": "svist", "vety": ["Páteř řekla „děkuji“. Ruce řekly „dost“.", "Visíš jako prádlo. Ale zdravé prádlo.", "O centimetr delší! Do večera to spadne zpátky."]},
+    {"co": "drobnost", "x": -3.4, "z": 2.5, "r": 0.8, "text": "Posadit se na velký míč", "zvuk": "bouch", "vety": ["Boing. Boing. Důstojnost odešla první.", "Míč ujel. Žíněnka počkala.", "Rovnováha! Tři vteřiny! Potlesk."]},
+    {"co": "rozhovor", "x": 2.9, "z": 0.9, "r": 0.8, "text": "Pozdravit pana Skřípu", "kdo": "skripa", "uvod": ["Zdravím. Jen neotočím hlavu, omlouvám se."], "konec": "Tak zase někdy", "otazky": [["Co vás bolí?", "Začnem odshora, nebo odspoda? Máte čas do večera?"], ["Pomáhá to tu?", "Přišel jsem ohnutý doleva. Teď jsem ohnutý rovně."], ["Co mám dělat, aby mě nic nebolelo?", "Neohýbat se pro tužky. A chodit pěšky, aspoň na Blančák."]]}
+  ]
+}

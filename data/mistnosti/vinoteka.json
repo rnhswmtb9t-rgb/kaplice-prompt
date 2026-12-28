@@ -1,0 +1,36 @@
+{
+  "popis": "VINOTÉKA v Masné. Vnitřek i vína jsou vymyšlené.",
+  "jmeno": "VINOTÉKA",
+  "dvere": {"x": 63.02, "z": 54.99, "u": 1.82},
+  "posun": [8, 6],
+  "rozmer": [10.5, 8.2, 1.4],
+  "lista": "#5a2430",
+  "barvy": {"podlaha": "#8a6a4a", "spara": "#684e35", "stena": "#e9dcc4", "pas": "#5a2430", "pozadi": "#160a0c"},
+  "nabytek": [
+    ["vinnyRegal", -3.6, -3.75, 0, {"w": 2.6}], ["vinnyRegal", -0.6, -3.75, 0, {"w": 2.6}], ["vinnyRegal", 4.95, -1.6, -90, {"w": 2.6}], ["pult", 2.6, -1.6, 0, {"w": 2.8, "hex": "#5a3a26", "hex2": "#c9a06a"}], ["sudLezici", 3.4, -3.6, 0], ["sud", -4.5, -0.6, 0], ["sud", -4.5, 2, 0], ["stul", -1.6, 1.3, 0, {"w": 2, "d": 0.9, "hex": "#7a5134"}], ["lahveStul", -1.6, 1.25, 0, {"y": 0.75}], ["zidle", -2.1, 2.15, 0], ["zidle", -1.1, 2.15, 0], ["zidle", -1.6, 0.45, 180], ["obraz", -5.22, 0.6, 90, {"w": 1.6, "v": 1, "barvy": ["#e0b060", "#6f8a4a", "#7a3a4a"]}], ["lampa", -1.6, 1.3, 0], ["lampa", 2.6, 0, 0], ["bedna", 4.6, 3.4, 0], ["bedna", 3.7, 3.5, 20]
+  ],
+  "napisy": [["VINOTÉKA", -2.1, 2.75, -4.06, 2.8, 0.48, "#5a2430", "#ffe9c0"], ["PRAVDA JE NA DNĚ.\nOBČAS KOREK.", 5.21, 2.6, 1.8, 2.4, 0.7, "#fffaf0", "#5a2430", -90]],
+  "lide": [
+    {"id": "koreek", "jmeno": "Pan Korek", "hlas": 125, "x": 2.6, "z": -2.45, "u": 180, "obleceni": {"vrch": "#5a2430", "vlasy": "#8a8074", "vous": "knir", "doplnky": ["zastera"]}, "hlasky": ["Tohle víno má tělo, duši a cedulku.", "Cítím hrušku. A pana souseda, má otevřené okno.", "Skleničku držíme za stopku. Hosta za slovo."]},
+    {"id": "bouketova", "jmeno": "Paní Buketová", "hlas": 225, "x": -1.6, "z": 0.47, "u": 180, "obleceni": {"vrch": "#7a5a7a", "vlasy": "#c9b9a8", "strih": "mikado", "doplnky": ["brylky"]}, "hlasky": ["Otevřené, svěží, s dlouhým koncem. Mluvím o té větě.", "Já jen přičichnu. Už od dvou."], "sedi": true, "dal": 1}
+  ],
+  "pozdrav": ["Dobrý večer! I dopoledne tu máme večer.", "Vítejte. Bílé, červené, nebo hroznovou šťávu pro řidiče?"],
+  "noc": "Večer? Konečně jdou hodiny správně.",
+  "reci": [
+    [["bouketova", "V tomhle cítím vlak do Tábora."], ["koreek", "To je ročník se zpožděním."]],
+    [["koreek", "Ještě skleničku?"], ["bouketova", "Ne. Dvě."]]
+  ],
+  "nabidka": [
+    {"id": "mostek", "jmeno": "Hroznová šťáva", "cena": 3, "druh": "sklenice", "barva": "#7a3a5a", "dousek": ["Sladká, tmavá, bez následků."], "konec": "Řidič děkuje."},
+    {"id": "bile", "jmeno": "Sklenka bílého OBÁLKA", "cena": 6, "druh": "sklenice", "barva": "#e9dc9a", "dousek": ["Svěží. S tóny dopisního papíru.", "Slunce v kapse."], "konec": "Dopito. Teď pěšky.", "alko": true},
+    {"id": "cervene", "jmeno": "Sklenka červeného POLEDNÍ", "cena": 6, "druh": "sklenice", "barva": "#6a1f30", "dousek": ["Plné jako náměstí o pouti.", "Zanechává dojem. A kroužek na ubruse."], "konec": "Dno potvrzuje pravdu.", "alko": true},
+    {"id": "syrV", "jmeno": "Talířek sýrů", "cena": 5, "druh": "talir", "barva": "#f0d27a", "dousek": ["Jeden voní. Druhý je slyšet."], "konec": "Zbyla jen párátka.", "barva2": "#e8b04a"}
+  ],
+  "objednat": {"x": 2.2, "z": -0.65, "w": 1.2},
+  "cinnosti": [
+    {"co": "hra", "x": -2.3, "z": -2.8, "r": 1, "text": "Poznávat vůně", "kdo": "koreek", "komentare": ["Rýma? Nic si z toho nedělej.", "Něco jsi trefil nosem. To se počítá.", "Výborný čich! Pes by se učil.", "Takový nos se rodí jednou za sto let!"], "popis": {"hra": "kviz", "nadpis": "Co je ve sklenici?", "barva": "#cfa0a8", "odmena": [4, 9, 15], "jak": "Pan Korek popíše vůni a ty hádáš, co to je. Nic se nepije, jen přemýšlí.", "data": {"kolik": 6, "prahy": [3, 5, 6], "konec": "Uhodnuto {kolik} z {z}. Nos si zaslouží šálu.", "dobre": "Přesně!", "spatne": "Kdepak. Bylo to: {co}", "otazky": [["Žluté, kyselé, do čaje.", "Citron", "Hořčice", "Slunečnice"], ["Voní v prosinci, hnědá hvězdička z lékořice nebo koření.", "Badyán", "Rohlík", "Pneumatika"], ["Fialová, spí se po ní.", "Levandule", "Švestka", "Bota"], ["Zrníčka, co budí celou kancelář.", "Káva", "Mák", "Písek"], ["Červená, letní, s tečkami.", "Jahoda", "Beruška", "Míč"], ["Tráva po ránu, když jede sekačka.", "Posečená louka", "Špenát", "Koberec"], ["Kulaté, voní vánočně, loupe se.", "Mandarinka", "Baňka", "Cibule"], ["Zelené lístky do limonády i do pasty.", "Máta", "Kopřiva", "Petržel"], ["Žlutá tyčka, voní do pudinku. Ve skutečnosti je černá.", "Vanilka", "Tužka", "Banán"], ["Z lesa, po dešti, s kloboukem.", "Houba", "Myslivec", "Trpaslík"]]}}, "w": 3},
+    {"co": "drobnost", "x": -3.5, "z": 1.1, "r": 0.9, "text": "Zaklepat na sud", "zvuk": "bouch", "vety": ["Duuum. Prázdný. Vážně. Čestně.", "Ze sudu se ozvalo: „Obsazeno.“", "Sud zní v tónu D. Jako dobrý."]},
+    {"co": "rozhovor", "x": 3.6, "z": -0.65, "r": 0.75, "text": "Poradit se o víně", "kdo": "koreek", "uvod": ["K čemu to bude?"], "konec": "Tak zase někdy", "otazky": [["K rybě", "Bílé. A ticho, ryby mají rády ticho."], ["K řízku", "K řízku patří okurka a neděle."], ["Pro řidiče", "Hroznová šťáva. Kdo řídí, ten nepije. Tady i venku."], ["Které je nejlepší?", "To, které piješ s někým, koho máš rád."]]},
+    {"co": "drobnost", "x": 3.9, "z": 2.4, "r": 0.9, "text": "Číst etikety", "zvuk": "tuk", "vety": ["„Ročník: předloňský. Chuť: ano.“", "„Podávejte vychlazené. Hosta i láhev.“", "„Obsahuje siřičitany a jednu tajnou lásku vinaře.“"]}
+  ]
+}
