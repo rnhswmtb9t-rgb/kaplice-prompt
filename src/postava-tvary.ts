@@ -14,18 +14,20 @@ export const OBLEK: Vzhled = { kuze: '#e8b48f', vrch: '#c8402f', spodek: '#33475
 type G = THREE.BufferGeometry;
 // Tělo, hlava, ruce a boty jsou z Blenderu (nastroje/blender/postavy.py), oblečení a účesy se na ně skládají z jednoduchých tvarů.
 let MODELY: Modely = {};
+// Zdálky stačí jednodušší díly (přípona -d) a hrubší koule
+export const zdalky = { ano: false };
 export const nastavTvary = (m: Modely) => { MODELY = m; };
 // Jeden díl z Blenderu v dané barvě. zrcadlo = pro druhou stranu těla, dole = [výška, barva] pro podrážku
 export function kus(jmeno: string, hex: string, zrcadlo = false, dole?: [number, string]) {
-  const m = MODELY[jmeno], P = m.getAttribute('position') as THREE.BufferAttribute, N = m.getAttribute('normal') as THREE.BufferAttribute, n = P.count, g = new THREE.BufferGeometry(), p = (P.array as Float32Array).slice(), q = new Float32Array(n * 3), c = new Uint8Array(n * 4), I = (m.index!.array as Uint16Array).slice(), cti = (x: string) => { const h = parseInt(x.slice(1), 16); return [h >> 16, (h >> 8) & 255, h & 255, 255]; }, A = cti(hex), B = dole && cti(dole[1]), S = m.getAttribute('color');      // S = přitmavené kouty z Blenderu
+  const m = (zdalky.ano && MODELY[`${jmeno}-d`]) || MODELY[jmeno], P = m.getAttribute('position') as THREE.BufferAttribute, N = m.getAttribute('normal') as THREE.BufferAttribute, n = P.count, g = new THREE.BufferGeometry(), p = (P.array as Float32Array).slice(), q = new Float32Array(n * 3), c = new Uint8Array(n * 4), I = (m.index!.array as Uint16Array).slice(), cti = (x: string) => { const h = parseInt(x.slice(1), 16); return [h >> 16, (h >> 8) & 255, h & 255, 255]; }, A = cti(hex), B = dole && cti(dole[1]), S = m.getAttribute('color');      // S = přitmavené kouty z Blenderu
   for (let i = 0; i < n; i++) { q.set([zrcadlo ? -N.getX(i) : N.getX(i), N.getY(i), N.getZ(i)], i * 3); if (zrcadlo) p[i * 3] *= -1; const b = B && p[i * 3 + 1] < dole![0] ? B : A; for (let k = 0; k < 3; k++) c[i * 4 + k] = b[k] * (S ? S.getComponent(i, k) : 1); c[i * 4 + 3] = 255; }
   if (zrcadlo) for (let i = 0; i < I.length; i += 3) { const a = I[i]; I[i] = I[i + 1]; I[i + 1] = a; }
   g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(q, 3)); g.setAttribute('color', new THREE.BufferAttribute(c, 4, true)); g.setIndex(new THREE.BufferAttribute(I, 1)); return g;
 }
 // Kvádr se zaoblenými hranami; drobnosti (knoflíky, proužky) zůstanou obyčejné, stejně by to nikdo neviděl.
 function kvadr(s: number, v: number, h: number, x: number, y: number, z: number, hex: string, sviti = false) {
-  const nej = Math.min(s, v, h), g = new THREE.BoxGeometry(s, v, h, ...(nej < 0.045 ? [1, 1, 1] : [3, 3, 3]) as [number, number, number]);
-  if (nej >= 0.045) {
+  const nej = Math.min(s, v, h), g = new THREE.BoxGeometry(s, v, h, ...(nej < 0.045 || zdalky.ano ? [1, 1, 1] : [3, 3, 3]) as [number, number, number]);
+  if (nej >= 0.045 && !zdalky.ano) {
     const r = nej * 0.42, p = g.getAttribute('position'), q = new THREE.Vector3(), m = [s / 2, v / 2, h / 2];
     for (let i = 0; i < p.count; i++) { m.forEach((e, k) => { const a = p.getComponent(i, k); q.setComponent(k, Math.abs(a) > e * 0.9 ? Math.sign(a) : 0); }); q.normalize().multiplyScalar(r); m.forEach((e, k) => p.setComponent(i, k, Math.sign(p.getComponent(i, k)) * (e - r) + q.getComponent(k))); }
   }
@@ -58,10 +60,10 @@ export function sesij(dily: { g: G; kosti?: Kosti; m?: THREE.Matrix4 }[]) {
   const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); o.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); o.setAttribute('color', new THREE.Uint8BufferAttribute(C, 4, true)); if (kosti) { o.setAttribute('skinIndex', new THREE.Uint8BufferAttribute(SI, 4)); o.setAttribute('skinWeight', new THREE.Float32BufferAttribute(SW, 4)); } o.setIndex(I); return o;
 }
 export const dohromady = (...g: G[]) => sesij(g.map((x) => ({ g: x })));
-const PI = Math.PI, valec = (r0: number, r1: number, v: number, y: number, hex: string, n = 9, z = 0.01) => barva(new THREE.CylinderGeometry(r0, r1, v, Math.max(16, n)).translate(0, y, z), hex);
-const koule = (r: number, x: number, y: number, z: number, hex: string, s = [1, 1, 1], d = 1) => barva(new THREE.IcosahedronGeometry(r, r > 0.09 ? 2 : r > 0.03 ? 1 : d).scale(s[0], s[1], s[2]).translate(x, y, z), hex);
+const PI = Math.PI, valec = (r0: number, r1: number, v: number, y: number, hex: string, n = 9, z = 0.01) => barva(new THREE.CylinderGeometry(r0, r1, v, zdalky.ano ? 8 : Math.max(16, n)).translate(0, y, z), hex);
+const koule = (r: number, x: number, y: number, z: number, hex: string, s = [1, 1, 1], d = 1) => barva(new THREE.IcosahedronGeometry(r, zdalky.ano ? 0 : r > 0.09 ? 2 : r > 0.03 ? 1 : d).scale(s[0], s[1], s[2]).translate(x, y, z), hex);
 const cast = (r: number, uhel: number, naklon: number, y: number, z: number, hex: string) => barva(new THREE.SphereGeometry(r, 16, 8, 0, PI * 2, 0, uhel).rotateX(naklon).translate(0, y, z), hex);
-const stin = (hex: string, k: number) => `#${new THREE.Color(hex).multiplyScalar(k).getHexString()}`;
+export const stin = (hex: string, k: number) => `#${new THREE.Color(hex).multiplyScalar(k).getHexString()}`;
 
 // Účesy a vousy z Blenderu (nastroje/blender/vlasy.py). Barvu dostanou tady, rýhy mezi prameny jsou přitmavené už v modelu.
 const vlas = (jmeno: string, hex: string) => kus(`vl-${jmeno}`, hex);
@@ -113,9 +115,9 @@ export function tvarHlavy(o: Vzhled): G[] {
   return k;
 }
 // Spodní lem trička: rovně zastřižený a trochu odstává
-const lem = (g: G) => { const p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) { const y = p.getY(i); if (y < 0) { const t = Math.min(1, -y / 0.16), r = Math.hypot(p.getX(i) / 0.246, p.getZ(i) / 0.186) || 1, k = 1 + (1.04 / r - 1) * Math.min(1, t * 2.2) * (r > 0.35 ? 1 : 0); p.setXYZ(i, p.getX(i) * k, -Math.min(t, 0.62) * 0.13, p.getZ(i) * k); } } return g; };
+export const lem = (g: G) => { const p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) { const y = p.getY(i); if (y < 0) { const t = Math.min(1, -y / 0.16), r = Math.hypot(p.getX(i) / 0.246, p.getZ(i) / 0.186) || 1, k = 1 + (1.04 / r - 1) * Math.min(1, t * 2.2) * (r > 0.35 ? 1 : 0); p.setXYZ(i, p.getX(i) * k, -Math.min(t, 0.62) * 0.13, p.getZ(i) * k); } } return g; };
 export function tvarTrupu(o: Vzhled): G[] {
-  const telo = (r0: number, r1: number, v: number, y: number, hex: string, n = 7) => barva(new THREE.CylinderGeometry(r0, r1, v, Math.max(18, n), 1, true).scale(1, 1, 0.78).translate(0, y, 0), hex), k = [lem(kus('trup', o.vrch)), kus('boky', o.triko === 'saty' ? o.vrch : o.spodek)], b = o.barva2;
+  const telo = (r0: number, r1: number, v: number, y: number, hex: string, n = 7) => barva(new THREE.CylinderGeometry(r0, r1, v, zdalky.ano ? 9 : Math.max(18, n), 1, true).scale(1, 1, 0.78).translate(0, y, 0), hex), k = [lem(kus('trup', o.vrch)), kus('boky', o.triko === 'saty' ? o.vrch : o.spodek)], b = o.barva2;
   if (['svetr', 'pruhy', 'mikina'].includes(o.triko)) k.push(barva(new THREE.TorusGeometry(0.092, 0.02, 7, 18).rotateX(PI / 2 - 0.12).scale(1.05, 0.9, 1).translate(0, 0.69, 0.004), stin(o.vrch, 0.86)));      // límec
   if (o.triko === 'mikina') k.push(koule(0.15, 0, 0.64, 0.12, stin(o.vrch, 0.82), [1.25, 0.6, 0.8]), kvadr(0.26, 0.13, 0.03, 0, 0.2, -0.18, stin(o.vrch, 0.82)), ...[-0.05, 0.05].map((x) => kvadr(0.014, 0.16, 0.014, x, 0.54, -0.165, b)));
   if (o.triko === 'pruhy') for (const y of [0.14, 0.3, 0.46]) k.push(telo(0.259 - y * 0.08 + 0.002, 0.262 - y * 0.075 + 0.002, 0.07, y, b));

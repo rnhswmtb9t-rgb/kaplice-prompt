@@ -144,7 +144,8 @@ export class Vnitrky {
     for (const n of p.lide) { n.f.obnov(dt, kde, null); if (n.dal && n.hlasky.length && this.ticho < 0 && !stoji && Math.hypot(n.f.kde.x - kde.x, n.f.kde.z - kde.z) < 2.1) this.svet.bublina(n, vyber(n.hlasky), 3.6); }
     // Nejbližší místo, kde se dá něco udělat. U dveří se odchází.
     const dal = (q: Misto) => { const dx = m.x - q.x, dz = m.z - q.z, u = q.otoc ?? 0, a = dx * Math.cos(u) - dz * Math.sin(u), b = dx * Math.sin(u) + dz * Math.cos(u); return Math.hypot(Math.max(0, Math.abs(a) - (q.w ?? 0) / 2), b); };
-    this.misto = null; let nej = Infinity, text: string | null = null; if (!sedi) for (const q of [...p.mista, { x: p.dvere, z: p.h / 2, r: 1.05, text: () => v.zpet?.text ?? T.odejit, udelej: () => this.odejdi() } as Misto]) { const d = dal(q) / q.r; if (d < 1 && d < nej) { const t = q.text(); if (t) { nej = d; text = t; this.misto = q; } } }
+    this.misto = null; let nej = Infinity, text: string | null = null; if (!sedi) for (const q of [...p.mista, { x: p.dvere, z: p.h / 2, r: 1.05, text: () => v.zpet?.text ?? T.odejit, udelej: () => this.odejdi() } as Misto]) { const d = dal(q) / (q.r === 1.1 ? 0.95 : q.r); if (dal(q) < q.r && d < nej) {      // židle dosáhnou dál, ale pult nebo obsluha mají přednost
+         const t = q.text(); if (t) { nej = d; text = t; this.misto = q; } } }
     document.documentElement.classList.toggle('sedi', sedi); const a = sedi ? v.akce!() : null; this.tlacitko('dvere-tl', stoji ? null : a ? a.hlavni?.text ?? null : v.prednost?.text ?? text); this.tlacitko('vstat-tl', stoji ? null : a?.vedlejsi.text ?? null);
     this.kamera(dt, kde, sedi); mise.rozhovor.obnov(dt); ui.obnov(dt); ui.obnovBublinu(dt, kamera.oko); kreslic.info.reset(); kreslic.render(p.scena, kamera.oko);
   }

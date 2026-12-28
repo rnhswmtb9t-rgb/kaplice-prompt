@@ -14,7 +14,7 @@ export class HasicskeAuto {
   readonly p = { r: 1.35, d: 2.4 };      // jak je auto široké, aby před ním chodci uskočili
   constructor(private mapa: Mapa, private fyzika: Fyzika) {
     this.skupina.add(dil(TVARY.hasicskeAuto()));
-    this.modre = [-0.75, 0.75].map((x) => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 1).translate(x, 2.7, -2.2), new THREE.MeshBasicMaterial({ color: '#5aa8ff', transparent: true, opacity: 0.6, depthWrite: false, blending: THREE.AdditiveBlending })); this.skupina.add(m); return m; });
+    this.modre = [-0.56, 0.56].map((x) => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 1).translate(x, 2.72, -2.3), new THREE.MeshBasicMaterial({ color: '#5aa8ff', transparent: true, opacity: 0.6, depthWrite: false, blending: THREE.AdditiveBlending })); this.skupina.add(m); return m; });
     this.skupina.visible = false;
   }
   vyjed(trasa: Bod[]) { this.trasa = trasa.slice(1); const a = trasa[0], b = trasa[1] ?? a; this.poloha.set(a.x, 0, a.z); this.uhel = Math.atan2(-(b.x - a.x), -(b.z - a.z)); this.v = 8; this.rozjed(); this.poloha.y = this.zem(a.x, a.z, this.mapa.vyska(a.x, a.z)); }

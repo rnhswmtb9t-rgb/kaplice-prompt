@@ -288,12 +288,13 @@ export function ocaruj(m: THREE.Material, druh: Druh) {
     }
     if (druh === 'rozsev') {
       v = ROZSEV_V + v.replace('#include <begin_vertex>', ROZSEV_BOD);
+      v = v.replace('#include <beginnormal_vertex>', 'vec3 objectNormal = vec3(normal.x * cos(uhel) + normal.z * sin(uhel), normal.y, normal.z * cos(uhel) - normal.x * sin(uhel));');
       v = v.replace('vColor.rgb = pow(', 'vColor.rgb *= 1.0 - uVitr * 0.24 * fract(misto.x * 7.31 + misto.z * 3.17);\nvColor.rgb = pow(');
-      f = 'uniform float uKoruna;\n' + f.replace('#include <color_fragment>', '#include <color_fragment>\nif (uKoruna > 0.5) vyrez(1.7);        // koruna stromu nesmí zakrýt hráče\nif (vColor.a < 0.5) sviti = uNoc;');
+      f = 'uniform float uKoruna;\n' + f.replace('#include <color_fragment>', '#include <color_fragment>\nif (uKoruna > 0.5) vyrez(1.7);        // koruna stromu nesmí zakrýt hráče\nif (vColor.a < 0.5) sviti = uNoc; else if (uKoruna < 0.5 && vColor.a < 0.95) skloM = vColor.a < 0.86 ? 1.0 : 0.42;');
     }
     if (druh === 'pevne') f = f.replace('#include <color_fragment>', `#include <color_fragment>\n${MATERIAL}`);
     if (druh === 'dil' || druh === 'pevne') f = f.replace('#include <color_fragment>', '#include <color_fragment>\nif (vColor.a < 0.5) sviti = uNoc; else if (vColor.a < 0.95) skloM = vColor.a < 0.86 ? 1.0 : 0.42;      // sklo a lak se lesknou');
-    if (druh === 'lide') v = '#define S_NORMALOU\n' + LIDE_V + v.replace('#include <begin_vertex>', LIDE_BOD).replace('vColor.rgb = pow(', 'vColor.rgb = udel.y < 0.5 ? bKuze : udel.y < 1.5 ? bVrch : udel.y < 2.5 ? bSpodek : udel.y < 3.5 ? bVlasy : vColor.rgb;\nvColor.rgb = pow(');
+    if (druh === 'lide') v = '#define S_NORMALOU\n' + LIDE_V + v.replace('#include <begin_vertex>', LIDE_BOD).replace('vColor.rgb = pow(', 'vColor.rgb *= udel.y < 0.5 ? bKuze : udel.y < 1.5 ? bVrch : udel.y < 2.5 ? (udel.x > 0.5 && mod(floor(varianta / 4.0 + 0.01), 2.0) > 0.5 ? bKuze : bSpodek) : udel.y < 3.5 ? bVlasy : vec3(1.0);\nvColor.rgb = pow(');
     if (druh === 'veci' || druh === 'stena' || druh === 'podlaha') f = f.replace('#include <color_fragment>', `#include <color_fragment>\n${{ veci: UVNITR_VECI, stena: UVNITR_STENA, podlaha: UVNITR_PODLAHA }[druh]}`).replace('varying vec3 vSvet;', 'varying vec3 vSvet; uniform float uPrkno;');
     if (druh !== 'bezne') f = f.replace('#include <color_fragment>', `#include <color_fragment>\nnovy = ${druh === 'veci' || druh === 'stena' || druh === 'podlaha' ? 'uNovyVsude' : 'uNovy'};`);
     s.vertexShader = v; s.fragmentShader = `#define MIN_VYSKA ${druh === 'mesto' ? '0.0' : '1.6'}\n` + f.replace('#include <normal_fragment_maps>', NEROVNOSTI).replace('#include <opaque_fragment>', KONEC_F);

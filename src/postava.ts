@@ -1,7 +1,7 @@
 // Panáček složený z jednoduchých tvarů. Chůze, běh i šlapání se počítají, nejsou to hotové animace.
 import * as THREE from 'three';
 import { TRVA, type Hraje } from './gesta-pohyb';
-import { OBLEK, sesij, tvarHlavy, tvarNohy, tvarRuky, tvarTrupu, type Kosti, type Vzhled } from './postava-tvary';
+import { OBLEK, sesij, tvarHlavy, tvarNohy, tvarRuky, tvarTrupu, type Kosti, type Vzhled, zdalky } from './postava-tvary';
 import { hladka } from './tvary';
 
 export { OBLEK, type Vzhled };
@@ -22,7 +22,7 @@ export function promluv(kde: { x: number; y: number; z: number }, cas: number, k
   let nej: Postava | null = null, d = dal; for (const p of vsechny) { if (p === krome || !p.telo.visible) continue; const q = p.telo.position, v = Math.hypot(q.x - kde.x, q.z - kde.z); if (Math.abs(q.y - kde.y) < 2.5 && v < d) { d = v; nej = p; } } if (nej) nej.mluvi = Math.max(nej.mluvi, cas);
 }
 // Opravdový stín mají jen lidé poblízku, dál stačí tmavý flíček pod nohama.
-export function stinyLidi(kde: THREE.Vector3) { for (const p of vsechny) p.vrhej(p.telo.position.distanceToSquared(kde) < 26 ** 2); }
+export function stinyLidi(kde: THREE.Vector3) { for (const p of vsechny) { const d = p.telo.position.distanceToSquared(kde); p.vrhej(d < 26 ** 2); p.daleko = d > (p.daleko ? 27 : 30) ** 2; } }
 
 export class Postava {
   readonly telo = new THREE.Group();
@@ -49,15 +49,19 @@ export class Postava {
   // Převlékne postavu: tvary se vymění, pohyb a věci v rukou zůstanou. Model se sešije, až když je postava opravdu vidět.
   oblec(o: Vzhled) { this.vzhled = o; this.sestavit = true; this.telo.scale.set(o.sirka * o.vyska, o.vyska, o.sirka * o.vyska); }
   bezNohou() { this.jenTrup = this.sestavit = true; }
+  // Zblízka podrobný model, zdálky jednoduchý. Oba se sešijí, až když jsou potřeba.
+  private modely: [THREE.BufferGeometry | null, THREE.BufferGeometry | null] = [null, null]; private ukazuje = -1; daleko = false;
+  private zahod() { this.sit.geometry.dispose(); for (const g of this.modely) g?.dispose(); this.modely = [null, null]; this.ukazuje = -1; }
   sestav() {
-    if (!this.sestavit) return; this.sestavit = false; const o = this.vzhled, K = KOSTI, stoji: [number, number, number] = [K.trup, K.trup, 0], sukne = o.triko === 'saty' || o.kalhoty === 'sukne';
+    const d = this.daleko ? 1 : 0; if (this.sestavit) { this.sestavit = false; this.zahod(); } if (this.ukazuje === d) return; this.ukazuje = d; if (this.modely[d]) { this.sit.geometry = this.modely[d]!; return; }
+    zdalky.ano = this.daleko; const o = this.vzhled, K = KOSTI, stoji: [number, number, number] = [K.trup, K.trup, 0], sukne = o.triko === 'saty' || o.kalhoty === 'sukne';
     // Trup: sukně se trochu veze s nohama
     const telo = tvarTrupu(o).map((g) => ({ g, m: new THREE.Matrix4().makeTranslation(0, 0.82, 0), kosti: ((x: number, y: number, z: number) => (sukne && y < -0.03 ? [K.noha, K.noha + 1, prechod(-0.12, 0.12, x), K.trup, 1 - prechod(-0.03, -0.24, y) * (0.62 - 0.33 * Math.sign(z) * Math.min(1, Math.abs(z) * 8))] : stoji)) as Kosti }));
     const kostHlavy: Record<string, number> = { o: K.oci, p: K.pusa, b: K.oboci }, hlava = tvarHlavy(o).map((g, i) => { const k = kostHlavy[g.userData.kloub as string] ?? K.hlava; return { g, m: new THREE.Matrix4().makeTranslation(0, 0.82, 0), kosti: ((_x: number, y: number) => (i ? [k, k, 0] : [K.hlava, K.trup, prechod(0.75, 0.66, y)])) as Kosti }; });
     const koncetiny = [0, 1].flatMap((i) => { const s = i ? 1 : -1; return [
       ...(this.jenTrup ? [] : tvarNohy(o)).map((g) => ({ g, m: new THREE.Matrix4().makeTranslation(0.11 * s, 0.84, 0), kosti: ((_x: number, y: number) => (y < -0.6 ? [K.lytko + i, K.chodidlo + i, prechod(-0.70, -0.76, y)] : [K.noha + i, K.lytko + i, prechod(-0.31, -0.45, y)])) as Kosti })),
       ...tvarRuky(o, s).map((g) => ({ g, m: new THREE.Matrix4().makeRotationZ(0.12 * s).setPosition(0.28 * s, 1.42, 0), kosti: ((_x: number, y: number) => [K.ruka + i, K.predlokti + i, prechod(-0.18, -0.30, y)]) as Kosti }))]; });
-    this.sit.geometry.dispose(); this.sit.geometry = sesij([...telo, ...hlava, ...koncetiny]);
+    this.sit.geometry = this.modely[d] = sesij([...telo, ...hlava, ...koncetiny]); zdalky.ano = false;
   }
   // Čepice, helma nebo závoj: drží na hlavě, i když se otočí
   naHlavu(o: THREE.Object3D) { o.position.y -= HLAVA; this.hlava.add(o); }
@@ -74,7 +78,7 @@ export class Postava {
   }
   vrhej(ano: boolean) { this.sit.castShadow = ano; }
   pridejDo(scena: THREE.Scene) { vsechny.add(this); scena.add(this.telo, this.stin); }
-  odeber() { vsechny.delete(this); this.telo.removeFromParent(); this.stin.removeFromParent(); this.telo.traverse((m) => { if (m instanceof THREE.Mesh) m.geometry.dispose(); }); this.sit.skeleton.dispose(); this.stin.geometry.dispose(); (this.stin.material as THREE.Material).dispose(); }
+  odeber() { vsechny.delete(this); this.zahod(); this.telo.removeFromParent(); this.stin.removeFromParent(); this.telo.traverse((m) => { if (m instanceof THREE.Mesh) m.geometry.dispose(); }); this.sit.skeleton.dispose(); this.stin.geometry.dispose(); (this.stin.material as THREE.Material).dispose(); }
   ukaz(ano: boolean) { this.telo.visible = this.stin.visible = ano; }
 
   // rychlost v m/s, zeme = výška země pod nohama

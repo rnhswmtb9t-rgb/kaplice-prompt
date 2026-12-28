@@ -34,3 +34,10 @@ export function modelKola(ram = '#d8483a', dily: string[] = [], lehke = false): 
   const kolo = k('kolo-kolo'), vpredu = dil(kolo), vzadu = dil(kolo), kliky = dil(k('kolo-kliky')), p = predek(slep(k('kolo-predek'), ...vpred), 0.34, -0.56, 0.294, vpredu), telo = dil(slep(k('kolo-ram'), ...zadek));
   vzadu.position.set(0, 0.34, 0.52); kliky.position.set(0, 0.36, 0.05); skupina.add(telo, vzadu, kliky, p.osa); return { skupina, telo, kliky, kola: [vpredu, vzadu], riditka: [p.toci] };
 }
+
+// Věci na ulici z Blenderu (nastroje/blender/veci.py). Autobus má zeleně označený pruh, ten se přebarví.
+export function vecZBlenderu(jmeno: string, pruh?: string) {
+  const g = M[`v-${jmeno}`].clone(), c = (g.getAttribute('color').array as Uint8Array).slice(), P = pruh ? [1, 3, 5].map((i) => parseInt(pruh.slice(i, i + 2), 16)) : null;
+  if (P) for (let i = 0; i < c.length; i += 4) if (c[i] < 3 && c[i + 2] < 3 && c[i + 1] > 130) { const s = c[i + 1] / 255; for (let k = 0; k < 3; k++) c[i + k] = P[k] * s; }
+  g.setAttribute('color', new THREE.BufferAttribute(c, 4, true)); g.deleteAttribute('uv'); return g;
+}

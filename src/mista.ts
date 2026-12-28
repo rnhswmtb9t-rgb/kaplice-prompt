@@ -19,24 +19,9 @@ import { POHORSKA_DAL, POHORSKA_DAL_PREKAZKY } from './pohorska-dal';
 import { STRIH, STRIH_PREKAZKY } from './strih-veci';
 import { UDOLI, UDOLI_PREKAZKY } from './udoli';
 import { barva, pevny, kvadr, slep, tyc, vJednom } from './tvary';
-import { modelKola } from './stroje';
+import { modelKola, vecZBlenderu } from './stroje';
 import { ROSTLINY, kusZelene, zelen } from './zelen';
 
-// Vymyšlený autobus, dlouhý 12 m. Předek míří k −z.
-function autobus(pruh: string) {
-  const T = '#24303a', L = '#eef0ee', k: THREE.BufferGeometry[] = [
-    kvadr(2.5, 1.0, 11.9, 0, 0.88, 0, L), kvadr(2.52, 0.24, 11.92, 0, 1.24, 0, pruh), kvadr(2.44, 1.15, 11.8, 0, 1.92, 0, T), kvadr(2.5, 0.42, 11.9, 0, 2.7, 0, L), kvadr(1.7, 0.22, 4.4, 0, 3.0, 1.2, '#dfe2e0'),
-    kvadr(2.3, 1.3, 0.06, 0, 1.92, -5.95, T), kvadr(1.7, 0.24, 0.05, 0, 2.7, -5.97, '#1b1e20'), kvadr(0.9, 0.09, 0.03, 0, 2.7, -6.0, '#f2b23a', true), kvadr(0.55, 0.13, 0.04, 0, 0.55, -5.98, '#f4f4ee'),
-    kvadr(2.0, 0.9, 0.06, 0, 2.05, 5.94, T), kvadr(0.55, 0.13, 0.04, 0, 0.7, 5.98, '#f4f4ee'), kvadr(2.3, 0.3, 11.6, 0, 0.34, 0, '#3a3f45'),
-  ];
-  for (const s of [-1, 1]) {
-    k.push(kvadr(0.42, 0.2, 0.06, s * 0.9, 0.78, -5.96, '#fff3cf', true), kvadr(0.24, 0.5, 0.06, s * 1.05, 1.0, 5.96, '#b52a25'), kvadr(0.12, 0.5, 0.2, s * 1.42, 2.25, -5.9, '#2a2f34'));
-    for (const z of [-4.3, -1.5, 1.3, 4.1]) k.push(kvadr(0.02, 1.15, 0.1, s * 1.225, 1.92, z, '#10171d'));
-    for (const z of [-3.6, 3.1]) k.push(barva(new THREE.CylinderGeometry(0.5, 0.5, 0.3, 10).rotateZ(Math.PI / 2).translate(s * 1.12, 0.5, z), '#25272b'), barva(new THREE.CylinderGeometry(0.26, 0.26, 0.32, 8).rotateZ(Math.PI / 2).translate(s * 1.13, 0.5, z), '#c9ccca'));
-  }
-  for (const z of [-5.1, 0.4]) k.push(kvadr(0.03, 2.0, 1.1, 1.25, 1.42, z, '#33424d'));      // dveře jsou vpravo
-  return slep(...k);
-}
 const kytky = (r: number, y: number, n: number, v: number) => Array.from({ length: n }, (_, i) => { const a = i * 2.4, d = r * Math.sqrt((i + 0.5) / n); return barva(new THREE.IcosahedronGeometry(v * (0.8 + (i % 3) * 0.2), 0).translate(d * Math.cos(a), y + (1 - d / r) * v, d * Math.sin(a)), ['#5d8c46', '#4d7a3c', '#6f9a4e', '#c94f74'][i % 4]); });
 
 const KAMEN = '#b9b2a2';
@@ -55,7 +40,7 @@ const kolo = (ram: string) => () => slep(vJednom(modelKola(ram, [], true).skupin
 
 export const TVARY: Record<string, () => THREE.BufferGeometry> = {
   ...SPORT, ...PUMPA, ...AREAL, ...SIDLISTE, ...PLAC, ...PIVOVAR, ...UDOLI, ...SBERNA, ...VYHLIDKA, ...LAZNE, ...OBCHVAT, ...POHORSKA_DAL, ...STRIH,
-  autobus: () => autobus('#dfe3e4'), autobusZeleny: () => autobus('#5fae3c'), autobusZajezd: () => autobus('#e8b083'), stojan: NAMESTI.stojan,
+  autobus: () => vecZBlenderu('autobus', '#8fa3ad'), autobusZeleny: () => vecZBlenderu('autobus', '#5fae3c'), autobusZajezd: () => vecZBlenderu('autobus', '#e0803a'), stojan: NAMESTI.stojan,
   kosBeton: () => slep(valec(0.3, 0.32, 0.8, 0, 9, '#8f8b84'), valec(0.24, 0.24, 0.02, 0.8, 9, '#33363a')),
   kosDrevo: () => slep(kvadr(0.44, 0.9, 0.44, 0, 0.47, 0, '#7a543c'), kvadr(0.48, 0.06, 0.48, 0, 0.94, 0, '#2b2e32')),
   vitrina: () => slep(...[-0.62, 0.62].map((x) => kvadr(0.08, 2.3, 0.08, x, 1.15, 0, '#c9ced1')), kvadr(1.24, 1.35, 0.12, 0, 1.52, 0, '#c9ced1'), ...[-1, 1].map((s) => kvadr(1.1, 1.2, 0.02, 0, 1.52, s * 0.065, '#41607a')), ...[-1, 1].flatMap((s) => [-0.28, 0.24].map((x) => kvadr(0.4, 0.62, 0.02, x, 1.6, s * 0.075, '#e9ebe6'))), kvadr(1.5, 0.08, 0.4, 0, 2.32, 0, '#5fae3c')),
@@ -96,9 +81,7 @@ export const TVARY: Record<string, () => THREE.BufferGeometry> = {
   cervenaBrana: () => slep(...[-1.7, 1.7].map((x) => kvadr(0.14, 2.6, 0.14, x, 1.3, 0, '#a5302f')), kvadr(3.5, 0.12, 0.12, 0, 2.55, 0, '#a5302f')),
   bouda: () => slep(kvadr(3, 2, 2.4, 0, 1, 0, '#9a6847'), barva(new THREE.CylinderGeometry(1.95, 1.95, 3.3, 3).rotateZ(Math.PI / 2).rotateX(Math.PI).scale(1, 0.36, 0.86).translate(0, 2.2, 0), '#a8764f'), kvadr(1, 1.7, 0.04, 0.4, 0.87, -1.21, '#7d5236')),
   // Linecká: hasičské auto, vlajka, plot školy na kamenné podezdívce, vrata do dvora
-  hasicskeAuto: () => slep(kvadr(2.4, 1.9, 4.6, 0, 1.75, 1.1, '#c4261f'), kvadr(2.4, 1.75, 1.9, 0, 1.55, -2.2, '#c4261f'), kvadr(2.2, 0.75, 0.05, 0, 1.95, -3.16, '#26323a'), ...[-1.21, 1.21].flatMap((x) => [kvadr(0.04, 0.7, 1.2, x, 1.95, -2.3, '#26323a'), kvadr(0.04, 0.22, 6.4, x, 1.12, 0.1, '#f4f2ec'), kvadr(0.05, 1.1, 1.2, x, 1.95, 0, '#b9bec1'), kvadr(0.05, 1.1, 1.2, x, 1.95, 1.5, '#b9bec1')]),
-    kvadr(2.45, 0.35, 0.3, 0, 0.65, -3.15, '#e9e7e0'), kvadr(2.2, 0.35, 6.3, 0, 0.6, 0.1, '#2b2e30'), ...[-0.75, 0.75].flatMap((x) => [kvadr(0.4, 0.2, 0.4, x, 2.55, -2.2, '#2f7fe0', true), kvadr(0.35, 0.2, 0.05, x, 0.95, -3.17, '#fff3c8', true)]), ...[-0.35, 0.35].map((x) => kvadr(0.07, 0.07, 4.2, x, 2.85, 0.9, '#d3d6d7')), ...[-1, -0.4, 0.2, 0.8, 1.4, 2, 2.6].map((z) => kvadr(0.7, 0.05, 0.06, 0, 2.85, z, '#d3d6d7')),
-    ...[-1.05, 1.05].flatMap((x) => [-2.1, 2.1].map((z) => barva(new THREE.CylinderGeometry(0.5, 0.5, 0.32, 10).rotateZ(Math.PI / 2).translate(x, 0.5, z), '#1c1e20')))),
+  hasicskeAuto: () => vecZBlenderu('hasici'),
   vlajka: () => slep(kvadr(0.05, 0.05, 1.5, 0, 0, -0.75, '#c9ccca').rotateX(0.6), kvadr(0.02, 0.4, 0.85, 0, 0.35, -0.75, '#f4f2ec'), kvadr(0.02, 0.4, 0.85, 0, -0.05, -0.75, '#cf2f2f'), kvadr(0.03, 0.42, 0.28, 0, 0.15, -0.48, '#2458a6')).translate(0, 4.9, 0),
   plotSkola: () => slep(kvadr(3.02, 1.5, 0.4, 0, 0, 0, '#8a8378'), kvadr(3.02, 0.09, 0.5, 0, 0.78, 0, '#a59e92'), kvadr(0.3, 1.1, 0.3, 1.5, 1.35, 0, '#e4e8ec'), kvadr(2.7, 0.08, 0.05, 0, 1.05, 0.04, '#7a3a24'), kvadr(2.7, 0.08, 0.05, 0, 1.55, 0.04, '#7a3a24'), ...Array.from({ length: 13 }, (_, i) => kvadr(0.15, 0.8, 0.035, -1.26 + i * 0.21, 1.3, 0, i % 3 ? '#a8502f' : '#98452a'))),
   dvorniVrata: () => slep(kvadr(0.4, 2.2, 0.4, -2.1, 1.1, 0, '#8c8272'), kvadr(0.4, 2.2, 0.4, 2.1, 1.1, 0, '#8c8272'), ...[-1.05, 1].map((x) => kvadr(1.8, 1.9, 0.06, x, 1, 0, '#6b7378')), kvadr(3.8, 0.06, 0.09, 0, 1.75, 0, '#565e63')),

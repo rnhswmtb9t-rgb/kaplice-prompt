@@ -4,18 +4,23 @@ import * as THREE from 'three';
 import data from '../data/vedeni.json';
 import type { Fyzika } from './fyzika';
 import type { Mapa } from './mapa';
-import { barva, pevny, kvadr, slep, tyc } from './tvary';
+import { barva, pevny, kvadr, slep } from './tvary';
 
 type Bod = [number, number, string];
 type Zaves = [number, number];      // kde na stožáru visí drát: [do strany, výška]
 const OCEL = '#8b9498', BI = '#f1efe8', CER = '#c4372f';
 
+// Tyčka ze tří plošek: stožáry se vidí jen zdálky, kulatá by byla zbytečně drahá
+function prut(a: number[], b: number[], r: number, hex: string) {
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), g = new THREE.CylinderGeometry(r, r, A.distanceTo(B), 3, 1, true);
+  return barva(g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize())).translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2), hex);
+}
 // Čtyři šikmé nohy s výztuhami a ramena do stran. „pruhy“ = červenobílý nátěr kvůli letadlům.
 function stozar(v: number, w: number, ramena: [number, number][], pruhy: boolean): THREE.BufferGeometry {
   const g: THREE.BufferGeometry[] = [], n = Math.round(v / 3.2), hex = (i: number) => (pruhy ? (Math.floor(i / 2) % 2 ? BI : CER) : OCEL);
   const roh = (k: number, i: number): [number, number, number] => { const p = i / n, r = w * (1 - p * 0.8); return [k === 0 || k === 3 ? -r : r, v * p, k < 2 ? -r : r]; };
-  for (let i = 0; i < n; i++) for (let k = 0; k < 4; k++) { g.push(tyc(roh(k, i), roh(k, i + 1), 0.09, hex(i))); g.push(tyc(roh(k, i), roh((k + 1) % 4, i + 1), 0.05, hex(i))); }
-  for (const [y, d] of ramena) for (const s of [-1, 1]) g.push(tyc([0, y, 0.25], [s * d, y, 0], 0.07, hex(n - 1)), tyc([0, y, -0.25], [s * d, y, 0], 0.07, hex(n - 1)), tyc([0, y + 1.3, 0], [s * d, y, 0], 0.05, hex(n - 1)), barva(new THREE.CylinderGeometry(0.1, 0.1, 1.3, 5).translate(s * d, y - 0.65, 0), '#5a3a30'));
+  for (let i = 0; i < n; i++) for (let k = 0; k < 4; k++) { g.push(prut(roh(k, i), roh(k, i + 1), 0.09, hex(i))); g.push(prut(roh(k, i), roh((k + 1) % 4, i + 1), 0.05, hex(i))); }
+  for (const [y, d] of ramena) for (const s of [-1, 1]) g.push(prut([0, y, 0.25], [s * d, y, 0], 0.07, hex(n - 1)), prut([0, y, -0.25], [s * d, y, 0], 0.07, hex(n - 1)), prut([0, y + 1.3, 0], [s * d, y, 0], 0.05, hex(n - 1)), barva(new THREE.CylinderGeometry(0.1, 0.1, 1.3, 5).translate(s * d, y - 0.65, 0), '#5a3a30'));
   return slep(...g);
 }
 const sloup = () => slep(barva(new THREE.CylinderGeometry(0.13, 0.24, 11, 7).translate(0, 5.4, 0), '#c3bfb4'), kvadr(2.6, 0.14, 0.14, 0, 10.5, 0, OCEL), ...[-1.2, 0, 1.2].map((x) => barva(new THREE.CylinderGeometry(0.06, 0.09, 0.4, 5).translate(x, x ? 10.77 : 11.05, 0), '#5a3a30')));
@@ -26,7 +31,7 @@ const KONEC: Zaves[] = [[-3.2, 8.1], [3.2, 8.1], [-3.2, 8.1], [3.2, 8.1], [0, 8.
 const DOHLED = 900;
 
 export class Vedeni {
-  readonly skupina = new THREE.Group(); private kusy: { o: THREE.Object3D; x: number; z: number; r: number }[] = [];
+  readonly skupina = new THREE.Group(); private kusy: { o: THREE.Object3D; x: number; z: number; r: number }[] = []; private rady: { sit: THREE.InstancedMesh; vse: THREE.Matrix4[] }[] = []; private minule = new THREE.Vector3(1e9);
   constructor(mapa: Mapa, fyzika: Fyzika) {
     const kde: Record<string, THREE.Matrix4[]> = { vvn: [], stozar: [], sloup: [] }, hotovo = new Set<string>(), m = new THREE.Matrix4(); let c = 0;
     const koule: THREE.BufferGeometry[] = [];
@@ -55,10 +60,14 @@ export class Vedeni {
     }
     const tvary: Record<string, THREE.BufferGeometry> = { vvn: stozar(29.5, 1.9, [[18.5, 4.2], [22.5, 5.4], [26.5, 3.8]], true), stozar: stozar(12.6, 0.85, [[12.5, 1.7]], false), sloup: sloup() };
     for (const [co, seznam] of Object.entries(kde)) {
-      const vzor = pevny(tvary[co]), sit = new THREE.InstancedMesh(vzor.geometry, vzor.material, seznam.length); seznam.forEach((q, i) => sit.setMatrixAt(i, q)); sit.computeBoundingSphere(); const s = sit.boundingSphere!; this.pridej(sit, s.center.x, s.center.z, s.radius);
+      const vzor = pevny(tvary[co]), sit = new THREE.InstancedMesh(vzor.geometry, vzor.material, seznam.length); seznam.forEach((q, i) => sit.setMatrixAt(i, q)); sit.computeBoundingSphere(); const s = sit.boundingSphere!; this.pridej(sit, s.center.x, s.center.z, s.radius); sit.castShadow = false; this.rady.push({ sit, vse: seznam });
     }
     if (koule.length) { const k = pevny(slep(...koule)); k.geometry.computeBoundingSphere(); const s = k.geometry.boundingSphere!; this.pridej(k, s.center.x, s.center.z, s.radius); }
   }
   private pridej(o: THREE.Object3D, x: number, z: number, r: number) { this.skupina.add(o); this.kusy.push({ o, x, z, r }); }
-  obnov(oko: THREE.Vector3) { for (const k of this.kusy) k.o.visible = Math.hypot(oko.x - k.x, oko.z - k.z) - k.r < DOHLED; }
+  obnov(oko: THREE.Vector3) { for (const k of this.kusy) k.o.visible = Math.hypot(oko.x - k.x, oko.z - k.z) - k.r < DOHLED;
+    // Stožáry za kopcem mlhy nejsou vidět, tak se do kreslení dají jen ty blízké.
+    if (oko.distanceToSquared(this.minule) < 900) return; this.minule.copy(oko);
+    for (const { sit, vse } of this.rady) { let n = 0; for (const m of vse) if (Math.hypot(m.elements[12] - oko.x, m.elements[14] - oko.z) < 640) sit.setMatrixAt(n++, m); sit.count = n; sit.instanceMatrix.needsUpdate = true; }
+  }
 }

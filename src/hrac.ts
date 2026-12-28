@@ -86,7 +86,7 @@ export class Hrac {
     this.marne = sila > 0.4 && ujeto < 0.25 && !o.kolik ? this.marne + dt : 0;
     // Pojistka proti zaseknutí o hranu: když se tlačí a nejde to, ale kousek šikmo dopředu je volno, postava se tam posune.
     if (this.marne > 0.35 && this.naZemi && !this.plave) for (const u of [0, 0.5, -0.5, 1, -1]) {
-      const c = Math.cos(u) * 0.1 / sila, n = Math.sin(u) * 0.1 / sila, x = this.poloha.x + smer.x * c - smer.z * n, z = this.poloha.z + smer.z * c + smer.x * n; if (!this.fyzika.jeVolno(x, this.poloha.y + 0.02, z)) continue;
+      const c = Math.cos(u) * 0.1 / sila, n = Math.sin(u) * 0.1 / sila, x = this.poloha.x + smer.x * c - smer.z * n, z = this.poloha.z + smer.z * c + smer.x * n; if (![1, 2.6, 4].every((k) => this.fyzika.jeVolno(this.poloha.x + (x - this.poloha.x) * k, this.poloha.y + 0.02, this.poloha.z + (z - this.poloha.z) * k))) continue;      // a dál musí být opravdu průchod, ne zeď
       this.poloha.x = x; this.poloha.z = z; this.marne = 0; break;
     }
     if (sila > 0.05) {
