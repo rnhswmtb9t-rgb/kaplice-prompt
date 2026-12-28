@@ -19,6 +19,8 @@ Webová low-poly 3D hra z města Kaplice, hlavně pro mobil, otevře se odkazem.
 - Hra za běhu nevolá mapové servery; data se stáhnou jednou skriptem.
 - Mapa 1:1, metry, počátek souřadnic ve středu náměstí.
 
+- Modely a obrázky v `data/vzhled/` vyrábí Blender, postup je v `nastroje/blender/README.md`. Ručně se neupravují.
+
 ## Výkon
 - Aspoň 30 FPS na 3–4 roky starém telefonu, 60 na novém; první načtení do 15 MB.
 - Orientačně do 150 vykreslovacích volání a 300 000 trojúhelníků v záběru.

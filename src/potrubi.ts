@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import trasa from '../data/potrubi.json';
 import type { Fyzika } from './fyzika';
 import type { Mapa } from './mapa';
-import { barva, dil, kvadr, slep } from './tvary';
+import { barva, pevny, kvadr, slep } from './tvary';
 
 const PLECH = '#b4babd', SVAR = '#9aa1a5', SLOUP = '#a7adb0';
 
@@ -29,6 +29,6 @@ export class Potrubi {
       kusy.push(kvadr(0.34, h + 0.6, 0.34, x, y + h / 2 - 0.3, -sever, SLOUP), kvadr(0.9, 0.5, 0.9, x, y + 0.1, -sever, '#8f8f8a'), kvadr(1.1, 0.12, 1.1, x, y + h - 0.02, -sever, SLOUP));
       fyzika.zaparkuj(`potrubi-${i}`, { x, y, z: -sever, uhel: 0, sirka: 0.9, vyska: h, delka: 0.9 }, false);
     });
-    this.sit = dil(slep(...kusy)); this.sit.castShadow = true;
+    this.sit = pevny(slep(...kusy)); this.sit.castShadow = true;
   }
 }

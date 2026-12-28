@@ -5,7 +5,7 @@ import type { Mise } from './mise';
 import type { Nakup } from './nakup';
 import { PATRO, Pokoj } from './pokoj';
 import { OBLEK, Postava, type Vzhled } from './postava';
-import { tvarHlavy, tvarRuky, tvarTrupu, VYSOKE } from './postava-tvary';
+import { dohromady, tvarHlavy, tvarRuky, tvarTrupu, VYSOKE } from './postava-tvary';
 import type { Prusvih } from './prusvih';
 import type { Rozhrani } from './rozhrani';
 import { spolecne } from './svetlo';
@@ -98,7 +98,7 @@ export class Satnik {
   // --- nabídka ---
   private obrazek(druh: string, zmena: Partial<Vzhled>, kuchar: boolean) {
     const o = { ...this.vzhled, batoh: null, ...(this.holic ? HOLE : {}), ...zmena }, hlava = druh === 'hlava', klic = `${druh}${kuchar}${JSON.stringify(hlava ? [o.kuze, o.vlasy, o.strih, o.pusa, o.vous, o.bryle, o.pihy, o.pokryvka, o.barva2] : [o.kuze, o.vrch, o.barva2, o.triko, o.krk, o.kalhoty === 'sukne' && o.spodek])}`;
-    return fotkaTvaru(klic, () => slep(...(hlava ? tvarHlavy(o) : [...tvarTrupu(o), ...[-1, 1].map((s) => tvarRuky(o).rotateZ(0.2 * s).translate(0.28 * s, 0.6, 0))]), ...(kuchar ? [this.s.mise.tvarCepice()] : [])).rotateY(Math.PI + 0.1), this.s.kreslic, 0.25);
+    return fotkaTvaru(klic, () => dohromady(...(hlava ? tvarHlavy(o) : [...tvarTrupu(o), ...[-1, 1].flatMap((s) => tvarRuky(o, s).map((g) => g.rotateZ(0.2 * s).translate(0.28 * s, 0.6, 0)))]), ...(kuchar ? [this.s.mise.tvarCepice()] : [])).rotateY(Math.PI + 0.1), this.s.kreslic, 0.25);
   }
   private kresli() {
     if (this.holic) { const b = $('satnik-hotovo') as HTMLButtonElement; b.disabled = !this.zmeneno; b.textContent = !this.zmeneno ? T.holic.vyber : this.cena ? T.holic.cena.replace('{kolik}', String(this.cena)) : T.holic.zdarma; }

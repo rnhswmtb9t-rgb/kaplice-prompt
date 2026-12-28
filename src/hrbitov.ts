@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import H from '../data/hrbitov.json';
 import type { Fyzika } from './fyzika';
 import type { Mapa } from './mapa';
-import { dil } from './tvary';
+import { pevny } from './tvary';
 
 // Je tohle místo na hřbitově? Vozidla tam nesmějí.
 const O = H.obrys, X0 = Math.min(...O.map((p) => p[0])), X1 = Math.max(...O.map((p) => p[0])), Y0 = Math.min(...O.map((p) => p[1])), Y1 = Math.max(...O.map((p) => p[1]));
@@ -49,7 +49,7 @@ export class Hrbitov {
     });
     for (const { p, c } of dily.values()) {
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(p), 3)); g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(c), 4, true)); g.computeBoundingSphere();
-      const m = dil(g), s = g.boundingSphere!.center; m.castShadow = false; this.skupina.add(m); this.kusy.push({ m, x: s.x, z: s.z });
+      const m = pevny(g), s = g.boundingSphere!.center; m.castShadow = false; this.skupina.add(m); this.kusy.push({ m, x: s.x, z: s.z });
     }
   }
   obnov(oko: THREE.Vector3) { for (const k of this.kusy) k.m.visible = Math.hypot(oko.x - k.x, oko.z - k.z) < DOHLED; }

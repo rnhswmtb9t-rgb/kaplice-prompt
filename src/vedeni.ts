@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import data from '../data/vedeni.json';
 import type { Fyzika } from './fyzika';
 import type { Mapa } from './mapa';
-import { barva, dil, kvadr, slep, tyc } from './tvary';
+import { barva, pevny, kvadr, slep, tyc } from './tvary';
 
 type Bod = [number, number, string];
 type Zaves = [number, number];      // kde na stožáru visí drát: [do strany, výška]
@@ -55,9 +55,9 @@ export class Vedeni {
     }
     const tvary: Record<string, THREE.BufferGeometry> = { vvn: stozar(29.5, 1.9, [[18.5, 4.2], [22.5, 5.4], [26.5, 3.8]], true), stozar: stozar(12.6, 0.85, [[12.5, 1.7]], false), sloup: sloup() };
     for (const [co, seznam] of Object.entries(kde)) {
-      const vzor = dil(tvary[co]), sit = new THREE.InstancedMesh(vzor.geometry, vzor.material, seznam.length); seznam.forEach((q, i) => sit.setMatrixAt(i, q)); sit.computeBoundingSphere(); const s = sit.boundingSphere!; this.pridej(sit, s.center.x, s.center.z, s.radius);
+      const vzor = pevny(tvary[co]), sit = new THREE.InstancedMesh(vzor.geometry, vzor.material, seznam.length); seznam.forEach((q, i) => sit.setMatrixAt(i, q)); sit.computeBoundingSphere(); const s = sit.boundingSphere!; this.pridej(sit, s.center.x, s.center.z, s.radius);
     }
-    if (koule.length) { const k = dil(slep(...koule)); k.geometry.computeBoundingSphere(); const s = k.geometry.boundingSphere!; this.pridej(k, s.center.x, s.center.z, s.radius); }
+    if (koule.length) { const k = pevny(slep(...koule)); k.geometry.computeBoundingSphere(); const s = k.geometry.boundingSphere!; this.pridej(k, s.center.x, s.center.z, s.radius); }
   }
   private pridej(o: THREE.Object3D, x: number, z: number, r: number) { this.skupina.add(o); this.kusy.push({ o, x, z, r }); }
   obnov(oko: THREE.Vector3) { for (const k of this.kusy) k.o.visible = Math.hypot(oko.x - k.x, oko.z - k.z) - k.r < DOHLED; }

@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import type { Fyzika } from './fyzika';
 import type { Mapa } from './mapa';
 import { spolecne } from './svetlo';
-import { barva, dil, kvadr, slep } from './tvary';
+import { barva, pevny, kvadr, slep } from './tvary';
 
 const KAMEN = '#bdb4a1', SVETLY = '#cbc3b1', TMAVY = '#a29a8a', ZLATA = '#e0ac3a', HLADINA = 0.98, A = 1.92, B = 1.83, V = 1.25;
 export const KASNA = { x: 0, z: 0.6, uhel: 0.157 };
@@ -20,7 +20,7 @@ export class Kasna {
     const ozdoby = slep(barva(new THREE.CylinderGeometry(0.17, 0.12, 0.1, 8).translate(0, 3.12, 0), SVETLY), barva(new THREE.IcosahedronGeometry(0.13, 1).translate(0, 3.26, 0), SVETLY), kvadr(0.03, 0.95, 0.03, 0, 3.8, 0, '#2d3033'),
       kvadr(0.42, 0.13, 0.02, -0.1, 4.02, 0, ZLATA), kvadr(0.1, 0.2, 0.02, 0.16, 4.02, 0, ZLATA), kvadr(0.2, 0.05, 0.02, -0.08, 3.72, 0, '#2d3033'),
       ...[0, 1, 2, 3].flatMap((i) => [barva(new THREE.CylinderGeometry(0.1, 0.1, 0.03, 8).rotateX(Math.PI / 2).translate(0, 1.6, 0.31).rotateY(i * Math.PI / 2), '#7d7668'), barva(new THREE.CylinderGeometry(0.025, 0.025, 0.2, 5).rotateX(Math.PI / 2).translate(0, 1.6, 0.4).rotateY(i * Math.PI / 2), '#3a3d40')]));
-    this.skupina.add(dil(slep(pevne, ozdoby)));
+    this.skupina.add(pevny(slep(pevne, ozdoby)));
     this.skupina.position.set(KASNA.x, mapa.vyska(KASNA.x, KASNA.z), KASNA.z); this.skupina.rotation.y = KASNA.uhel; this.skupina.updateMatrixWorld(true);
 
     this.hladina = new THREE.Mesh(new THREE.PlaneGeometry(2 * A - 0.5, 2 * B - 0.5, 9, 9).rotateX(-Math.PI / 2), new THREE.MeshPhongMaterial({ color: '#6fb3cc', flatShading: true, shininess: 90, specular: '#9fc4d0' }));

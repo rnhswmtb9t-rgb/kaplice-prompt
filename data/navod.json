@@ -1,0 +1,36 @@
+{
+  "popis": "Návod ke hře. V mobilu ho otevírá ikona Návod, na úvodní obrazovce tlačítko Jak se hraje. ikona = obrázek vedle nadpisu (viz src/navod.ts).",
+  "tlacitko": "Jak se hraje",
+  "kapitoly": [
+    { "ikona": "dvere", "nadpis": "Do budov se dá vejít", "body": [
+      "Kam se dá dovnitř, poznáš podle zeleně svítícího rámu kolem dveří a zelené cedulky se jménem.",
+      "Přijď ke dveřím pěšky, postav se na rohožku a klepni na „Vejít“.",
+      "Z auta, kola ani motorky se dovnitř nejezdí. Nejdřív vystup.",
+      "Během mise je zavřeno a rám u dveří zešedne. Misi nejdřív dokonči nebo ji ukonči v mobilu pod Mise.",
+      "Kde nic nesvítí, tam se zatím nechodí."
+    ] },
+    { "ikona": "chuze", "nadpis": "Chůze a rozhlížení", "body": [
+      "Palcem vlevo chodíš, tahem po obrazovce vpravo se rozhlížíš. Dvěma prsty přiblížíš nebo oddálíš.",
+      "Tlačítko Skok pomůže přes obrubník i jinou překážku.",
+      "Ve vodě se plave samo, stačí jít dál."
+    ] },
+    { "ikona": "volant", "nadpis": "Kolo, auto a motorka", "body": [
+      "Přijď k vozidlu a klepni na „Nasednout“.",
+      "Vozidlo si přivoláš v mobilu pod Odvoz.",
+      "Po pivu se neřídí. Chvíli počkej, nebo jdi pěšky."
+    ] },
+    { "ikona": "lide", "nadpis": "Lidé a mise", "body": [
+      "Žlutý vykřičník nad hlavou znamená, že pro tebe někdo má misi.",
+      "K cíli vedou žluté šipky na zemi. Za mise jsou mince a hvězdy.",
+      "Popovídat si můžeš skoro s každým: přijď blíž a klepni na tlačítko."
+    ] },
+    { "ikona": "mince", "nadpis": "Mince a obchody", "body": [
+      "Mince získáš za mise, drobné zakázky a hry po městě. Utratíš je v obchodech, hospodách a u holiče.",
+      "Peníze jsou jen ve hře, doopravdy se nic neplatí."
+    ] },
+    { "ikona": "pomoc", "nadpis": "Když něco nejde", "body": [
+      "Nemůžeš se hnout? V mobilu pod Odvozem je „Zasekl jsem se“.",
+      "Trhá se obraz? V Nastavení přepni kvalitu na Nízkou."
+    ] }
+  ]
+}

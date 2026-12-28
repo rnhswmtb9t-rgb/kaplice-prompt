@@ -1,11 +1,14 @@
 // Jednoduší chodci: jdou po chodnících kolem hráče a před vozidlem vždycky uskočí. Nikdy se jim nic nestane.
 import * as THREE from 'three';
+import { pohled, vidi } from './vidi';
 import type { Fyzika } from './fyzika';
 import { TRVA, type Hraje } from './gesta-pohyb';
 import type { Bod, Chodniky } from './chodniky';
 import type { Mapa } from './mapa';
 import { LIDE_BOD, LIDE_V, ocaruj } from './svetlo';
-import { kvadr, slep } from './tvary';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { kus as hlavaDil, sesij } from './postava-tvary';
+import { barva, kvadr, slep } from './tvary';
 import type { Vozidlo } from './vozidlo';
 
 const NEJVIC = 24, BLIZKO = 28, DALEKO = 95;
@@ -15,25 +18,30 @@ export interface Chodec { i: number; gesto: Hraje | null; stoji: number; k: { x:
   vx: number; vy: number; vz: number; let: number; premet: number; hrozi: number; klid: number }
 
 export class Chodci {
-  readonly sit: THREE.Mesh<THREE.InstancedBufferGeometry>; pocet = 14; readonly lide: Chodec[]; private hledano = false;
+  readonly sit: THREE.Mesh<THREE.InstancedBufferGeometry>; pocet = 14; readonly lide: Chodec[]; private hledano = false; private blizci = 0; private osobni: [THREE.InstancedBufferAttribute, ArrayLike<number>][];
   private misto = new Float32Array(NEJVIC * 4); private uhel = new Float32Array(NEJVIC); private stav = new Float32Array(NEJVIC * 4); private bufery: THREE.InstancedBufferAttribute[]; private hledej = 0; private stred = { x: 1e9, z: 0 };
 
   constructor(private mapa: Mapa, private fyzika: Fyzika, private chodniky: Chodniky) {
-    // Panáček: ke každému kusu si pamatujeme, která je to končetina a kterou barvu má dostat.
-    const kus = (g: THREE.BufferGeometry, co: number, barva: number) => { const n = g.getAttribute('position').count, a = new Float32Array(n * 2); for (let i = 0; i < n; i++) a.set([co, barva], i * 2); g.setAttribute('udel', new THREE.BufferAttribute(a, 2)); return g; };
-    const k = (s: number, v: number, h: number, x: number, y: number, z: number) => kvadr(s, v, h, x, y, z, '#ffffff');
-    const tvar = slep(kus(k(0.42, 0.62, 0.28, 0, 1.16, 0), 0, 1), kus(k(0.29, 0.32, 0.29, 0, 1.68, 0), 0, 0), kus(k(0.33, 0.14, 0.33, 0, 1.86, 0.01), 0, 3), kus(k(0.33, 0.2, 0.1, 0, 1.72, 0.13), 0, 3), ...[-0.07, 0.07].map((x) => kus(kvadr(0.036, 0.055, 0.02, x, 1.7, -0.15, '#26252b'), 0, 0)),
-      ...[-1, 1].flatMap((s, i) => [kus(k(0.17, 0.8, 0.2, s * 0.11, 0.44, 0), i + 1, 2), kus(k(0.12, 0.48, 0.14, s * 0.28, 1.2, 0), i + 3, 1), kus(k(0.11, 0.14, 0.12, s * 0.28, 0.9, 0), i + 3, 0)]));
-    const g = new THREE.InstancedBufferGeometry(); for (const n of ['position', 'color', 'udel']) g.setAttribute(n, tvar.getAttribute(n));
+    // Panáček z Blenderu: ke každému kusu si pamatujeme, která je to část těla (0 tělo, 1–2 nohy, 3–4 ruce, 5 oči), kterou barvu má dostat (0 kůže, 1 triko, 2 kalhoty, 3 vlasy, 4 svou) a jestli ho mají jen někteří (1 dlouhé vlasy, 2 kšiltovka, 3 sukně, 4 taška).
+    const dily: THREE.BufferGeometry[] = [], kus = (g: THREE.BufferGeometry, co: number, barva: number, jen = 0, x = 0, y = 0) => { const h = sesij([{ g }]).translate(x, y, 0), n = h.getAttribute('position').count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([co, barva, jen], i * 3); h.setAttribute('udel', new THREE.BufferAttribute(a, 3)); dily.push(h); };
+    const B = '#ffffff', T = 0.82; kus(hlavaDil('trup-m', B), 0, 1, 0, 0, T); kus(hlavaDil('boky-m', B), 0, 2, 0, 0, T); kus(hlavaDil('hlava-m', B), 0, 0, 0, 0, T);
+    kus(barva(new THREE.SphereGeometry(0.225, 12, 6, 0, 6.2832, 0, 1.75).rotateX(0.25).translate(0, 0.92, 0.03), B), 0, 3, 0, 0, T); kus(slep(barva(new THREE.CylinderGeometry(0.215, 0.23, 0.4, 10, 1, true, -1.1, 2.2).translate(0, 0.76, 0.03), B), barva(new THREE.IcosahedronGeometry(0.2, 1).scale(1.05, 0.7, 0.5).translate(0, 0.62, 0.13), B)), 0, 3, 1, 0, T);
+    kus(slep(barva(new THREE.SphereGeometry(0.243, 12, 5, 0, 6.2832, 0, 1.5).translate(0, 0.95, 0.01), B), kvadr(0.26, 0.025, 0.17, 0, 0.965, -0.27, B)), 0, 1, 2, 0, T); kus(barva(new THREE.CylinderGeometry(0.225, 0.36, 0.44, 14, 1, true).scale(1, 1, 0.85).translate(0, -0.08, 0), B), 0, 2, 3, 0, T); kus(slep(kvadr(0.1, 0.24, 0.28, 0.37, 0.05, 0, '#8a5a3a'), kvadr(0.03, 0.62, 0.03, 0.31, 0.46, 0, '#6d452c')), 0, 4, 4, 0, T);
+    for (const s of [-1, 1]) { kus(barva(new THREE.IcosahedronGeometry(0.03, 1).scale(0.92, 1.05, 0.72).translate(s * 0.071, 0.9, -0.163), '#fbfaf6'), 5, 4, 0, 0, T); kus(barva(new THREE.IcosahedronGeometry(0.019, 0).scale(0.95, 1.15, 0.5).translate(s * 0.068, 0.899, -0.18), '#3a2a22'), 5, 4, 0, 0, T); }
+    kus(kvadr(0.085, 0.015, 0.02, 0, 0.803, -0.176, '#8a4a3c'), 0, 4, 0, 0, T);
+    [-1, 1].forEach((s, i) => { kus(hlavaDil('noha-m', B), i + 1, 2, 0, s * 0.11, 0.84); kus(hlavaDil('bota-m', '#33302f', false, [-0.826, '#d8d4c8']), i + 1, 4, 0, s * 0.11, 0.84); kus(hlavaDil('rukav-m', B, s > 0), i + 3, 1, 0, s * 0.285, 1.42); kus(hlavaDil('dlan-m', B, s > 0), i + 3, 0, 0, s * 0.285, 1.42); });
+    const tvar = mergeGeometries(dily)!, g = new THREE.InstancedBufferGeometry(); for (const n of ['position', 'normal', 'color', 'udel']) g.setAttribute(n, tvar.getAttribute(n)); g.setIndex(tvar.index);
+    g.setAttribute('varianta', new THREE.InstancedBufferAttribute(Float32Array.from({ length: NEJVIC }, (_, i) => [0, 1, 8, 2, 5, 0, 9, 1, 10, 0, 1, 2][i % 12]), 1));
+    this.osobni = []; const osobni = (jmeno: string) => { const b = g.getAttribute(jmeno) as THREE.InstancedBufferAttribute; b.setUsage(THREE.DynamicDrawUsage); this.osobni.push([b, (b.array as Uint8Array).slice()]); }; osobni('varianta');
     const buf = (jmeno: string, a: Float32Array, n: number) => { const b = new THREE.InstancedBufferAttribute(a, n); b.setUsage(THREE.DynamicDrawUsage); g.setAttribute(jmeno, b); return b; };
     this.bufery = [buf('misto', this.misto, 4), buf('uhel', this.uhel, 1), buf('stav', this.stav, 4)];
     for (const [jmeno, paleta, krok] of [['bKuze', PLET, 5], ['bVrch', VRCHY, 3], ['bSpodek', SPODKY, 7], ['bVlasy', VLASY, 5]] as const) {
       const b = new Uint8Array(NEJVIC * 3); for (let i = 0; i < NEJVIC; i++) { const h = parseInt(paleta[(i * krok + (i >> 2)) % paleta.length].slice(1), 16); b.set([h >> 16, (h >> 8) & 255, h & 255], i * 3); }
-      g.setAttribute(jmeno, new THREE.InstancedBufferAttribute(b, 3, true));
+      g.setAttribute(jmeno, new THREE.InstancedBufferAttribute(b, 3, true)); osobni(jmeno);
     }
-    const m = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }); ocaruj(m, 'lide');
+    const m = new THREE.MeshLambertMaterial({ vertexColors: true }); ocaruj(m, 'lide');
     this.sit = new THREE.Mesh(g, m); this.sit.frustumCulled = false; this.sit.castShadow = this.sit.receiveShadow = true;
-    const d = new THREE.MeshDepthMaterial(); d.onBeforeCompile = (s) => { s.vertexShader = LIDE_V + s.vertexShader.replace('#include <begin_vertex>', LIDE_BOD); }; this.sit.customDepthMaterial = d;
+    const d = new THREE.MeshDepthMaterial(); d.onBeforeCompile = (s) => { s.vertexShader = LIDE_V + s.vertexShader.replace('#include <begin_vertex>', LIDE_BOD); }; this.sit.customDepthMaterial = d; let kolik = 0; this.sit.onBeforeShadow = () => { kolik = g.instanceCount; g.instanceCount = this.blizci; }; this.sit.onAfterShadow = () => { g.instanceCount = kolik; };
     this.lide = Array.from({ length: NEJVIC }, (_, i) => ({ i, gesto: null, stoji: 0, k: null, jde: null, zije: false, x: 0, y: 0, z: 0, uhel: 0, trasa: [], ceka: 0, marne: 0, rychlost: 1.1 + (i * 7 % 6) * 0.12, faze: i, velikost: 0.9 + (i * 5 % 7) * 0.025, roste: 0, vx: 0, vy: 0, vz: 0, let: 0, premet: 0, hrozi: 0, klid: 0 }));
   }
 
@@ -64,7 +72,7 @@ export class Chodci {
 
   // Vrací chodce, kteří právě uskočili.
   obnov(dt: number, x: number, z: number, vuz: Vozidlo | null) {
-    const uskocili: Chodec[] = []; let n = 0; this.hledano = false;
+    const uskocili: Chodec[] = [], blizko: [Chodec, number, number, number, number][] = [], dal: typeof blizko = []; this.hledano = false;
     if ((this.hledej -= dt) < 0) {
       const skok = Math.hypot(x - this.stred.x, z - this.stred.z) > 60; this.hledej = 1; this.stred = { x, z };
       this.lide.forEach((c, i) => { if (i >= this.pocet || Math.hypot(c.x - x, c.z - z) > DALEKO + 12) c.zije = false; if (i < this.pocet && !c.zije) this.naskoc(c, x, z, skok); });
@@ -98,9 +106,12 @@ export class Chodci {
         c.y += (this.zem(c.x, c.y, c.z) - c.y) * Math.min(1, dt * 12);
       }
       if (vuz) this.vytlac(c, vuz);
-      this.misto.set([c.x, c.y + 0.03, c.z, c.velikost * c.roste], n * 4); if (!c.stoji || c.stoji <= 0) faze = c.faze; this.uhel[n] = c.uhel + navic; this.stav.set([faze, rozkyv, ruce, c.premet], n * 4); n++;
+      const d = Math.hypot(c.x - pohled.x, c.z - pohled.z); if (d > 24 && !vidi(c.x, c.z)) continue;      // za zády kamery se nekreslí
+      if (!c.stoji || c.stoji <= 0) faze = c.faze; (d < 24 ? blizko : dal).push([c, navic, faze, rozkyv, ruce]);
     }
-    this.sit.geometry.instanceCount = n; this.sit.visible = n > 0; for (const b of this.bufery) b.needsUpdate = true;
+    // Blízcí jsou na začátku seznamu, jen ti vrhají stín. Barvy a doplňky jdou s člověkem, ne s pořadím.
+    let n = 0; for (const [c, navic, faze, rozkyv, ruce] of [...blizko, ...dal]) { this.misto.set([c.x, c.y + 0.03, c.z, c.velikost * c.roste], n * 4); this.uhel[n] = c.uhel + navic; this.stav.set([faze, rozkyv, ruce, c.premet], n * 4); for (const [b, vzor] of this.osobni) for (let k = 0; k < b.itemSize; k++) (b.array as Uint8Array)[n * b.itemSize + k] = vzor[c.i * b.itemSize + k]; n++; }
+    this.blizci = blizko.length; this.sit.geometry.instanceCount = n; this.sit.visible = n > 0; for (const b of this.bufery) b.needsUpdate = true; for (const [b] of this.osobni) b.needsUpdate = true;
     return uskocili;
   }
   private otoc(c: Chodec, dx: number, dz: number, k: number) { const r = Math.atan2(-dx, -dz) - c.uhel; c.uhel += Math.atan2(Math.sin(r), Math.cos(r)) * Math.min(1, k); }

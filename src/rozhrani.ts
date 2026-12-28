@@ -6,7 +6,8 @@ import telefon from '../data/telefon.json';
 import { Vector3, type PerspectiveCamera } from 'three';
 import { ulozVolby, type Volby } from './nastaveni';
 const $ = (id: string) => document.getElementById(id)!;
-const APLIKACE = ['mapa', 'lide', 'album', 'denik', 'batoh', 'odvoz', 'nastaveni', 'ohre'] as const; type Aplikace = (typeof APLIKACE)[number];
+import { postavNavod } from './navod';
+const APLIKACE = ['mapa', 'lide', 'album', 'denik', 'batoh', 'odvoz', 'nastaveni', 'navod', 'ohre'] as const; type Aplikace = (typeof APLIKACE)[number];
 
 export class Rozhrani {
   otevreno = true;                       // když je otevřené menu, hra stojí
@@ -24,6 +25,7 @@ export class Rozhrani {
     // --- mobil: plocha s ikonami a aplikace, které se otevírají přes ni ---
     $('pauza').onclick = () => this.otevriMobil(); $('mapa-hud').onclick = () => this.otevriMobil('mapa'); $('pokracovat').onclick = () => this.zavriMobil();
     for (const a of APLIKACE) { $(`${a}-tl`).onclick = () => this.otevriMobil(a); $(`${a}-zpet`).onclick = () => { $(a).hidden = true; }; $(a).querySelector<HTMLElement>('.zavri')!.onclick = () => this.zavriMobil(); $(`${a}-tl`).querySelector('span')!.textContent = $(a).querySelector('h2')!.textContent = telefon.texty.aplikace[a]; }
+    postavNavod(); $('uvod-navod').onclick = () => { $('navod').hidden = false; };
     $('uvod-ohre').onclick = () => { $('ohre').hidden = false; };
     $('zasekl').onclick = () => { this.zavriMobil(); akce.zaseknuti(); this.hlaska(texty.zasekl); };
     $('kamera').onclick = akce.kamera; $('preskocit').onclick = akce.preskocit;
@@ -44,7 +46,7 @@ export class Rozhrani {
       if (e.code === 'KeyM' && !e.repeat && $('uvod').hidden && $('preskocit').hidden) { if (!$('mapa').hidden) this.zavriMobil(); else if (!this.otevreno || !$('menu').hidden) this.otevriMobil('mapa'); return; }
       if (e.code !== 'Escape') return;
       if (!$('preskocit').hidden) return akce.preskocit();
-      if (!$('uvod').hidden && $('ohre').hidden) return;
+      if (!$('uvod').hidden && $('ohre').hidden && $('navod').hidden) return;
       this.prepniPauzu();
     });
   }

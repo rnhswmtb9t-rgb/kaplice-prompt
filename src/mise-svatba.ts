@@ -22,11 +22,11 @@ export class Svatba implements Beh {
   constructor(private s: Svet, private z: ZadaniSvatby) {
     const { scena, mapa, vic } = s, W = z.okno, B = z.brana; this.zbyva = z.cas;
     this.okno.position.set(W.x, mapa.vyska(W.x, W.z) + W.vyska, W.z); this.okno.rotation.y = W.u;
-    this.hlava = new Postava({ ...OBLEK, ...z.zenich.pyzamo }); this.hlava.pridejDo(scena); for (const c of this.hlava.telo.children) c.visible = c === this.hlava.trup; this.hlava.ukaz(false);
+    this.hlava = new Postava({ ...OBLEK, ...z.zenich.pyzamo }); this.hlava.pridejDo(scena); this.hlava.bezNohou(); this.hlava.ukaz(false);
     this.zenich = new Postava({ ...OBLEK, ...z.zenich.oblek }); this.zenich.pridejDo(scena); this.zenich.ukaz(false);
     this.uZastavek = z.zastavky.map((q) => { const f = new Figurka(scena, mapa, q.clovek, q.obleceni); f.mava = true; return f; });
     this.brana.position.set(B.x, mapa.vyska(B.x, B.z), B.z); this.brana.rotation.y = B.u;
-    this.nevesta = new Figurka(scena, mapa, { ...this.uBrany(-0.6, -0.55), u: B.u }, z.nevesta.obleceni); this.nevesta.postava.trup.add(this.zavoj); this.lide.push(this.nevesta);
+    this.nevesta = new Figurka(scena, mapa, { ...this.uBrany(-0.6, -0.55), u: B.u }, z.nevesta.obleceni); this.nevesta.postava.naHlavu(this.zavoj); this.lide.push(this.nevesta);
     z.hoste.forEach((o, i) => { const strana = i % 2 ? 1 : -1; this.lide.push(new Figurka(scena, mapa, { ...this.uBrany(-4.4 + (i >> 1) * 1.35, strana * 2.15), u: B.u + strana * -Math.PI / 2 }, o)); });
     this.kytka.position.set(0, 0.28, -0.4); scena.add(this.okno, this.brana, this.listky.sit); this.auto.model.skupina.add(this.ozdoby.skupina); this.ozdoby.skupina.visible = false;
     $('ukol-krabice').replaceChildren(...[...z.zastavky, z.kostel].map(() => document.createElement('i'))); vic.mise.figurka('svatba').mava = true;

@@ -184,8 +184,8 @@ const dilek = (x, y) => {
 };
 const doDomu = (x, y) => { const { d, sx, sy } = dilek(x, y); return (t, c, s) => d.domy.troj(t.map((p) => [p[0] - sx, p[1] - sy, ...p.slice(2)]), c, s); };
 
-// Čtvrtá složka barvy říká, jaký je to povrch: 0 voda, 100 dlažba, 180 asfalt, 255 ostatní.
-const PRUHLEDNOST = { [B.CESTY.voda]: 0, [B.CESTY.bazen]: 0, [B.CESTY.dlazba]: 100, [B.CESTY.chodnik]: 100, [B.CESTY.dlazbaSeda]: 100, [B.CESTY.silnice]: 180, [B.CESTY.obytna]: 180, [B.CESTY.sluzebni]: 180, [B.CESTY.parkoviste]: 180 };
+// Čtvrtá složka barvy říká, jaký je to povrch: 0 voda, 60 chodník z kostek, 100 velké dlaždice, 180 asfalt, 255 ostatní.
+const PRUHLEDNOST = { [B.CESTY.voda]: 0, [B.CESTY.bazen]: 0, [B.CESTY.dlazba]: 100, [B.CESTY.chodnik]: 60, [B.CESTY.dlazbaSeda]: 100, [B.CESTY.silnice]: 180, [B.CESTY.obytna]: 180, [B.CESTY.sluzebni]: 180, [B.CESTY.parkoviste]: 180 };
 
 // Položí vypuklý kus plochy na terén: rozřeže ho podle trojúhelníků terénu. pole = výšky terénu, nebo jedno číslo pro rovinu.
 function poloz(kus, barva, pole, posun) {
@@ -247,7 +247,7 @@ for (const misto of Object.values(await cti('mista-veci'))) for (const [co, kde]
   const roh = [[-pul[0], pul[0]], [-pul[1], pul[1]]]; if (n && n.d < 9) { const k = [n.m[0] * a[0] + n.m[1] * a[1], n.m[0] * b[0] + n.m[1] * b[1]], j = Math.abs(k[0]) > Math.abs(k[1]) ? 0 : 1; if (k[j] > 0) roh[j][1] = Math.max(roh[j][1], k[j]); else roh[j][0] = Math.min(roh[j][0], k[j]); }
   poloz([[0, 0], [1, 0], [1, 1], [0, 1]].map(([i, j]) => [x + a[0] * roh[0][i] + b[0] * roh[1][j], y + a[1] * roh[0][i] + b[1] * roh[1][j]]), B.CESTY.parkoviste, teren, 0.03);
 }
-for (const d of [DLAZBA_NAMESTI, DLAZBA_U_LINECKE]) for (const t of trojuhelniky(d)) poloz(t, B.CESTY.chodnik, teren, 0.03);
+for (const d of [DLAZBA_NAMESTI, DLAZBA_U_LINECKE]) for (const t of trojuhelniky(d)) poloz(t, d === DLAZBA_NAMESTI ? B.CESTY.dlazba : B.CESTY.chodnik, teren, 0.03);
 for (const d of PLOCHY.asfalt) for (const t of trojuhelniky(d)) poloz(t, B.CESTY.parkoviste, teren, 0.03);      // parkoviště před domy podle fotek
 for (const d of PLOCHY.sterk) for (const t of trojuhelniky(d)) poloz(t, '#b3ab9d', teren, 0.03);
 for (const d of PLOCHY.chodnik) for (const t of trojuhelniky(d)) poloz(t, B.CESTY.chodnik, teren, 0.03);

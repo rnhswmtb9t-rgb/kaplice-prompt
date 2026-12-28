@@ -3,7 +3,8 @@ import * as THREE from 'three';
 import veci from '../data/namesti-veci.json';
 import type { Fyzika } from './fyzika';
 import type { Mapa } from './mapa';
-import { barva, dil, kvadr, modelAuta, modelKola, slep, tyc, vJednom } from './tvary';
+import { parkoviste } from './auta';
+import { barva, pevny, kvadr, modelKola, slep, tyc, vJednom } from './tvary';
 
 export const valec = (r0: number, r1: number, v: number, y: number, n: number, hex: string) => barva(new THREE.CylinderGeometry(r1, r0, v, n).translate(0, y + v / 2, 0), hex);
 export const TVARY: Record<string, () => THREE.BufferGeometry> = {
@@ -21,6 +22,6 @@ export function postavNamesti(mapa: Mapa, fyzika: Fyzika) {
   let c = 0; const prekazka = (x: number, sever: number, y: number, uhel: number, sirka: number, vyska: number, delka: number) => fyzika.zaparkuj(`namesti-${c++}`, { x, y, z: -sever, uhel, sirka, vyska, delka });
   for (const [co, seznam] of Object.entries(veci.kusy)) { const g = TVARY[co](); for (const [x, s, u] of seznam) { const y = dej(g, x, s, u); if (co === 'budka') prekazka(x, s, y, u, 1, 2.4, 1); if (co === 'kvetinac') prekazka(x, s, y, u, 0.9, 0.6, 0.9); } }
   for (const [[ax, ay], [bx, by], krok] of veci.sloupky as [number[], number[], number][]) { const g = TVARY.sloupek(), d = Math.hypot(bx - ax, by - ay); for (let t = 0; t <= d; t += krok) dej(g, ax + (bx - ax) * t / d, ay + (by - ay) * t / d, 0); }
-  for (const { x, s, u, lak, strecha } of veci.auta) prekazka(x, s, dej(vJednom(modelAuta(lak, strecha).skupina), x, s, u), u, 1.7, 1.45, 4);
-  return dil(slep(...kusy));
+  for (const { x, s, u, lak } of veci.auta) { const y = mapa.vyska(x, -s) + 0.03; parkoviste.pridej(mapa, x, y, -s, u, lak); prekazka(x, s, y, u, 1.7, 1.45, 4); }
+  return pevny(slep(...kusy));
 }

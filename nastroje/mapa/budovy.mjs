@@ -61,12 +61,15 @@ export function plast({ obrys, diry = [], oblasti, vyska, spodek, nula, pata, st
       ven([m0, n0, n1], barvaSteny, ok); ven([m0, n1, m1], barvaSteny, ok);
     }
   }
-  const strechaObrys = presah ? rozsir(obrys, presah) : obrys, tasky = { W: 0, H: 0, d: [plocha ? STENA.plocha : STENA.strecha, zrno, 0, 0] };
+  const strechaObrys = presah ? rozsir(obrys, presah) : obrys, tasky = (W) => ({ W, H: 0, d: [plocha ? STENA.plocha : STENA.strecha, zrno, 0, 0] });
   for (const ob of oblasti) {
     let b = strechaObrys;
     for (const m of ob.meze) b = orizni(b, ...m);
+    // Aby tašky ležely rovně, ví každý bod, jak daleko je podél hřebene, a celá rovina, o kolik je šikmá délka větší než výška.
+    const [ox, oy] = obrys[0], v0 = ob.vyska([ox, oy]), gx = ob.vyska([ox + 1, oy]) - v0, gy = ob.vyska([ox, oy + 1]) - v0, sklon = Math.hypot(gx, gy), rovna = sklon < 0.02;
+    const podel = (p) => (rovna ? 0 : ((p[0] - ox) * gy - (p[1] - oy) * gx) / sklon), delsi = tasky(rovna ? 1 : Math.min(20, Math.hypot(1, sklon) / sklon));
     if (b.length > 2) for (const t of trojuhelniky(b, diry)) {
-      ven(t.map((p) => [...p, ob.vyska(p), 0, ob.vyska(p) - spodek]), strecha, tasky);
+      ven(t.map((p) => [...p, ob.vyska(p), podel(p), ob.vyska(p) - spodek]), strecha, delsi);
       if (presah) ven([...t].reverse().map((p) => [...p, ob.vyska(p) - 0.03]), B.odstin('#8a7763', 0));
     }
   }

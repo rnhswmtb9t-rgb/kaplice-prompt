@@ -3,8 +3,8 @@ import * as THREE from 'three';
 import type { Fyzika } from './fyzika';
 import type { Mapa } from './mapa';
 import { TVARY } from './mista';
-import { OBLEK, tvarHlavy, tvarNohy, tvarRuky, tvarTrupu } from './postava-tvary';
-import { dil, kvadr, slep, tyc } from './tvary';
+import { dohromady, OBLEK, tvarHlavy, tvarNohy, tvarRuky, tvarTrupu } from './postava-tvary';
+import { barva, dil, slep, tyc } from './tvary';
 
 export const LIDI = 5;
 type Bod = { x: number; z: number };
@@ -54,9 +54,9 @@ interface Clen { x: number; z: number; u: number; cil: Bod & { u: number }; stav
 export class Ceta {
   readonly skupina = new THREE.Group(); readonly lide: Clen[]; private trupy; private nohy; private ruce; private trysky; private stiny; private o = new THREE.Object3D(); private r = new THREE.Object3D(); private m = new THREE.Matrix4();
   constructor(private mapa: Mapa) {
-    const V = { ...OBLEK, vrch: '#26324a', spodek: '#26324a', boty: '#1a1a1c', vlasy: '#6d4a2d', batoh: null, cepice: null, doplnky: ['helma'] } as typeof OBLEK, pruh = (y: number) => [kvadr(0.48, 0.05, 0.34, 0, y, 0, '#e8d84a'), kvadr(0.485, 0.02, 0.345, 0, y, 0, '#e9ecee')];
-    const inst = (g: THREE.BufferGeometry, n: number) => { const s = new THREE.InstancedMesh(g, dil(new THREE.BufferGeometry()).material as THREE.Material, n); s.castShadow = s.receiveShadow = true; s.frustumCulled = false; s.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.skupina.add(s); return s; };
-    this.trupy = inst(slep(...tvarTrupu(V), ...tvarHlavy(V), ...pruh(0.18), ...pruh(0.42)), LIDI); this.nohy = inst(tvarNohy(V), LIDI * 2); this.ruce = inst(tvarRuky(V), LIDI * 2);
+    const V = { ...OBLEK, vrch: '#26324a', spodek: '#26324a', boty: '#1a1a1c', vlasy: '#6d4a2d', batoh: null, cepice: null, doplnky: ['helma'] } as typeof OBLEK, pruh = (y: number) => [[0.05, 0.256, '#e8d84a'], [0.02, 0.259, '#e9ecee']].map(([v, r, h]) => barva(new THREE.CylinderGeometry(r as number, r as number, v as number, 18, 1, true).scale(1, 1, 0.8).translate(0, y, 0), h as string));
+    const inst = (g: THREE.BufferGeometry, n: number) => { const s = new THREE.InstancedMesh(g, dil(g).material as THREE.Material, n); s.castShadow = s.receiveShadow = true; s.frustumCulled = false; s.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.skupina.add(s); return s; };
+    this.trupy = inst(dohromady(...tvarTrupu(V), ...tvarHlavy(V), ...pruh(0.18), ...pruh(0.42)), LIDI); this.nohy = inst(dohromady(...tvarNohy(V)), LIDI * 2); this.ruce = inst(dohromady(...tvarRuky(V)), LIDI * 2);
     this.trysky = inst(slep(tyc([0, 0, 0.35], [0, 0, -0.35], 0.045, '#3a3d40'), tyc([0, 0, -0.35], [0, 0, -0.55], 0.06, '#c9281f')), LIDI);
     this.stiny = new THREE.InstancedMesh(new THREE.CircleGeometry(0.42, 12).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: 0.15, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }), LIDI); this.stiny.frustumCulled = false; this.stiny.renderOrder = 2; this.skupina.add(this.stiny); this.skupina.visible = false;
     this.lide = Array.from({ length: LIDI }, (_, i) => ({ x: 0, z: 0, u: 0, cil: { x: 0, z: 0, u: 0 }, stav: 'auto', faze: i, strika: i < 3, ceka: 0 }));

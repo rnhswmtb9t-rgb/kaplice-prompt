@@ -9,6 +9,7 @@
 | Sgrafita na domě č. p. 215 (`data/sgrafito.webp`), upraveno: narovnáno, zmenšeno, převedeno na dvě barvy, okna vynechána. Úprava je pod stejnou licencí | Sandik | CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Kaplice,_d%C5%AFm_%C4%8Dp_215,_pr%C5%AF%C4%8Del%C3%AD.jpg |
 | Letecký snímek (ortofoto), jen jako předloha pro tvary dvora č. 206, Novohradské, škol, polikliniky, staveniště, Linecké, Českobudějovické, Nových domovů, hřbitova, Omlenické, Školní, oválu, školního dvora, čerpací stanice, supermarketu, sběrného dvora, Bělidla, stadionu, koupaliště, Pivovarské, Pohorské, Šumavské, Luční, Zahradní, Jabloňové, Široké, Dlouhé, okolí pošty a motokrosového areálu; ve hře ani v repozitáři není | ČÚZK, 2026 | CC BY 4.0 | https://geoportal.cuzk.gov.cz/ |
 | Modely, ikona hry a textury | vlastní, vytvořené kódem | – | – |
+| Povrchy, listí, mraky, postavy, účesy, auta a měkké světlo v `data/vzhled/` | vlastní, vytvořené v programu Blender skripty z `nastroje/blender/` (žádné cizí modely ani obrázky) | – | – |
 
 ČÚZK požaduje uvedení zdroje ve tvaru „ČÚZK, rok“ a popis úprav.
 

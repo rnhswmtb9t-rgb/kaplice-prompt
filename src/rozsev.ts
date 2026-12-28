@@ -2,9 +2,12 @@
 import * as THREE from 'three';
 import type { Mapa } from './mapa';
 import { barva, popelnice, slep } from './tvary';
+import type { Modely } from './modely';
+import { dalkovy, latkaListi } from './stromy';
+import { Trava } from './trava';
 import { ocaruj, ROZSEV_BOD, ROZSEV_V, spolecne } from './svetlo';
 
-const KUS = 60;      // místa jsou roztříděná do čtverců, aby se rychle vybraly jen ty viditelné
+// místa jsou roztříděná do čtverců, aby se rychle vybraly jen ty viditelné
 
 const kuzel = (r: number, v: number, y: number, n: number, dno = false) => new THREE.ConeGeometry(r, v, n, 1, !dno).translate(0, y + v / 2, 0);
 
@@ -34,13 +37,14 @@ interface Ctverec { x: number; z: number; od: number; pocet: number }
 class Druh {
   readonly sit: THREE.Mesh<THREE.InstancedBufferGeometry>;
   private misto: Float32Array; private uhel: Float32Array; private aM: THREE.InstancedBufferAttribute; private aU: THREE.InstancedBufferAttribute;
-  constructor(tvar: THREE.BufferGeometry, readonly zdroj: { misto: Float32Array; uhel: Float32Array; ctverce: Ctverec[] }, vitr: boolean, stin: boolean) {
+  constructor(tvar: THREE.BufferGeometry, readonly zdroj: { misto: Float32Array; uhel: Float32Array; ctverce: Ctverec[]; kus: number }, vitr: boolean, stin: boolean, nova?: ReturnType<typeof latkaListi>) {
     const n = zdroj.uhel.length;
     this.misto = new Float32Array(n * 4); this.uhel = new Float32Array(n);
-    const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', tvar.getAttribute('position')); g.setAttribute('color', tvar.getAttribute('color'));
+    const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', tvar.getAttribute('position')); g.setAttribute('color', tvar.getAttribute('color')); if (nova) { g.setAttribute('normal', tvar.getAttribute('normal')); g.setAttribute('uv', tvar.getAttribute('uv')); g.setIndex(tvar.index); }
     this.aM = new THREE.InstancedBufferAttribute(this.misto, 4); this.aU = new THREE.InstancedBufferAttribute(this.uhel, 1);
     this.aM.setUsage(THREE.DynamicDrawUsage); this.aU.setUsage(THREE.DynamicDrawUsage);
     g.setAttribute('misto', this.aM); g.setAttribute('uhel', this.aU); g.instanceCount = 0;
+    if (nova) { this.sit = new THREE.Mesh(g, nova.m); this.sit.frustumCulled = false; this.sit.receiveShadow = true; this.sit.castShadow = stin; if (stin) this.sit.customDepthMaterial = nova.d; return; }
     const uniformy = { uVitr: { value: vitr ? 1 : 0 }, uCasV: spolecne.uCas, uKoruna: { value: vitr ? 1 : 0 } };
     const m = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }); m.userData.uniformy = uniformy; ocaruj(m, 'rozsev');
     this.sit = new THREE.Mesh(g, m); this.sit.frustumCulled = false; this.sit.receiveShadow = true;
@@ -53,7 +57,7 @@ class Druh {
   }
   // Vybere čtverce mezi vzdáleností od–do, které jsou před kamerou.
   vyber(kam: THREE.Vector3, sx: number, sz: number, kuzelu: number, od: number, dO: number) {
-    let n = 0;
+    let n = 0; const KUS = this.zdroj.kus;
     for (const c of this.zdroj.ctverce) {
       const dx = c.x - kam.x, dz = c.z - kam.z, d = Math.hypot(dx, dz);
       if (d < od || d >= dO || (d > KUS * 1.3 && (dx * sx + dz * sz) / d < kuzelu - KUS / d)) continue;
@@ -65,7 +69,7 @@ class Druh {
   }
 }
 
-function roztrid(mista: Misto[]) {
+function roztrid(mista: Misto[], KUS = 60) {
   const klic = (m: Misto) => Math.floor(m.x / KUS) * 1000 + Math.floor(m.z / KUS);
   mista.sort((a, b) => klic(a) - klic(b));
   const misto = new Float32Array(mista.length * 4), uhel = new Float32Array(mista.length), ctverce: Ctverec[] = [];
@@ -75,7 +79,7 @@ function roztrid(mista: Misto[]) {
     if (klic(m) !== minuly) { minuly = klic(m); ctverce.push({ x: (Math.floor(m.x / KUS) + 0.5) * KUS, z: (Math.floor(m.z / KUS) + 0.5) * KUS, od: i, pocet: 0 }); }
     ctverce[ctverce.length - 1].pocet++;
   });
-  return { misto, uhel, ctverce };
+  return { misto, uhel, ctverce, kus: KUS };
 }
 
 export type Zdroj = ReturnType<typeof roztrid>;
@@ -83,33 +87,54 @@ export type Zdroj = ReturnType<typeof roztrid>;
 export class Rozsev {
   readonly tvary = { lavicka: TVARY.lavicka(), popelnice: TVARY.popelnice() }; readonly predmety: Record<'lavicka' | 'popelnice', Zdroj>;
   readonly skupina = new THREE.Group(); blizko = 130; daleko = 650; prepocitej = false;
-  private druhy: { d: Druh; jak: 'blizko' | 'daleko' | 'drobnost' }[] = []; private minule = new THREE.Vector3(1e9); private smer = new THREE.Vector3(); private staryX = 0; private staryZ = 0;
+  private druhy: { d: Druh; jak: 'blizko' | 'daleko' | 'drobnost'; vzhled?: 0 | 1 }[] = []; novy = false; travaDo = 0; private minule = new THREE.Vector3(1e9); private smer = new THREE.Vector3(); private staryX = 0; private staryZ = 0;
+
+  private stromy: Zdroj[] = []; private trava: Trava | null = null;
+
+  // Přidá stromy, trávu a kytky z Blenderu. roste(x, z) = je tam zelená plocha?
+  pridejNove(modely: Modely, roste: (x: number, z: number) => boolean, mapa: Mapa) {
+    const pridej = (tvar: THREE.BufferGeometry, z: Zdroj, jak: 'blizko' | 'daleko', kura: string) => { const d = new Druh(tvar, z, true, jak === 'blizko', latkaListi(jak === 'blizko' ? 0 : 1, kura)); this.druhy.push({ d, jak, vzhled: 1 }); this.skupina.add(d.sit); };
+    [['lipa', 4, '#7a6350'], ['smrk', 6, '#6f5744'], ['briza', 5, '#e2ded2']].forEach(([j, pole, kura], i) => { pridej(modely[j as string], this.stromy[i], 'blizko', kura as string); pridej(dalkovy(pole as number), this.stromy[i], 'daleko', kura as string); });
+    this.trava = new Trava(mapa, roste); this.skupina.add(this.trava.skupina); this.prepocitej = true;
+  }
 
   constructor(mapa: Mapa) {
     const stromy: Misto[][] = [[], [], []], S = mapa.stromy;
     for (let i = 0; i < S.length; i += 4) { const v = Math.abs(S[i + 3]); stromy[S[i + 3] < 0 ? 2 : v & 1].push({ x: S[i] / 10, y: S[i + 2] / 10 - 0.15, z: -S[i + 1] / 10, w: (v >> 1) / 10, u: S[i] * 1.7 }); }      // záporné číslo je bříza, liché jehličnan
     const cti = (p: Int16Array) => Array.from({ length: p.length / 4 }, (_, i) => ({ x: p[i * 4] / 10, y: p[i * 4 + 2] / 10 - 0.05, z: -p[i * 4 + 1] / 10, w: 1, u: p[i * 4 + 3] / 100 }));
-    const L = roztrid(stromy[0]), J = roztrid(stromy[1]), B = roztrid(stromy[2]);
-    const pridej = (tvar: THREE.BufferGeometry, z: ReturnType<typeof roztrid>, jak: 'blizko' | 'daleko' | 'drobnost') => {
-      const d = new Druh(tvar, z, jak !== 'drobnost', jak !== 'daleko'); this.druhy.push({ d, jak }); this.skupina.add(d.sit);
+    
+    const pridej = (tvar: THREE.BufferGeometry, z: Zdroj, jak: 'blizko' | 'daleko' | 'drobnost', vzhled?: 0 | 1) => {
+      const d = new Druh(tvar, z, jak !== 'drobnost', jak !== 'daleko'); this.druhy.push({ d, jak, vzhled }); this.skupina.add(d.sit);
     };
-    pridej(TVARY.listnaty(), L, 'blizko'); pridej(TVARY.listnatyDal(), L, 'daleko'); pridej(TVARY.jehlicnan(), J, 'blizko'); pridej(TVARY.jehlicnanDal(), J, 'daleko'); pridej(TVARY.briza(), B, 'blizko'); pridej(TVARY.brizaDal(), B, 'daleko');
+    for (const [i, [blizky, daleky]] of [[TVARY.listnaty(), TVARY.listnatyDal()], [TVARY.jehlicnan(), TVARY.jehlicnanDal()], [TVARY.briza(), TVARY.brizaDal()]].entries()) { const z = this.stromy[i] = roztrid(stromy[i], 30); pridej(blizky, z, 'blizko', 0); pridej(daleky, z, 'daleko', 0); }
     pridej(TVARY.lampa(), roztrid(cti(mapa.lampy)), 'drobnost'); this.predmety = { lavicka: roztrid(cti(mapa.lavicky)), popelnice: roztrid(cti(mapa.lampy).filter((_, i) => i % 4 === 1).map((l) => {
       const x = l.x + Math.sin(l.u) * 1.1, z = l.z + Math.cos(l.u) * 1.1; return { ...l, x, z, y: mapa.vyska(x, z) };       // popelnice stojí vedle každé čtvrté lampy
     })) };
     for (const d of ['lavicka', 'popelnice'] as const) pridej(this.tvary[d], this.predmety[d], 'drobnost');
   }
 
+  // Do jaké vzdálenosti se vejde nejvýš STROMU celých stromů
+  private stromu(kam: THREE.Vector3, sx: number, sz: number, kuzelu: number) {
+    const v: [number, number][] = [], nej = this.blizko * 0.62; for (const z of this.stromy) for (const c of z.ctverce) { const dx = c.x - kam.x, dz = c.z - kam.z, d = Math.hypot(dx, dz); if (d < nej && !(d > z.kus * 1.3 && (dx * sx + dz * sz) / d < kuzelu - z.kus / d)) v.push([d, c.pocet]); }
+    v.sort((a, b) => a[0] - b[0]); let n = 0; for (const [d, p] of v) { n += p; if (n > this.nejvicStromu && d > 24) return d; } return nej;
+  }
+  nejvicStromu = 110;
+
   obnov(oko: THREE.PerspectiveCamera, vzdy = false) {
     oko.getWorldDirection(this.smer);
     const d = Math.hypot(this.smer.x, this.smer.z), svisle = d < 0.45;      // při pohledu shora bereme vše kolem
     const sx = this.smer.x / (d || 1), sz = this.smer.z / (d || 1);
+    const pulUhlu = Math.atan(Math.tan(oko.fov * Math.PI / 360) * Math.max(1, oko.aspect)) + 0.16;
+    if (this.trava) { if (this.prepocitej) this.trava.prepocitej = true; this.trava.obnov(oko.position, this.smer, pulUhlu, this.novy ? this.travaDo : 0); }
     if (!vzdy && !this.prepocitej && oko.position.distanceToSquared(this.minule) < 16 && sx * this.staryX + sz * this.staryZ > 0.992) return;
     this.prepocitej = false; this.minule.copy(oko.position); this.staryX = sx; this.staryZ = sz;
-    const pulUhlu = Math.atan(Math.tan(oko.fov * Math.PI / 360) * Math.max(1, oko.aspect)) + 0.16, kuzelu = svisle ? -2 : Math.cos(Math.min(3, pulUhlu / Math.max(0.5, d)));
-    for (const { d: druh, jak } of this.druhy) {
-      if (jak === 'blizko') druh.vyber(oko.position, sx, sz, kuzelu, 0, this.blizko);
-      else if (jak === 'daleko') druh.vyber(oko.position, sx, sz, kuzelu, this.blizko, this.daleko);
+    const kuzelu = svisle ? -2 : Math.cos(Math.min(3, pulUhlu / Math.max(0.5, d)));
+    // Nové stromy mají v dálce hezčí náhradu, stačí je kreslit celé blíž. V lese ještě blíž, aby jich nebylo moc naráz.
+    const mez = this.novy ? this.stromu(oko.position, sx, sz, kuzelu) : this.blizko;
+    for (const { d: druh, jak, vzhled } of this.druhy) {
+      if (vzhled !== undefined && (vzhled === 1) !== this.novy) { druh.sit.visible = false; continue; }
+      if (jak === 'blizko') druh.vyber(oko.position, sx, sz, kuzelu, 0, vzhled ? mez : this.blizko);
+      else if (jak === 'daleko') druh.vyber(oko.position, sx, sz, kuzelu, vzhled ? mez : this.blizko, this.daleko);
       else druh.vyber(oko.position, sx, sz, kuzelu, 0, this.blizko * 1.9);
     }
   }

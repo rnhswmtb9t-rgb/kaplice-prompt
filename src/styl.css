@@ -15,7 +15,7 @@ button:active { transform: translateY(2px); } button:focus-visible { outline: 3p
 .tabule h1 { margin: 0; font-size: clamp(40px, 13vmin, 76px); line-height: 1; letter-spacing: .04em; font-weight: 800; } .tabule p { margin: 4px 0 0; font-size: 22px; }
 #nacitani { width: min(300px, 80vw); color: #fff; text-align: center; min-height: 62px; } .lista { height: 8px; border-radius: 4px; background: rgb(255 255 255 / .35); overflow: hidden; margin-top: 8px; }
 #pruh { height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
-#hrat { font-size: 22px; padding: 14px 44px; background: #fff; } #uvod-ohre { background: none; color: #fff; font-weight: 600; }
+#hrat { font-size: 22px; padding: 14px 44px; background: #fff; } #uvod-ohre, #uvod-navod { background: none; color: #fff; font-weight: 600; }
 .panel { background: var(--papir); border-radius: 16px; padding: 22px; width: min(420px, 100%); display: grid; gap: 12px; max-height: 100%; overflow: auto; }
 .panel h2 { margin: 0; font-size: 24px; } .panel p, .panel ul { margin: 0; } .panel ul { padding-left: 20px; display: grid; gap: 8px; font-size: 15px; } .panel a { color: #1f5a86; }
 

@@ -4,7 +4,8 @@ import * as THREE from 'three';
 import { TVARY as VENKU } from './mista';
 import { koule, valec } from './napoje';
 import type { Tvar } from './pokoj';
-import { barva, kvadr, modelAuta, modelKola, slep, tyc, vJednom } from './tvary';
+import { celeAuto } from './auta';
+import { barva, kvadr, modelKola, slep, tyc, vJednom } from './tvary';
 
 export interface Par { w?: number; d?: number; v?: number; y?: number; n?: number; r?: number; hex?: string; hex2?: string; barvy?: string[]; veci?: string }
 type Kus = { tvar: (q: Par) => Tvar; zed?: (q: Par) => [number, number, number] };
@@ -82,7 +83,7 @@ export const NABYTEK: Record<string, Kus> = {
   hadice: { zed: () => [0.7, 0.4, 0.7], tvar: () => slep(...rada(4, (i) => barva(new THREE.TorusGeometry(0.28 - i * 0.05, 0.045, 5, 14).rotateX(Math.PI / 2).translate(0, 0.05 + (i % 2) * 0.08, 0), i % 2 ? '#d9cba4' : '#c8b98c')), kvadr(0.12, 0.07, 0.07, 0.3, 0.13, 0.05, '#d9b44a')) },
   // --- dílny a sport ---
   kolo: { zed: () => [0.35, 1, 1.4], tvar: ({ hex = '#4d97b8' }) => vJednom(modelKola(hex).skupina) },
-  auto: { zed: () => [1.7, 1.4, 3.9], tvar: ({ hex = '#b5532f', hex2 = '#f1ead8', y = 0 }) => dolu(vJednom(modelAuta(hex, hex2).skupina), y) },
+  auto: { zed: () => [1.7, 1.4, 3.9], tvar: ({ hex = '#b5532f', y = 0 }) => dolu(celeAuto('hatch', hex), y) },
   zvedak: { zed: () => [0.3, 2.4, 0.4], tvar: () => slep(kvadr(0.28, 2.3, 0.34, 0, 1.15, 0, '#c0483a'), kvadr(0.5, 0.06, 0.6, 0, 0.03, 0, CERNA), kvadr(0.9, 0.08, 0.12, 0.45, 0.42, 0, '#5c6166')) },
   ponk: { zed: (q) => [q.w ?? 2, 0.95, 0.65], tvar: ({ w = 2 }) => slep(kvadr(w, 0.09, 0.65, 0, 0.86, 0, DREVO), ...nohy(w, 0.6, 0.82, TMAVE, 0.1), kvadr(w - 0.2, 0.05, 0.5, 0, 0.25, 0, DREVO), kvadr(0.2, 0.14, 0.24, -w * 0.36, 0.98, 0.16, '#4a5560'), kvadr(0.3, 0.05, 0.05, -w * 0.36, 1.06, 0.2, KOV), kvadr(0.44, 0.22, 0.24, w * 0.3, 1.02, -0.1, '#c0483a'), kvadr(0.2, 0.03, 0.03, w * 0.3, 1.16, -0.1, KOV), tyc([-0.1, 0.92, 0.1], [0.25, 0.92, 0.2], 0.016, KOV), tyc([0.02, 0.92, -0.1], [0.2, 0.92, 0], 0.02, '#e0a93f')) },
   naradiZed: { tvar: ({ w = 2, y = 1.8 }) => slep(kvadr(w, 1, 0.03, 0, y, 0, '#6a8a94'), ...rada(Math.floor(w / 0.24), (i) => { const x = -w / 2 + 0.18 + i * 0.24, v = 0.3 + (i % 3) * 0.12; return i % 4 === 1 ? naZdi(0.09, 0.02, x, y + 0.1, 0.03, KOV, 10) : slep(kvadr(0.035, v, 0.02, x, y + 0.3 - v / 2, 0.03, KOV), kvadr(0.06, 0.16, 0.035, x, y + 0.24 - v, 0.03, PESTRE[i % 4])); })) },

@@ -24,5 +24,5 @@ export const tvarHelmy = (hex: string, druha = '#26282b') => slep(barva(new THRE
 export const PRILBA = (o: Partial<Vzhled>): Vzhled => ({ ...OBLEK, batoh: null, triko: 'dres', boty: '#2b2d31', ...o });
 // Motorka i s jezdcem slepená do jednoho kusu, aby jich telefon nakreslil víc naráz.
 export function jezdecNaMotorce(lak: string, druha: string, o: Partial<Vzhled>) {
-  const m = modelMotorky(lak, druha), p = new Postava(PRILBA(o)), h = dil(tvarHelmy(lak, o.barva2)), g = new THREE.Group(); p.trup.add(h); p.naMotorce(m.skupina, 0, 0); g.add(m.skupina, p.telo); const tvar = vJednom(g); p.odeber(); return dil(tvar);
+  const m = modelMotorky(lak, druha), p = new Postava(PRILBA(o)), h = dil(tvarHelmy(lak, o.barva2)), g = new THREE.Group(); p.naHlavu(h); p.naMotorce(m.skupina, 0, 0); g.add(m.skupina, p.telo); const tvar = vJednom(g); p.odeber(); return dil(tvar);
 }

@@ -1,6 +1,7 @@
 // Stavebnice low-poly modelů: jednoduché tvary, obarvené a slepené do jednoho kusu (aby je telefon nakreslil naráz).
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { MIRY, tvarAuta, tvarKola, type TypAuta } from './auta';
 import { ocaruj } from './svetlo';
 
 // Obarví tvar jednou barvou. sviti = v noci září.
@@ -10,7 +11,15 @@ export function barva(g: THREE.BufferGeometry, hex: string, sviti = false) {
   o.setAttribute('color', new THREE.BufferAttribute(c, 4, true)); o.deleteAttribute('uv'); o.deleteAttribute('normal');
   return o;
 }
-export const slep = (...g: THREE.BufferGeometry[]) => mergeGeometries(g);
+// Slepí víc tvarů do jednoho. Když má některý zapsané natočení ploch (modely z Blenderu), ostatním se dopočítá.
+export function slep(...g: THREE.BufferGeometry[]) {
+  if (!g.some((x) => x.getAttribute('normal'))) return mergeGeometries(g);
+  return mergeGeometries(g.map((x) => {
+    const o = x.index ? x.toNonIndexed() : x.clone(); for (const a of Object.keys(o.attributes)) if (!['position', 'color', 'normal'].includes(a)) o.deleteAttribute(a);
+    if (!o.getAttribute('normal')) o.computeVertexNormals(); const n = o.getAttribute('normal'), q = new Int8Array(n.count * 4); for (let i = 0; i < n.count; i++) { q[i * 4] = Math.round(n.getX(i) * 127); q[i * 4 + 1] = Math.round(n.getY(i) * 127); q[i * 4 + 2] = Math.round(n.getZ(i) * 127); }
+    o.setAttribute('normal', new THREE.BufferAttribute(q, 4, true)); return o;
+  }));
+}
 export const kvadr = (s: number, v: number, h: number, x: number, y: number, z: number, hex: string, sviti = false) => barva(new THREE.BoxGeometry(s, v, h).translate(x, y, z), hex, sviti);
 // Kvádr, který se nahoru zužuje (kabina auta).
 const zuzeny = (s: number, v: number, h: number, kx: number, kz: number, y: number, z: number, hex: string) => {
@@ -25,25 +34,22 @@ export const tyc = (a: number[], b: number[], r: number, hex: string) => {
 };
 
 const latka = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }); ocaruj(latka, 'dil');
-export function dil(g: THREE.BufferGeometry) { const m = new THREE.Mesh(g, latka); m.castShadow = m.receiveShadow = true; return m; }
+// Postavy a další oblé věci mají u každého bodu zapsáno, kam se plocha natáčí, a kreslí se hladce.
+export const hladka = new THREE.MeshLambertMaterial({ vertexColors: true }); ocaruj(hladka, 'dil');
+export function dil(g: THREE.BufferGeometry) { const m = new THREE.Mesh(g, g.getAttribute('normal') ? hladka : latka); m.castShadow = m.receiveShadow = true; return m; }
+
+// Věci, které se nikdy nehnou z místa (lavičky, ploty, kašna): navíc mají na sobě kresbu kamene, dřeva nebo omítky.
+const pevna = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }), pevnaHladka = new THREE.MeshLambertMaterial({ vertexColors: true }); ocaruj(pevna, 'pevne'); ocaruj(pevnaHladka, 'pevne');
+export function pevny(g: THREE.BufferGeometry) { const m = dil(g); m.material = g.getAttribute('normal') ? pevnaHladka : pevna; return m; }
 
 export const popelnice = () => slep(zuzeny(0.52, 0.95, 0.6, 1.12, 1.12, 0.52, 0, '#3f5b48'), kvadr(0.64, 0.08, 0.74, 0, 1.03, 0, '#33493b'), kvadr(0.56, 0.16, 0.12, 0, 0.1, 0.28, '#23272a'));
 
 export interface Model { skupina: THREE.Group; kola: THREE.Object3D[]; riditka: THREE.Object3D[] }
 
-// Vymyšlené hranaté autíčko. Předek míří k −z.
-export function modelAuta(lak = '#4d97b8', strecha = '#f1ead8'): Model {
-  const skupina = new THREE.Group(), kola: THREE.Object3D[] = [], riditka: THREE.Object3D[] = [];
-  skupina.add(dil(slep(
-    kvadr(1.66, 0.46, 3.9, 0, 0.6, 0, lak), kvadr(1.7, 0.12, 4, 0, 0.42, 0, '#3a3f45'), zuzeny(1.62, 0.12, 3.7, 0.94, 0.96, 0.88, 0, lak),
-    zuzeny(1.46, 0.5, 2.05, 0.86, 0.74, 1.17, 0.25, '#2c3e4d'), kvadr(1.3, 0.07, 1.6, 0, 1.45, 0.25, strecha),
-    ...[-1, 1].map((k) => kvadr(0.07, 0.48, 0.09, k * 0.68, 1.17, 0.2, strecha)),
-    ...[-1, 1].flatMap((k) => [kvadr(0.34, 0.2, 0.06, k * 0.58, 0.68, -1.97, '#fff3cf', true), kvadr(0.26, 0.18, 0.06, k * 0.64, 0.68, 1.97, '#c2332b'), kvadr(0.1, 0.1, 0.16, k * 0.9, 1, -0.68, lak)]),
-    kvadr(0.7, 0.16, 0.05, 0, 0.67, -1.97, '#23282d'), kvadr(0.5, 0.13, 0.04, 0, 0.5, 2.02, '#f4f4ee'), kvadr(0.5, 0.13, 0.04, 0, 0.45, -2.02, '#f4f4ee'))));
-  const kolo = slep(barva(new THREE.CylinderGeometry(0.33, 0.33, 0.24, 10).rotateZ(Math.PI / 2), '#25272b'), barva(new THREE.CylinderGeometry(0.17, 0.17, 0.27, 6).rotateZ(Math.PI / 2), '#d9d6cc'));
-  for (const [x, z] of [[-0.76, -1.22], [0.76, -1.22], [-0.76, 1.22], [0.76, 1.22]]) {
-    const o = new THREE.Group(), k = dil(kolo); o.position.set(x, 0.33, z); o.add(k); skupina.add(o); kola.push(k); if (z < 0) riditka.push(o);
-  }
+// Vymyšlené autíčko z Blenderu. Předek míří k −z.
+export function modelAuta(lak = '#4d97b8', typ: TypAuta = 'hatch'): Model {
+  const skupina = new THREE.Group(), kola: THREE.Object3D[] = [], riditka: THREE.Object3D[] = [], q = MIRY[typ]; skupina.add(dil(tvarAuta(typ, lak)));
+  for (const z of q.z) for (const s of [-1, 1]) { const o = new THREE.Group(), k = dil(tvarKola(s < 0, q.r / 0.33)); o.position.set(s * q.x, q.r, z); o.add(k); skupina.add(o); kola.push(k); if (z < 0) riditka.push(o); }
   return { skupina, kola, riditka };
 }
 
@@ -73,7 +79,14 @@ export function skokanek() {
 
 // Slepí celý model do jednoho kusu (pro zaparkovaná auta a jiné věci, které se nehýbou).
 export function vJednom(o: THREE.Object3D) {
-  const kusy: THREE.BufferGeometry[] = []; o.updateMatrixWorld(true);
-  o.traverse((m) => { if (m instanceof THREE.Mesh) kusy.push(m.geometry.clone().applyMatrix4(m.matrixWorld)); });
+  const kusy: THREE.BufferGeometry[] = [], v = new THREE.Vector3(), w = new THREE.Vector3(); o.updateMatrixWorld(true);
+  o.traverse((m) => {
+    if (!(m instanceof THREE.Mesh)) return; const g = (m.geometry as THREE.BufferGeometry).clone();
+    if (m instanceof THREE.SkinnedMesh) {
+      const p = g.getAttribute('position'), n = g.getAttribute('normal'); m.skeleton.update();
+      for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); w.fromBufferAttribute(n, i).multiplyScalar(0.01).add(v); m.applyBoneTransform(i, v); m.applyBoneTransform(i, w); p.setXYZ(i, v.x, v.y, v.z); w.sub(v).normalize(); n.setXYZ(i, w.x, w.y, w.z); }
+    }
+    const c = g.index ? g.toNonIndexed() : g; for (const a of Object.keys(c.attributes)) if (!['position', 'color', 'normal'].includes(a)) c.deleteAttribute(a); kusy.push(c.applyMatrix4(m.matrixWorld));
+  });
   return slep(...kusy);
 }

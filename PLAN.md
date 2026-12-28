@@ -167,6 +167,19 @@ Všechno uvnitř (lidé, nápisy, názvy, činnosti) je vymyšlené, není podle
 - [ ] [OVĚŘIT] Vnitřky jsou vymyšlené: skutečné uspořádání místností neznáme. Vchod do kostela jižní předsíní je odhad
 - [ ] 🛑 Vnitřky: schválení autora (co přidat, co ubrat, která minihra je moc lehká nebo těžká)
 
+### Nový vzhled „živý polorealismus“ (zadal autor 28. 12. 2026, na noc dal volnou ruku)
+- [x] Povrchy, stromy, tráva, mraky, měkké světlo a odlesky z Blenderu v celém městě
+- [x] Postavy s klouby, mrkáním a novou chůzí, 20 účesů a 5 druhů vousů z pramenů, chodci
+- [x] Auta: pět typů, zaparkovaná stojí i ve svahu
+- [x] Voda: vlnky, odraz oblohy, kruhy a cákání, plavání kraulem
+- [x] Vchody: zelený rám a cedulka se jménem, návod v mobilu a na úvodní obrazovce
+- [x] Automatická kvalita má pět stupňů, poslední vypne nové povrchy
+- [ ] Jízda autem a na motorce, hezčí motorka
+- [ ] Vnitřky v novém vzhledu
+- [ ] Zvířata a drobný život (ptáci, motýli, psi), hezčí květiny, keře a kašna
+- [ ] Nové vnitřky u míst s nápisem, chybějící hospody a obchody (jen s vymyšlenými názvy)
+- [ ] 🛑 Nový vzhled: schválení autora
+
 ### Mise vybrané autorem
 | Mise | O co jde |
 |---|---|

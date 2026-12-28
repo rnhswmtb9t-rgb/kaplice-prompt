@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import veci from '../data/mista-veci.json';
 import type { Fyzika } from './fyzika';
 import type { Mapa } from './mapa';
+import { parkoviste } from './auta';
 import { TVARY as NAMESTI, valec } from './namesti';
 import { AREAL, AREAL_PREKAZKY, SVAHY } from './areal';
 import { PUMPA, PUMPA_PREKAZKY } from './pumpa';
@@ -17,7 +18,7 @@ import { OBCHVAT, OBCHVAT_PREKAZKY } from './obchvat';
 import { POHORSKA_DAL, POHORSKA_DAL_PREKAZKY } from './pohorska-dal';
 import { STRIH, STRIH_PREKAZKY } from './strih-veci';
 import { UDOLI, UDOLI_PREKAZKY } from './udoli';
-import { barva, dil, kvadr, modelKola, slep, tyc, vJednom } from './tvary';
+import { barva, pevny, kvadr, modelKola, slep, tyc, vJednom } from './tvary';
 
 // Vymyšlený autobus, dlouhý 12 m. Předek míří k −z.
 function autobus(pruh: string) {
@@ -36,10 +37,6 @@ function autobus(pruh: string) {
 }
 const kytky = (r: number, y: number, n: number, v: number) => Array.from({ length: n }, (_, i) => { const a = i * 2.4, d = r * Math.sqrt((i + 0.5) / n); return barva(new THREE.IcosahedronGeometry(v * (0.8 + (i % 3) * 0.2), 0).translate(d * Math.cos(a), y + (1 - d / r) * v, d * Math.sin(a)), ['#5d8c46', '#4d7a3c', '#6f9a4e', '#c94f74'][i % 4]); });
 
-// Zaparkované auto je jednodušší než to, ve kterém se jezdí, aby plné parkoviště telefon nezpomalilo. Předek míří k −z.
-const kabina = (lak: string) => { const g = new THREE.CylinderGeometry(0.86, 1.1, 0.56, 4, 1, true).rotateY(Math.PI / 4).scale(1, 1, 1.75).translate(0, 1.1, 0.25); return [barva(g, '#2c3e4d'), kvadr(1.24, 0.07, 2.16, 0, 1.41, 0.25, lak)]; };
-const auto = (lak: string) => () => slep(kvadr(1.68, 0.44, 4, 0, 0.6, 0, lak), kvadr(1.6, 0.16, 3.9, 0, 0.34, 0, '#33383d'), ...kabina(lak), kvadr(1.5, 0.14, 4.06, 0, 0.7, 0, '#d9d6c8'), kvadr(0.8, 0.16, 4.08, 0, 0.68, 0, '#2b3035'),
-  ...[-1.22, 1.22].map((z) => barva(new THREE.CylinderGeometry(0.33, 0.33, 1.76, 8).rotateZ(Math.PI / 2).translate(0, 0.33, z), '#25272b')));
 const KAMEN = '#b9b2a2';
 // Barokní socha: postava v plášti, zjednodušená
 const socha = (y: number) => [valec(0.34, 0.2, 1.1, y, 7, KAMEN), valec(0.2, 0.24, 0.35, y + 1.1, 7, KAMEN), barva(new THREE.IcosahedronGeometry(0.15, 1).translate(0, y + 1.6, 0), KAMEN), kvadr(0.5, 0.14, 0.2, 0.05, y + 1.2, -0.18, KAMEN)];
@@ -64,7 +61,6 @@ export const TVARY: Record<string, () => THREE.BufferGeometry> = {
   kostka: () => slep(kvadr(0.5, 0.46, 0.5, 0, 0.23, 0, '#cfcac1')),
   betonLavice: () => slep(kvadr(2.4, 0.46, 0.55, 0, 0.23, 0, '#cfcac1')),
   zluteKolo: () => slep(vJednom(modelKola('#e8bf1e').skupina), ...[[0.72, -0.62], [0.95, 0.5]].flatMap(([y, z]) => [kvadr(0.34, 0.2, 0.3, 0, y, z, '#b5653a'), ...kytky(0.18, y + 0.14, 5, 0.1).map((g) => g.translate(0, 0, z))])),
-  autoBile: auto('#e9e9e4'), autoStribrne: auto('#a9b0b5'), autoCerne: auto('#2f3338'), autoModre: auto('#3f5f86'), autoCervene: auto('#a5342c'), autoZlute: auto('#dcb023'),
   // Pomník na Farském náměstí: žulový kvádr s tmavou deskou (nápis na desce z fotky nejde přečíst, proto je prázdná)
   pomnik: () => { const k = new THREE.CylinderGeometry(0.62, 0.86, 2, 4).rotateY(Math.PI / 4).scale(1, 1, 0.55).translate(0, 1, 0); return slep(barva(k.toNonIndexed(), '#a59c8e'), kvadr(0.66, 0.95, 0.06, 0, 1.3, -0.3, '#3a3733')); },
   ruze: () => slep(...Array.from({ length: 9 }, (_, i) => { const a = i * 2.4, d = 0.75 * Math.sqrt((i + 0.5) / 9); return barva(new THREE.IcosahedronGeometry(0.3 + (i % 3) * 0.05, 0).translate(d * Math.cos(a), 0.28 + (i % 2) * 0.16, d * Math.sin(a)), i % 3 ? '#d8668b' : '#4d7a3c'); })),
@@ -172,6 +168,7 @@ export const PREKAZKY: Record<string, [number, number, number]> = { ...STRIH_PRE
   pomnik: [1.3, 2, 0.9], sochaPodstavec: [2.2, 1.6, 2.2], sochaSloup: [1, 4, 1], infotabule: [1.4, 2, 0.2], kriz: [0.7, 2.8, 0.5], stromek: [0.9, 1.5, 0.9], zelenePlot: [2.4, 1.1, 0.12], kontejner: [1.4, 1.4, 1.1], zlutaZed: [3.9, 2.6, 0.3], popelniceZluta: [0.6, 1.05, 0.6], popelniceCerna: [0.6, 1.05, 0.6], bilaZerd: [3, 0.7, 0.12] };
 // Černý sloupek je pro fyziku vyšší než na pohled: kolo na něj jinak vyskočí a zůstane viset.
 for (const b of ['Bile', 'Stribrne', 'Cerne', 'Modre', 'Cervene', 'Zlute']) PREKAZKY[`auto${b}`] = [1.75, 1.45, 4];
+const LAKY: Record<string, string> = { autoBile: '#e9e9e4', autoStribrne: '#a9b0b5', autoCerne: '#2f3338', autoModre: '#3f5f86', autoCervene: '#a5342c', autoZlute: '#dcb023', dodavka: '#e6e8e6' };
 const DOHLED = 170, KUS = 80;      // věci jsou slepené po čtvercích 80 × 80 m, dál než na 170 m se nekreslí
 // Tenké a drobné věci nevrhají stín: skoro by nebyl vidět a telefon by je musel kreslit dvakrát.
 const BEZ_STINU = /^(strihTyc|strihSvetla|strihTabule|plotLamely|branaMriz|sloupekZlutocerny|plotZelenaSit|zakaz15|merenyUsek|sloupTrubka|smerovySloupek|zelenyBalisek|sipkaZatacka|kruhovyObjezd|prikazVpravo|pozorKrizovatka|znacka70Hola|zelenyMost|zabranaStavba|plotModrobily|plotPlanky|plotRozvodna|kruhNaTabuli|vlajkaGrejp|smerovaDeska|praceNaSilnici|plotPneu|travaSucha|cihlyKupa|florbalBranka|plotHnedy|plotKovovy|plotCerveny|latkaTmava|houpacka|zrcadloSilnice|jednosmerka|kosOranzovy|vysokaSit|vlajkaKapka|svetlaStrechy|plotAreal|tenisSit|volejbalSit|bojka|plavec|lezici|sprcha|plotZeleny|branaSeda|nabijecka|antenaStrecha|pletivo|cervenyNizky|plotSkolka|modryPlot|modraPlachta|oznacnik|brankaSkolka|kolo|stojan|zluteKolo|latkovyPlot|susak|schranky|truhlik|strisska|tabule|plotDilec|bilyPlot|zelenePlot|zabradli|cernySloupek|kamenKolik|ruze|zahonTravy|znacka|zona30|kosDrevo|dlazdeni)/;
@@ -183,17 +180,18 @@ export class Mista {
     const kusy = new Map<string, THREE.BufferGeometry[]>();
     for (const misto of [veci.nadrazi, veci.kulturak, veci.farske, veci.kostel, veci.pohorska, veci.belidlo, veci.dvur, veci.novohradska, veci.skoly, veci.poliklinika, veci.staveniste, veci.linecka, veci.ceskobudejovicka, veci.kostelni, veci.noveDomovy, veci.omlenicka, veci.oval, veci.omlenickaDal, veci.bazen, veci.sumavska, veci.siroka, veci.pivovarska, veci.udoli, veci.sidliste, veci.habadej, veci.stara, veci.lazne, veci.obchvat, veci.pohorskaDal]) {
       for (const [co, seznam] of Object.entries(misto.kusy)) {
-        const tvar = TVARY[co](), P = PREKAZKY[co], stin = BEZ_STINU.test(co) ? 'bez' : 'stin';
+        const tvar = LAKY[co] ? new THREE.BufferGeometry() : TVARY[co](), P = PREKAZKY[co], stin = BEZ_STINU.test(co) ? 'bez' : 'stin';
         for (const [x, sever, u, vyska] of seznam as number[][]) {      // čtvrté číslo = pevná výška, třeba pro věci plovoucí na hladině
-          const y = vyska ?? mapa.vyska(x, -sever) + 0.03, klic = `${stin},${Math.floor(x / KUS)},${Math.floor(sever / KUS)}`; let g = kusy.get(klic); if (!g) kusy.set(klic, g = []);
-          const kus = tvar.clone().applyMatrix4(mat.makeRotationY(u).setPosition(x, y, -sever)); g.push(kus);
-          if (SVAHY.test(co)) { const t = kus.index ? kus.toNonIndexed() : kus, b = Float32Array.from(t.getAttribute('position').array); fyzika.pridejTvar(b, Uint32Array.from({ length: b.length / 3 }, (_, i) => i)); }
+          const y = vyska ?? mapa.vyska(x, -sever) + 0.03, klic = `${stin},${Math.floor(x / KUS)},${Math.floor(sever / KUS)}`;
           if (P) fyzika.zaparkuj(`misto-${c++}`, { x, y, z: -sever, uhel: u, sirka: P[0], vyska: P[1], delka: P[2] }, P[2] > 5);
+          if (LAKY[co]) { parkoviste.pridej(mapa, x, y, -sever, u, LAKY[co], co === 'dodavka' ? 'dodavka' : undefined); continue; }
+          const kus = tvar.clone().applyMatrix4(mat.makeRotationY(u).setPosition(x, y, -sever)); let g = kusy.get(klic); if (!g) kusy.set(klic, g = []); g.push(kus);
+          if (SVAHY.test(co)) { const t = kus.index ? kus.toNonIndexed() : kus, b = Float32Array.from(t.getAttribute('position').array); fyzika.pridejTvar(b, Uint32Array.from({ length: b.length / 3 }, (_, i) => i)); }
         }
       }
     }
-    for (const [klic, g] of kusy) { const m = dil(slep(...g)); m.castShadow = klic.startsWith('stin'); m.geometry.computeBoundingSphere(); const s = m.geometry.boundingSphere!.center; this.skupina.add(m); this.kusy.push({ m, x: s.x, z: s.z }); }
+    for (const [klic, g] of kusy) { const m = pevny(slep(...g)); m.castShadow = klic.startsWith('stin'); m.geometry.computeBoundingSphere(); const s = m.geometry.boundingSphere!.center; this.skupina.add(m); this.kusy.push({ m, x: s.x, z: s.z }); }
   }
   // Zdálky nejsou vidět, tak je telefon nemusí kreslit.
-  obnov(oko: THREE.Vector3) { for (const k of this.kusy) k.m.visible = Math.hypot(oko.x - k.x, oko.z - k.z) < DOHLED; }
+  obnov(oko: THREE.Vector3) { parkoviste.obnov(oko); for (const k of this.kusy) k.m.visible = Math.hypot(oko.x - k.x, oko.z - k.z) < DOHLED; }
 }
