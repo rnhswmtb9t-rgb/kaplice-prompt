@@ -1,5 +1,6 @@
 // Stará Vyhlídka a hlavní silnice (fotky 9530 až 9553): svodidla, značky, sloupy billboardů a kreslené vývěsky. Lev, mince, kráva i prase jsou vlastní vymyšlené obrázky.
 import * as THREE from 'three';
+import { vecZBlenderu } from './stroje';
 import { barva, kvadr, slep, tyc } from './tvary';
 
 const kruh = (r: number, x: number, y: number, z: number, hex: string, sx = 1, sy = 1, hran = 14) => barva(new THREE.CylinderGeometry(r, r, 0.05, hran).rotateX(Math.PI / 2).scale(sx, sy, 1).translate(x, y, z), hex);
@@ -8,7 +9,7 @@ const TYC = '#9aa0a3', TM = '#2b2624';
 const kulata = (y: number, lic: string) => [kruh(0.42, 0, y, 0.05, '#c22f2c'), kruh(0.32, 0, y, 0.07, lic)];
 
 export const VYHLIDKA: Record<string, () => THREE.BufferGeometry> = {
-  svodidlo: () => slep(...[-0.95, 0.95].map((x) => kvadr(0.12, 0.95, 0.12, x, 0.28, -0.1, '#8d9396')), kvadr(4.02, 0.12, 0.08, 0, 0.72, 0, '#b9bec0'), kvadr(4.02, 0.1, 0.04, 0, 0.61, -0.03, '#8f9598'), kvadr(4.02, 0.12, 0.08, 0, 0.5, 0, '#aeb4b6')),
+  svodidlo: () => vecZBlenderu('svodidlo'),
   // Sedmdesátka a zákaz předjíždění na žlutém podkladu
   znacka70: () => slep(tyc([0, 0, 0], [0, 3, 0], 0.045, TYC), kvadr(1.0, 1.95, 0.04, 0, 2.55, 0.02, '#f2cf1d'), ...kulata(3.02, '#f6f5f0'), ...kulata(2.08, '#f6f5f0'), kvadr(0.13, 0.05, 0.02, -0.1, 3.16, 0.1, TM), kvadr(0.05, 0.27, 0.02, -0.06, 3.02, 0.1, TM), ...[2.9, 3.14].map((y) => kvadr(0.15, 0.045, 0.02, 0.11, y, 0.1, TM)), ...[0.05, 0.17].map((x) => kvadr(0.045, 0.27, 0.02, x, 3.02, 0.1, TM)),
     kvadr(0.2, 0.14, 0.02, -0.13, 2.08, 0.1, '#c22f2c'), kvadr(0.2, 0.14, 0.02, 0.13, 2.08, 0.1, TM)),

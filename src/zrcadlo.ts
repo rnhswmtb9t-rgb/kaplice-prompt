@@ -47,8 +47,8 @@ export class Zrcadlo {
     if (Math.abs(o.position.x - 55) > 180 || Math.abs(o.position.z - 60) > 180) return;
     const x = (i: number) => P.getX(i) * 0.01 + o.position.x, z = (i: number) => P.getZ(i) * 0.01 + o.position.z, ven: number[] = [], delka = g.getAttribute('okna') ? this.bezHrube(o) : I.count;
     for (let i = 0; i < delka; i += 3) {
-      const t = [I.getX(i), I.getX(i + 1), I.getX(i + 2)], cx = (x(t[0]) + x(t[1]) + x(t[2])) / 3, cz = (z(t[0]) + z(t[1]) + z(t[2])) / 3;
-      if (cx > OKOLI.x0 && cx < OKOLI.x1 && cz > OKOLI.z0 && cz < OKOLI.z1 && this.rovina.setFromNormalAndCoplanarPoint(this.n, this.bod).distanceToPoint(this.m0.set(cx, 0, cz)) > 0.05) ven.push(...t);
+      const t = [I.getX(i), I.getX(i + 1), I.getX(i + 2)], X = t.map(x), Z = t.map(z), r = this.rovina.setFromNormalAndCoplanarPoint(this.n, this.bod);
+      if (Math.max(...X) > OKOLI.x0 && Math.min(...X) < OKOLI.x1 && Math.max(...Z) > OKOLI.z0 && Math.min(...Z) < OKOLI.z1 && X.some((q, k) => r.distanceToPoint(this.m0.set(q, 0, Z[k])) > 0.05)) ven.push(...t);
     }
     if (!ven.length) return;
     const k = new THREE.BufferGeometry(); for (const [n, a] of Object.entries(g.attributes)) k.setAttribute(n, a); k.setIndex(ven);
@@ -65,7 +65,10 @@ export class Zrcadlo {
     if (!sila || pred < 0.05) return;
     this.zaber.setFromProjectionMatrix(this.m.multiplyMatrices(kamera.projectionMatrix, kamera.matrixWorldInverse)); if (this.zaber.planes.some((r) => this.rohy.every((c) => r.distanceToPoint(c) < 0))) return;
     // Co se smí v zrcadle ukázat: světla, obloha, postavy, vozidla a věci v ulici.
-    if ((this.hledej -= dt) < 0) { this.hledej = 0.5; for (const o of this.scena.children) if (!this.vynech.includes(o) && o !== this.deska) o.traverse((q) => { q.layers.enable(VRSTVA); }); }
+    if ((this.hledej -= dt) < 0) { this.hledej = 0.5; for (const o of this.scena.children) if (!this.vynech.includes(o) && o !== this.deska && !o.userData.bezOdrazu) o.traverse((q) => {
+      const g = q instanceof THREE.Mesh && !(q instanceof THREE.InstancedMesh) && !(q instanceof THREE.SkinnedMesh) ? q.geometry as THREE.BufferGeometry : null; if (g && !g.boundingSphere) g.computeBoundingSphere();
+      if (g && q.frustumCulled && this.m0.copy(g.boundingSphere!.center).applyMatrix4(q.matrixWorld).distanceTo(this.bod) - g.boundingSphere!.radius > 42) q.layers.disable(VRSTVA); else q.layers.enable(VRSTVA);      // dál než na konec ulice zrcadlo nevidí
+    }); }
     const s = Math.min(1, kamera.aspect), w = Math.round(ostrost * (kamera.aspect > 1 ? 1 : s)), v = Math.round(ostrost / Math.max(1, kamera.aspect)); if (this.cil.width !== w || this.cil.height !== v) this.cil.setSize(w, v);
 
     // Oko za zrcadlem: zrcadlový obraz kamery podle roviny skla.

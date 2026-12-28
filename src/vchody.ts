@@ -12,10 +12,11 @@ export class Vchody {
   readonly skupina = new THREE.Group(); private ramy: THREE.InstancedMesh; private cedule: THREE.InstancedMesh; private o = new THREE.Object3D(); private za = 0; private blizko: { v: Vchod; i: number; d: number; s: number }[] = [];
   private zmereno = new Map<string, { x: number; y: number; z: number }>();
   constructor(private dvere: Vchod[], private mapa: Mapa, private fyzika: Fyzika) {
+    this.skupina.userData.bezOdrazu = true;      // v zrcadle hotelu by mátly
     // Rám ze tří trámků a závěs světla, který se směrem nahoru ztrácí
     const kus = (s: number, v: number, h: number, x: number, y: number) => { const g = barva(new THREE.BoxGeometry(s, v, h).translate(x, y, 0), ZELENA); return g; };
     const ram = mergeGeometries([kus(0.09, 2.5, 0.09, -0.83, 1.25), kus(0.09, 2.5, 0.09, 0.83, 1.25), kus(1.75, 0.09, 0.09, 0, 2.5)].map((g) => { g.deleteAttribute('uv'); return g; }))!;
-    const zaves = new THREE.PlaneGeometry(1.57, 2.4, 1, 6).translate(0, 1.2, 0.02).toNonIndexed(), p = zaves.getAttribute('position'), c = new Float32Array(p.count * 4); for (let i = 0; i < p.count; i++) c.set([0.24, 0.86, 0.52, 0.42 * (1 - p.getY(i) / 2.4) ** 1.6 + 0.03], i * 4); zaves.setAttribute('color', new THREE.BufferAttribute(c, 4)); zaves.deleteAttribute('uv');
+    const zaves = new THREE.PlaneGeometry(1.57, 2.4, 1, 6).translate(0, 1.2, 0.02).toNonIndexed(), p = zaves.getAttribute('position'), c = new Float32Array(p.count * 4); for (let i = 0; i < p.count; i++) c.set([0.24, 0.86, 0.52, 0.42 * Math.max(0, 1 - p.getY(i) / 2.4) ** 1.6 + 0.03], i * 4); zaves.setAttribute('color', new THREE.BufferAttribute(c, 4)); zaves.deleteAttribute('uv');
     const r = ram.index ? ram.toNonIndexed() : ram, rc = r.getAttribute('color'), f = new Float32Array(rc.count * 4), k = new THREE.Color(ZELENA); for (let i = 0; i < rc.count; i++) f.set([k.r, k.g, k.b, 0.95], i * 4); r.setAttribute('color', new THREE.BufferAttribute(f, 4)); for (const g of [r, zaves]) for (const j of Object.keys(g.attributes)) if (!['position', 'color'].includes(j)) g.deleteAttribute(j);
     this.ramy = new THREE.InstancedMesh(mergeGeometries([r, zaves])!, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }), NEJVIC);
     // Cedulky jsou všechny na jednom obrázku

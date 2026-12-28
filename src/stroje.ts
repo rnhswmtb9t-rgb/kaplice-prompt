@@ -35,9 +35,9 @@ export function modelKola(ram = '#d8483a', dily: string[] = [], lehke = false): 
   vzadu.position.set(0, 0.34, 0.52); kliky.position.set(0, 0.36, 0.05); skupina.add(telo, vzadu, kliky, p.osa); return { skupina, telo, kliky, kola: [vpredu, vzadu], riditka: [p.toci] };
 }
 
-// Věci na ulici z Blenderu (nastroje/blender/veci.py). Autobus má zeleně označený pruh, ten se přebarví.
-export function vecZBlenderu(jmeno: string, pruh?: string) {
-  const g = M[`v-${jmeno}`].clone(), c = (g.getAttribute('color').array as Uint8Array).slice(), P = pruh ? [1, 3, 5].map((i) => parseInt(pruh.slice(i, i + 2), 16)) : null;
-  if (P) for (let i = 0; i < c.length; i += 4) if (c[i] < 3 && c[i + 2] < 3 && c[i + 1] > 130) { const s = c[i + 1] / 255; for (let k = 0; k < 3; k++) c[i + k] = P[k] * s; }
+// Věci na ulici z Blenderu (nastroje/blender/veci.py). Autobus má zeleně označený pruh, ten se přebarví; kontejner má i modře označené víko.
+export function vecZBlenderu(jmeno: string, pruh?: string, druha = pruh) {
+  const g = M[`v-${jmeno}`].clone(), c = (g.getAttribute('color').array as Uint8Array).slice(), cisla = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  if (pruh) for (const [kanal, P] of [[1, cisla(pruh)], [2, cisla(druha!)]] as const) for (let i = 0; i < c.length; i += 4) if (c[i] < 3 && c[i + 3 - kanal] < 3 && c[i + kanal] > 110) { const s = c[i + kanal] / 255; for (let k = 0; k < 3; k++) c[i + k] = P[k] * s; }
   g.setAttribute('color', new THREE.BufferAttribute(c, 4, true)); g.deleteAttribute('uv'); return g;
 }

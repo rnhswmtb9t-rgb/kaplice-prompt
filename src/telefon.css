@@ -7,7 +7,7 @@
 
 /* plocha */
 .plocha { position: relative; grid-template-rows: auto minmax(0, 1fr) auto; padding: 12px 18px 20px; gap: 14px; background: #a9d3e6; } #menu[data-doba=vecer] .plocha { background: #eebd84; } #menu[data-doba=noc] .plocha { background: #2c3a5c; } #menu[data-doba=noc] .stav, #menu[data-doba=noc] .ikona span { color: #fff; }
-.plocha > * { position: relative; } .panorama { position: absolute !important; left: 0; right: 0; bottom: 0; display: flex; } .panorama svg { width: 100%; flex: none; display: block; margin-right: -1px; } @media (orientation: portrait) { .panorama { padding-bottom: 78px; background: linear-gradient(var(--mesto), var(--mesto)) bottom / 100% 79px no-repeat; } } .panorama { --kopec: #7fa869; --mesto: #54443c; --okna: #e9c877; } [data-doba=vecer] .panorama { --kopec: #a97c52; } [data-doba=noc] .panorama { --kopec: #3b4c74; --mesto: #151c30; --okna: #ffd76a; }
+.plocha > * { position: relative; } .panorama { position: absolute !important; left: 0; right: 0; bottom: 0; display: flex; } .panorama svg { width: 100%; flex: none; display: block; margin-right: -1px; } @media (orientation: portrait) { .panorama .treti { display: none; } } @media (orientation: portrait) { .panorama { padding-bottom: 78px; background: linear-gradient(var(--mesto), var(--mesto)) bottom / 100% 79px no-repeat; } } .panorama { --kopec: #7fa869; --mesto: #54443c; --okna: #e9c877; } [data-doba=vecer] .panorama { --kopec: #a97c52; } [data-doba=noc] .panorama { --kopec: #3b4c74; --mesto: #151c30; --okna: #ffd76a; }
 .stav { display: flex; justify-content: space-between; font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; } .mince { display: inline-flex; align-items: center; gap: 6px; } .mince i { width: 16px; height: 16px; border-radius: 50%; background: #ffc928; border: 2px solid #a8741a; }
 .plocha nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 8px; align-content: start; }
 .ikona { background: none; padding: 0; display: grid; justify-items: center; gap: 6px; min-height: 0; font-weight: 600; font-size: 15px; } .ikona i { width: 66px; height: 66px; border-radius: 18px; display: grid; place-items: center; color: #fff; } .ikona svg { width: 36px; height: 36px; }
@@ -38,13 +38,13 @@
 
 /* na šířku je mobil položený: ikony v jedné řadě, karta mapy vlevo */
 @media (orientation: landscape) and (max-height: 560px) {
-  .mobil { width: min(860px, 100%); height: 100%; border-width: 7px; border-radius: 28px; } .plocha { padding: 10px 22px 14px; gap: 8px; } .plocha nav { grid-template-columns: repeat(9, 1fr); align-content: start; } .plocha #pokracovat { justify-self: center; padding: 10px 40px; } .panorama svg { width: 50.3%; }
+  .mobil { width: min(860px, 100%); height: 100%; border-width: 7px; border-radius: 28px; } .plocha { padding: 10px 22px 14px; gap: 8px; } .plocha nav { grid-template-columns: repeat(5, 1fr); align-content: start; row-gap: 8px; } .plocha #pokracovat { justify-self: center; padding: 10px 40px; } .panorama svg { width: 33.6%; }
   .obsah:not(.mapa) { padding: 14px 22px; } #odvoz .obsah { grid-template-columns: 1fr 1fr; } #nastaveni .obsah { grid-template-columns: 1fr 1fr; gap: 6px 28px; } #mapa-karta { right: auto; width: 320px; } #mapa-seznam { top: 10px; left: 110px; }
 }
 
 /* Lidi: karta postavy s hlavičkou v barvě jejího trička */
 .clovek h3 { display: flex; align-items: center; justify-content: flex-start; gap: 10px; } .hlava { width: 26px; height: 26px; border-radius: 50%; flex: none; box-shadow: inset 0 11px 0 #e8b48f, inset 0 0 0 2px rgb(43 42 51 / .25); }
-/* devět ikon vedle sebe se vejde i na malý telefon */
+/* pět ikon vedle sebe se vejde i na malý telefon */
 @media (orientation: landscape) and (max-width: 780px) { .plocha { padding-left: 10px; padding-right: 10px; } .plocha nav { column-gap: 0; } .ikona { font-size: 13px; } .ikona i { width: 54px; height: 54px; } .ikona svg { width: 30px; height: 30px; } .vetsi .ikona span { zoom: 1; } }
 
 /* Návod: každá kapitola má barevnou ikonu a krátké body */

@@ -26,7 +26,7 @@ function svetla(): G {
 
 export const STRIH: Record<string, () => G> = {
   strihStolek: () => slep(valec(0.4, 0.4, 0.045, 0, 0.72, 0, DREVO, 14), valec(0.03, 0.03, 0.9, 0, -0.16, 0, BILA, 6), valec(0.05, 0.04, 0.13, 0.17, 0.765, 0.1, '#dfeee6', 8), valec(0.045, 0.036, 0.08, 0.17, 0.77, 0.1, '#8fb45a', 8), valec(0.05, 0.04, 0.09, -0.15, 0.765, -0.06, BILA, 7), koule(0.07, -0.15, 0.9, -0.06, '#6f9d55'), zidle(-0.74), zidle(0.74)),
-  strihSlunecnik: () => slep(slunecnik(BILA, ZELENA)(), valec(0.28, 0.3, 0.3, 0, -0.18, 0, '#8d8f88', 10)),
+  strihSlunecnik: () => slunecnik(ZELENA)(),
   strihTruhlik: () => slep(kvadr(1.3, 0.7, 0.4, 0, 0.25, 0, BILA), kvadr(1.18, 0.04, 0.3, 0, 0.6, 0, '#5a4636'), ...Array.from({ length: 13 }, (_, i) => barva(new THREE.ConeGeometry(0.055, 0.5 + (i % 3) * 0.12, 4).translate(0, 0.28, 0).rotateZ(((i * 5) % 7 - 3) * 0.07).translate(-0.54 + i * 0.09, 0.58, ((i * 3) % 5 - 2) * 0.05), ['#7fa65c', '#97b96f', '#6a9150'][i % 3]))),
   strihTabule: () => slep(...[1, -1].map((s) => slep(kvadr(0.62, 1.05, 0.04, 0, 0.5, 0, DREVO), kvadr(0.52, 0.86, 0.02, 0, 0.58, 0.025, BILA), valec(0.1, 0.075, 0.17, 0, 0.62, 0.03, '#8fb45a', 8), kvadr(0.3, 0.05, 0.015, 0, 0.92, 0.035, TMAVA), ...[0.5, 0.41, 0.32].map((y, i) => kvadr(0.36 - i * 0.06, 0.025, 0.015, 0, y, 0.035, i ? '#9aa39a' : '#5f8f55'))).rotateX(-0.18).translate(0, 0, 0.12).rotateY(s < 0 ? Math.PI : 0))),
   strihTyc: tycHolice, strihSvetla: svetla,

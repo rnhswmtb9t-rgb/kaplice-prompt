@@ -110,7 +110,7 @@ export class Zvirata {
     const zem = this.mapa.vyska(m.x, m.z), y = m.y - zem; m.x += m.dx * dt; m.z += m.dz * dt; m.y = zem + mez(y + (m.dy + (vys - y) * 0.8) * dt, 0.25, 2.4); return true;
   }
   private motylci(dt: number) {
-    this.hleda = 3; const n = Math.ceil(MOTYLU * this.mnozstvi); for (let i = 0; i < n; i++) { const m = this.motyli[i]; if (!this.naLouce(m, dt, 17, 0.8) || !vidi(m.x, m.z, 4)) continue; const r = Math.atan2(-m.dx, -m.dz) - m.u; m.u += Math.atan2(Math.sin(r), Math.cos(r)) * Math.min(1, dt * 5); const b = this.barvy.motyl[i % 4]; this.postav(m.x, m.y + Math.sin(m.faze * 11) * 0.03, m.z, m.u, 0.25, 0, 0.34); this.kresli('ptak', this.barvy.tmava); this.kridla(b, 0.25 + Math.sin(m.faze * 17) * 1.05, 0.02, 0.01, 2.1); }
+    this.hleda = 3; const n = Math.ceil(MOTYLU * this.mnozstvi); for (let i = 0; i < n; i++) { const m = this.motyli[i]; if (!this.naLouce(m, dt, 17, 0.8) || !vidi(m.x, m.z, 4)) continue; const r = Math.atan2(-m.dx, -m.dz) - m.u; m.u += Math.atan2(Math.sin(r), Math.cos(r)) * Math.min(1, dt * 5); const b = this.barvy.motyl[i % 4]; this.postav(m.x, m.y + Math.sin(m.faze * 11) * 0.03, m.z, m.u, 0.25, 0, 0.3); this.M.scale(this.S.set(0.3, 0.3, 0.62)); this.kresli('ptak', this.barvy.tmava); this.postav(m.x, m.y + Math.sin(m.faze * 11) * 0.03, m.z, m.u, 0.25, 0, 0.3); this.kridla(b, 0.25 + Math.sin(m.faze * 17) * 1.05, 0.02, 0.01, 2.1); }
   }
   private svit(dt: number) { this.hleda = 3; const n = Math.ceil(SVETLUSEK * this.mnozstvi); for (let i = 0; i < n; i++) { const m = this.svetlusky[i]; if (!this.naLouce(m, dt * 0.45, 20, 0.9)) continue; const s = Math.max(0, Math.sin(m.faze * 3 + i * 1.7)); if (s < 0.08) continue; this.postav(m.x, m.y, m.z, 0, 0, 0, s); this.kresli('svetluska'); } }
 

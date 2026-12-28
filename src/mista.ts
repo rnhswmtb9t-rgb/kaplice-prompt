@@ -25,12 +25,12 @@ import { ROSTLINY, kusZelene, zelen } from './zelen';
 const kytky = (r: number, y: number, n: number, v: number) => Array.from({ length: n }, (_, i) => { const a = i * 2.4, d = r * Math.sqrt((i + 0.5) / n); return barva(new THREE.IcosahedronGeometry(v * (0.8 + (i % 3) * 0.2), 0).translate(d * Math.cos(a), y + (1 - d / r) * v, d * Math.sin(a)), ['#5d8c46', '#4d7a3c', '#6f9a4e', '#c94f74'][i % 4]); });
 
 const KAMEN = '#b9b2a2';
-// Barokní socha: postava v plášti, zjednodušená
-const socha = (y: number) => [valec(0.34, 0.2, 1.1, y, 7, KAMEN), valec(0.2, 0.24, 0.35, y + 1.1, 7, KAMEN), barva(new THREE.IcosahedronGeometry(0.15, 1).translate(0, y + 1.6, 0), KAMEN), kvadr(0.5, 0.14, 0.2, 0.05, y + 1.2, -0.18, KAMEN)];
+// Barokní socha: postava v plášti s křížem a knihou
+const socha = (y: number) => [vecZBlenderu('socha').translate(0, y, 0)];
 const zabradli = (hex: string, pricle: number[], vyska: number, sloupky: number[], sirka: number, ryb = 0) => () => slep(...sloupky.map((x) => kvadr(0.1, vyska, 0.1, x, vyska / 2, 0, hex)), ...pricle.map((y) => kvadr(sirka, 0.09, 0.07, 0, y, 0, hex)), ...Array.from({ length: ryb }, (_, i) => kvadr(0.03, vyska - 0.25, 0.03, (i + 0.5) / ryb * sirka - sirka / 2, vyska / 2, 0, hex)));
 
-const popelnice = (hex: string) => () => slep(kvadr(0.52, 0.86, 0.5, 0, 0.53, 0, hex), kvadr(0.58, 0.1, 0.58, 0, 1.0, 0, hex), kvadr(0.5, 0.06, 0.08, 0, 1.0, 0.32, '#24272a'), ...[-0.22, 0.22].map((x) => barva(new THREE.CylinderGeometry(0.1, 0.1, 0.06, 7).rotateZ(Math.PI / 2).translate(x, 0.1, 0.22), '#24272a')));
-const kontejner = (hex: string, viko: string) => () => slep(kvadr(1.36, 0.95, 1.0, 0, 0.72, 0, hex), kvadr(1.44, 0.26, 1.08, 0, 1.3, 0, viko), ...[-0.55, 0.55].flatMap((x) => [-0.38, 0.38].map((z) => kvadr(0.1, 0.24, 0.16, x, 0.12, z, '#15181a'))));
+const popelnice = (hex: string) => () => vecZBlenderu('popelniceB', hex);
+const kontejner = (hex: string, viko: string) => () => vecZBlenderu('kontejner', hex, viko);
 const kruh = (r: number, y: number, tl: number, hex: string) => barva(new THREE.CylinderGeometry(r, r, tl, 14).rotateX(Math.PI / 2).translate(0, y, -tl / 2), hex);
 
 // Stavební buňka, dlouhá 6 m podél osy x
@@ -41,7 +41,7 @@ const kolo = (ram: string) => () => slep(vJednom(modelKola(ram, [], true).skupin
 export const TVARY: Record<string, () => THREE.BufferGeometry> = {
   ...SPORT, ...PUMPA, ...AREAL, ...SIDLISTE, ...PLAC, ...PIVOVAR, ...UDOLI, ...SBERNA, ...VYHLIDKA, ...LAZNE, ...OBCHVAT, ...POHORSKA_DAL, ...STRIH,
   autobus: () => vecZBlenderu('autobus', '#8fa3ad'), autobusZeleny: () => vecZBlenderu('autobus', '#5fae3c'), autobusZajezd: () => vecZBlenderu('autobus', '#e0803a'), stojan: NAMESTI.stojan,
-  kosBeton: () => slep(valec(0.3, 0.32, 0.8, 0, 9, '#8f8b84'), valec(0.24, 0.24, 0.02, 0.8, 9, '#33363a')),
+  kosBeton: () => vecZBlenderu('kosBeton'),
   kosDrevo: () => slep(kvadr(0.44, 0.9, 0.44, 0, 0.47, 0, '#7a543c'), kvadr(0.48, 0.06, 0.48, 0, 0.94, 0, '#2b2e32')),
   vitrina: () => slep(...[-0.62, 0.62].map((x) => kvadr(0.08, 2.3, 0.08, x, 1.15, 0, '#c9ced1')), kvadr(1.24, 1.35, 0.12, 0, 1.52, 0, '#c9ced1'), ...[-1, 1].map((s) => kvadr(1.1, 1.2, 0.02, 0, 1.52, s * 0.065, '#41607a')), ...[-1, 1].flatMap((s) => [-0.28, 0.24].map((x) => kvadr(0.4, 0.62, 0.02, x, 1.6, s * 0.075, '#e9ebe6'))), kvadr(1.5, 0.08, 0.4, 0, 2.32, 0, '#5fae3c')),
   velkyKvetinac: () => slep(valec(0.55, 0.92, 1.25, 0, 12, '#cf4a2c'), valec(0.98, 0.98, 0.2, 1.2, 12, '#d9573a'), ...kytky(0.85, 1.45, 14, 0.32)),
@@ -101,7 +101,7 @@ export const TVARY: Record<string, () => THREE.BufferGeometry> = {
   zona30Konec: () => slep(kvadr(0.06, 2.6, 0.06, 0, 1.3, 0.04, '#9aa0a3'), kvadr(0.8, 0.95, 0.03, 0, 2.5, 0, '#f4f4f0'), kruh(0.25, 2.42, 0.04, '#b9bcbc'), kruh(0.18, 2.42, 0.05, '#f7f5ef'), barva(new THREE.BoxGeometry(1.1, 0.07, 0.02).rotateZ(-0.86).translate(0, 2.5, -0.06), '#3a3d40')),
   stop: () => slep(kvadr(0.06, 2.5, 0.06, 0, 1.25, 0.04, '#9aa0a3'), barva(new THREE.CylinderGeometry(0.42, 0.42, 0.03, 8).rotateY(Math.PI / 8).rotateX(-Math.PI / 2).translate(0, 2.4, 0), '#f7f5ef'), barva(new THREE.CylinderGeometry(0.37, 0.37, 0.05, 8).rotateY(Math.PI / 8).rotateX(-Math.PI / 2).translate(0, 2.4, 0), '#c22f2c'), kvadr(0.52, 0.13, 0.02, 0, 2.4, -0.03, '#f7f5ef'), kvadr(0.5, 0.5, 0.03, 0, 1.7, 0, '#f4f4f0')),
   cernySloupek: () => slep(valec(0.065, 0.055, 0.95, 0, 7, '#24272b'), barva(new THREE.IcosahedronGeometry(0.08, 0).translate(0, 0.98, 0), '#24272b')),
-  stolek: () => slep(valec(0.05, 0.05, 0.7, 0, 6, '#3a3d40'), valec(0.36, 0.36, 0.05, 0.7, 10, '#e9dcc0'), barva(new THREE.CylinderGeometry(0.05, 0.035, 0.09, 6).translate(0.1, 0.8, 0.05), '#f7f5ef'), ...[-0.72, 0.72].flatMap((z) => [kvadr(0.38, 0.05, 0.38, 0, 0.45, z, '#8a5a3c'), kvadr(0.38, 0.45, 0.04, 0, 0.7, z * 1.24, '#8a5a3c'), kvadr(0.3, 0.44, 0.3, 0, 0.22, z, '#3a3d40')])),
+  stolek: () => vecZBlenderu('stolek'),
   zlatyKvetinac: () => slep(kvadr(0.5, 0.75, 0.5, 0, 0.37, 0, '#d9b45a'), barva(new THREE.ConeGeometry(0.3, 1.25, 7).translate(0, 1.35, 0), '#3f6a3f')),
   misaKvetin: () => slep(valec(0.55, 0.28, 0.5, 0, 9, '#33363a'), ...kytky(0.5, 0.6, 7, 0.2)),
   // Nové domovy: zelený plot školky se žlutými sloupky, branka, nástěnka, síťový a živý plot, laťky kolem popelnic, sušák, kola ve stojanu

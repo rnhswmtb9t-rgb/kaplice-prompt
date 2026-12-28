@@ -108,7 +108,7 @@ export class Mesto {
     const povrchy = podil.filter((x) => x.length).map((x) => {
       const g = new THREE.BufferGeometry(); for (const [n, a] of Object.entries(pov.geometry.attributes)) g.setAttribute(n, a); g.setIndex(new THREE.BufferAttribute(Uint16Array.from(x), 1));
       const kvadr = new THREE.Box3(), v = new THREE.Vector3(); for (const i of x) kvadr.expandByPoint(v.fromArray(V, i * 3)); g.boundingSphere = kvadr.getBoundingSphere(new THREE.Sphere());
-      const o = new THREE.Mesh(g, naZemi); o.position.copy(pov.position); o.scale.copy(pov.scale); o.updateMatrixWorld(); o.matrixAutoUpdate = false; o.renderOrder = 1; o.receiveShadow = true; o.visible = false; this.skupina.add(o); return o;
+      const o = new THREE.Mesh(g, naZemi); o.position.copy(pov.position); o.scale.copy(pov.scale); o.updateMatrixWorld(); o.matrixAutoUpdate = false; o.renderOrder = 1; o.receiveShadow = true; o.visible = false; o.userData.ctvrtka = true; this.skupina.add(o); return o;
     });
     let y = 0; for (let i = 1; i < body.length; i += 3) y += body[i] / body.length * 3 / 100;      // průměrná výška země
     this.dlazdice.push({

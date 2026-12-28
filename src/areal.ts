@@ -1,5 +1,6 @@
 // Vybavení stadionu, tenisu a koupaliště. Kde stojí, je v data/mista-veci.json, skupina „bazen“.
 import * as THREE from 'three';
+import { vecZBlenderu } from './stroje';
 import { barva, kvadr, slep, tyc } from './tvary';
 import veci from '../data/mista-veci.json';
 
@@ -27,7 +28,7 @@ const sedacky = () => slep(...[0, 1, 2, 3, 4].flatMap((r) => Array.from({ length
 const zabradli = (hex: string, delka: number, vysky: number[], sloupky: number[], t = 0.06) => () => slep(...vysky.map((y) => kvadr(delka, t, t, 0, y, 0, hex)), ...sloupky.map((x) => kvadr(t, vysky[vysky.length - 1], t, x, vysky[vysky.length - 1] / 2, 0, hex)));
 const hromada = (hex: string, tma: string) => () => slep(barva(new THREE.ConeGeometry(2.7, 1.9, 7).scale(1.25, 1, 1).translate(0, 0.9, 0), hex), barva(new THREE.ConeGeometry(1.7, 1.3, 6).rotateY(0.6).translate(1.9, 0.6, 0.5), tma));
 // Slunečník s pruhy, lehátko a ručník
-export const slunecnik = (a: string, b: string) => () => slep(valec(0.03, 0.03, 2.2, 0, 0, 0, '#e9e6dc', 5), ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => barva(new THREE.ConeGeometry(1.35, 0.5, 2, 1, true, i * Math.PI / 4, Math.PI / 4).translate(0, 2.25, 0), i % 2 ? a : b)), ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => { const g = new THREE.ConeGeometry(1.34, 0.49, 2, 1, true, i * Math.PI / 4, Math.PI / 4).toNonIndexed(), p = g.getAttribute('position'); for (let k = 0; k < p.count; k += 3) { const q = [p.getX(k), p.getY(k), p.getZ(k)]; p.setXYZ(k, p.getX(k + 1), p.getY(k + 1), p.getZ(k + 1)); p.setXYZ(k + 1, q[0], q[1], q[2]); } return barva(g.translate(0, 2.24, 0), i % 2 ? a : b); }));
+export const slunecnik = (hex: string) => () => vecZBlenderu('slunecnik', hex);
 const lehatko = (hex: string) => () => slep(kvadr(0.66, 0.06, 1.35, 0, 0.34, 0.25, hex), barva(new THREE.BoxGeometry(0.66, 0.06, 0.72).rotateX(0.75).translate(0, 0.57, -0.66), hex), ...[-0.28, 0.28].flatMap((x) => [-0.3, 0.8].map((z) => kvadr(0.05, 0.34, 0.05, x, 0.17, z, SED))));
 // Lidé na ručnících a hlavy plavců: součást okolí, nehýbou se
 const lezici = (plavky: string, vlasy: string, rucnik: string) => () => slep(kvadr(0.95, 0.03, 1.95, 0, 0.02, 0, rucnik), kvadr(0.95, 0.035, 0.16, 0, 0.022, 0.75, BILA), kvadr(0.42, 0.2, 0.62, 0, 0.14, -0.22, KUZE), kvadr(0.42, 0.21, 0.26, 0, 0.14, 0.18, plavky), ...[-1, 1].flatMap((s) => [kvadr(0.15, 0.14, 0.72, s * 0.12, 0.11, 0.62, KUZE), kvadr(0.1, 0.1, 0.55, s * 0.3, 0.09, -0.3, KUZE)]), barva(new THREE.IcosahedronGeometry(0.17, 1).translate(0, 0.17, -0.7), KUZE), barva(new THREE.IcosahedronGeometry(0.175, 1).translate(0, 0.2, -0.75), vlasy));
@@ -48,7 +49,7 @@ export const AREAL: Record<string, () => THREE.BufferGeometry> = {
   zabradliHriste: zabradli('#8a6a5a', 4, [0.55, 1.02], [-1.9, 0.1]), zabradliModre: zabradli(MODRA, 2.5, [0.5, 1.05], [-1.2, 0, 1.2], 0.07),
   // Pětimetrový díl drátěného plotu kolem stadionu a koupaliště
   plotAreal: () => slep(kvadr(0.07, 1.75, 0.07, -2.5, 0.85, 0, '#2c5a43'), ...[0.12, 0.85, 1.62].map((y) => kvadr(5, 0.025, 0.02, 0, y, 0, '#3d7257')), ...[0, 1, 2, 3, 4].flatMap((i) => [-1, 1].map((s) => barva(new THREE.BoxGeometry(1.8, 0.012, 0.012).rotateZ(s * 0.98).translate(-2 + i, 0.86, 0), '#5b8570')))),
-  bilaLavicka: () => slep(kvadr(3, 0.07, 0.34, 0, 0.47, 0, BILA), ...[-1.2, 1.2].map((x) => kvadr(0.1, 0.45, 0.28, x, 0.22, 0, '#6d7072'))),
+  bilaLavicka: () => vecZBlenderu('bilaLavicka'),
   hromadaSterk: hromada('#8f8b84', '#7f7b75'), hromadaHlina: hromada('#7a6a58', '#8b7a66'),
   reproduktor: () => slep(tyc([0, 0, 0], [0, 7.2, 0], 0.07, '#7a3a34'), kvadr(0.5, 0.4, 0.5, 0, 7.2, 0, '#44494c'), kvadr(0.4, 0.35, 0.3, 0.5, 6.6, 0, '#c9ccc9'), kvadr(0.4, 0.35, 0.3, -0.5, 6.6, 0, '#c9ccc9')),
   kadibudka: () => slep(kvadr(1.15, 2.2, 1.15, 0, 1.1, 0, '#3f78a8'), kvadr(1.2, 0.12, 1.2, 0, 2.28, 0, BILA), kvadr(0.8, 1.9, 0.04, 0, 1.02, 0.59, '#e3e8e8')),
@@ -58,14 +59,14 @@ export const AREAL: Record<string, () => THREE.BufferGeometry> = {
   bednaRampa: () => slep(kvadr(2.4, 0.95, 1.6, 0, 0.47, 0, '#7d6a58'), kvadr(2.44, 0.07, 1.64, 0, 0.95, 0, '#b3b5b6')),
   hriskoStan: () => slep(...[-3.8, 3.8].flatMap((x) => [-2.2, 2.2].map((z) => kvadr(0.09, 2.3, 0.09, x, 1.15, z, BILA))), barva(new THREE.CylinderGeometry(0.4, 3.35, 1.2, 4).rotateY(Math.PI / 4).scale(1.72, 1, 1).translate(0, 2.85, 0), '#dcd8e0'), kvadr(1.8, 0.07, 0.8, -1.5, 0.72, 0, '#a97b4f'), kvadr(1.8, 0.07, 0.8, 1.5, 0.72, 0, '#a97b4f')),
   // Koupaliště
-  slunecnikCerveny: slunecnik('#d8483a', BILA), slunecnikModry: slunecnik('#3f88b8', BILA), slunecnikZluty: slunecnik('#f0c23f', BILA),
+  slunecnikCerveny: slunecnik('#d8483a'), slunecnikModry: slunecnik('#3f88b8'), slunecnikZluty: slunecnik('#f0c23f'),
   lehatkoBile: lehatko('#f0eee6'), lehatkoModre: lehatko('#5a9cc4'),
   leziciA: lezici('#d8483a', '#5a3a26', '#3f88b8'), leziciB: lezici('#2f7f63', '#d9b45a', '#e8a33f'), leziciC: lezici('#5a2a5e', '#2b2422', '#e06f8b'),
   plavecA: plavec('#d8483a'), plavecB: plavec('#f0c23f'), plavecC: plavec('#5a3a26'),
   bojka: () => slep(barva(new THREE.IcosahedronGeometry(0.2, 0).translate(0, 0.05, 0), '#d8483a'), ...[-0.9, -0.45, 0.45, 0.9].map((x) => barva(new THREE.IcosahedronGeometry(0.09, 0).translate(x, 0.02, 0), BILA)), kvadr(2.3, 0.025, 0.025, 0, 0.02, 0, '#e9e6dc')),
   kacena: () => slep(barva(new THREE.SphereGeometry(1.1, 10, 7).scale(1, 0.62, 1.3).translate(0, 0.35, 0), '#f5cb3c'), barva(new THREE.SphereGeometry(0.62, 9, 7).translate(0, 1.45, -0.85), '#f5cb3c'), barva(new THREE.ConeGeometry(0.28, 0.6, 6).rotateX(-Math.PI / 2).scale(1.4, 0.6, 1).translate(0, 1.36, -1.6), '#e8742c'), barva(new THREE.ConeGeometry(0.4, 0.8, 5).rotateX(0.8).translate(0, 0.85, 1.35), '#f0bd2c'), ...[-1, 1].flatMap((s) => [barva(new THREE.IcosahedronGeometry(0.1, 0).translate(s * 0.33, 1.6, -1.32), CERNA), barva(new THREE.SphereGeometry(0.55, 7, 5).scale(0.35, 0.6, 1.1).translate(s * 1.0, 0.55, 0.15), '#f0bd2c')])),
   plavcikStolek: () => slep(...[-1, 1].flatMap((s) => [tyc([s * 0.75, 0, -0.7], [s * 0.45, 2, -0.3], 0.05, BILA), tyc([s * 0.75, 0, 0.8], [s * 0.45, 2, 0.35], 0.05, BILA)]), ...[0.5, 1, 1.5].map((y) => kvadr(1.4 - y * 0.25, 0.06, 0.06, 0, y, -0.72 + y * 0.2, BILA)), kvadr(1.05, 0.08, 0.85, 0, 2, 0, '#d8483a'), kvadr(1.05, 0.7, 0.07, 0, 2.4, 0.4, '#d8483a'), barva(new THREE.TorusGeometry(0.33, 0.09, 5, 12).translate(0, 1.15, -0.62), '#e8742c')),
-  piknikStul: () => slep(kvadr(1.9, 0.07, 0.75, 0, 0.74, 0, '#a97b4f'), ...[-0.72, 0.72].map((z) => kvadr(1.9, 0.06, 0.28, 0, 0.44, z, '#a97b4f')), ...[-0.65, 0.65].flatMap((x) => [tyc([x, 0, -0.75], [x, 0.74, -0.15], 0.045, '#7d5a3a'), tyc([x, 0, 0.75], [x, 0.74, 0.15], 0.045, '#7d5a3a'), kvadr(0.06, 0.06, 1.5, x, 0.41, 0, '#7d5a3a')])),
+  piknikStul: () => vecZBlenderu('piknik'),
   pergola: () => slep(...[-2.7, 2.7].flatMap((x) => [-2.7, 2.7].map((z) => kvadr(0.16, 2.5, 0.16, x, 1.25, z, '#7d5a3a'))), kvadr(6, 0.12, 6.4, 0, 2.62, 0, '#8d8a84'), kvadr(6.1, 0.2, 0.12, 0, 2.5, -3.15, '#7d5a3a'), kvadr(6.1, 0.2, 0.12, 0, 2.5, 3.15, '#7d5a3a')),
   sprcha: () => slep(kvadr(1.2, 0.08, 1.2, 0, 0.04, 0, '#b9b6ae'), tyc([0, 0, 0], [0, 2.3, 0], 0.05, MODRA), tyc([0, 2.3, 0], [0, 2.35, -0.45], 0.04, MODRA), barva(new THREE.CylinderGeometry(0.05, 0.14, 0.1, 7).translate(0, 2.28, -0.48), SED)),
   // Stříkající hřib v brouzdališti

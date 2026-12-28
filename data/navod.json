@@ -5,8 +5,9 @@
     { "ikona": "dvere", "nadpis": "Do budov se dá vejít", "body": [
       "Kam se dá dovnitř, poznáš podle zeleně svítícího rámu kolem dveří a zelené cedulky se jménem.",
       "Přijď ke dveřím pěšky, postav se na rohožku a klepni na „Vejít“.",
-      "Z auta, kola ani motorky se dovnitř nejezdí. Nejdřív vystup.",
-      "Během mise je zavřeno a rám u dveří zešedne. Misi nejdřív dokonči nebo ji ukonči v mobilu pod Mise.",
+      "Všechna místa, kam se dá vejít, najdeš v mobilu: klepni na Mapa a pak na Místa.",
+        "Z auta, kola ani motorky se dovnitř nejezdí. Nejdřív vystup.",
+      "Během mise je zavřeno a rám u dveří zešedne. Misi nejdřív dokonči, nebo ji ukonči: v mobilu otevři Mise a klepni na „Vzdát misi“.",
       "Kde nic nesvítí, tam se zatím nechodí."
     ] },
     { "ikona": "chuze", "nadpis": "Chůze a rozhlížení", "body": [
