@@ -1,4 +1,4 @@
-// Kašna z roku 1646 podle fotek: kamenná nádrž, sloup s jehlancem a zlatým praporkem, voda. Je to samostatný předmět, aby se později mohla vydat na procházku.
+// Kašna z roku 1646 podle fotek: kamenná nádrž, sloup s jehlancem a zlatým praporkem, voda. Je to samostatný předmět, protože se v misi vydá na procházku (kasna-ziva.ts).
 import * as THREE from 'three';
 import type { Fyzika } from './fyzika';
 import type { Mapa } from './mapa';
@@ -10,7 +10,7 @@ const KAMEN = '#bdb4a1', HLADINA = 0.98, A = 1.92, B = 1.83, V = 1.25;
 export const KASNA = { x: 0, z: 0.6, uhel: 0.157 };
 
 export class Kasna {
-  readonly skupina = new THREE.Group(); readonly dlazba = new THREE.Group(); private hladina: THREE.Mesh<THREE.PlaneGeometry>; private proudy: THREE.Mesh;
+  readonly skupina = new THREE.Group(); readonly dlazba = new THREE.Group(); private hladina: THREE.Mesh<THREE.PlaneGeometry>; private proudy: THREE.Mesh; private tvar: { zapni: (ano: boolean) => void };
   constructor(mapa: Mapa, fyzika: Fyzika) {
     // Neviditelný jednoduchý tvar pro narážení, to pěkné je z Blenderu (nastroje/blender/kasna.py)
     const zed = (s: number, h: number, x: number, z: number) => kvadr(s, V, h, x, V / 2, z, KAMEN);
@@ -19,7 +19,7 @@ export class Kasna {
     this.skupina.add(pevny(vecZBlenderu('kasna')));
     this.skupina.position.set(KASNA.x, mapa.vyska(KASNA.x, KASNA.z), KASNA.z); this.skupina.rotation.y = KASNA.uhel; this.skupina.updateMatrixWorld(true);
 
-    // Kostky kolem kašny zůstanou na místě, i kdyby se kašna jednou vydala na procházku
+    // Kostky kolem kašny zůstanou na místě, když se kašna vydá na procházku
     const dlazba = pevny(vecZBlenderu('kasnaDlazba')); dlazba.castShadow = false; dlazba.position.copy(this.skupina.position); dlazba.rotation.copy(this.skupina.rotation); dlazba.updateMatrixWorld(true); this.dlazba.add(dlazba);
     const q = dlazba.geometry.getAttribute('position'), bod = new THREE.Vector3(); for (let i = 0; i < q.count; i++) { bod.fromBufferAttribute(q, i).applyMatrix4(dlazba.matrixWorld); q.setY(i, q.getY(i) + mapa.vyska(bod.x, bod.z) - dlazba.position.y + 0.045); }
     // Hladina: hloubka uprostřed tmavší, odraz oblohy, kruhy a pěna tam, kam dopadá voda
@@ -42,8 +42,10 @@ export class Kasna {
     this.proudy = vse; this.skupina.add(vse);
 
     const g = pevne.clone().applyMatrix4(this.skupina.matrixWorld), p = g.getAttribute('position');
-    fyzika.pridejTvar(new Float32Array(p.array), Uint32Array.from({ length: p.count }, (_, i) => i));
+    this.tvar = fyzika.pridejTvar(new Float32Array(p.array), Uint32Array.from({ length: p.count }, (_, i) => i));
   }
+  // Když se kašna vydá na procházku (mise „kasna“), nesmí na náměstí zůstat neviditelná zeď.
+  pevna(ano: boolean) { this.tvar.zapni(ano); }
   obnov(oko: THREE.Vector3) {
     const blizko = oko.distanceToSquared(this.skupina.position) < 60 ** 2; this.proudy.visible = blizko; if (!blizko) return;
     const p = this.hladina.geometry.getAttribute('position'), t = spolecne.uCas.value;

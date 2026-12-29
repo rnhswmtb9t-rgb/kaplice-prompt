@@ -66,7 +66,7 @@ export class Fyzika {
       .setTranslation(p.x, p.y + p.vyska / 2, p.z).setRotation({ x: 0, y: Math.sin(p.uhel / 2), z: 0, w: Math.cos(p.uhel / 2) }).setCollisionGroups(clonaKamere ? 0xffffffff : JEN_KMEN)));
     this.svet.step();
   }
-  pridejTvar(body: Float32Array, indexy: Uint32Array) { this.svet.createCollider(RAPIER.ColliderDesc.trimesh(body, indexy)); this.zmena = true; }
+  pridejTvar(body: Float32Array, indexy: Uint32Array) { const k = this.svet.createCollider(RAPIER.ColliderDesc.trimesh(body, indexy)); this.zmena = true; return { zapni: (ano: boolean) => { k.setEnabled(ano); this.svet.step(); } }; }
 
   // Pevné tvary držíme jen kolem hráče. Naráz přidá všechny, jinak po jedné za snímek, aby hra neškubla.
   nactiOkoli(x: number, z: number, naraz = false) {
