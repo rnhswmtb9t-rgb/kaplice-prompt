@@ -1,0 +1,30 @@
+{
+  "popis": "Střední škola SOŠ a SOU na Pohorské. Vnitřek a lidé jsou vymyšlení.",
+  "jmeno": "STŘEDNÍ ŠKOLA",
+  "dvere": {"x": 459.1, "z": 422.11, "u": 2.88},
+  "rozmer": [14, 10, 0],
+  "lista": "#41536e",
+  "barvy": {"podlaha": "#c3bfb4", "spara": "#a19d92", "stena": "#f4f3ec", "pas": "#6d9ccf", "pozadi": "#0e131a"},
+  "nabytek": [
+    ["tabule", -2.6, -4.95, 0, {"w": 3.6}], ["psaci", 0.6, -3.6, 0, {"w": 1.8}], ["skolniLavice", -4.6, -1, 0], ["skolniLavice", -1.9, -1, 0], ["skolniLavice", -4.6, 1.1, 0], ["skolniLavice", -1.9, 1.1, 0], ["ponk", 4.6, -4.3, 0, {"w": 3}], ["naradiZed", 4.6, -4.93, 0], ["ponk", 4.4, -0.6, 0, {"bez": 1, "w": 2.6}], ["pocitac", 3.8, -0.6, 0, {"y": 0.9}], ["skrinky", 6.4, 2.2, -90], ["skrinky", 6.4, 3.4, -90], ["automat", -6.5, 3.2, 90], ["nastenka", 1.6, -4.95, 0], ["okno", -6.96, -1.6, 90], ["okno", -6.96, 0.6, 90], ["kytka", -6.3, -4.2, 0, {"v": 1.4}], ["zarivka", -3.2, 0, 0, {"w": 3.6}], ["zarivka", 4, -1.6, 0, {"w": 3}]
+  ],
+  "napisy": [["ELEKTRO · STROJE · EKONOMIE", 4.6, 2.85, -4.96, 4, 0.36, "#41536e", "#ffffff"], ["MATURITA JE\nJEN JEDNOU. SNAD.", 6.96, 2.6, -1, 2.6, 0.7, "#fffaf0", "#41536e", -90], ["DNES: OHMŮV ZÁKON\nZÍTRA: ZASE", -2.6, 1.75, -4.86, 2.7, 0.62, "#2f4a3c", "#f4f2e6"]],
+  "lide": [
+    {"id": "proudova", "jmeno": "Profesorka Proudová", "hlas": 230, "x": -0.9, "z": -3.4, "u": 170, "obleceni": {"vrch": "#6d9ccf", "vlasy": "#6a3a24", "strih": "mikado", "doplnky": ["brylky"]}, "hlasky": ["Proud nevidíš, ale on vidí tebe.", "Maturant má čtyři roky a poslední týden.", "Domácí úkol je dobrovolný. Známka taky ne."]},
+    {"id": "maturant", "jmeno": "Maturant Pozdě", "hlas": 165, "x": -1.9, "z": -0.3, "u": 0, "obleceni": {"vrch": "#d8683a", "vlasy": "#3a2a22", "pokryvka": "ksiltovka", "barva2": "#41536e"}, "hlasky": ["Učím se. Teď zrovna, jak vypadat, že se učím.", "Otázka číslo třináct: proč zrovna já?"], "dal": 1},
+    {"id": "dilensky", "jmeno": "Dílenský Pilník", "hlas": 112, "x": 4.4, "z": -1.5, "u": 180, "obleceni": {"vrch": "#5a6a4a", "vlasy": "#9a9184", "vous": "knir", "doplnky": ["zastera"]}, "hlasky": ["Pilník má hlavu a patu. Student zatím ne.", "Rovně je, když to nevidím."]}
+  ],
+  "pozdrav": ["Dobrý den! Hledáte dílny, třídu, nebo automat?", "Vítejte ve střední škole. Zvoní se podle školníka."],
+  "noc": "Škola je zavřená. Tabule si opakuje.",
+  "reci": [
+    [["proudova", "Co je to odpor?"], ["maturant", "To, co cítím v pondělí ráno."], ["proudova", "Uznávám."]],
+    [["dilensky", "Kdo mi vzal svěrák?"], ["maturant", "Drží mi motivaci."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": 4.4, "z": 0.35, "r": 0.95, "text": "Praktická zkouška: zapojení", "kdo": "dilensky", "komentare": ["Zhasla celá Pohorská. Aspoň víme, že to něco dělá.", "Svítí půlka. Druhá půlka dělá náladu.", "Dobré! Kontrolka mrkla uznale.", "Výuční list! Skoro. Ještě tři roky."], "popis": {"hra": "obvod", "nadpis": "Zapojit pokusnou desku", "barva": "#b3c5da", "odmena": [5, 11, 17], "jak": "Klepnutím otočíš dílek. Spoj zdroj se všemi žárovkami, ať nikde nezůstane volný konec.", "data": {"pole": [[4, 4], [5, 5]], "prahy": [190, 110, 65], "konec": "Zapojeno za {cas}. Pilník přikývl. Jednou.", "rada": ["Začni u zdroje uprostřed.", "Maturitní deska! Hledej rohy."]}}, "w": 1.4},
+    {"co": "hra", "x": -2.6, "z": -3.6, "r": 0.8, "text": "Maturita nanečisto", "kdo": "proudova", "komentare": ["Září je taky hezký měsíc.", "Prošlo to. Komise se podívala z okna.", "Chvalitebně! Rodiče upečou dort.", "Vyznamenání! Komise vstala."], "popis": {"hra": "kviz", "nadpis": "Maturita nanečisto", "barva": "#c3cfdd", "odmena": [5, 10, 16], "jak": "Šest otázek z elektra, strojů a peněz. Vyber správnou odpověď.", "data": {"kolik": 6, "prahy": [3, 5, 6], "konec": "Správně {kolik} z {z}. Potítko je volné.", "dobre": "Výborně!", "spatne": "Komise zakašlala. Správně je: {co}", "otazky": [["V čem se měří elektrické napětí?", "Ve voltech", "V metrech", "V nervech"], ["V čem se měří proud?", "V ampérech", "V litrech", "V kilech"], ["Který kov dobře vede proud?", "Měď", "Dřevo", "Guma"], ["Co je úrok?", "Cena za půjčené peníze", "Druh ovoce", "Kus látky"], ["Co je zisk?", "Výnosy minus náklady", "Všechno, co přijde do kasy", "To, co chybí"], ["K čemu je ozubené kolo?", "Přenáší otáčení", "Drží květináč", "Krájí chleba"], ["Co měří posuvka?", "Délku a tloušťku", "Teplotu", "Čas"], ["Co je DPH?", "Daň z přidané hodnoty", "Denní příděl housek", "Druh pohonu"], ["Který materiál je izolant?", "Plast", "Hliník", "Železo"], ["Kolik procent je čtvrtina?", "25", "40", "4"]]}}, "w": 1.2},
+    {"co": "drobnost", "x": 5.4, "z": 2.8, "r": 0.8, "text": "Zaťukat na skříňku", "zvuk": "tuk", "vety": ["Uvnitř zaťukal maturant. Učí se tam v klidu.", "Klíček v zámku a na něm přívěsek kozy.", "Na dvířkách: „Nezapomenout! (nevím co)“"], "w": 1.6, "otoc": 90},
+    {"co": "drobnost", "x": -5.6, "z": 3.2, "r": 0.7, "text": "Kopnout do automatu", "zvuk": "tuk", "vety": ["Vypadla tyčinka. A pocit viny.", "Automat zabručel. Pamatuje si tě.", "Displej: VHOĎTE MINCI NEBO VÝMLUVU."], "kdo": "maturant"},
+    {"co": "rozhovor", "x": 0.6, "z": -2.6, "r": 0.8, "text": "Zeptat se profesorky", "kdo": "proudova", "uvod": ["Ano? Stručně, prosím, zvoní za minutu."], "konec": "Tak zase někdy", "otazky": [["Bude písemka?", "Byla. Bez vás."], ["K čemu je Ohmův zákon?", "Aby nešlo všechno hladce."], ["Kde jsou dílny?", "Za uchem jde hluk, za hlukem dílny."]]}
+  ]
+}

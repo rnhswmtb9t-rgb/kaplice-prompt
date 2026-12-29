@@ -1,6 +1,7 @@
 // Seznam všech miniher podle jména, které používají data místností.
 import { fotbalek } from './fotbalek';
 import { hledani } from './hledani';
+import { jerab } from './jerab';
 import { karty } from './karty';
 import { klavir } from './klavir';
 import { krajeni } from './krajeni';
@@ -11,6 +12,7 @@ import { obvod } from './obvod';
 import { michani } from './michani';
 import { oblekani } from './oblekani';
 import type { Vyrob } from './panel';
+import { pas } from './pas';
 import { pexeso } from './pexeso';
 import { pizza } from './pizza';
 import { pokladna } from './pokladna';
@@ -24,4 +26,4 @@ import { trideni } from './trideni';
 import { vez } from './vez';
 import { zrak } from './zrak';
 
-export const HRY: Record<string, Vyrob> = { fotbalek, hledani, karty, klavir, krajeni, kresleni, kuzelky, kviz, michani, oblekani, obvod, pexeso, pizza, pokladna, rytmus, ryby, skokan, srouby, teplota, trezor, trideni, vez, zrak };
+export const HRY: Record<string, Vyrob> = { fotbalek, hledani, jerab, karty, klavir, krajeni, kresleni, kuzelky, kviz, michani, oblekani, obvod, pas, pexeso, pizza, pokladna, rytmus, ryby, skokan, srouby, teplota, trezor, trideni, vez, zrak };

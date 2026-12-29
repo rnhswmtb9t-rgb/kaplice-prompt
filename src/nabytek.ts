@@ -7,6 +7,7 @@ import type { Tvar } from './pokoj';
 import { celeAuto } from './auta';
 import { barva, kvadr, slep, tyc, vJednom } from './tvary';
 import { modelKola } from './stroje';
+import { NABYTEK_DILEN } from './nabytek-dilny';
 import { NABYTEK_OBCHODU, VECI_OBCHODU } from './nabytek-obchody';
 
 export interface Par { w?: number; d?: number; v?: number; y?: number; n?: number; r?: number; hex?: string; hex2?: string; barvy?: string[]; veci?: string }
@@ -133,5 +134,5 @@ export const NABYTEK: Record<string, Kus> = {
   varhany: { zed: () => [2.4, 2, 0.8], tvar: () => slep(kvadr(2.4, 1.1, 0.7, 0, 0.55, 0, '#7a5134'), kvadr(1.2, 0.08, 0.36, 0, 0.8, 0.46, '#6a452c'), kvadr(1.1, 0.03, 0.26, 0, 0.86, 0.48, BILA), kvadr(1.1, 0.03, 0.2, 0, 0.98, 0.38, BILA), ...rada(15, (i) => { const x = -1.05 + i * 0.15, k = Math.abs(i - 7) / 7, v = 2.3 - k * 1.1 + (i % 2) * 0.1; return slep(valec(0.062, 0.062, v, 1.1, '#c9cfd2', 8).translate(x, 0, -0.1), barva(new THREE.ConeGeometry(0.062, 0.14, 8).rotateX(Math.PI).translate(x, 1.12, -0.1), '#8d9296'), kvadr(0.05, 0.05, 0.02, x, 1.4, -0.03, CERNA)); }), ...[-1.16, 1.16].map((x) => kvadr(0.1, 1.9, 0.6, x, 1.9, 0, '#7a5134'))) },
   sloup: { zed: () => [0.7, 4, 0.7], tvar: ({ v = 5, r = 0.3, hex = '#e4dccb' }) => slep(kvadr(r * 2.5, 0.3, r * 2.5, 0, 0.15, 0, '#cfc6b4'), valec(r, r * 1.06, v - 0.6, 0.3, hex, 12), kvadr(r * 2.6, 0.24, r * 2.6, 0, v - 0.2, 0, '#cfc6b4')) },
   svicnik: { zed: () => [1.3, 1, 0.5], tvar: () => slep(kvadr(1.3, 0.05, 0.5, 0, 0.85, 0, CERNA), ...nohy(1.2, 0.4, 0.85, CERNA, 0.04), kvadr(1.24, 0.02, 0.44, 0, 0.885, 0, '#d9c08a')) },
-  ...NABYTEK_OBCHODU,
+  ...NABYTEK_OBCHODU, ...NABYTEK_DILEN,
 };

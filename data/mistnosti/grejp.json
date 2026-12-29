@@ -1,0 +1,33 @@
+{
+  "popis": "GREJP: lisovna džusů. Jméno, vnitřek a lidé jsou vymyšlení.",
+  "jmeno": "GREJP, lisovna",
+  "dvere": {"x": 881.2, "z": 608.1, "u": -2.31},
+  "rozmer": [14, 10, 0],
+  "lista": "#e0762a",
+  "barvy": {"podlaha": "#c9cdd0", "spara": "#a7adb2", "stena": "#f7f2e4", "pas": "#e0762a", "pozadi": "#1a0f06"},
+  "nabytek": [
+    ["varna", -4.4, -3.4, 0], ["varna", -1.7, -3.4, 0], ["potrubi", -3, -4.7, 0, {"w": 6, "y": 2.9}], ["sud", 0.4, -4.1, 0], ["sud", 1.2, -4.1, 0], ["pult", 4.2, -2, 0, {"w": 3, "hex": "#e0762a", "hex2": "#fff3df"}], ["regal", 4.4, -4.65, 0, {"w": 3.6, "veci": "lahve", "hex": "#e2e6e9", "n": 4}], ["dopravnik", -1.4, 0.4, 0, {"w": 3.6, "hex": "#e0762a"}], ["bedna", -6.1, -0.8, 0, {"barvy": ["#e8862e", "#f0a83a"]}], ["bedna", -6.1, 0.4, 0, {"barvy": ["#e8862e", "#d9e04a"]}], ["bedna", -5, -0.2, 8, {"barvy": ["#f0a83a", "#e8762e"]}], ["paletaBaliku", 5.7, 2.4, -90], ["stolek", 3, 2.2, 0, {"r": 0.4}], ["barStolicka", 3.8, 2.2, 0], ["barStolicka", 2.2, 2.2, 0], ["zarivka", -3, -0.6, 0, {"w": 3.6}], ["zarivka", 3.4, -0.4, 0, {"w": 3}]
+  ],
+  "napisy": [["GREJP", 4.3, 2.95, -4.96, 2.2, 0.52, "#e0762a", "#ffffff"], ["PECKY PATŘÍ VEN.\nKYSELÉ OBLIČEJE TAKY.", -6.96, 2.6, 1.6, 3, 0.72, "#fffaf0", "#b5501a", 90]],
+  "lide": [
+    {"id": "stavnata", "jmeno": "Paní Šťávová", "hlas": 230, "x": 4.2, "z": -3, "u": 180, "obleceni": {"vrch": "#e0762a", "vlasy": "#5a3426", "strih": "culik", "doplnky": ["zastera"]}, "hlasky": ["Sto procent ovoce. Zbytek je láska.", "Kdo olízne lis, ten ho myje.", "Pomeranče přijedou v úterý. Které, nevíme."]},
+    {"id": "lisar", "jmeno": "Lisař Kyselka", "hlas": 120, "x": -1.4, "z": -0.6, "u": 180, "obleceni": {"vrch": "#6fae4a", "vlasy": "#8a7a5a", "vous": "knir", "pokryvka": "ksiltovka", "barva2": "#e0762a"}, "hlasky": ["Grep kouše, pomeranč hladí, citron rozhoduje.", "Hučí to? To je vitamin, jak se snaží ven."]}
+  ],
+  "pozdrav": ["Dobrý den! Exkurze začíná ochutnávkou. A končí taky.", "Vítejte v lisovně. Nešlapejte na slupky, kloužou."],
+  "noc": "Lis v noci odkapává. Kap. Kap.",
+  "reci": [
+    [["lisar", "Je to dost kyselé?"], ["stavnata", "Druhé oko se mi ještě neotevřelo."], ["lisar", "Tak akorát."]],
+    [["stavnata", "Kdo snědl vzorky?"], ["lisar", "Kontrola kvality. Důkladná."]]
+  ],
+  "nabidka": [
+    {"id": "dzusG", "jmeno": "Džus GREJP hořkosladký", "cena": 4, "druh": "pullitr", "barva": "#e8862e", "dousek": ["Obličej se sevřel. A pak zazářil.", "Vitamin C klepe na dveře. Zevnitř."], "konec": "Dopito. Rýma to vzdala."},
+    {"id": "dzusP", "jmeno": "Džus pomerančový", "cena": 4, "druh": "pullitr", "barva": "#f0a83a", "dousek": ["Sluníčko v kelímku.", "Dužnina na zubech. Poctivá práce."], "konec": "Vypito do dna. I s peckou."}
+  ],
+  "objednat": {"x": 3.6, "z": -0.9, "w": 1.2},
+  "cinnosti": [
+    {"co": "hra", "x": -1.4, "z": 1.3, "r": 0.95, "text": "Hlídat pás s lahvemi", "kdo": "lisar", "komentare": ["Půlka zákazníků pije etiketu. Zkusíme to znovu?", "Něco proklouzlo, ale teče to.", "Bystré oko! Víčka drží, štítky taky.", "Bezchybná směna! Kyselka se usmál. Sladce."], "popis": {"hra": "pas", "nadpis": "Kontrola lahví", "barva": "#f0c08a", "odmena": [6, 12, 19], "jak": "Lahve jedou po dvou pásech. Klepni jen na vadné: bez víčka, s křivým štítkem nebo nedolité. Dobré nech projet.", "data": {"zbozi": "lahev", "stitek": "GREJP", "barvy": ["#e8862e", "#f0a83a", "#d9524a"], "kusu": 42, "prahy": [0.35, 0.65, 0.88], "konec": "Zachyceno vadných: {kolik} z {z}, omylem dobrých: {chyb}.", "rada": "Klepni na lahev bez víčka, s křivým štítkem nebo nedolitou.", "vady": {"vicko": "Bez víčka!", "stitek": "Křivý štítek!", "malo": "Nedolitá!"}, "dobre": [], "spatne": "Ta byla v pořádku!", "uteklo": "Jedna vadná utekla!"}}, "w": 2},
+    {"co": "drobnost", "x": -3, "z": -2.1, "r": 1, "text": "Poslouchat lis", "zvuk": "svist", "vety": ["Bublá to. Něco mezi písničkou a trávením.", "Ručička ukazuje na ŠŤAVNATO.", "Kapka na nos. Pomeranč. Asi."], "kdo": "lisar", "w": 2.6},
+    {"co": "drobnost", "x": -5, "z": 1.2, "r": 0.9, "text": "Přivonět k bedně", "zvuk": "svist", "vety": ["Pomeranče. Vánoce v bedně.", "Na jednom pomeranči je nálepka. Teď ji máš na čele.", "Citron se kutálí pryč. Má namířeno na lis."], "w": 1},
+    {"co": "rozhovor", "x": 5.2, "z": -0.9, "r": 0.7, "text": "Zeptat se na výrobu", "kdo": "stavnata", "uvod": ["Na co se chcete zeptat?"], "konec": "Tak zase někdy", "otazky": [["Kolik pomerančů je v láhvi?", "Pět. A jeden, co se nevešel, je na světě smutný."], ["Co děláte se slupkami?", "Krávám u rybníka. Od té doby se usmívají."], ["Berete brigádníky?", "Bereme každého, kdo si umí zavázat zástěru."]]}
+  ]
+}

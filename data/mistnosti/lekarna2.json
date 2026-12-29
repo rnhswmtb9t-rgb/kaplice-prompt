@@ -1,0 +1,29 @@
+{
+  "popis": "LÉKÁRNA u školy. Vnitřek a lidé jsou vymyšlení.",
+  "jmeno": "LÉKÁRNA u školy",
+  "dvere": {"x": -452.31, "z": -35.38, "u": -0.71},
+  "rozmer": [11, 8.4, 0],
+  "lista": "#2f7a4a",
+  "barvy": {"podlaha": "#dfe6e2", "spara": "#bfc9c4", "stena": "#fafcf9", "pas": "#2f7a4a", "pozadi": "#0b1510"},
+  "nabytek": [
+    ["pult", 0, -1.8, 0, {"w": 4, "hex": "#2f7a4a", "hex2": "#f4f8f4"}], ["pocitac", -1.2, -1.8, 0, {"y": 0.98}], ["regal", -3.4, -3.85, 0, {"w": 3, "veci": "lekarnicka", "hex": "#f2f5f2", "n": 4}], ["regal", 0, -3.85, 0, {"w": 3, "veci": "lekarnicka", "hex": "#f2f5f2", "n": 4}], ["regal", 3.4, -3.85, 0, {"w": 3, "veci": "lahve", "hex": "#f2f5f2", "n": 4}], ["cekarna", -4.4, 1.2, 90], ["vaha", 4.6, -0.4, 0], ["stolek", 3.6, 2, 0, {"r": 0.4}], ["stolicka", 4.4, 2, 0], ["kytka", -4.9, 3.6, 0, {"v": 1.3}], ["kytka", 4.9, 3.5, 0, {"v": 1.3}], ["zarivka", 0, 0.2, 0, {"w": 4}]
+  ],
+  "napisy": [["LÉKÁRNA", 0, 2.75, -4.16, 2.6, 0.5, "#2f7a4a", "#ffffff"], ["NA RÝMU ČAJ,\nNA SMUTEK KOZA", -5.46, 2.5, -1.4, 2.5, 0.7, "#fffaf0", "#2f7a4a", 90]],
+  "lide": [
+    {"id": "kapkova", "jmeno": "Lékárnice Kapková", "hlas": 235, "x": 0.4, "z": -2.7, "u": 180, "obleceni": {"vrch": "#f6f8f6", "vlasy": "#8a4a2a", "strih": "drdol", "doplnky": ["brylky"]}, "hlasky": ["Třikrát denně, zapít a neremcat.", "Vitamín C, D i E. Zbytek abecedy v knihovně.", "Nejlepší lék je spánek. Ten bohužel nevedeme."]},
+    {"id": "kychal", "jmeno": "Pan Hepčík", "hlas": 125, "x": -2.6, "z": -0.6, "u": 180, "obleceni": {"vrch": "#8aa0b5", "vlasy": "#b5703a", "pokryvka": "kulich", "barva2": "#c8553d"}, "hlasky": ["Hep… hep… Už nic. HEPČÍ!", "Mám to od pondělka. Rýmu i kapesník."], "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den! Předpis, nebo jen soucit?", "Vítejte. Kašlat do rukávu, prosím, ne do lízátek."],
+  "noc": "Noční služba je v telefonu. Tady svítí jen křížek.",
+  "reci": [
+    [["kychal", "Hepčí!"], ["kapkova", "Na zdraví. To máte zdarma."]],
+    [["kapkova", "Kapky, sirup, nebo prášek?"], ["kychal", "Co je nejblíž."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": 1.3, "z": -0.7, "r": 0.8, "text": "Vydávat podle receptu", "kdo": "kapkova", "komentare": ["Všichni mají náplast. Aspoň něco.", "Půlka sedí. Druhá půlka volá.", "Výborně! Fronta poděkovala. Hlasitě.", "Bez jediné chyby! Plášť vám sluší."], "popis": {"hra": "trideni", "nadpis": "Kam s tím?", "barva": "#b5d6c0", "odmena": [4, 9, 16], "jak": "Na rýmu, na odřeniny, nebo na posilnění? Přečti lístek a klepni na správnou přihrádku. Za chybu mizí dvě vteřiny.", "data": {"cas": 45, "prahy": [8, 16, 24], "konec": "Správně vydáno: {kolik}. Zdraví na dosah.", "kose": [{"jmeno": "Na rýmu", "barva": "#3f7fa8"}, {"jmeno": "Na odřeniny", "barva": "#b5452f"}, {"jmeno": "Na sílu", "barva": "#3f8a4a"}], "veci": [["Kapesníky", 0], ["Kapky do nosu", 0], ["Sirup na kašel", 0], ["Šípkový čaj", 0], ["Pastilky do krku", 0], ["Mořská voda do nosu", 0], ["Náplast", 1], ["Obvaz", 1], ["Dezinfekce na koleno", 1], ["Studivý polštářek", 1], ["Náplast s dinosaurem", 1], ["Gáza", 1], ["Mast na odřené lokty", 1], ["Vitamín C", 2], ["Med", 2], ["Rybí tuk", 2], ["Tyčinka na kopec", 2], ["Hořčík", 2], ["Rakytníkový sirup", 2]]}}, "w": 1},
+    {"co": "drobnost", "x": 4, "z": 0.4, "r": 0.7, "text": "Stoupnout si na váhu", "zvuk": "cink", "vety": ["Váha mlčí. Slušně vychovaná.", "Lístek říká: „Zítra zase.“", "Přesně tolik, kolik vážíš. Jaká náhoda."], "kdo": "kapkova"},
+    {"co": "drobnost", "x": -3.4, "z": -2.7, "r": 0.8, "text": "Číst příbalový leták", "zvuk": "svist", "vety": ["Rozložený měří dva metry. Složit nejde.", "Nežádoucí účinky: únava ze čtení.", "Uchovávejte mimo dosah koz."], "w": 1.4},
+    {"co": "nabidka", "x": -0.6, "z": -0.7, "r": 1, "text": "Koupit na zdraví", "nadpis": "LÉKÁRNA", "polozky": [{"id": "naplast", "zbozi": "naplast", "jmeno": "Náplast s koněm", "cena": 3, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "caj", "zbozi": "caj", "jmeno": "Čaj na rýmu", "cena": 4, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "bonbony", "zbozi": "bonbony", "jmeno": "Bonbony do krku", "cena": 4, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "mydlo", "zbozi": "mydlo", "jmeno": "Mýdlo s vůní louky", "cena": 4, "druh": "", "barva": "", "dousek": [], "konec": ""}], "w": 1},
+    {"co": "rozhovor", "x": 2.4, "z": -0.7, "r": 0.5, "text": "Poradit se s lékárnicí", "kdo": "kapkova", "uvod": ["Kde to bolí?"], "konec": "Tak zase někdy", "otazky": [["Jsem pořád unavený svět", "To znám. Čaj, deka, osm hodin."], ["Mám kašel", "Med, čaj a nekřičet na sousedy."], ["Bolí mě pondělí", "To přejde. V úterý."]]}
+  ]
+}

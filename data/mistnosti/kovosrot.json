@@ -1,0 +1,28 @@
+{
+  "popis": "KOVOŠROT: výkupna kovů. Jméno, vnitřek a lidé jsou vymyšlení.",
+  "jmeno": "KOVOŠROT",
+  "dvere": {"x": -538.44, "z": 68.67, "u": 1.7},
+  "rozmer": [13, 9.6, 0],
+  "lista": "#3f5a7a",
+  "barvy": {"podlaha": "#8a8782", "spara": "#6d6a65", "stena": "#d6d1c4", "pas": "#3f5a7a", "pozadi": "#0c1016"},
+  "nabytek": [
+    ["pult", 4, -2, 0, {"w": 2.6, "hex": "#3f5a7a", "hex2": "#d98a4a"}], ["vaha", 1.6, -2.2, 0], ["sud", -5.7, -4, 0], ["sud", -4.8, -4.1, 0], ["sud", -5.7, -3.1, 0], ["srot", -2.6, -3.9, 0], ["pracka", -0.7, -4.1, 0], ["pracka", 0.3, -4.1, 6], ["kolo", -5.6, 1.6, 80], ["pneumatiky", -5.6, 3.4, 0], ["naradiZed", 4, -4.73, 0], ["ponk", 4, -4.1, 0, {"bez": 1, "w": 2.6}], ["zebrik", 6.1, -0.4, -90], ["srot", 5.2, 3.4, 0], ["zvedak", -2.6, 0, 0], ["zarivka", -2.6, -1.2, 0, {"w": 3.4}], ["zarivka", 3.4, -0.8, 0, {"w": 3}]
+  ],
+  "napisy": [["KOVOŠROT", 0.4, 2.9, -4.76, 2.8, 0.5, "#3f5a7a", "#ffffff"], ["CINKÁ TO?\nBEREME TO.", 6.46, 2.55, 1.4, 2.4, 0.7, "#fffaf0", "#3f5a7a", -90]],
+  "lide": [
+    {"id": "plechacek", "jmeno": "Pan Plecháček", "hlas": 105, "x": 4, "z": -2.95, "u": 180, "obleceni": {"vrch": "#5a6a7a", "vlasy": "#8a8074", "vous": "plnovous", "pokryvka": "ksiltovka", "barva2": "#d98a4a"}, "hlasky": ["Měď zvlášť, železo zvlášť, sny zvlášť.", "Přivezli mi zvon. Ukázalo se, že je to hrnec.", "Každý kov se jednou vrátí. Jako konzerva, jako kolo."]},
+    {"id": "dratkova", "jmeno": "Paní Drátková", "hlas": 225, "x": 0.9, "z": -3, "u": 170, "obleceni": {"vrch": "#d98a4a", "vlasy": "#5a3a2a", "strih": "drdol"}, "hlasky": ["Všechno se dá narovnat. Kromě mého švagra.", "Ten vysavač ještě fouká. Ale už jen drby."], "dal": 1}
+  ],
+  "pozdrav": ["Zdar! Na váhu s tím. Ne s vámi, s tím šrotem.", "Vítejte. Magnet je připravený, lednička taky."],
+  "noc": "Šrot v noci vrže. Vzpomíná.",
+  "reci": [
+    [["dratkova", "Kolik dáte za ten hrnec?"], ["plechacek", "Ten je můj. Je v něm oběd."]],
+    [["plechacek", "Slyšíte to cinkání?"], ["dratkova", "Mám v kapse drobné."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": -2.6, "z": 1.7, "r": 1.1, "text": "Sednout k drapáku", "kdo": "plechacek", "komentare": ["Hromada je větší než předtím. Jak to?", "Něco je roztříděné. Zbytek je umění.", "Dobrá ruka! Drapák tě poslouchá.", "Jeřábník první třídy! Klíče jsou tvoje. Skoro."], "popis": {"hra": "jerab", "nadpis": "Drapák", "barva": "#b9c2cc", "odmena": [6, 12, 20], "jak": "Táhni prstem a drapák jede s tebou. Pusť, sjede dolů a chytí kus. Pak ho odvez nad správný kontejner a znovu pusť: železo vlevo, měď vpravo.", "data": {"kusu": 12, "cas": 80, "prahy": [4, 8, 12], "kose": [{"jmeno": "ŽELEZO", "barva": "#5d6b78"}, {"jmeno": "MĚĎ", "barva": "#b5662a"}], "veci": [["Rezavý plech", 0, 0], ["Stará trubka z vany", 1, 1], ["Kolo od kočárku", 0, 2], ["Měděný hrnec", 1, 3], ["Pružina z gauče", 0, 4], ["Klubko drátu", 1, 5], ["Babiččin hrnec", 0, 3], ["Okap z chalupy", 1, 1], ["Kryt od pračky", 0, 0], ["Závit od bojleru", 1, 4], ["Setrvačník", 0, 2], ["Měděný plech", 1, 0]], "konec": "Roztříděno kusů: {kolik} z {z}. Váha si oddechla.", "rada": "Šedé je železo (vlevo), oranžová je měď (vpravo).", "dobre": ["Bum, sedí!", "Správně!", "Cink!", "Na chlup!"], "spatne": "To patří vedle! Minus čtyři vteřiny.", "vedle": "Kontejnery jsou na krajích."}}, "w": 1.6},
+    {"co": "drobnost", "x": 1.6, "z": -1.2, "r": 0.7, "text": "Stoupnout na váhu", "zvuk": "cink", "vety": ["Váha říká: jeden kus, smíšený materiál.", "Zinek, železo, trochu čokolády. Výkup: k nezaplacení.", "Ručička se vrátila a zapískala."], "kdo": "plechacek"},
+    {"co": "drobnost", "x": -2.6, "z": -2.75, "r": 0.8, "text": "Prohrabat hromadu", "zvuk": "tuk", "vety": ["Klíč. Od čeho? Od úplně jiné hromady.", "Šroubek, matka, šroubek. Rodina.", "Medaile za druhé místo v něčem."], "w": 1.4},
+    {"co": "rozhovor", "x": 4, "z": -0.95, "r": 0.8, "text": "Zeptat se na výkup", "kdo": "plechacek", "uvod": ["Co neseš?"], "konec": "Tak zase někdy", "otazky": [["Starou postel", "Pružiny ven, sny ven, rám sem."], ["Nic, jen koukám", "Koukání je zdarma. Magnetem."], ["Kde se to všechno bere?", "Lidi uklízejí sklepy. A já uklízím po lidech."]]}
+  ]
+}

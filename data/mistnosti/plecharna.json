@@ -1,0 +1,28 @@
+{
+  "popis": "PLECHÁRNA. Jméno, vnitřek a lidé jsou vymyšlení.",
+  "jmeno": "PLECHÁRNA",
+  "dvere": {"x": 608.32, "z": 585.3, "u": 1.34},
+  "rozmer": [14, 10, 0],
+  "lista": "#2458a6",
+  "barvy": {"podlaha": "#9ba1a6", "spara": "#7c8389", "stena": "#eef0ef", "pas": "#2458a6", "pozadi": "#0b1220"},
+  "nabytek": [
+    ["ponk", -3.4, -4.2, 0, {"w": 3}], ["naradiZed", -3.4, -4.93, 0], ["soustruh", -5.6, 0.6, 90], ["dopravnik", 0.6, -0.2, 0, {"w": 3.6, "veci": "plechovka", "barvy": ["#4f8a4a", "#3f6f9a", "#c8553d"], "hex": "#2458a6"}], ["pult", 4.4, -2.2, 0, {"w": 2.6, "hex": "#2458a6", "hex2": "#e8c23f"}], ["regal", 4.4, -4.65, 0, {"w": 3.4, "veci": "plechovky", "hex": "#aab2b8", "n": 4}], ["skrinky", 0.4, -4.4, 0], ["skrinky", 1.6, -4.4, 0], ["sud", 6.1, 0, 0], ["sud", 6.1, 0.9, 0], ["bedna", 5.9, 2.6, 0], ["stolek", 3, 2.4, 0, {"r": 0.4}], ["stolicka", 2.3, 2.4, 0], ["stolicka", 3.7, 2.4, 0], ["zebrik", -6.6, -2.6, 90], ["zarivka", -2.6, -1.4, 0, {"w": 3.6}], ["zarivka", 3.2, -0.6, 0, {"w": 3.4}]
+  ],
+  "napisy": [["PLECHÁRNA", 0.6, 2.95, -4.96, 3, 0.52, "#2458a6", "#ffffff"], ["243 DNÍ BEZ ÚRAZU.\nPOCHVAL SOUSEDA.", 6.96, 2.6, 1, 3, 0.72, "#e8c23f", "#1d2a3a", -90]],
+  "lide": [
+    {"id": "mistr", "jmeno": "Mistr Nýt", "hlas": 110, "x": 4.4, "z": -3.15, "u": 180, "obleceni": {"vrch": "#2458a6", "vlasy": "#6a5a4a", "vous": "plnovous", "pokryvka": "prilba", "barva2": "#e8c23f", "doplnky": []}, "hlasky": ["Přilbu na hlavu, hlavu na přilbu to nejde.", "Svačina je v deset. Práce je kolem ní.", "Plech si pamatuje. Hlavně kdo ho upustil."]},
+    {"id": "brusicka", "jmeno": "Paní Brousková", "hlas": 235, "x": 0.6, "z": -1.15, "u": 180, "obleceni": {"vrch": "#e8c23f", "vlasy": "#8a3a2a", "strih": "culik", "pokryvka": "prilba", "barva2": "#ffffff"}, "hlasky": ["Křivá plechovka je taky plechovka. Ale ne u mě.", "Směna je dlouhá jak pás. A pás nemá konec."]}
+  ],
+  "pozdrav": ["Zdravím! Přilba, boty, úsměv. V tomhle pořadí.", "Vítejte v plechárně. Náborový bonus je svačina. Pořád platí."],
+  "noc": "Noční směna: jeden vrátný a dva ježci.",
+  "reci": [
+    [["mistr", "Kde je ta šestnáctka?"], ["brusicka", "Klíč, nebo Pepa?"], ["mistr", "Obojí."]],
+    [["brusicka", "Pás zase píská."], ["mistr", "Má dobrou náladu."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": 0.6, "z": 0.7, "r": 1, "text": "Stoupnout si k pásu", "kdo": "brusicka", "komentare": ["To bylo na výpověď. Ale máme bonus: svačinu.", "Slušné. Jednu promáčklou si nechám na tužky.", "Dobrá směna! Mistr si tě zapsal.", "Zlaté ruce! Zítra v šest?"], "popis": {"hra": "pas", "nadpis": "Zkušební směna", "barva": "#a9bfdc", "odmena": [6, 12, 20], "jak": "Klepni jen na vadné plechovky: promáčklé, vzhůru nohama nebo s křivou etiketou. Dobré nech projet.", "data": {"zbozi": "plechovka", "stitek": "HRÁŠEK", "barvy": ["#4f8a4a", "#3f6f9a", "#c8553d"], "kusu": 44, "prahy": [0.35, 0.65, 0.88], "konec": "Zachyceno vadných: {kolik} z {z}, omylem dobrých: {chyb}.", "rada": "Hledej promáčklé, převrácené a křivé etikety.", "vady": {"promackle": "Promáčklá!", "naopak": "Vzhůru nohama!", "stitek": "Křivá etiketa!"}, "dobre": [], "spatne": "Ta byla v pořádku!", "uteklo": "Jedna vadná utekla!"}}, "w": 2},
+    {"co": "hra", "x": -3.4, "z": -3, "r": 0.9, "text": "Přitlouct plech v rytmu", "kdo": "mistr", "komentare": ["To nebyl plech, to byl palec. Naštěstí ne tvůj.", "Drží. Dokud se nezafouká.", "Dobrý úder! Slyší to až Archa.", "Kovář! Podkova by ti slušela."], "popis": {"hra": "rytmus", "nadpis": "Nýtování", "barva": "#b5c5d8", "odmena": [4, 9, 15], "jak": "Bílý kruh se stahuje k nýtu. Klepni kladivem přesně, když se ho dotkne.", "data": {"opakovani": 12, "prahy": [0.35, 0.6, 0.82], "konec": "Body: {kolik} z {z}. Plech drží.", "super": ["BUM!", "SEDÍ!", "JAK ULITÝ!", "MISTR NÝT TLESKÁ!"], "dobre": "Dobrý", "vedle": "Do stolu"}}, "w": 1.6},
+    {"co": "drobnost", "x": -4.6, "z": 0.6, "r": 0.8, "text": "Zmáčknout velké tlačítko", "zvuk": "cink", "vety": ["Soustruh zavrčel a nic. Bylo to tlačítko na lampičku.", "Točí se. Netočí se. Točí se. Uklidňující.", "Mistr Nýt zvedl obočí. To má taky na tlačítko."], "kdo": "mistr"},
+    {"co": "rozhovor", "x": 4.4, "z": -1.1, "r": 0.9, "text": "Zeptat se na práci", "kdo": "mistr", "uvod": ["Tak co, hrdino?"], "konec": "Tak zase někdy", "otazky": [["Co tu vyrábíte?", "Plechovky. A občas plech, co chtěl být plechovkou."], ["Jaký je plat?", "Dobrý! A bonus svačina. S okurkou."], ["Bude to někdy hotové?", "Plechovka jo. Práce ne."]]}
+  ]
+}

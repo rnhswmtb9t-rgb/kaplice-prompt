@@ -36,6 +36,8 @@ const HRAC = ([jak, popis]) => {
       case 'pokladna': if (i % 6 === 0 && b.dalsi) { const m = b.minceNa(b.dalsi); if (m) b.dole(m.x, m.y); } break;
       case 'michani': { const c = b.chybi; if (i % 6 === 0) { if (c >= 0) b.dole(...sted(b.tuba(c))); else if (c === -1) tl()[0].click(); } break; }
       case 'pexeso': if (b.volno && i % 14 === 0) { const a = b.vzate[0], k = b.karty.find((q) => !q.lic && (!a || q.id === a.id)); if (k) b.dole(...sted(k)); } break;
+      case 'pas': if (i % 4 === 0 && b.vadny) b.dole(b.vadny.x, b.vadny.y); break;
+      case 'jerab': { const m = b.kam; if (m !== null) { b.dole(m, 200); b.nahoru(m, 200); } break; }
       case 'vez': if (b.ceka && Math.abs(b.kde) < 0.07) b.dole(0, 0); break;
       case 'skokan': { krok = 0.016; const q = b.nej; if (q && b.naZemi && q.x - b.x < b.rychlost * 0.17 + 0.5) b.dole(0, 0); break; }
       case 'obvod': { const q = b.volno ? b.spatne() : -1; if (q >= 0 && i % 5 === 0) { const m = b.kdeJe(q); b.dole(m.x, m.y); } break; }

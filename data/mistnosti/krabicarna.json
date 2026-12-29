@@ -1,0 +1,29 @@
+{
+  "popis": "KRABIČÁRNA s BALÍKOMATEM. Jméno, vnitřek a lidé jsou vymyšlení.",
+  "jmeno": "KRABIČÁRNA",
+  "dvere": {"x": -496.56, "z": 217.5, "u": 0.12},
+  "rozmer": [12, 9, 0],
+  "lista": "#1f7a4f",
+  "barvy": {"podlaha": "#c9b28a", "spara": "#a58f68", "stena": "#f5efdf", "pas": "#1f7a4f", "pozadi": "#0b1510"},
+  "nabytek": [
+    ["pult", 3, -1.9, 0, {"w": 2.8, "hex": "#1f7a4f", "hex2": "#e8c23f"}], ["skrinky", -4.9, -4, 0], ["skrinky", -3.8, -4, 0], ["skrinky", -2.7, -4, 0], ["skrinky", -1.6, -4, 0], ["regal", 2.2, -4.15, 0, {"w": 3, "veci": "krabice", "hex": "#b98a55", "n": 4}], ["regal", 5, -4.15, 0, {"w": 1.6, "veci": "krabice", "hex": "#b98a55", "n": 4}], ["vaha", 0.2, -1.8, 0], ["ponk", -3.6, 0.4, 0, {"bez": 1, "w": 2.4}], ["paletaBaliku", 4.8, 2.2, -90], ["krabice", 3.4, 3.4, 28], ["paletaBaliku", -4.8, 2.9, 10], ["hodiny", 0.3, -4.47, 0, {"y": 2.6}], ["zarivka", -2.6, -0.4, 0, {"w": 3.2}], ["zarivka", 3, -0.4, 0, {"w": 2.8}]
+  ],
+  "napisy": [["KRABIČÁRNA", 3.2, 2.8, -4.46, 3, 0.5, "#1f7a4f", "#ffffff"], ["KŘEHKÉ!\n(i obsluha)", 5.96, 2.5, -0.6, 2.3, 0.7, "#fffaf0", "#b5352a", -90]],
+  "lide": [
+    {"id": "krabickova", "jmeno": "Paní Krabičková", "hlas": 240, "x": 3, "z": -2.8, "u": 180, "obleceni": {"vrch": "#1f7a4f", "vlasy": "#c98a4a", "strih": "mikado", "pokryvka": "ksiltovka", "barva2": "#e8c23f"}, "hlasky": ["Balík je u nás. Kód je u vás. Klíč je v čem?", "Prosím netřást. Mohl by to být soused.", "Kdo si objednal kozu? Přišla v plné velikosti."]},
+    {"id": "cekal", "jmeno": "Pan Netrpělivý", "hlas": 130, "x": -2.4, "z": -2.4, "u": 185, "obleceni": {"vrch": "#5a6f8a", "vlasy": "#4a3a2a", "vous": "strniste"}, "hlasky": ["Sledoval jsem ho z Číny. U Budějovic se mi ztratil.", "Přišla mi krabice. V ní krabice. V té účet."], "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den! Kód, příjmení, nebo aspoň přibližný tvar?", "Vítejte v KRABIČÁRNĚ. Vybalovat prosím až doma, máme tu dost bublinek."],
+  "noc": "Balíky spí. Jeden tiká, to je budík.",
+  "reci": [
+    [["cekal", "Je tu něco pro mě?"], ["krabickova", "Naděje."]],
+    [["krabickova", "Podpis tady, prosím."], ["cekal", "To je tužka na oči."], ["krabickova", "Vadí?"]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": -3.6, "z": 1.3, "r": 1, "text": "Skládat balíky do věže", "kdo": "krabickova", "komentare": ["Sesypané. To se u nás označí jako „doručeno“.", "Stojí to. Nedýchat.", "Krásná věž! Dodávka má radost.", "Architekt! Tohle vydrží i zatáčku u Archy."], "popis": {"hra": "vez", "nadpis": "Balíková věž", "barva": "#c9b28a", "odmena": [5, 10, 17], "jak": "Balík jezdí sem a tam. Klepni, až bude přesně nad ostatními. Kdo ho pustí moc na kraj, tomu se věž sesype.", "data": {"spodek": "paleta", "vrstvy": ["balik", "balikMaly", "balik", "obalka", "balikBarevny", "balik", "balikMaly", "obalka", "balik", "balikBarevny", "balikMaly", "balik", "obalka", "balikBarevny", "balikMaly"], "prahy": [6, 11, 15], "konec": "Balíků ve věži: {kolik} z {z}. Řidič si jde pro žebřík.", "spadlo": "Sesypalo se to! Snad nebylo křehké!", "rada": "Klepni, až bude balík přesně nad věží.", "presne": ["PŘESNĚ!", "NA MILIMETR!", "DORUČENO!"], "dobre": ["Drží", "Ujde to", "Trochu křivě"]}}, "w": 1.4},
+    {"co": "drobnost", "x": -3.2, "z": -2.9, "r": 1, "text": "Zkusit svůj kód", "zvuk": "cink", "vety": ["Cvak! Schránka je prázdná. Ale hezky voní.", "Špatný kód. Zato pěkné číslo.", "Otevřelo se to! Cizí ponožky. Zavřít, zavřít."], "w": 2.4},
+    {"co": "drobnost", "x": 0.2, "z": -0.9, "r": 0.7, "text": "Zvážit se na váze balíků", "zvuk": "tuk", "vety": ["Zásilka střední, neskladná. Poštovné: úsměv.", "Ručička se zamyslela. A pak šla radši zpátky.", "Vážíš tři průměrné balíky a jednu obálku."], "kdo": "krabickova"},
+    {"co": "drobnost", "x": 4.4, "z": 1.0, "r": 0.8, "text": "Zatřást krabicí", "zvuk": "tuk", "vety": ["Chrastí to. Buď stavebnice, nebo bývalá váza.", "Zevnitř se ozvalo „kvák“. Kachnička do vany.", "Nic. Takže polštář. Nebo dobře zabalené nic."], "w": 1},
+    {"co": "rozhovor", "x": 3.2, "z": -0.8, "r": 0.8, "text": "Zeptat se na zásilku", "kdo": "krabickova", "uvod": ["Číslo zásilky, prosím. Má jich dvaadvacet."], "konec": "Tak zase někdy", "otazky": [["Nepamatuju si ho", "Nikdo. Zkusíme to podle tvaru."], ["Kdy přijde?", "Mezi osmou a šestou. Nevíme který den."], ["Chci něco poslat", "Zabalit, přelepit, přelepit znovu a doufat."]]}
+  ]
+}

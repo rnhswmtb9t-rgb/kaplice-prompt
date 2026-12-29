@@ -1,0 +1,35 @@
+{
+  "popis": "Klubovna SPARŤÁKU u hřiště. Jméno Sparťák Kaplice si vybral autor, vnitřek a lidé jsou vymyšlení.",
+  "jmeno": "Klubovna SPARŤÁKU",
+  "dvere": {"x": 482.1, "z": 73.73, "u": -1.75},
+  "rozmer": [12, 8.8, 0],
+  "lista": "#b5352a",
+  "barvy": {"podlaha": "#b98f5e", "spara": "#96714a", "stena": "#f6efdf", "pas": "#b5352a", "pozadi": "#150a08"},
+  "nabytek": [
+    ["pult", 3.6, -1.8, 0, {"w": 2.6, "hex": "#b5352a", "hex2": "#f4f2ea"}], ["regal", 3.8, -4.05, 0, {"w": 2.8, "veci": "sklenice", "hex": "#6a4630", "n": 4}], ["obraz", 1.6, -4.37, 0], ["skrinky", -5, -4, 0], ["skrinky", -3.9, -4, 0], ["skrinky", -2.8, -4, 0], ["lavice", -4, -2.4, 0, {"w": 2.6}], ["tabule", -0.4, -4.35, 0, {"w": 2.4}], ["fotbalek", 3.4, 1.6, 0], ["stul", -3, 1.2, 0, {"w": 2, "d": 1}], ["lavice", -3, 0.2, 0, {"w": 1.9}], ["lavice", -3, 2.2, 180, {"w": 1.9}], ["kouleStojan", -0.4, 2.8, 0], ["vesak", -5.4, 3.6, 0], ["hodiny", 5.2, -4.37, 0, {"y": 2.6}], ["lampa", -3, 1.2, 0], ["lampa", 3.4, 1.6, 0], ["zarivka", 0, -1.6, 0, {"w": 3}]
+  ],
+  "napisy": [["SPARŤÁK KAPLICE", 3.6, 2.75, -4.36, 2.9, 0.42, "#b5352a", "#ffffff"], ["4-4-2\nA HLAVNĚ BĚHAT", -0.4, 1.7, -4.26, 1.9, 0.66, "#2f4a3c", "#f4f2e6"], ["VYHRÁLI JSME.\nŽE ANO. V ROCE...", 5.96, 2.5, -0.8, 2.6, 0.7, "#fffaf0", "#b5352a", -90]],
+  "lide": [
+    {"id": "spravcova", "jmeno": "Správcová Rohová", "hlas": 225, "x": 3.6, "z": -2.7, "u": 180, "obleceni": {"vrch": "#b5352a", "vlasy": "#c98f4a", "strih": "culik", "doplnky": ["klice"]}, "hlasky": ["Dresy se perou v pondělí. Ostudy celý týden.", "Penalta se kope nahoru. A pak se hledá v rybníce.", "Míčů máme dvanáct. Tedy bylo jich dvanáct."]},
+    {"id": "trener", "jmeno": "Trenér Ofsajd", "hlas": 115, "x": -1.7, "z": -3, "u": 165, "obleceni": {"vrch": "#2f5f9a", "vlasy": "#8a8074", "pokryvka": "ksiltovka", "barva2": "#b5352a", "doplnky": ["pistalka"]}, "hlasky": ["Taktika je jednoduchá: dát o gól víc.", "Kapři se dívají. Tak běháme.", "Levé křídlo je na houbách. Hrajeme bez něj."]}
+  ],
+  "pozdrav": ["Zdar! Kopačky oklepat, zuby vycenit.", "Vítej u Sparťáku. Místo na lavičce máš jisté."],
+  "noc": "V noci se tu trénuje jen spánek.",
+  "reci": [
+    [["trener", "Kdo je dneska v brance?"], ["spravcova", "Vítr."], ["trener", "Ten chytá dobře."]],
+    [["spravcova", "Kde je dvanáctý míč?"], ["trener", "Plave."]]
+  ],
+  "nabidka": [
+    {"id": "cajS", "jmeno": "Poločasový čaj", "cena": 2, "druh": "hrnek", "barva": "#c0702a", "dousek": ["Citron, cukr, druhý poločas."], "konec": "Dopito. Do útoku!", "teply": true},
+    {"id": "rizekS", "jmeno": "Řízek vítězů", "cena": 7, "druh": "toast", "barva": "#d9a24a", "dousek": ["Křupe i v chlebu. Přes okraj na všechny strany."], "konec": "Snědeno. Běhat se bude později."},
+    {"id": "klobasaS", "jmeno": "Klobása z grilu", "cena": 6, "druh": "talir", "barva": "#8a3a24", "dousek": ["Hořčice doleva, křen doprava, slzy dolů."], "konec": "Vyhráno na body.", "barva2": "#e8c23f"}
+  ],
+  "objednat": {"x": 2.9, "z": -0.7, "w": 0.8},
+  "cinnosti": [
+    {"co": "hra", "x": 3.4, "z": 2.7, "r": 0.95, "text": "Fotbálek s trenérem", "kdo": "trener", "komentare": ["Ofsajd! Celý zápas. I ty.", "Remíza by byla fér. Ale nebyla.", "Dobrá hra! Hlásíš se v úterý na trénink.", "Podepisuju tě! Plat: řízek a sláva."], "popis": {"hra": "fotbalek", "nadpis": "Zápas o řízek", "barva": "#d9b0a5", "odmena": [5, 10, 16], "jak": "Tahem posouváš všechny svoje červené hráče naráz. Míč se od nich odráží do brány soupeře. Vyhrává pět gólů, nebo kdo jich má víc po 75 vteřinách.", "data": {"souper": "Ofsajd", "do": 5, "cas": 75, "remiza": "Remíza {ja}:{on}. Řízek napůl.", "vyhra": "Vyhráno {ja}:{on}! Trenér žvýká píšťalku.", "prohra": "Prohra {ja}:{on}. Trenér už volá do novin."}}, "w": 1},
+    {"co": "hra", "x": -0.4, "z": -3.2, "r": 0.8, "text": "Test z pravidel", "kdo": "trener", "komentare": ["Žlutá. Za přístup.", "Na mávání praporkem to stačí. Oběma rukama.", "Výborně! Píšťalku nedám, ale podívat se smíš.", "Rozhodčí první ligy! Skoro!"], "popis": {"hra": "kviz", "nadpis": "Pravidla podle Ofsajda", "barva": "#a9c9a9", "odmena": [4, 9, 15], "jak": "Šest otázek o fotbale. Vyber správnou odpověď.", "data": {"kolik": 6, "prahy": [3, 5, 6], "konec": "Správně {kolik} z {z}. Zapsáno do kroniky.", "dobre": "Gól!", "spatne": "Vedle! Správně je: {co}", "otazky": [["Kolik hráčů má tým na hřišti?", "11", "10", "Kolik přijde"], ["Jak dlouho trvá jeden poločas?", "45 minut", "30 minut", "Do svačiny"], ["Kdo smí chytat míč rukama?", "Brankář", "Kapitán", "Ten nejvyšší"], ["Co znamená červená karta?", "Hráč musí ven", "Pauza na pití", "Pochvala"], ["Odkud se kope penalta?", "Z 11 metrů", "Z 20 metrů", "Od lavičky"], ["Co se kope z rohu hřiště?", "Roh", "Aut", "Kámen"], ["Kolik bodů je za výhru v lize?", "3", "2", "Řízek"], ["Jak se vhazuje aut?", "Oběma rukama", "Jednou rukou", "Hlavou"], ["Kdo řídí zápas?", "Rozhodčí", "Trenér", "Publikum"]]}}, "w": 1},
+    {"co": "drobnost", "x": -4, "z": -1.5, "r": 0.8, "text": "Přivonět ke kopačkám", "zvuk": "svist", "vety": ["Tráva, bláto, vítězství. A ponožky.", "Oči slzí. Prý dojetím.", "Skříňka číslo devět by se měla větrat. Rok."], "w": 1.6},
+    {"co": "drobnost", "x": -0.4, "z": 1.9, "r": 0.7, "text": "Žonglovat s míčem", "zvuk": "tuk", "vety": ["Jedna, dva, okno. Naštěstí zavřené.", "Sedm! Osmá šla pod stůl.", "Míč ti zůstal na hlavě. Trenér zapisuje."], "kdo": "spravcova"},
+    {"co": "rozhovor", "x": 4.5, "z": -0.7, "r": 0.7, "text": "Popovídat si o klubu", "kdo": "spravcova", "uvod": ["Lístky? Nebo míč zpátky?"], "konec": "Tak zase někdy", "otazky": [["Kdy se hraje?", "V neděli. Když neprší, když je míč a když je nás jedenáct."], ["Proč jsou za hřištěm hromady?", "To je druhá tribuna. Pro krtky."], ["Dá se přihlásit?", "Dá. Kdo umí běhat i mlčet, má přednost."]]}
+  ]
+}

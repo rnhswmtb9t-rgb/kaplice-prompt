@@ -101,6 +101,19 @@
     {"jmeno": "ZŠ ŠKOLNÍ", "x": -626.5, "z": -35.6, "d": "sluzby", "v": 3},
     {"jmeno": "DRUŽINA", "x": -598.1, "z": -70.2, "d": "sluzby", "v": 3},
     {"jmeno": "HRAČKY v Novohradské", "x": 72.9, "z": -40.2, "d": "mesto", "v": 3},
-    {"jmeno": "ELEKTRO ve žlutém domě", "x": 182.2, "z": 24.6, "d": "mesto", "v": 3}
+    {"jmeno": "ELEKTRO ve žlutém domě", "x": 182.2, "z": 24.6, "d": "mesto", "v": 3},
+    {"jmeno": "ŘEMESLNICKÉ POTŘEBY", "x": -53.1, "z": -72.5, "d": "mesto", "v": 3},
+    {"jmeno": "TRUHLÁRNA", "x": 359.0, "z": 16.9, "d": "sluzby", "v": 3},
+    {"jmeno": "DÍLNY U BŘÍZ", "x": -976.5, "z": 803.8, "d": "sluzby", "v": 3},
+    {"jmeno": "Klubovna SPARŤÁKU", "x": 484.5, "z": 74.2, "d": "sport", "v": 3},
+    {"jmeno": "STŘEDNÍ ŠKOLA", "x": 458.5, "z": 424.4, "d": "sluzby", "v": 3},
+    {"jmeno": "LÉKÁRNA u školy", "x": -450.7, "z": -37.2, "d": "sluzby", "v": 3},
+    {"jmeno": "BETONÁRNA", "x": -992.9, "z": 396.4, "d": "sluzby", "v": 3},
+    {"jmeno": "GREJP, lisovna", "x": 883.0, "z": 609.7, "d": "jidlo", "v": 3},
+    {"jmeno": "POVIDLÁRNA", "x": 384.2, "z": 383.0, "d": "jidlo", "v": 3},
+    {"jmeno": "PLECHÁRNA", "x": 606.0, "z": 584.8, "d": "sluzby", "v": 3},
+    {"jmeno": "KRABIČÁRNA", "x": -496.8, "z": 215.1, "d": "mesto", "v": 3},
+    {"jmeno": "KOVOŠROT", "x": -540.8, "z": 69.0, "d": "sluzby", "v": 3},
+    {"jmeno": "CESTÁŘI", "x": 733.4, "z": 663.7, "d": "sluzby", "v": 3}
   ]
 }

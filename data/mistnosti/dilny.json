@@ -1,0 +1,29 @@
+{
+  "popis": "DÍLNY U BŘÍZ. Jméno, vnitřek a lidé jsou vymyšlení.",
+  "jmeno": "DÍLNY U BŘÍZ",
+  "dvere": {"x": -978.85, "z": 804.5, "u": -1.29},
+  "rozmer": [13, 9.6, 0],
+  "lista": "#3f8a8a",
+  "barvy": {"podlaha": "#a8a49a", "spara": "#88847a", "stena": "#f1efe6", "pas": "#3f8a8a", "pozadi": "#0b1414"},
+  "nabytek": [
+    ["ponk", -4, -4.1, 0, {"w": 3}], ["naradiZed", -4, -4.73, 0], ["kolo", -3.6, 0.6, 20], ["kolo", -1.7, 0.8, -15], ["zvedak", 3.6, 0.8, 0], ["pult", 3.4, -2.2, 0, {"w": 2.6, "hex": "#3f8a8a", "hex2": "#e8c23f"}], ["regal", 3.6, -4.45, 0, {"w": 3, "veci": "plechovky", "hex": "#8a8f92", "n": 4}], ["regal", 0.2, -4.45, 0, {"w": 3, "veci": "pneu", "hex": "#8a8f92", "n": 3}], ["hromadaHadru", -5.6, -1, 0], ["sud", 5.8, -3.6, 0], ["sud", 5.8, -2.7, 0], ["pohovka", -5.7, 2.6, 90], ["stolek", -4.5, 2.8, 0, {"r": 0.4}], ["krabice", 5.6, 3.4, 12], ["zarivka", -3, -0.8, 0, {"w": 3.4}], ["zarivka", 3, -0.8, 0, {"w": 3.4}]
+  ],
+  "napisy": [["DÍLNY U BŘÍZ", 0.2, 2.92, -4.76, 3.2, 0.48, "#3f8a8a", "#ffffff"], ["CO NEOPRAVÍME,\nTO POCHVÁLÍME", 6.46, 2.55, 0.8, 2.7, 0.7, "#fffaf0", "#3f8a8a", -90]],
+  "lide": [
+    {"id": "matka", "jmeno": "Opravářka Matková", "hlas": 230, "x": 3.4, "z": -3.1, "u": 180, "obleceni": {"vrch": "#3f8a8a", "vlasy": "#4a2f24", "strih": "culik", "pokryvka": "ksiltovka", "barva2": "#e8c23f"}, "hlasky": ["Zaskočilo ti to? Mně taky. Hlavně nezhasínat.", "Olej je krev. A teče mi po loktech.", "Opravujeme kola, sekačky a nálady."]},
+    {"id": "sprajc", "jmeno": "Sprejer Barvička", "hlas": 185, "x": -4, "z": -3.1, "u": 180, "obleceni": {"vrch": "#c85a9a", "vlasy": "#5a9cc4", "pokryvka": "kulich", "barva2": "#e8c23f"}, "hlasky": ["Tahle zeď si o barvu říkala. Slyšel jsem ji.", "Maluju jen tam, kde se smí. Jinak babička nevaří."]}
+  ],
+  "pozdrav": ["Čau! Pozor, čerstvě natřeno. Všechno.", "Vítej v dílnách. Tady se i rez usmívá."],
+  "noc": "Dílny spí. Břízy hlídají.",
+  "reci": [
+    [["matka", "Kdo nabarvil sekačku na růžovo?"], ["sprajc", "Sluší jí to."], ["matka", "To je fakt."]],
+    [["sprajc", "Podáš mi modrou?"], ["matka", "Která to je? Všechny máš na rukou."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": -2.6, "z": 1.9, "r": 1, "text": "Opravit světlo na kole", "kdo": "matka", "komentare": ["Svítí to. Jen když prší.", "Jedno oko mrká. Je z něj frajer.", "Pěkná práce! Drží i na obrubníku.", "Profík! Matková ti podala loket. Čistý."], "popis": {"hra": "obvod", "nadpis": "Kolo potmě", "barva": "#a9cfcf", "odmena": [5, 10, 16], "jak": "Klepnutím otočíš spoj. Propoj dynamo se všemi světýlky, ať nikde nezůstane volný konec.", "data": {"pole": [[3, 4], [4, 5]], "prahy": [150, 80, 48], "konec": "Opraveno za {cas}. Kolo svítí až k obchvatu.", "rada": ["Začni od dynama uprostřed.", "A teď přední i zadní dohromady."]}}, "w": 1.6},
+    {"co": "hra", "x": -4, "z": -2.2, "r": 0.8, "text": "Namíchat barvu na zeď", "kdo": "sprajc", "komentare": ["Odstín „nehoda v kuchyni“. Taky hezký.", "Z auta to bude vypadat stejně.", "To sedí! Zeď se usmívá.", "Přesně ono! Podepíšeme to spolu."], "popis": {"hra": "michani", "nadpis": "Barva na zeď", "barva": "#d9b5cc", "odmena": [5, 10, 16], "jak": "Sprejer Barvička má vzorek. Přidávej kapky barev, až bude odstín stejný, a pak dej Hotovo.", "data": {"recepty": [["Ranní meruňka", [1, 2, 0, 2, 0]], ["Kaplická tráva", [0, 3, 1, 0, 0]], ["Malše po dešti", [0, 1, 3, 2, 0]], ["Růžový dům", [1, 0, 0, 3, 0]], ["Cihla u kovárny", [3, 1, 0, 0, 1]], ["Šeřík u školy", [1, 0, 1, 3, 0]], ["Myslivecká zelená", [0, 2, 2, 0, 1]], ["Pomeranč z bedny", [1, 2, 0, 0, 0]], ["Holubí šeď", [0, 0, 1, 3, 1]]], "kol": 4, "prahy": [5, 8, 11], "konec": "Body za přesnost: {kolik} z {z}. Zeď schne a frčí.", "rada": "Klepáním přidávej kapky. Čím blíž vzorku, tím líp.", "hodnoceni": ["To je jiná barva i jiný pokoj.", "Z dálky by to šlo.", "Skoro k nerozeznání!", "Přesně ono!"], "hotovo": "Hotovo!", "vylit": "Vylít kbelík"}}, "w": 1.2},
+    {"co": "drobnost", "x": 3.6, "z": 2.3, "r": 0.9, "text": "Zmáčknout zvedák", "zvuk": "cink", "vety": ["Vzzz. Nahoře je zase o kus blíž ke stropu.", "Zvedák zvedl jen prach. Ale jak!", "Matková říká, že pondělí to neuzvedne."], "kdo": "matka"},
+    {"co": "drobnost", "x": -5, "z": 0.4, "r": 0.8, "text": "Zavrtat ruku do hadrů", "zvuk": "svist", "vety": ["Hadr, hadr, svačina. Včerejší.", "Našel se klíč 13! Hledali ho od podzimu.", "Měkoučké. Dalo by se tu usnout. Někdo už zkoušel."]},
+    {"co": "rozhovor", "x": 2.4, "z": -1.1, "r": 0.7, "text": "Zeptat se na opravu", "kdo": "matka", "uvod": ["Co drhne?"], "konec": "Tak zase někdy", "otazky": [["Kolo", "Řetěz olej, brzdy dotáhni, hrdlo zalij. Vodou."], ["Život", "Povol, promaž, utáhni. Funguje na všechno."], ["Nic, jen se dívám", "Dívej se. Ale nic nechytej, je to buď horké, nebo mokré."]]}
+  ]
+}

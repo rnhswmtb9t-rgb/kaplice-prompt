@@ -1,0 +1,29 @@
+{
+  "popis": "ŘEMESLNICKÉ POTŘEBY v Českobudějovické. Nápis je z autorovy fotky, vnitřek a lidé jsou vymyšlení.",
+  "jmeno": "ŘEMESLNICKÉ POTŘEBY",
+  "dvere": {"x": -50.74, "z": -72.81, "u": 1.72},
+  "rozmer": [10.5, 8.4, 0],
+  "lista": "#3a4f8a",
+  "barvy": {"podlaha": "#a9794a", "spara": "#875d36", "stena": "#f1efe8", "pas": "#3a4f8a", "pozadi": "#0c1018"},
+  "nabytek": [
+    ["pult", 2.8, -1.8, 0, {"w": 2.8, "hex": "#3a4f8a", "hex2": "#e2c27a"}], ["naradiZed", 2.9, -4.13, 0], ["regal", 4.4, -3.85, 0, {"w": 1.2, "veci": "krabice", "hex": "#8a5a34", "n": 4}], ["regal", -0.6, -3.85, 0, {"w": 3, "veci": "krabice", "hex": "#8a5a34", "n": 4}], ["regal", -3.7, -3.85, 0, {"w": 2.6, "veci": "hadry", "hex": "#8a5a34", "n": 4}], ["ponk", -4.7, 0.4, 90, {"w": 2.6}], ["zebrik", 5, 1.4, -90], ["krabice", 4.4, 3.2, 10], ["pytle", -4.1, 3.1, 10, {"hex": "#d9d3c4", "barvy": ["#3a4f8a"]}], ["stul", 0.6, 1, 0, {"w": 1.6, "d": 0.9}], ["lampa", 0.6, 1, 0], ["lampa", 2.8, -0.2, 0], ["zarivka", -2, -0.6, 0, {"w": 3}]
+  ],
+  "napisy": [["ŘEMESLNICKÉ POTŘEBY", -1.8, 2.72, -4.16, 4.2, 0.44, "#3a4f8a", "#ffffff"], ["DVAKRÁT MĚŘ,\nPOTŘETÍ ZAVOLEJ STRÝCE", -5.21, 2.5, 2.4, 2.7, 0.7, "#fffaf0", "#3a4f8a", 90]],
+  "lide": [
+    {"id": "metr", "jmeno": "Paní Metrová", "hlas": 225, "x": 2.8, "z": -2.7, "u": 180, "obleceni": {"vrch": "#3a4f8a", "vlasy": "#b5703a", "strih": "mikado", "doplnky": ["brylky", "zastera"]}, "hlasky": ["Vrut, nebo šroub? To je rozdíl jako kočka a vana.", "Hmoždinka osmička drží všechno kromě slibů.", "Kladivo na půjčení. Palec ne."]},
+    {"id": "hoblik", "jmeno": "Mistr Hoblík", "hlas": 110, "x": -3.5, "z": 0.4, "u": -90, "obleceni": {"vrch": "#8a6a3a", "vlasy": "#8a8074", "vous": "knir", "pokryvka": "ksiltovka", "barva2": "#5a4030"}, "hlasky": ["Dřevo pracuje. Aspoň někdo.", "Tohle je na chlup přesně. Na psí chlup."]}
+  ],
+  "pozdrav": ["Dobrý den! Co se rozbilo?", "Vítejte. Šroubky na váhu, rady zdarma."],
+  "noc": "V noci se tu kladiva hádají s hřebíky.",
+  "reci": [
+    [["hoblik", "Máte něco, co drží navždy?"], ["metr", "Lepidlo na prstech."]],
+    [["metr", "Jak dlouhé to má být?"], ["hoblik", "O kousek delší, než jsem uřízl."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": 0.6, "z": 2, "r": 0.9, "text": "Najít, co kutil potřebuje", "kdo": "metr", "komentare": ["Kutil odešel s něčím. Volal strýci.", "Něco se našlo. Police možná bude rovně.", "Dobré oko! Chcete zástěru?", "Znalec! Poznáte vrut i se zavřenýma očima."], "popis": {"hra": "hledani", "nadpis": "Kutil hledá", "barva": "#d5bf94", "odmena": [5, 10, 16], "jak": "Kutilové popisují, co potřebují. Najdi tu věc v hromadě a klepni na ni. Za omyl mizí tři vteřiny.", "data": {"cas": 60, "kol": 10, "kdo": ["Pan Kutil hledá:", "Paní od plotu chce:", "Student Hladovka shání:", "Strýc po telefonu radí:", "Pan Vařečka prosí:"], "konec": "Nalezeno věcí: {kolik} za {cas} vteřin. V krámě je zase klid.", "pozde": "Zavíráme! Nalezeno věcí: {kolik}.", "veci": [["hrnekLevak", "To, z čeho se pije levou"], ["n-budik", "To, co ráno křičí"], ["n-destnik", "To proti mokru"], ["n-klice", "To, co je vždycky v druhé kapse"], ["toaletak", "To, co vždycky dojde"], ["mydlo", "To, co klouže"], ["n-hodinky", "To, co tiká"], ["n-kaktus", "To, co přežije dovolenou"], ["n-taska", "To, do čeho se dá všechno"], ["n-rukavice", "To na horký plech"], ["n-knizka", "To s recepty"], ["caj", "To na zahřátí"], ["naplast", "To po krájení"], ["n-kachnicka", "To do vany"], ["n-mobil", "To, co zvoní"], ["mleko", "To ke kávě"], ["mrkev", "To, co se škrábe"], ["cokolada", "To, co má být schované"]]}}, "w": 0.8},
+    {"co": "drobnost", "x": -3.6, "z": -1.2, "r": 0.8, "text": "Přejet prstem po hoblíku", "zvuk": "svist", "vety": ["Hladké jako úterní ráno.", "Hoblina se stočila do prstenu. Teď jste svoji.", "Voní to lesem. A trochu Mistrem Hoblíkem."], "kdo": "hoblik"},
+    {"co": "drobnost", "x": 4, "z": 0.9, "r": 0.7, "text": "Vylézt na první příčku", "zvuk": "tuk", "vety": ["Výhled o třicet centimetrů lepší.", "Žebřík zavrzal. Ty taky.", "Shora je vidět prach na polici. Paní Metrová to nechce vědět."]},
+    {"co": "drobnost", "x": -0.6, "z": -2.75, "r": 0.8, "text": "Přehrabat vruty", "zvuk": "cink", "vety": ["Cink, cink. Padesátka, čtyřicítka a jeden knoflík.", "Tenhle má křížek, tenhle hvězdičku a tenhle smůlu.", "Deset stejných. Jedenáctý je vzpurný."], "w": 1.8},
+    {"co": "rozhovor", "x": 3.6, "z": -0.65, "r": 0.8, "text": "Poradit se o opravě", "kdo": "metr", "uvod": ["Povídejte. A ukažte rukama, jak je to velké."], "konec": "Tak zase někdy", "otazky": [["Police padá", "Hmoždinka. Nebo míň knih."], ["Dveře vržou", "Kapka oleje. Nebo si zvyknout, hlásí návštěvy."], ["Chci postavit altán", "Tak si vezměte volno. A pak ještě jedno."]]}
+  ]
+}

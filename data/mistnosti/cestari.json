@@ -1,0 +1,32 @@
+{
+  "popis": "CESTÁŘI: dispečink a šatna. Jméno, vnitřek a lidé jsou vymyšlení.",
+  "jmeno": "CESTÁŘI",
+  "dvere": {"x": 733.92, "z": 661.4, "u": 2.93},
+  "rozmer": [12.5, 9, 0],
+  "lista": "#e07a1a",
+  "barvy": {"podlaha": "#b9b3a6", "spara": "#979184", "stena": "#f3ecd9", "pas": "#e07a1a", "pozadi": "#16100a"},
+  "nabytek": [
+    ["pult", 3.6, -1.9, 0, {"w": 2.8, "hex": "#e07a1a", "hex2": "#2b2a33"}], ["pocitac", 3, -1.9, 0, {"y": 0.98}], ["skrinky", -5.1, -4, 0], ["skrinky", -4, -4, 0], ["skrinky", -2.9, -4, 0], ["lavice", -4, -2.2, 0, {"w": 2.2}], ["nastenka", 0.2, -4.45, 0], ["tabule", 3.6, -4.45, 0, {"w": 2.8}], ["stul", -3, 1.4, 0, {"w": 2, "d": 1}], ["zidle", -3.5, 0.5, 0], ["zidle", -2.5, 0.5, 0], ["zidle", -3.5, 2.3, 180], ["zidle", -2.5, 2.3, 180], ["pytle", 5.3, 1.3, 90, {"hex": "#e8e4da", "barvy": ["#e07a1a"]}], ["vesak", -5.6, 3.6, 0], ["automat", 5.6, 3.4, -90], ["zarivka", -2.8, -0.6, 0, {"w": 3.2}], ["zarivka", 3.4, -0.4, 0, {"w": 2.8}]
+  ],
+  "napisy": [["DISPEČINK", 3.6, 1.65, -4.36, 1.9, 0.42, "#2f4a3c", "#f4f2e6"], ["ZIMA NÁS NEPŘEKVAPILA.\nMY PŘEKVAPILI ZIMU.", -6.21, 2.6, -0.4, 3.2, 0.7, "#fffaf0", "#c2601a", 90]],
+  "lide": [
+    {"id": "radlice", "jmeno": "Cestář Radlice", "hlas": 110, "x": -1.2, "z": 1.2, "u": 60, "obleceni": {"vrch": "#e07a1a", "vlasy": "#7a6a5a", "vous": "knir", "pokryvka": "kulich", "barva2": "#e8c23f"}, "hlasky": ["Sůl, písek a trpělivost. Hlavně v lednu.", "Pluh se jmenuje Růžena. Zdvořile, prosím.", "Každý výmol má na mapě jméno."]},
+    {"id": "dispecerka", "jmeno": "Dispečerka Krajnicová", "hlas": 235, "x": 3.6, "z": -2.8, "u": 180, "obleceni": {"vrch": "#2b2a33", "vlasy": "#c98f3a", "strih": "mikado", "doplnky": ["brylky"]}, "hlasky": ["Na obchvatu sucho, na Bělidle mokro, tady kafe.", "Vysílačka chrčí. To je Radlice, svačí.", "Kužely mi počítají turisti. Vždycky jeden chybí."]}
+  ],
+  "pozdrav": ["Dobrý den! Výmol, sníh, nebo jen kafe?", "Vítejte u cestářů. Vesta je na háčku, lopata za dveřmi."],
+  "noc": "Pohotovost. Spí se s jedním okem na teploměru.",
+  "reci": [
+    [["dispecerka", "Radlice, kde jsi?"], ["radlice", "Tady. Metr od tebe."], ["dispecerka", "Potvrďte vysílačkou."]],
+    [["radlice", "Bude mrznout?"], ["dispecerka", "Koleno říká, že jo."]]
+  ],
+  "nabidka": [
+    {"id": "cajC", "jmeno": "Čaj z termosky", "cena": 2, "druh": "hrnek", "barva": "#a85a24", "dousek": ["Horký jak srpnový asfalt."], "konec": "Dopito. Lopaty nahoru.", "teply": true}
+  ],
+  "objednat": {"x": 2, "z": -1, "w": 0.5},
+  "cinnosti": [
+    {"co": "hra", "x": 3.6, "z": -0.8, "r": 0.8, "text": "Zkouška na cestáře", "kdo": "dispecerka", "komentare": ["Radši zůstaňte na chodníku.", "Na lopatu to stačí. Na Růženu ještě ne.", "Výborně! Vesta je vaše.", "Plný počet! Radlice vám půjčí Růženu. Podívat se."], "popis": {"hra": "kviz", "nadpis": "Zkouška cestáře", "barva": "#e8c79a", "odmena": [4, 9, 15], "jak": "Šest otázek ze silnice. Vyber správnou odpověď.", "data": {"kolik": 6, "prahy": [3, 5, 6], "konec": "Správně {kolik} z {z}. Razítko a vesta.", "dobre": "Správně!", "spatne": "Smyk! Správně je: {co}", "otazky": [["Jakou barvu má značka zákazu?", "Červený okraj", "Modrý střed bez okraje", "Puntíky"], ["Čím se sype zledovatělá silnice?", "Solí nebo pískem", "Cukrem", "Moukou"], ["Co znamená červená na semaforu?", "Stát", "Přidat", "Zamávat"], ["Kde chodí chodec, když není chodník?", "Vlevo, proti autům", "Vpravo, zády k autům", "Prostředkem"], ["Jaký tvar má značka STOP?", "Osmiúhelník", "Kruh", "Srdce"], ["K čemu je reflexní páska?", "Aby nás bylo vidět ve tmě", "Aby hřála", "Na ozdobu kola"], ["Kdy je na mostě náledí?", "Dřív než jinde", "Nikdy", "Jen v neděli"], ["Kdo má na přechodu dávat pozor?", "Řidič i chodec", "Jen chodec", "Jen holubi"], ["Co udělá řidič v mlze?", "Zpomalí a svítí", "Zrychlí, ať je venku", "Zavře oči"]]}}, "w": 1.2},
+    {"co": "drobnost", "x": -4, "z": -1.3, "r": 0.8, "text": "Zkusit reflexní vestu", "zvuk": "svist", "vety": ["Svítíš. Letadla kroužejí.", "Vesta je velká. Vejde se do ní i svačina.", "Koza z náměstí by žárlila."], "kdo": "radlice", "w": 1.4},
+    {"co": "drobnost", "x": 4.4, "z": 1.3, "r": 0.8, "text": "Kopnout do pytle se solí", "zvuk": "tuk", "vety": ["Au. To není polštář. To je zima v pytli.", "Zachrastilo to. Sůl na celý leden.", "Trocha soli ti přistála na jazyku. Do polívky dobrá."]},
+    {"co": "rozhovor", "x": -1.2, "z": 2.1, "r": 0.7, "text": "Popovídat si s cestářem", "kdo": "radlice", "uvod": ["Dvě minuty mám. Pak jedu na kruháč."], "konec": "Tak zase někdy", "otazky": [["Kolik je tu výmolů?", "Míň než loni. Víc, než říkám dispečerce."], ["Smím si sednout do pluhu?", "Růžena spí. V létě má sezonní volno."], ["Proč máte pauzu?", "To není pauza. To je dohled nad zasychajícím asfaltem."]]}
+  ]
+}

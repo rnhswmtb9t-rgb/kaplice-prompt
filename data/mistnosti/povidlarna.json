@@ -1,0 +1,33 @@
+{
+  "popis": "POVIDLÁRNA. Jméno, vnitřek a lidé jsou vymyšlení.",
+  "jmeno": "POVIDLÁRNA",
+  "dvere": {"x": 384.92, "z": 380.7, "u": 2.82},
+  "rozmer": [13.5, 9.6, 0],
+  "lista": "#6a2f5a",
+  "barvy": {"podlaha": "#b98f6a", "spara": "#96704f", "stena": "#f7eedc", "pas": "#6a2f5a", "pozadi": "#140a12"},
+  "nabytek": [
+    ["varna", -4.2, -3.2, 0], ["hrnecPolevka", -1.9, -3.9, 0], ["sporak", -0.8, -4.3, 0], ["pult", 3.8, -1.9, 0, {"w": 3, "hex": "#6a2f5a", "hex2": "#fff3df"}], ["regal", 3, -4.45, 0, {"w": 3, "veci": "sklenice", "hex": "#8a5a34", "n": 4}], ["regal", 5.7, -4.45, 0, {"w": 1.6, "veci": "sklenice", "hex": "#8a5a34", "n": 4}], ["dopravnik", -2.4, 0.6, 0, {"w": 3.2, "veci": "sklenice", "barvy": ["#5a2450", "#7a2f4a"], "hex": "#6a2f5a"}], ["pytle", -5.9, 0.4, 90, {"hex": "#efe6d2", "barvy": ["#6a2f5a"]}], ["bedna", -5.7, 2.8, 0, {"barvy": ["#4a2a5a", "#5a3a6a"]}], ["stul", 3.4, 1.6, 0, {"w": 1.8, "d": 0.9}], ["zidle", 2.9, 2.45, 180], ["zidle", 3.9, 2.45, 180], ["kytka", 6, 3.7, 0, {"v": 1.2}], ["lampa", 3.4, 1.6, 0, {"hex": "#6a2f5a"}], ["zarivka", -2.6, -0.8, 0, {"w": 3.6}], ["zarivka", 3.6, -1, 0, {"w": 2.8}]
+  ],
+  "napisy": [["POVIDLÁRNA", 3.4, 2.9, -4.76, 3, 0.5, "#6a2f5a", "#ffe9f4"], ["MÍCHAT, MÍCHAT,\nNEPŘESTÁVAT", -6.71, 2.55, 1.4, 2.8, 0.72, "#fffaf0", "#6a2f5a", 90]],
+  "lide": [
+    {"id": "svestkova", "jmeno": "Babi Švestková", "hlas": 215, "x": 3.8, "z": -2.85, "u": 180, "obleceni": {"vrch": "#a86fc0", "vlasy": "#d9d5cf", "strih": "drdol", "doplnky": ["brylky", "zastera"]}, "hlasky": ["Povidla se nevaří. Povidla se vychovávají.", "Cukr? Kdepak. To dělá švestka a trpělivost.", "Kdo míchá pozadu, tomu se připálí minulost."]},
+    {"id": "varecka", "jmeno": "Vnuk Vařečka", "hlas": 150, "x": -2.4, "z": -0.4, "u": 180, "obleceni": {"vrch": "#5a7a4a", "vlasy": "#6a4426", "pokryvka": "kulich", "barva2": "#6a2f5a", "doplnky": ["zastera"]}, "hlasky": ["Míchám od šesti. Nevím od kterých.", "Ruka mi zesílila. Jedna."]}
+  ],
+  "pozdrav": ["Dobrý den! Oblíznout vařečku smíte. Jednou.", "Vítejte. Ruce umýt, rukávy nahoru a do kotle nekoukat s vlasama."],
+  "noc": "Kotel dýchá. Povidla spí.",
+  "reci": [
+    [["varecka", "Babi, už je to husté?"], ["svestkova", "Stojí vařečka?"], ["varecka", "Stojí."], ["svestkova", "A ty taky! Míchej!"]],
+    [["svestkova", "Kolik je hodin?"], ["varecka", "Švestka pryč."]]
+  ],
+  "nabidka": [
+    {"id": "povidlak", "jmeno": "Koláč s povidly", "cena": 4, "druh": "talir", "barva": "#5a2450", "dousek": ["Měkký, černý, svátečný.", "Povidla na bradě, štěstí v očích."], "konec": "Sněden. Drobky taky.", "barva2": "#e0b070"},
+    {"id": "topinkaP", "jmeno": "Chleba s povidly", "cena": 3, "druh": "toast", "barva": "#5a2450", "dousek": ["Svačina, na kterou se čeká celou školu."], "konec": "Zmizel. Talíř je olíznutý."}
+  ],
+  "objednat": {"x": 3.2, "z": -0.8, "w": 1.2},
+  "cinnosti": [
+    {"co": "hra", "x": -4.2, "z": -1.75, "r": 1, "text": "Míchat kotel povidel", "kdo": "svestkova", "komentare": ["Připálené. Tomu se u nás říká „selské“.", "Dá se to mazat. Zedníkem.", "Krásná! Buchty už se těší.", "Jako od prababičky! A ta neuměla chválit."], "popis": {"hra": "teplota", "nadpis": "Kotel povidel", "barva": "#d3a9c9", "odmena": [5, 11, 17], "jak": "Drž prst a přikládáš, pusť a oheň slábne. Udržuj var v zeleném poli, ať se povidla nepřipálí.", "data": {"cas": 14, "prahy": [0.35, 0.55, 0.74], "konec": "Var seděl na {kolik} %. Vařečka stojí!", "faze": [{"jmeno": "Rozvařit", "stred": 0.72, "sirka": 0.2, "rada": "Nejdřív pořádný var."}, {"jmeno": "Míchat", "stred": 0.5, "sirka": 0.18, "rada": "Teď míň, ať to nechytne!"}, {"jmeno": "Dotáhnout", "stred": 0.34, "sirka": 0.18, "rada": "Jen tak pobublávat. Pomalu."}]}}, "w": 1.6},
+    {"co": "hra", "x": -2.4, "z": 1.5, "r": 0.9, "text": "Kontrolovat sklenice", "kdo": "varecka", "komentare": ["Marmeláda všude, jen ne ve skle.", "Pár jich uteklo. Snad daleko.", "Pěkně! Babi přikývla.", "Ani jedna křivá! Dostaneš domů sklenici. Myšlenou."], "popis": {"hra": "pas", "nadpis": "Sklenice na pásu", "barva": "#d9b0cf", "odmena": [6, 12, 18], "jak": "Klepni jen na vadné sklenice: bez víčka, nedolité nebo s křivým štítkem. Dobré nech projet.", "data": {"zbozi": "sklenice", "stitek": "ŠVESTKA", "barvy": ["#5a2450", "#7a2f4a", "#4a2a5a"], "kusu": 40, "prahy": [0.35, 0.65, 0.88], "konec": "Zachyceno vadných: {kolik} z {z}, omylem dobrých: {chyb}.", "rada": "Hledej chybějící víčka, křivé štítky a nedolité sklenice.", "vady": {"vicko": "Bez víčka!", "stitek": "Křivý štítek!", "malo": "Nedolitá!"}, "dobre": [], "spatne": "Ta byla v pořádku!", "uteklo": "Jedna vadná utekla!"}}, "w": 1.8},
+    {"co": "drobnost", "x": -1.2, "z": -2.9, "r": 0.8, "text": "Olíznout vařečku", "zvuk": "tuk", "vety": ["Mňam. Podzim, dým a babička.", "Teď máš fialový nos. Sluší ti.", "Babi dělá, že to neviděla. Počítá to."], "kdo": "svestkova", "w": 1},
+    {"co": "rozhovor", "x": 4.9, "z": -0.8, "r": 0.7, "text": "Zeptat se na recept", "kdo": "svestkova", "uvod": ["Recept? Pojď blíž, stěny mají uši."], "konec": "Tak zase někdy", "otazky": [["Jaké je tajemství?", "Švestky musí být líné. Čím pozdější, tím sladší."], ["Jak dlouho se vaří?", "Od rána, než tě začnou bolet i ty ruce, co nemícháš."], ["A co když se připálí?", "Tak se dá víc rumu do buchet. Dospělým."]]}
+  ]
+}

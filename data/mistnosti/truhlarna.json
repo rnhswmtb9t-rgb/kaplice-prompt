@@ -1,0 +1,29 @@
+{
+  "popis": "TRUHLÁRNA: dílna v dřevěném domě. Nápis je z autorovy fotky, vnitřek a lidé jsou vymyšlení.",
+  "jmeno": "TRUHLÁRNA",
+  "dvere": {"x": 357.05, "z": 15.5, "u": -2.185},
+  "rozmer": [13, 9.4, 0],
+  "lista": "#7a4a24",
+  "barvy": {"podlaha": "#b98a55", "spara": "#966c3e", "stena": "#efe2c6", "pas": "#7a4a24", "pozadi": "#140c06"},
+  "nabytek": [
+    ["ponk", -3.6, -4, 0, {"w": 3}], ["naradiZed", -3.6, -4.63, 0], ["ponk", 0.6, -0.4, 0, {"bez": 1, "w": 3.2}], ["skrin", 2.6, -4.2, 0], ["stul", -3.6, 1.2, 0, {"w": 1.8, "d": 0.9}], ["zidle", -4.1, 2.1, 180], ["zidle", -3.1, 2.1, 180], ["houpaciKun", 3.6, 2, -20], ["bedna", 5.6, 3, 0], ["pytle", -5.6, -0.8, 90, {"hex": "#d9b98a", "barvy": ["#7a4a24"]}], ["zebrik", 6.1, -0.4, -90], ["pult", 4.6, -2, 0, {"w": 2.2, "hex": "#7a4a24", "hex2": "#e0b070"}], ["regal", 4.7, -4.35, 0, {"w": 2, "veci": "krabice", "hex": "#8a5a34", "n": 4}], ["lampa", 0.6, -0.4, 0], ["lampa", -3.6, 1.2, 0], ["zarivka", -2, -2.2, 0, {"w": 3}], ["krabice", -5.5, 3.5, 14]
+  ],
+  "napisy": [["DŘEVO JE TEPLÉ SLOVO", 0.6, 2.85, -4.66, 3.4, 0.42, "#7a4a24", "#ffe9c4"], ["PRSTY POČÍTÁME\nRÁNO I VEČER", 6.46, 2.5, 2.2, 2.6, 0.7, "#fffaf0", "#7a4a24", -90]],
+  "lide": [
+    {"id": "suk", "jmeno": "Truhlář Suk", "hlas": 108, "x": 0.6, "z": -1.35, "u": 180, "obleceni": {"vrch": "#8a5a34", "vlasy": "#c9c1b4", "vous": "plnovous", "doplnky": ["zastera"]}, "hlasky": ["Suk v dřevě je jako piha. Bez něj je to nuda.", "Hoblinka je dopis od stromu.", "Tahle židle unese dědu i s historkami."]},
+    {"id": "pilinka", "jmeno": "Učednice Pilinka", "hlas": 265, "x": -3.6, "z": -3, "u": 180, "obleceni": {"vrch": "#e0a35a", "vlasy": "#a8552a", "strih": "culik", "doplnky": ["brylky"]}, "hlasky": ["Brousím od rána. Prkno je tenčí, já moudřejší.", "Mistr říká „od oka“. Metr přitom schovává v kapse."]}
+  ],
+  "pozdrav": ["Vítejte v TRUHLÁRNĚ. Piliny z bot si můžete nechat.", "Dobrý den! Sednout si můžete na všechno, co už má čtyři nohy."],
+  "noc": "Dřevo v noci praská. Roste mu odvaha.",
+  "reci": [
+    [["suk", "Pilinko, kolik má stůl noh?"], ["pilinka", "Zatím tři a plán."]],
+    [["pilinka", "Mistře, uřízla jsem to dvakrát a pořád je to krátké!"], ["suk", "Klasika."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": 0.6, "z": 0.55, "r": 1, "text": "Zatlouct kolíky", "kdo": "suk", "komentare": ["Kolíky se rozutekly. Kladivo se směje.", "Drží. Když se na to nesedá.", "Pěkná rána! Suk uznale pokýval.", "Mistrovská ruka! Učňák máte prominutý."], "popis": {"hra": "rytmus", "nadpis": "Kolíky do stolu", "barva": "#dcb888", "odmena": [4, 9, 15], "jak": "Bílý kruh se stahuje ke kolíku. Klepni palicí přesně, když se ho dotkne.", "data": {"opakovani": 12, "prahy": [0.35, 0.6, 0.82], "konec": "Body: {kolik} z {z}. Stůl stojí na všech čtyřech.", "super": ["ŤUK!", "SEDÍ!", "JAK VROSTLÝ!", "TO JE FACH!"], "dobre": "Dobrý", "vedle": "Do pilin"}}, "w": 1.6},
+    {"co": "drobnost", "x": -2.4, "z": -2.9, "r": 0.8, "text": "Brousit prkno", "zvuk": "svist", "vety": ["Šš, šš, šš. Prkno se leskne, dlaň taky.", "Suk se nedá zbrousit. Truhlář Suk taky ne.", "Z prkna je zrcadlo. Skoro. Vidíš v něm les."], "kdo": "pilinka", "w": 1.2},
+    {"co": "drobnost", "x": 3.6, "z": 3, "r": 0.7, "text": "Zhoupnout koníka", "zvuk": "svist", "vety": ["Hyjé! Ještě schne, ale jede.", "Koník se jmenuje Dub. Rodiče mají smysl pro humor.", "Zavrzal radostí. To se u nových koní cení."]},
+    {"co": "drobnost", "x": -3.6, "z": 0.35, "r": 0.7, "text": "Zakývat stolem", "zvuk": "tuk", "vety": ["Nekýve se. Mistr Suk si oddechl.", "Kýve se. Pod nohu přišel složený účet.", "Stůl drží, jen podlaha je křivá. To se stává."], "w": 1.2},
+    {"co": "rozhovor", "x": 4.6, "z": -0.9, "r": 0.8, "text": "Zeptat se truhláře", "kdo": "suk", "uvod": ["Copak by to mělo být?"], "konec": "Tak zase někdy", "otazky": [["Stůl pro osm lidí", "Pro osm hodných, nebo pro osm hladových? To je jiné dřevo."], ["Opravíte židli?", "Opravím. Ale řekněte mi, kdo se na ní houpal."], ["Proč je dům celý ze dřeva?", "Protože z kamene by mi tesař vynadal."]]}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "popis": "BETONÁRNA: velín a laboratoř. Jméno, vnitřek a lidé jsou vymyšlení.",
+  "jmeno": "BETONÁRNA",
+  "dvere": {"x": -992.82, "z": 398.75, "u": 0.02},
+  "rozmer": [12.5, 9, 0],
+  "lista": "#33407a",
+  "barvy": {"podlaha": "#a5a29b", "spara": "#85827b", "stena": "#efede4", "pas": "#33407a", "pozadi": "#0c0e16"},
+  "nabytek": [
+    ["pult", -3, -2, 0, {"w": 3.4, "hex": "#33407a", "hex2": "#d5d2c8"}], ["pocitac", -3.8, -2, 0, {"y": 0.98}], ["pocitac", -2.4, -2, 0, {"y": 0.98}], ["obraz", -3, -4.45, 0], ["ponk", 2.4, -3.9, 0, {"bez": 1, "w": 3}], ["vaha", 5, -3.7, 0], ["kostkyBeton", 2, 1, 0], ["pytle", 5.2, 1, 90, {"hex": "#d5d3cc", "barvy": ["#33407a"]}], ["sud", -5.6, -3.8, 0], ["stul", -3.4, 1.6, 0, {"w": 1.8, "d": 0.9}], ["zidle", -3.9, 2.45, 180], ["zidle", -2.9, 2.45, 180], ["vesak", 5.4, 3.6, 0], ["kytka", -5.6, 3.6, 0, {"v": 1.1}], ["zarivka", -2.8, -0.4, 0, {"w": 3.2}], ["zarivka", 2.8, -0.4, 0, {"w": 3.2}]
+  ],
+  "napisy": [["TUHNE S LÁSKOU", 1.6, 2.85, -4.46, 3, 0.46, "#33407a", "#ffffff"], ["CO SE NALIJE,\nTO SE UŽ NEODLIJE", -6.21, 2.55, 1, 2.8, 0.7, "#fffaf0", "#33407a", 90]],
+  "lide": [
+    {"id": "cementova", "jmeno": "Operátorka Cementová", "hlas": 230, "x": -3, "z": -2.9, "u": 180, "obleceni": {"vrch": "#33407a", "vlasy": "#a8652f", "strih": "culik", "pokryvka": "prilba", "barva2": "#e8c23f"}, "hlasky": ["Míchačka se točí, svět taky. Obojí doleva.", "Kdo zapomene vodu, má prach. Kdo písek, má polívku.", "Dovezu, naliju, uhladím. Buchty ne."]},
+    {"id": "kostkar", "jmeno": "Laborant Kostka", "hlas": 118, "x": 2.4, "z": -2.9, "u": 180, "obleceni": {"vrch": "#f0eee6", "vlasy": "#6a5a4a", "doplnky": ["brylky"]}, "hlasky": ["Každou kostku zmáčknu. Některá zmáčkne mě.", "Beton zraje osmadvacet dní. Já už čtyřicet let."]}
+  ],
+  "pozdrav": ["Dobrý den! Kam to má téct?", "Vítejte v betonárně. Neopírat se, mohlo by to zatuhnout."],
+  "noc": "Míchačka stojí. Ticho je tvrdé.",
+  "reci": [
+    [["cementova", "Kolik to vydrželo?"], ["kostkar", "Víc než moje trpělivost."]],
+    [["kostkar", "Kdo nechal v betonu botu?"], ["cementova", "Ptej se, komu chybí."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": -2.4, "z": -0.85, "r": 0.9, "text": "Hlídat míchačku", "kdo": "cementova", "komentare": ["Zatuhlo to v bubnu. Máme novou sochu.", "Trochu řídké. Na bazén pro vrabce.", "Pěkná směs! Chodník bude rovný.", "Dokonalý beton! I most by záviděl."], "popis": {"hra": "teplota", "nadpis": "Voda do betonu", "barva": "#c5c5bd", "odmena": [5, 10, 16], "jak": "Drž prst a voda teče, pusť a přestane. Udržuj hustotu v zeleném poli.", "data": {"cas": 13, "prahy": [0.35, 0.55, 0.74], "konec": "Hustota seděla na {kolik} %. Může se lít!", "faze": [{"jmeno": "Základy", "stred": 0.4, "sirka": 0.2, "rada": "Základy chtějí hustší."}, {"jmeno": "Chodník", "stred": 0.58, "sirka": 0.19, "rada": "Chodník o něco řidší."}, {"jmeno": "Potěr", "stred": 0.76, "sirka": 0.18, "rada": "Potěr musí téct jako med!"}]}}, "w": 1.4},
+    {"co": "drobnost", "x": 2, "z": 2.1, "r": 0.7, "text": "Zvednout zkušební kostku", "zvuk": "tuk", "vety": ["Uf. Kostka vyhrála.", "Na kostce je datum a otisk palce. Navěky.", "Kostka se kutálí. Šest! Laborant tleská."], "kdo": "kostkar"},
+    {"co": "drobnost", "x": 3.4, "z": -2.6, "r": 0.7, "text": "Obtisknout palec", "zvuk": "tuk", "vety": ["Čerstvý beton a tvůj palec. Za sto let muzeum.", "Vedle je otisk kočky. A další. Pak odešla.", "Nejde to ven! Aha, jde."]},
+    {"co": "rozhovor", "x": -4.3, "z": -0.85, "r": 0.6, "text": "Zeptat se na beton", "kdo": "cementova", "uvod": ["Kolik kubíků?"], "konec": "Tak zase někdy", "otazky": [["Jeden na chodník", "To bude rovný chodník. První ve městě."], ["Jak dlouho to schne?", "Neschne, zraje. Jako sýr, jen tvrději."], ["Umíte barevný?", "Umíme šedý, tmavě šedý a svátečně šedý."]]}
+  ]
+}
