@@ -5,6 +5,7 @@ import { plast, STENA } from './budovy.mjs';
 import { BEZ, rysovac } from './pruceli.mjs';
 import { plochaSeZnamenkem } from './tvary.mjs';
 import { TUNELY, otvory } from './tunely.mjs';
+import { zapisDvere } from './vchody.mjs';
 
 const b = (h) => B.odstin(h, 0), ccw = (o) => (plochaSeZnamenkem(o) < 0 ? [...o].reverse() : o);
 const BILA = '#efece2', DREVO = '#3a2a20', CERVENA = '#7a2f2a', ZLUTA = '#e9bd62', KREM = '#f1ead0', PLECH = '#a5493f', TASKY = '#96594a';
@@ -94,6 +95,7 @@ export function postavDvur(zem, ven, napisy) {
   ctyr([...F.bod(hl, k0 - 0.1), zs(0, k0) - 0.03, 0, 0], [...F.bod(hl, k1 + 0.1), zs(0, k1) - 0.03, 0, 0], [...F.bod(PUL - 0.1, k1 + 0.1), zs(0, k1) - 0.03, 0, 0], [...F.bod(PUL - 0.1, k0 - 0.1), zs(0, k0) - 0.03, 0, 0], '#4a372a');
   for (let i = 0; i < 5; i++) for (let j = 0; j < 6; j++) vzadu.R.kvadr(0.03 + i * 0.36, 0.03 + (i + 1) * 0.36, j * 0.55, (j + 1) * 0.55, 0.07 + ((i * 7 + j * 5) % 4) * 0.035, ['#2f5a2c', '#3f7036', '#4c7f3a'][(i * 2 + j) % 3], 0);
   vzadu.R.kvadr(2.3, 3.5, 0, 2.2, 0.05, '#4e2f1c'); vzadu.R.kvadr(2.4, 3.4, 0.02, 2.1, 0.08, '#80502c'); for (const z of [0.25, 1.2]) vzadu.R.kvadr(2.55, 3.25, z, z + 0.7, 0.1, '#6b4022'); vzadu.R.kvadr(3.24, 3.32, 0.98, 1.1, 0.15, '#d8b45a');
+  zapisDvere('bar', vzadu.R, 2.9, 1, 2.1, vzadu.n);
   napis(vzadu.R, vzadu.n, 'BAR', 0.95, 2.2, 0.24, 0.62, '#f3e8cf', '#1c1f1e');
   blok(ctverec(F, hl - 0.3, hl - 0.18, k0, k1), zk + 3.3, zk + 3.4, '#c07a45');
   for (const s of [k0 + 1.7, k0 + 3.3]) {

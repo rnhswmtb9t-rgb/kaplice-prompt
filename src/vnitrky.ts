@@ -84,7 +84,7 @@ export class Vnitrky {
     this.kolo = new UpravaKola(this.pamet, s.jizda); this.svet = { hry: this.hry, pamet: this.pamet, venku: { linka: { zastavky: () => this.linka.zastavky, zacni: (z) => this.pres(() => { this.venHned(); this.linka.zacni(z); }) }, kreslic, kolo: this.kolo, lak: new Lak(this.pamet, s.jizda), album: s.nastroje.fotak.album, oblec: (k, v) => this.holic().oblec(k, v), zakazky: this.zakazky, mise: s.mise, vyhled: (v) => { this.vyhled = v; $('skok').hidden = true; this.s.ui.schovejBublinu(); s.kamera.uhel = v.uhel; this.sklonVyhledu = -0.12; this.zblizka = 58; } }, h, ui, postava, prusvih, rozhovor: s.mise.rozhovor, nakup: this.nakup, zvuky, vibruj, hodina: () => s.obloha.hodina, nastavHodinu: (q) => { s.obloha.hodina = q; }, prejdi: (kam, mezitim) => this.pres(() => { mezitim?.(); this.vejdiHned(kam); }), povidej: (id, n) => this.povidej(id, n), obrazek, obrazekTvaru, bublina: (n, text, cas) => { this.ticho = (cas ?? 3) + 4; ui.bublina(text, n.f.kde, cas); }, volno: (x, z) => this.jeVMistnosti(x, z) && s.fyzika.jeVolno(x, PATRO + 0.05, z), sipky: () => this.sipky(), holic: () => this.holic() };
     // Rohožka před dveřmi, aby bylo vidět, kudy se chodí dovnitř
     this.rohozky = dil(slep(...DVERE.map((d) => { const m = new THREE.Matrix4().makeRotationY(d.u).setPosition(d.x, s.mapa.vyska(d.x, d.z) + 0.06 + ((d as { plus?: number }).plus ?? 0), d.z); return slep(barva(new THREE.BoxGeometry(1.7, 0.05, 1), '#c9501f'), barva(new THREE.BoxGeometry(1.46, 0.06, 0.76), '#f0c545'), ...[-0.42, 0, 0.42].map((x) => barva(new THREE.CylinderGeometry(0.17, 0.17, 0.065, 3).rotateY(0).translate(x, 0, 0), '#c9501f'))).applyMatrix4(m); }))); this.rohozky.castShadow = false; s.scena.add(this.rohozky);
-    this.vchody = new Vchody(DVERE, s.mapa, s.fyzika); s.scena.add(this.vchody.skupina);
+    this.vchody = new Vchody(DVERE); s.scena.add(this.vchody.skupina);
     const tl = $('dvere-tl'); tl.addEventListener('pointerdown', (e) => { e.preventDefault(); this.stisk(); }); $('vstat-tl').addEventListener('pointerdown', (e) => { e.preventDefault(); if (!ui.otevreno) this.uvnitr?.akce?.()?.vedlejsi.udelej(); });
     $('regal-zavri').onclick = () => this.uvnitr?.zavri();
   }
@@ -122,7 +122,7 @@ export class Vnitrky {
 
   // Venku: když je hráč pěšky u dveří, nabídne se vstup.
   obnovVenku(hraje: boolean, dt: number) {
-    this.vchody.obnov(dt, this.s.kamera.oko, hraje, !this.s.mise.bezi);
+    this.vchody.obnov(hraje, !this.s.mise.bezi);
     this.zakazky.obnov(dt, hraje && !this.s.ui.otevreno && !this.prechod);
     const { h, jizda, ui } = this.s, k = h.poloha; this.pobliz = hraje && !jizda.aktivni && !ui.otevreno ? DVERE.find((d) => Math.hypot(d.x - k.x, d.z - k.z) < 1.9 && k.y < PATRO / 2) ?? null : null;
     this.tlacitko('dvere-tl', this.pobliz && T.vejit.replace('{kam}', this.pobliz.jmeno)); if (this.pobliz) $('mluv').hidden = $('nasednout').hidden = true;

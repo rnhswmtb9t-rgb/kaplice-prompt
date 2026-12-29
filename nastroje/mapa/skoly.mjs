@@ -4,6 +4,7 @@ import * as B from './barvy.mjs';
 import { plast, STENA } from './budovy.mjs';
 import { BEZ, DROB, ozdob, STRED, rysovac } from './pruceli.mjs';
 import { plochaSeZnamenkem } from './tvary.mjs';
+import { zapisDvere } from './vchody.mjs';
 
 const b = (h) => B.odstin(h, 0);
 const smer = (P, Q) => { const L = Math.hypot(Q[0] - P[0], Q[1] - P[1]), u = [(Q[0] - P[0]) / L, (Q[1] - P[1]) / L]; return { L, u, n: [u[1], -u[0]] }; };
@@ -62,6 +63,7 @@ function stenaBudovy(w, nula, ven, napisy, d) {
   for (const [body, hex, o = 0.05] of w.tvary ?? []) R.obrys(body, o, hex, body.reduce((a, p) => [a[0] + p[0] / body.length, a[1] + p[1] / body.length], [0, 0]));
   for (const r of w.rastr ?? []) rastr(R, r, { ...styl, ...r.styl });
   ozdob(R, L, { dvere: '#2b3036', ramVylohy: '#2b3036', ...d, ...w, styl }, n, napisy);
+  if (w.vchod) { const [s, sirka, v, z = 0] = w.vchod; zapisDvere('steny', R, s, sirka, v, n, [], { z }); }      // [střed, šířka, výška, práh] dveří, které jsou součástí prosklené stěny
   for (const x of w.balkony ?? []) balkon(R, ...x);
   for (const x of w.strisky ?? []) striska(R, x);
   if (w.schodiste) schodiste(R, w.schodiste);

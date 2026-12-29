@@ -3,6 +3,7 @@ import * as B from './barvy.mjs';
 import { plast, STENA } from './budovy.mjs';
 import { BEZ, rysovac } from './pruceli.mjs';
 import { orizni, plochaSeZnamenkem } from './tvary.mjs';
+import { zapisDvere } from './vchody.mjs';
 
 const b = (h) => B.odstin(h, 0);
 const napis = (napisy, R, n, t, s, z, o, v, barva, p = null) => { const q = R.bod(s, z, o); napisy.push({ t, x: +q[0].toFixed(2), y: +q[1].toFixed(2), z: +q[2].toFixed(2), u: +Math.atan2(n[1], n[0]).toFixed(3), v, b: barva, p }); };
@@ -71,6 +72,7 @@ export function postavKulturak(dum, knihovna, zem, ven, napisy) {
   // Hlavní vchod: dřevěný rám, černé prosklené dveře a nápis
   R.kvadr(S(10.95), S(10.35), 0, 3.25, 0.5, DREVO); R.kvadr(S(5.35), S(4.75), 0, 3.25, 0.5, DREVO); R.kvadr(S(10.95), S(4.75), 2.8, 3.3, 0.5, DREVO); R.ctyr(R.bod(S(10.35), 2.8, 0), R.bod(S(5.35), 2.8, 0), R.bod(S(5.35), 2.8, 0.5), R.bod(S(10.35), 2.8, 0.5), b('#4a3325'));
   R.kvadr(S(10.35), S(5.35), 0, 2.8, 0.08, TMAVE); for (let i = 0; i < 4; i++) R.sklo(S(9.72) + i * 1.24, 0.1, 1.12, 2.02, 0.1, TMAVE, 2);
+  zapisDvere('kulturak', R, S(7.85), 5, 2.2, VEN);
   napis(napisy, R, VEN, 'KULTURNÍ DŮM', S(7.85), 2.48, 0.12, 0.62, '#f4f4f0');
   // Vchod do knihovny v koutě
   R.kvadr(S(19.4), S(16.7), 0, 2.75, 0.9, DREVO); R.kvadr(S(19.4), S(16.55), 2.7, 2.86, 1.05, '#4a3325'); R.kvadr(S(17.95), S(16.95), 0.02, 2.15, 0.94, TMAVE); R.sklo(S(17.45), 0.1, 0.86, 1.98, 0.96, TMAVE, 2);

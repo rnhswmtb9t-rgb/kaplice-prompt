@@ -1,6 +1,6 @@
 {
   "popis": "Služebna v Omlenické, kancelář strážníka Klimeše. Vnitřek, lidé i ztráty jsou vymyšlené.",
-  "jmeno": "Policie", "dvere": { "x": -768.54, "z": 347.98, "u": -2.65 }, "rozmer": [15, 10, 4.6], "lista": "#2f4a78",
+  "jmeno": "Policie", "dvere": { "x": -767.81, "z": 347.56, "u": -2.65 }, "rozmer": [15, 10, 4.6], "lista": "#2f4a78",
   "barvy": { "podlaha": "#c9cfd3", "spara": "#9aa3a9", "stena": "#eef1f0", "pas": "#4a6fae", "pozadi": "#1d2636" },
   "nabytek": [
     ["mriz", -5.72, -1.6, 0, { "w": 3.5 }], ["mriz", -3.95, -3.3, 90, { "w": 3.3 }], ["palanda", -6.95, -3.6, 0], ["kos", -4.45, -4.5, 0],

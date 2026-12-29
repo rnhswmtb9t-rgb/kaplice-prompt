@@ -1,8 +1,8 @@
 {
   "popis": "POJIŠŤOVNA na náměstí, č. p. 207. Vnitřek je vymyšlený, pojistky taky.",
   "jmeno": "POJIŠŤOVNA",
-  "dvere": {"x": 10.6, "z": 23.6, "u": 0.1},
-  "posun": [3, 10],
+  "dvere": {"x": 15.84, "z": 22.6, "u": 0.094},
+  "posun": [-2.24, 11],
   "rozmer": [10.5, 8.2, 1.6],
   "lista": "#6a4a8a",
   "barvy": {"podlaha": "#b9b0a0", "spara": "#968d7e", "stena": "#f4f0e8", "pas": "#8a78a8", "pozadi": "#17121e"},

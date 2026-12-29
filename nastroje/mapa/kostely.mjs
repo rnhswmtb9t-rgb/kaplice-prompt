@@ -3,6 +3,7 @@ import * as B from './barvy.mjs';
 import { hranol, plast, STENA } from './budovy.mjs';
 import { BEZ, rysovac } from './pruceli.mjs';
 import { plochaSeZnamenkem } from './tvary.mjs';
+import { zapisDvere } from './vchody.mjs';
 
 const b = (h) => B.odstin(h, 0), SKLO = '#33424d', MEDENKA = '#93a28a', CIHLA = '#b4583c', TMAVA_CIHLA = '#94503c';
 export const ID_KOSTELY = [116178525, 391134175, 116178134, 1029390007, 116179427, 116179194, 116177979, 391134160];
@@ -51,6 +52,7 @@ function petrPavel(zem, ven, hodiny) {
   stavba([P(9.5, -4.6), P(16.4, -4.6), P(16.4, 1.4), P(9.5, 1.4)], [0.9, 0.9, 0, 0.9], { nula, okap: 4.2, zed: ZED, strecha: CIHLA }, ven);
   // Vchod do jižní předsíně: kamenný lem a dřevěná vrata
   const PR = stena(P(9.5, -4.6), P(16.4, -4.6), nula, ven), c0 = PR.L / 2; PR.obrys([[c0 - 1.05, 0], [c0 + 1.05, 0], [c0 + 1.05, 1.9], [c0 + 0.7, 2.5], [c0, 2.95], [c0 - 0.7, 2.5], [c0 - 1.05, 1.9]], 0.05, '#cfc6b2'); PR.obrys([[c0 - 0.82, 0], [c0 + 0.82, 0], [c0 + 0.82, 1.8], [c0 + 0.55, 2.32], [c0, 2.68], [c0 - 0.55, 2.32], [c0 - 0.82, 1.8]], 0.09, '#5e4132');
+  zapisDvere('kostel', PR, c0, 1.64, 2.68, PR.n, [], { obrys: [[-0.82, 0], [-0.82, 1.8], [-0.55, 2.32], [0, 2.68], [0.55, 2.32], [0.82, 1.8], [0.82, 0]] });
   for (const s of [-0.42, 0.42]) PR.kvadr(c0 + s - 0.3, c0 + s + 0.3, 0.15, 1.7, 0.12, '#6f4e3a'); PR.kvadr(c0 - 0.02, c0 + 0.02, 0, 2.6, 0.13, '#2f1c14'); PR.kvadr(c0 + 0.08, c0 + 0.14, 1, 1.2, 0.17, '#b9984a');
   stavba([P(20.8, 12), P(29.2, 12), P(29.2, 16.6), P(20.8, 16.6)], [0, 0, 0.75, 0], { nula, okap: 4, zed: ZED, strecha: TMAVA_CIHLA }, ven);
   stavba([P(18.2, 12), P(20.8, 12), P(20.8, 15.8), P(18.2, 15.8)], [0, 0.8, 0.8, 0.8], { nula, okap: 2.8, zed: ZED, strecha: TMAVA_CIHLA, presah: 0.2 }, ven);
@@ -134,7 +136,7 @@ function truhlarna(ven, napisy) {
   for (const s of [3.6, 6.8, 8.8, 11]) F.sklo(s, 0.3, 0.95, 0.85, 0.14, RAM);
   // Bílá přístavba s vraty a červenou stříškou
   stavba([P(14, -3.2), P(L, -3.2), P(L, 0.2), P(14, 0.2)], [0.3, 0, 0, 0], { nula, okap: 2.8, zed: BI, strecha: '#8c3f3c', pata: -11, presah: 0.3 }, ven);
-  const G = stena(P(14, -3.2), P(L, -3.2), nula, ven); G.kvadr(2.2, 5.6, 0, 2.3, 0.06, '#4a2c20'); for (const s of [3.05, 3.9, 4.75]) G.kvadr(s - 0.03, s + 0.03, 0.05, 2.25, 0.08, '#2f1c14');
+  const G = stena(P(14, -3.2), P(L, -3.2), nula, ven); G.kvadr(2.2, 5.6, 0, 2.3, 0.06, '#4a2c20'); zapisDvere('truhlarna', G, 3.9, 3.4, 2.3, G.n); for (const s of [3.05, 3.9, 4.75]) G.kvadr(s - 0.03, s + 0.03, 0.05, 2.25, 0.08, '#2f1c14');
   for (const [i, od, po, z] of [[1, 3, D - 3, 3.4], [3, 3, D - 3, 1.7]]) { const R = stena(rohy[i], rohy[(i + 1) % 4], nula, ven); R.kvadr(0, R.L, -2, 1, 0.12, BI); for (let s = od; s < po; s += 5) R.okno(s, z, 1.3, 1.1, { oram: '#7a4a2c', ram: RAM }); }
   const q = H.bod(H.L / 2, 11.05, 0.12); napisy.push({ t: 'TRUHLÁRNA', x: +q[0].toFixed(2), y: +q[1].toFixed(2), z: +q[2].toFixed(2), u: +Math.atan2(H.n[1], H.n[0]).toFixed(3), v: 0.95, b: '#e9e6dc', p: null });
   hranol([P(-2.2, 0), P(-0.2, 0), P(-0.2, 0.3), P(-2.2, 0.3)], -10, nula + 1.9, b(BI), ven);      // bílá zídka vedle

@@ -5,7 +5,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import * as B from './mapa/barvy.mjs';
 import { hranol, postavDum } from './mapa/budovy.mjs';
-import { DVERE_PRUCELI, postavNamesti } from './mapa/pruceli.mjs';
+import { postavNamesti } from './mapa/pruceli.mjs';
+import { DVERE_PRUCELI, ulozVchody } from './mapa/vchody.mjs';
 import { ID_KOSTELY, postavKostely } from './mapa/kostely.mjs';
 import { DLAZBA_TERASY, DLAZBA_U_LINECKE, ID_KNIHOVNA, ID_KULTURAK, ID_STRECHY, postavKulturak, postavNastupiste, srovnejTeren, VYSKA_TERASY } from './mapa/mista.mjs';
 import { DLAZBA_PRUJEZDU, postavDvur, vyrizniPrujezdy } from './mapa/dvur.mjs';
@@ -492,6 +493,7 @@ const zac = Buffer.alloc(4); zac.writeUInt32LE(text.length);
 const vse = gzipSync(Buffer.concat([zac, text, ...kusy]), { level: 9 });
 await writeFile(new URL('../data/mesto.mapa', import.meta.url), vse);
 if (process.env.DVERE) await writeFile(process.env.DVERE, JSON.stringify(DVERE_PRUCELI));
+await ulozVchody(new URL('../data/', import.meta.url));
 
 const pocet = (k) => dily.reduce((a, d) => a + (d[k].indexy.length + d[k].stredni.length + d[k].drobne.length) / 3, 0);
 console.log('Domy podle zdroje výšky:', souhrn);

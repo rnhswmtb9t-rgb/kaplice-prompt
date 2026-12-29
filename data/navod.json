@@ -3,12 +3,12 @@
   "tlacitko": "Jak se hraje",
   "kapitoly": [
     { "ikona": "dvere", "nadpis": "Do budov se dá vejít", "body": [
-      "Kam se dá dovnitř, poznáš podle zeleně svítícího rámu kolem dveří a zelené cedulky se jménem.",
+      "Kam se dá dovnitř, poznáš podle bílého obrysu kolem dveří a rohožky před nimi.",
       "Přijď ke dveřím pěšky, postav se na rohožku a klepni na „Vejít“.",
       "Všechna místa, kam se dá vejít, najdeš v mobilu: klepni na Mapa a pak na Místa.",
         "Z auta, kola ani motorky se dovnitř nejezdí. Nejdřív vystup.",
-      "Během mise je zavřeno a rám u dveří zešedne. Misi nejdřív dokonči, nebo ji ukonči: v mobilu otevři Mise a klepni na „Vzdát misi“.",
-      "Kde nic nesvítí, tam se zatím nechodí."
+      "Během mise je zavřeno a obrys dveří skoro zmizí. Misi nejdřív dokonči, nebo ji ukonči: v mobilu otevři Mise a klepni na „Vzdát misi“.",
+      "Dveře bez bílého obrysu se zatím neotevírají."
     ] },
     { "ikona": "chuze", "nadpis": "Chůze a rozhlížení", "body": [
       "Palcem vlevo chodíš, tahem po obrazovce vpravo se rozhlížíš. Dvěma prsty přiblížíš nebo oddálíš.",
