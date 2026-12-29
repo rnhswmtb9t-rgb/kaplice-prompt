@@ -176,10 +176,14 @@ Všechno uvnitř (lidé, nápisy, názvy, činnosti) je vymyšlené, není podle
 - [x] Automatická kvalita má pět stupňů, poslední vypne nové povrchy
 - [x] Jízda autem, na motorce a na kole: houpání na pérách, naklánění, prach, hezčí motorka a kolo (`nastroje/blender/kola.py`)
 - [x] Vnitřky v novém vzhledu: lampy, stíny pod nábytkem, omítka a dlažba (`src/vnitrni.ts`)
-- [ ] Zvířata a drobný život (ptáci, motýli, psi), hezčí květiny, keře a kašna
+- [x] Zvířata a drobný život (ptáci, motýli, psi), hezčí květiny a pouliční věci z Blenderu
+- [ ] Hezčí kašna na náměstí
 - [x] Vnitřky u míst s nápisem: 24 nových (banka, pojišťovna, hodinářství, elektro, počítače, sport, optika, vinotéka, bazar, sedací soupravy, dětské oblečení, opravna, čistírna peří, hospoda s kuželnou, pracovní potřeby, účetní, bistro, rehabilitace, domov pro seniory, školka, obchodní středisko a další)
 - [x] Chybějící provozovny podle OpenStreetMap: pekárna, domácí potřeby, drogerie, burgrárna, trafika, večerka, dvě pizzerie, hospoda U VÁZY, železářství, zverimex, potraviny v Pohorské (`data/provozovny-domy.json`, názvy vymyšlené)
 - [x] Nové minihry: pexeso, burger do nebe, Amálka skáče, dráty, kuželky, drobné na pokladně, míchání barev; spoření v bance, posouvání času v hodinářství, lakování auta a motorky
+- [x] Vnitřky tam, kde byl na domě jen nápis: továrny, dílny, školy, družina, šatny na koupališti a další (23 nových, popsané v `data/mistnosti/`)
+- [x] Další provozovny podle OpenStreetMap: noviny, autodíly, smíšené zboží, penzion, masáže, pizzerie pod strání, nápoje, zahradní centrum (názvy a vnitřky vymyšlené)
+- [x] Další minihry: kontrola na běžícím pásu, jeřáb s drapákem, roznáška na kole, zalévání sazenic
 - [x] Úzké kouty mezi nábytkem se samy zacpou, aby se v nich hráč nezasekl (`src/zatky.ts`)
 - [ ] Průčelí provozoven bez autorovy fotky ověřit (v datech označeno [OVĚŘIT])
 - [ ] 🛑 Nový vzhled: schválení autora

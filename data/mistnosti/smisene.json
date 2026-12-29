@@ -1,0 +1,39 @@
+{
+  "popis": "SMÍŠENÉ ZBOŽÍ na rohu Dlouhé. Místo je z OpenStreetMap, jméno, vnitřek a lidé jsou vymyšlení. [OVĚŘIT]",
+  "jmeno": "SMÍŠENÉ ZBOŽÍ",
+  "dvere": {"x": -35.84, "z": 96.23, "u": -1.46},
+  "rozmer": [9.4, 7.8, 0],
+  "lista": "#8a3a2a",
+  "barvy": {"podlaha": "#b98f5e", "spara": "#96714a", "stena": "#f3ead6", "pas": "#8a3a2a", "pozadi": "#140a07"},
+  "nabytek": [
+    ["pult", 2.4, -1.5, 0, {"w": 2.8, "hex": "#8a5a34", "hex2": "#e2c69a"}], ["vaha", 1.6, -1.5, 0], ["regal", 2.6, -3.55, 0, {"w": 3, "veci": "sklenice", "hex": "#7a4a2c", "n": 4}], ["regal", -1.3, -3.55, 0, {"w": 3, "veci": "krabicky", "hex": "#7a4a2c", "n": 4}], ["regal", -4.35, -0.6, 90, {"w": 2.6, "veci": "ovoce", "hex": "#7a4a2c", "n": 3}], ["bedna", -3.8, 1.6, 8], ["bedna", -3, 2, -12], ["pytle", 3.7, 2.5, -8, {"hex": "#e6dcc6", "barvy": ["#8a3a2a"]}], ["lednice", -3.9, -3.4, 0, {"w": 0.9, "veci": "lahve"}], ["kos", 4.1, 0.6, 0], ["hodiny", 0.6, -3.86, 0, {"y": 2.6}], ["lampa", 2.4, -1.3, 0], ["lampa", -1.6, 0.4, 0]
+  ],
+  "napisy": [["OD ŠPENDLÍKU PO SÝR", -1.3, 2.7, -3.86, 2.8, 0.4, "#8a3a2a", "#fff3df"], ["NA DLUH JEN DO SOBOTY.\nDNES JE NEDĚLE.", 4.66, 2.35, -0.6, 2.5, 0.7, "#fffaf0", "#8a3a2a", -90]],
+  "lide": [
+    {"id": "koloniala", "jmeno": "Paní Koloniálová", "hlas": 222, "x": 2.4, "z": -2.4, "u": 180, "obleceni": {"vrch": "#7a9a6a", "vlasy": "#c9c1b4", "strih": "drdol", "doplnky": ["zastera", "brylky"]}, "hlasky": ["Deset deka? Dala jsem dvanáct. Usmíváte se.", "Mám všechno. A co nemám, to nepotřebujete.", "Rohlíky jsou dnešní. Včerejší byly taky dnešní, jenže včera."]},
+    {"id": "taskova", "jmeno": "Paní Síťovková", "hlas": 242, "x": -1.6, "z": -0.6, "u": 170, "obleceni": {"vrch": "#6a7aa5", "vlasy": "#8a8074", "pokryvka": "baret", "barva2": "#b5524a"}, "hlasky": ["Jen pro mouku jdu. Už hodinu.", "Cukr zdražil, drby jsou pořád zadarmo."], "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den! Co to bude? A co doma?", "Vítejte. Dveře cinkají schválně, ať vím."],
+  "noc": "Smíšené zboží je zavřené. Míchá se.",
+  "reci": [
+    [["taskova", "Slyšela jste to o panu Baronovi?"], ["koloniala", "Ne. Povídejte, zavřu."]],
+    [["koloniala", "Ještě něco?"], ["taskova", "Ještě ten zbytek života. A droždí."]]
+  ],
+  "nabidka": [
+    {"id": "rohlik", "zbozi": "rohlik", "jmeno": "Rohlík KŘUPAN", "cena": 1, "druh": "", "barva": "", "dousek": [], "konec": ""},
+    {"id": "chleba", "zbozi": "chleba", "jmeno": "Chleba PECEN", "cena": 6, "druh": "", "barva": "", "dousek": [], "konec": ""},
+    {"id": "mleko", "zbozi": "mleko", "jmeno": "Mléko BÉÉÉ", "cena": 4, "druh": "", "barva": "", "dousek": [], "konec": ""},
+    {"id": "jablko", "zbozi": "jablko", "jmeno": "Jablko ze zahrady", "cena": 1, "druh": "", "barva": "", "dousek": [], "konec": ""},
+    {"id": "mydlo", "zbozi": "mydlo", "jmeno": "Mýdlo s vůní louky", "cena": 4, "druh": "", "barva": "", "dousek": [], "konec": ""},
+    {"id": "cokolada", "zbozi": "cokolada", "jmeno": "Čokoláda", "cena": 6, "druh": "", "barva": "", "dousek": [], "konec": ""},
+    {"id": "syr", "zbozi": "syr", "jmeno": "Sýr DÍRA", "cena": 7, "druh": "", "barva": "", "dousek": [], "konec": ""}
+  ],
+  "objednat": {"x": 1.4, "z": -0.45, "w": 0.5},
+  "cinnosti": [
+    {"co": "hra", "x": 2.4, "z": -0.5, "r": 0.9, "text": "Vracet drobné u pultu", "kdo": "koloniala", "komentare": ["Kasa pláče. Já s ní.", "Pár lidí odešlo s knoflíkem. Nevadí.", "Šikovné prsty! Zástěru máte tamhle.", "Na halíř! A ty už ani neplatí."], "popis": {"hra": "pokladna", "nadpis": "Drobné u pultu", "barva": "#d9c4a0", "odmena": [5, 10, 16], "jak": "Zákazník zaplatil a čeká drobné. Klepej na mince, až dají přesně tolik, kolik má dostat. Kdo přidá moc, ztratí dvě vteřiny.", "data": {"cas": 60, "prahy": [4, 8, 13], "konec": "Vráceno správně: {kolik}×. Kasa zacinkala.", "zakaznici": ["Paní Síťovková", "Pan Hladový", "Kluk s míčem", "Paní Kůrková", "Pan Tajenka", "Turista Mapička"], "veci": ["Špendlíky v krabičce", "Kvasnice", "Deset deka drbů", "Provázek", "Mýdlo s jelenem", "Okurka ze sudu", "Svíčka na bouřku"], "dobre": ["Sedí to!", "Zaplať pánbůh.", "Děkuju, zlatíčko.", "Na chlup!"], "moc": ["To je moc! Já nejsem banka.", "Tolik ne, to by mě doma podezírali."], "rada": "Skládej drobné tak, aby seděly.", "veta": "{vec} za {cena}. Platím {dal}.", "zpet": "Vzít minci zpátky"}}, "w": 1},
+    {"co": "drobnost", "x": -3.5, "z": -0.6, "r": 0.8, "text": "Přivonět k jablkům", "zvuk": "svist", "vety": ["Voní jako prázdniny u babičky.", "Jedno se koulelo k tobě. Asi osud.", "Paní Koloniálová: „Čichat zdarma, kousat za korunu.“"], "kdo": "koloniala", "w": 1.4, "otoc": 90},
+    {"co": "drobnost", "x": -2.8, "z": 2.9, "r": 0.8, "text": "Podívat se do bedny", "zvuk": "tuk", "vety": ["Brambory. Jedna vypadá jako starosta. Vymyšlený.", "Cibule. Dojetí na počkání.", "Na dně spí kocour. Neprodejný."]},
+    {"co": "drobnost", "x": 3.4, "z": 1.3, "r": 0.8, "text": "Zvednout pytel mouky", "zvuk": "tuk", "vety": ["Zvedl se jen prach. A sebevědomí.", "Pytel vyhrál. Zase.", "Máš bílý nos. Sluší ti."]},
+    {"co": "rozhovor", "x": 3.4, "z": -0.5, "r": 0.6, "text": "Popovídat si přes pult", "kdo": "koloniala", "uvod": ["Máte čas? Já mám do šesti."], "konec": "Tak zase někdy", "otazky": [["Co se u vás prodává nejvíc?", "Rohlíky. A hned po nich moje rady."], ["Máte něco na chuť?", "Mám. Ale nejdřív povězte, čí jste."], ["Jak jde obchod?", "Pomalu, ale nahlas. Slyšíte ten zvonek?"]]}
+  ]
+}

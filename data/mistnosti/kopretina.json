@@ -1,0 +1,37 @@
+{
+  "popis": "ZAHRADNÍ CENTRUM KOPRETINA na jihu města. Místo je z OpenStreetMap, jméno, vnitřek a lidé jsou vymyšlení. [OVĚŘIT]",
+  "jmeno": "KOPRETINA",
+  "dvere": {"x": 1071.74, "z": 880.94, "u": 2.14},
+  "rozmer": [15, 11, 0],
+  "lista": "#3f8a4a",
+  "barvy": {"podlaha": "#c4bfae", "spara": "#a29d8c", "stena": "#e8f2ea", "pas": "#8fc08a", "pozadi": "#0c140d"},
+  "nabytek": [
+    ["sazenice", -5, -2.4, 0, {"w": 2.6}], ["sazenice", -5, 0, 0, {"w": 2.6, "barvy": ["#fffaf0", "#f0c23a", "#fffaf0", "#e8a0c0"]}], ["sazenice", -1.2, -2.4, 0, {"w": 2.6, "barvy": ["#7a5fc0", "#c85a9a", "#4f7fd0", "#fffaf0"]}], ["sazenice", -1.2, 0, 0, {"w": 2.6, "barvy": ["#e8543a", "#e8862e", "#f0c23a"]}], ["zahon", -5.8, 3.6, 0, {"w": 2.2}], ["kytka", -7, -4.8, 0, {"v": 1.5}], ["kytka", -5.6, -4.9, 0, {"v": 1.2}], ["kytka", 7, 4.8, 0, {"v": 1.4}], ["kytka", 2.2, -4.9, 0, {"v": 1.3}], ["konve", 3.6, 3.9, 0], ["pult", 5, -2.2, 0, {"w": 2.8, "hex": "#3f8a4a", "hex2": "#e8d3a8"}], ["regal", 5.2, -5.15, 0, {"w": 3, "veci": "krabicky", "hex": "#7a5a3a", "n": 4}], ["pytle", 5.9, 1.6, -90, {"hex": "#7a5a3a", "barvy": ["#8fc08a"]}], ["pytle", 5.9, 3.3, -90, {"hex": "#e6dcc6", "barvy": ["#3f8a4a"]}], ["okno", -3.4, -5.46, 0, {"y": 2, "w": 3}], ["okno", -0.2, -5.46, 0, {"y": 2, "w": 2.6}], ["okno", -7.46, -2.4, 90, {"y": 2, "w": 3}], ["okno", -7.46, 1.2, 90, {"y": 2, "w": 3}], ["bedna", 2.2, 3.9, 12], ["lampion", -3, 1.6, 0, {"hex": "#f0d060"}], ["lampion", 1.2, -2, 0, {"hex": "#8fd08a"}], ["zarivka", -3, -1.2, 0, {"w": 3.8}], ["zarivka", 4.6, -0.4, 0, {"w": 3}]
+  ],
+  "napisy": [["ZAHRADNÍ CENTRUM KOPRETINA", 5.2, 3, -5.46, 4.2, 0.42, "#3f8a4a", "#ffffff"], ["MLUVTE NA KYTKY.\nNEODMLOUVAJÍ.", 7.46, 2.5, -0.2, 2.6, 0.7, "#fffaf0", "#3f8a4a", -90]],
+  "lide": [
+    {"id": "kopretova", "jmeno": "Paní Kopretová", "hlas": 232, "x": 5, "z": -3.1, "u": 180, "obleceni": {"vrch": "#3f8a4a", "vlasy": "#c9a45a", "strih": "drdol", "pokryvka": "slamak", "doplnky": ["zastera"]}, "hlasky": ["Zalít, promluvit, pohladit. Platí i na manžela.", "Tahle kvete celé léto. Když se neurazí.", "Hlína pod nehty je vizitka."]},
+    {"id": "okurkovy", "jmeno": "Pan Okurkový", "hlas": 110, "x": -3.1, "z": -1.2, "u": 90, "obleceni": {"vrch": "#8a6a3a", "vlasy": "#c9c1b4", "vous": "plnovous", "pokryvka": "ksiltovka", "barva2": "#5f8a4a"}, "hlasky": ["Loni mi vyrostla okurka dlouhá jako výmluva.", "Slimák má taky rodinu. Ale proč u mě?"]}
+  ],
+  "pozdrav": ["Dobrý den! Pozor na hadici. A na hrdé růže.", "Vítejte v KOPRETINĚ. Má mě ráda, nemá mě ráda…"],
+  "noc": "Kytky zavřely květy. Zahradní centrum taky.",
+  "reci": [
+    [["okurkovy", "Co na slimáky?"], ["kopretova", "Přesvědčit je, ať jdou k sousedům."]],
+    [["kopretova", "Zaléváte ráno, nebo večer?"], ["okurkovy", "Když neprší. Takže když si vzpomenu."]]
+  ],
+  "nabidka": [
+    {"id": "semKopretina", "zbozi": "semKopretina", "jmeno": "Kopretina (semínko)", "cena": 3, "druh": "", "barva": "", "dousek": [], "konec": ""},
+    {"id": "semSlunecnice", "zbozi": "semSlunecnice", "jmeno": "Slunečnice (semínko)", "cena": 4, "druh": "", "barva": "", "dousek": [], "konec": ""},
+    {"id": "semTulipan", "zbozi": "semTulipan", "jmeno": "Tulipán (cibulka)", "cena": 4, "druh": "", "barva": "", "dousek": [], "konec": ""},
+    {"id": "semKaktus", "zbozi": "semKaktus", "jmeno": "Kaktus (semínko)", "cena": 5, "druh": "", "barva": "", "dousek": [], "konec": ""},
+    {"id": "kvKytice", "zbozi": "kvKytice", "jmeno": "Hotová kytice", "cena": 14, "druh": "", "barva": "", "dousek": [], "konec": ""}
+  ],
+  "objednat": {"x": 4, "z": -1.05, "w": 0.6},
+  "cinnosti": [
+    {"co": "hra", "x": -3.1, "z": 0.9, "r": 1, "text": "Zalévat sazenice", "kdo": "kopretova", "komentare": ["Poušť. Aspoň kaktusy tleskají.", "Pár jich přežilo. Budou o tobě vyprávět.", "Zelená ruka! Tady máte zástěru.", "Džungle! Musíme si prosekat cestu ke kase."], "popis": {"hra": "zalevani", "nadpis": "Žíznivé sazenice", "barva": "#bcd9ae", "odmena": [6, 12, 20], "jak": "Kytky vysychají. Drž prst na té, která má žízeň, a pusť, dokud je voda v zeleném pásmu. V zeleném kytka roste, moc vody jí nesvědčí. Kolik jich vykvete?", "data": {"cas": 60, "prahy": [4, 8, 12], "konec": "Vykvetlo: {kolik}. Včely už volají kamarádkám.", "rada": "Drž prst na žíznivé kytce. Pusť ji včas.", "vykvetla": ["Kvete!", "Nádhera!", "Včela je tu!", "Ta voní!"], "zvadla": "Tahle to vzdala.", "barvy": ["#e8543a", "#f0a030", "#e86aa0", "#8a6fd0", "#fffaf0", "#4f8fd8"]}}, "w": 2.4},
+    {"co": "drobnost", "x": -5.8, "z": 2.6, "r": 0.8, "text": "Přivonět k záhonu", "zvuk": "svist", "vety": ["Hepčí! Pyl děkuje za svezení.", "Voní to jako teta před divadlem.", "Čmelák tě přeletěl a mlčky odpustil."], "kdo": "kopretova", "w": 1.6},
+    {"co": "drobnost", "x": -3.1, "z": -3.5, "r": 0.8, "text": "Popovídat si s kytkou", "zvuk": "tuk", "vety": ["Neodpověděla. Ale přikývla. Nebo průvan.", "Řekl jsi jí o svém dni. Povyrostla o milimetr.", "Kytka zčervenala. Co to slyšela?"]},
+    {"co": "drobnost", "x": 4.9, "z": 2.4, "r": 0.7, "text": "Poplácat pytel hlíny", "zvuk": "tuk", "vety": ["Žuch. Dobrá hlína, drobí se jako buchta.", "Něco se uvnitř pohnulo. Žížala zdraví.", "Pan Okurkový přikývl: „Tahle zpívá.“"], "w": 1.4, "otoc": 90},
+    {"co": "rozhovor", "x": 6, "z": -1.1, "r": 0.7, "text": "Poradit se o zahrádce", "kdo": "kopretova", "uvod": ["Tak co vám nechce růst?"], "konec": "Tak zase někdy", "otazky": [["Uschla mi kytka", "Kdy měla naposled vodu? Aha. Letos?"], ["Co vydrží všechno?", "Kaktus. A plastová tulipánka. Tu nemám."], ["Mám jen parapet", "I parapet je zahrada. Jen se v něm špatně ryje."]]}
+  ]
+}

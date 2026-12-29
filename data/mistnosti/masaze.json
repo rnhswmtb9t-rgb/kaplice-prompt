@@ -1,0 +1,29 @@
+{
+  "popis": "MASÁŽE v Linecké. Místo je z OpenStreetMap, jméno, vnitřek a lidé jsou vymyšlení. [OVĚŘIT]",
+  "jmeno": "MASÁŽE",
+  "dvere": {"x": -207.14, "z": 78.27, "u": 0.79},
+  "rozmer": [9.8, 8, 0],
+  "lista": "#3f7f8a",
+  "barvy": {"podlaha": "#d8c9ae", "spara": "#b9a98c", "stena": "#eef4f1", "pas": "#7fb0ac", "pozadi": "#0a1214"},
+  "nabytek": [
+    ["masaznistul", -2.6, -1.6, 90], ["regal", -3.4, -3.65, 0, {"w": 2.6, "veci": "plechovky", "hex": "#8a6a44", "n": 3}], ["kytka", -4.4, -1.6, 0, {"v": 1.3}], ["pult", 3, -1.6, 0, {"w": 2.4, "hex": "#7fb0ac", "hex2": "#fbfcfc"}], ["regal", 3.2, -3.65, 0, {"w": 2.4, "veci": "krabicky", "hex": "#8a6a44", "n": 3}], ["zinenka", -2.8, 2.2, 0, {"hex": "#7fb0ac"}], ["cekarna", 4.45, 1.9, -90, {"n": 3, "hex": "#7fb0ac"}], ["stolek", -0.8, -3.3, 0, {"r": 0.35}], ["kytka", 4.4, 3.5, 0], ["obraz", -0.6, -3.96, 0, {"w": 1.6, "v": 0.9, "barvy": ["#bfe0e0", "#7fb0ac", "#e8d9b0"]}], ["lampion", -2.6, -1.4, 0, {"hex": "#f0d9a0"}], ["lampion", -0.4, 0.6, 0, {"hex": "#bfe0d0"}], ["lampa", 3, -1.4, 0]
+  ],
+  "napisy": [["MASÁŽE", 3.2, 2.75, -3.96, 2.2, 0.42, "#3f7f8a", "#ffffff"], ["RAMENA DOLŮ.\nTY TAKY.", -4.86, 2.35, 0.8, 2.3, 0.7, "#fffaf0", "#3f7f8a", 90]],
+  "lide": [
+    {"id": "zdenka", "jmeno": "Masérka Uvolněná", "hlas": 225, "x": -2.6, "z": -2.6, "u": 180, "obleceni": {"vrch": "#7fb0ac", "vlasy": "#6a3a24", "strih": "culik", "doplnky": ["zastera"]}, "hlasky": ["Tady máte uzel. A tady celou mašli.", "Dýchejte. Ne tak rychle, svíčky zhasínají.", "Záda si pamatují všechno. I ten gauč ze čtvrtého patra."]},
+    {"id": "ztuhly", "jmeno": "Pan Ztuhlý", "hlas": 108, "x": 4.38, "z": 1.9, "u": -90, "obleceni": {"vrch": "#8a7a6a", "vlasy": "#8a8074", "vous": "knir"}, "hlasky": ["Otočit hlavu? To až po výplatě.", "Prasklo to! Konečně. Doufám, že jsem to byl já."], "sedi": 1}
+  ],
+  "pozdrav": ["Dobrý den. Pomalu, tady se nespěchá.", "Vítejte. Kde vás to táhne? Doufám, že sem."],
+  "noc": "Svíčky zhasly, záda si odpočinula.",
+  "reci": [
+    [["zdenka", "Uvolněte se."], ["ztuhly", "Já jsem uvolněný."], ["zdenka", "Tak pusťte tu židli."]],
+    [["ztuhly", "Bude to bolet?"], ["zdenka", "Jen mě. Do palců."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": -2.6, "z": -0.5, "r": 0.9, "text": "Poklepat ztuhlá záda", "kdo": "zdenka", "komentare": ["Pan Ztuhlý ztuhl ještě víc. Leknutím.", "Jedno rameno kleslo. Druhé si to rozmýšlí.", "Příjemné! Usnul vsedě.", "Zlaté ruce! Pan Ztuhlý tančí. Opatrně."], "popis": {"hra": "rytmus", "nadpis": "Poklepová masáž", "barva": "#bfdcd6", "odmena": [4, 9, 15], "jak": "Kruh se stahuje k bodu na zádech. Poklepej přesně, když se ho dotkne. Pan Ztuhlý má svetr, ale i tak to pomáhá.", "data": {"opakovani": 12, "prahy": [0.35, 0.6, 0.82], "konec": "Uvolněno: {kolik} z {z}. Krk se zase otáčí na obě strany.", "super": ["AAACH!", "TO JE ONO!", "TAM!", "PŘESNĚ!"], "dobre": "Příjemné", "vedle": "Au, vedle"}}, "w": 1.4},
+    {"co": "drobnost", "x": -2.8, "z": 1.1, "r": 0.8, "text": "Protáhnout se na žíněnce", "zvuk": "svist", "vety": ["Něco luplo. Prý to bylo dobré lupnutí.", "Dosáhl jsi na špičky! Skoro. Na kolena.", "Pozice „unavená koza“. Zvládnuta na výbornou."], "kdo": "zdenka", "w": 1.2},
+    {"co": "drobnost", "x": -0.8, "z": -2.5, "r": 0.7, "text": "Přičichnout k olejíčkům", "zvuk": "svist", "vety": ["Levandule. A trochu guláš od vedle.", "Máta. Oči jsou vzhůru, zbytek spí.", "Pomeranč. Tenhle se nepije, i když by chtěl."]},
+    {"co": "drobnost", "x": 3.4, "z": 0.7, "r": 0.6, "text": "Sednout si a mlčet", "zvuk": "tuk", "vety": ["Ticho. Slyšíš svoje vlasy růst.", "Pan Ztuhlý mlčí taky. Je to krásný rozhovor.", "Minuta klidu. V obchodech ji neprodávají."]},
+    {"co": "rozhovor", "x": 3, "z": -0.5, "r": 0.8, "text": "Zeptat se na masáž", "kdo": "zdenka", "uvod": ["Tak povídejte. Krk, záda, nebo nervy?"], "konec": "Tak zase někdy", "otazky": [["Bolí mě záda", "Kolik hodin denně jste na mobilu? Nemusíte odpovídat."], ["Pomůže to?", "Pomůže. A když ne, aspoň si lehnete."], ["Lechtá to?", "Jen na patách. A těm se vyhýbám, kopou."]]}
+  ]
+}

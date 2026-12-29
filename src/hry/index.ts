@@ -16,6 +16,7 @@ import { pas } from './pas';
 import { pexeso } from './pexeso';
 import { pizza } from './pizza';
 import { pokladna } from './pokladna';
+import { roznos } from './roznos';
 import { rytmus } from './rytmus';
 import { ryby } from './ryby';
 import { skokan } from './skokan';
@@ -24,6 +25,7 @@ import { teplota } from './teplota';
 import { trezor } from './trezor';
 import { trideni } from './trideni';
 import { vez } from './vez';
+import { zalevani } from './zalevani';
 import { zrak } from './zrak';
 
-export const HRY: Record<string, Vyrob> = { fotbalek, hledani, jerab, karty, klavir, krajeni, kresleni, kuzelky, kviz, michani, oblekani, obvod, pas, pexeso, pizza, pokladna, rytmus, ryby, skokan, srouby, teplota, trezor, trideni, vez, zrak };
+export const HRY: Record<string, Vyrob> = { fotbalek, hledani, jerab, karty, klavir, krajeni, kresleni, kuzelky, kviz, michani, oblekani, obvod, pas, pexeso, pizza, pokladna, roznos, rytmus, ryby, skokan, srouby, teplota, trezor, trideni, vez, zalevani, zrak };

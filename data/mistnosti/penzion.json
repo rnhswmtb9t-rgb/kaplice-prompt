@@ -1,0 +1,34 @@
+{
+  "popis": "PENZION POD PEŘINOU v Linecké. Místo je z OpenStreetMap, jméno, vnitřek a lidé jsou vymyšlení. [OVĚŘIT]",
+  "jmeno": "PENZION POD PEŘINOU",
+  "dvere": {"x": -117.14, "z": 30.47, "u": -1.39},
+  "rozmer": [12, 9, 0],
+  "lista": "#6b3a4a",
+  "barvy": {"podlaha": "#a9794a", "spara": "#875d36", "stena": "#f3e6d3", "pas": "#6b3a4a", "pozadi": "#120a0d"},
+  "nabytek": [
+    ["postel", -4.6, -3.2, 0, {"w": 1.6, "hex": "#b5524a"}], ["postel", -1.9, -3.2, 0, {"w": 1.0, "hex": "#4f7f9a"}], ["stolek", -3.3, -3.9, 0, {"r": 0.28}], ["okno", -3.3, -4.46, 0], ["skrin", -0.4, -4.05, 0], ["koberec", -3.2, -0.9, 0, {"w": 3.4, "d": 1.6, "hex": "#6b3a4a", "hex2": "#e8c98a"}], ["pult", 3.6, -1.6, 0, {"w": 2.8, "hex": "#6b3a4a", "hex2": "#e2c69a"}], ["regal", 3.8, -4.15, 0, {"w": 2.6, "veci": "knihy", "hex": "#6a4630", "n": 4}], ["hodinyStojaci", 5.4, -3.9, 0], ["stul", 3.4, 2.1, 0, {"w": 1.6, "d": 0.9}], ["zidle", 2.9, 1.3, 0], ["zidle", 3.9, 2.95, 180], ["kreslo", -5, 2.2, 60, {"hex": "#c8a04a"}], ["kytka", -5.4, 3.8, 0, {"v": 1.3}], ["obraz", 1.4, -4.46, 0], ["vesak", 5.4, 3.6, 0], ["bedna", 1.3, -3.9, 0], ["lampa", -3.2, -1.6, 0], ["lampa", 3.4, 2.1, 0], ["lampa", 3.6, -1.4, 0]
+  ],
+  "napisy": [["PENZION POD PEŘINOU", 3.8, 2.82, -4.46, 3.2, 0.42, "#6b3a4a", "#ffe9c4"], ["SNÍDANĚ OD SEDMI.\nCHRÁPÁNÍ DO SEDMI.", -5.96, 2.4, -0.4, 2.6, 0.7, "#fffaf0", "#6b3a4a", 90]],
+  "lide": [
+    {"id": "perinova", "jmeno": "Paní Peřinová", "hlas": 230, "x": 3.6, "z": -2.5, "u": 180, "obleceni": {"vrch": "#6b3a4a", "vlasy": "#c98f4a", "strih": "drdol", "doplnky": ["zastera"]}, "hlasky": ["Pokoj číslo tři má výhled. Pokoj číslo dva má výmluvu.", "Polštáře jsou dva. Jeden na hlavu, druhý na souseda.", "Budíme jemně. Pánví až napotřetí."]},
+    {"id": "nocleznik", "jmeno": "Turista Chrupka", "hlas": 130, "x": -3.3, "z": -1, "u": 20, "obleceni": {"vrch": "#5f8a4a", "vlasy": "#8a5a34", "vous": "strniste", "pokryvka": "ksiltovka", "barva2": "#e0a32f"}, "hlasky": ["Šel jsem na rozhlednu. Došel jsem do postele.", "Mapu mám. Teď ještě tu chuť."], "dal": 1}
+  ],
+  "pozdrav": ["Vítejte pod peřinou! Boty dolů, starosti taky.", "Dobrý den. Klíč, ručník, dobrou noc. Klidně hned."],
+  "noc": "Ticho, prosím. Penzion spí. Nahlas.",
+  "reci": [
+    [["nocleznik", "Kdy je snídaně?"], ["perinova", "Až vstanete."], ["nocleznik", "Tak to bude oběd."]],
+    [["perinova", "Vyspal jste se?"], ["nocleznik", "Ne. Postel je tak pohodlná, že jsem si to užíval."]]
+  ],
+  "nabidka": [
+    {"id": "snidane", "jmeno": "Snídaně do postele", "cena": 7, "druh": "talir", "barva": "#e8c23f", "dousek": ["Vajíčko se na tebe usmálo. Chléb taky, ale tvrději.", "Marmeláda spadla správnou stranou. Zázrak."], "konec": "Snědeno. Čas na spánek.", "barva2": "#c8553d"},
+    {"id": "kakaoP", "jmeno": "Kakao na dobrou noc", "cena": 3, "druh": "hrnek", "barva": "#8a5a34", "dousek": ["Teplé kakao a kousek ticha."], "konec": "Dopito. Víčka těžknou.", "teply": true}
+  ],
+  "objednat": {"x": 2.7, "z": -0.55, "w": 0.6},
+  "cinnosti": [
+    {"co": "hra", "x": -3.2, "z": -1.9, "r": 0.9, "text": "Vypravit turistu na vlak", "kdo": "perinova", "komentare": ["Vlak odjel. Turista odešel zase do peřin.", "Stihl to. V jedné botě, ale stihl.", "Pěkně rychle! Ještě mu zapnout batoh.", "Rekord penzionu! Vlak ještě ani nevyjel."], "popis": {"hra": "oblekani", "nadpis": "Turista zaspal", "barva": "#d6b9a5", "odmena": [4, 9, 15], "jak": "Turista Chrupka zaspal. Klepej na věci ve správném pořadí: ponožka, kalhoty, boty, kabát, kulich, rukavice. Každá chyba stojí dvě vteřiny.", "data": {"rada": "Ponožka, kalhoty, boty, kabát, kulich, rukavice. Vlak nečeká!", "prahy": [22, 13, 8], "konec": "Vypraven za {cas}. Zapomněl jen budík.", "veci": [["ponozka", "Ponožka"], ["kalhoty", "Kalhoty"], ["boty", "Boty"], ["kabat", "Kabát"], ["kulich", "Kulich"], ["rukavice", "Rukavice"]]}}, "w": 1.6},
+    {"co": "drobnost", "x": -4.6, "z": -1.7, "r": 0.7, "text": "Zkusit postel", "zvuk": "svist", "vety": ["Vrz. Peřina tě pohltila. Chvíli trvalo najít cestu ven.", "Měkká jako výmluva v pondělí.", "Pod polštářem je bonbon. A kratičký dopis: „Dobrou.“"], "w": 1},
+    {"co": "drobnost", "x": -1.9, "z": -1.7, "r": 0.6, "text": "Načechrat polštář", "zvuk": "svist", "vety": ["Fíí! Peří všude. I v kávě paní Peřinové.", "Načechráno. Polštář se nadechl.", "Uvnitř chroustá zapomenutý sen."], "kdo": "perinova"},
+    {"co": "kniha", "x": 1.3, "z": -3, "r": 0.8, "text": "Číst knihu hostů", "nadpis": "KNIHA HOSTŮ", "barva": "#6b3a4a", "strany": ["„Spali jsme výborně. Děkujeme za tichou postel a hlučného kohouta.“\nRodina od moře", "„Hledal jsem hory. Našel jsem schody. Taky dobré.“\nTurista Mapička", "„Snídaně vynikající. Vrátím se zítra v sedm. Bydlím naproti.“\nPan Hladový", "„Budík nezazvonil. Pět hvězd.“\nneznámý host"]},
+    {"co": "rozhovor", "x": 4.6, "z": -0.5, "r": 0.8, "text": "Zeptat se na pokoj", "kdo": "perinova", "uvod": ["Pokoj? Jedna noc, dvě, nebo do důchodu?"], "konec": "Tak zase někdy", "otazky": [["Máte něco s výhledem?", "Všechny. Když se vykloníte. Ale nevyklánějte se."], ["Straší tady?", "Jen účet. A ten je hodný."], ["Co je v ceně?", "Peřina, snídaně a dobrá rada. Radu dávám hned: spát."]]}
+  ]
+}

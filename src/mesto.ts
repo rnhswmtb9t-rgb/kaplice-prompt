@@ -7,9 +7,10 @@ import { ocaruj } from './svetlo';
 const CTVRTKY = 40;       // dlaždice do téhle vzdálenosti se kreslí po čtvrtkách, ať se nepočítá i to, co je hráči za zády
 const STREDNI = 280;      // dál se nekreslí balkony, měly by jen pár bodů
 const DETAIL = 130;       // do téhle vzdálenosti se kreslí i chodníky a bílé čáry
+const DETAIL_CTVRTKY = 105;       // totéž, ale měřeno ke čtvrtce dlaždice
 
 interface Ctvrtka { x: number; z: number; sit: THREE.Mesh; od: number; drobne: number; konec: number }
-interface Dlazdice { y: number; x: number; z: number; zaklad: THREE.Mesh; povrch: THREE.Mesh; povrchy: THREE.Mesh[]; ctvrtky: Ctvrtka[]; jemne: [number, number]; hrube: [number, number]; dalka: [number, number]; detail: number; konec: number; celkem: number }
+interface Dlazdice { y: number; x: number; z: number; zaklad: THREE.Mesh; povrch: THREE.Mesh; povrchy: { sit: THREE.Mesh; x: number; z: number; detail: number; konec: number; celkem: number }[]; ctvrtky: Ctvrtka[]; jemne: [number, number]; hrube: [number, number]; dalka: [number, number]; detail: number; konec: number; celkem: number }
 
 export class Mesto {
   drobnosti = 25;   // do téhle vzdálenosti od kraje dlaždice se kreslí i hrany říms, parapetů a prken
@@ -103,12 +104,13 @@ export class Mesto {
     const pov = sit(povrch.body, povrch.barvy, povrch.indexy, naZemi);
     pov.renderOrder = 1; pov.receiveShadow = true;
     // Silnice a chodníky jsou nakrájené po pěti metrech, takže se dají rozdělit na čtvrtky a pořadí vrstev zůstane.
-    const V = povrch.body, W = povrch.indexy, podil: number[][] = [[], [], [], []];
-    for (let i = 0; i < W.length; i += 3) podil[(V[W[i] * 3] + V[W[i + 1] * 3] + V[W[i + 2] * 3] > 0 ? 1 : 0) + (V[W[i] * 3 + 2] + V[W[i + 1] * 3 + 2] + V[W[i + 2] * 3 + 2] > 0 ? 2 : 0)].push(W[i], W[i + 1], W[i + 2]);
-    const povrchy = podil.filter((x) => x.length).map((x) => {
+    // Pořadí ve čtvrtce: chodníky, silnice, čáry. Ve vzdálenější čtvrtce se tak dá nakreslit jen silnice.
+    const V = povrch.body, W = povrch.indexy, podil: number[][] = [[], [], [], []], meze: number[][] = [[], [], [], []];
+    for (let i = 0; i <= W.length; i += 3) { for (const m of [zapis.detail, zapis.konec]) if (i === m) podil.forEach((x, c) => meze[c].push(x.length)); if (i < W.length) podil[(V[W[i] * 3] + V[W[i + 1] * 3] + V[W[i + 2] * 3] > 0 ? 1 : 0) + (V[W[i] * 3 + 2] + V[W[i + 1] * 3 + 2] + V[W[i + 2] * 3 + 2] > 0 ? 2 : 0)].push(W[i], W[i + 1], W[i + 2]); }
+    const povrchy = podil.map((x, c) => ({ x, c })).filter(({ x }) => x.length).map(({ x, c }) => {
       const g = new THREE.BufferGeometry(); for (const [n, a] of Object.entries(pov.geometry.attributes)) g.setAttribute(n, a); g.setIndex(new THREE.BufferAttribute(Uint16Array.from(x), 1));
       const kvadr = new THREE.Box3(), v = new THREE.Vector3(); for (const i of x) kvadr.expandByPoint(v.fromArray(V, i * 3)); g.boundingSphere = kvadr.getBoundingSphere(new THREE.Sphere());
-      const o = new THREE.Mesh(g, naZemi); o.position.copy(pov.position); o.scale.copy(pov.scale); o.updateMatrixWorld(); o.matrixAutoUpdate = false; o.renderOrder = 1; o.receiveShadow = true; o.visible = false; o.userData.ctvrtka = true; this.skupina.add(o); return o;
+      const o = new THREE.Mesh(g, naZemi); o.position.copy(pov.position); o.scale.copy(pov.scale); o.updateMatrixWorld(); o.matrixAutoUpdate = false; o.renderOrder = 1; o.receiveShadow = true; o.visible = false; o.userData.ctvrtka = true; this.skupina.add(o); return { sit: o, x: cx + (c & 1 ? 1 : -1) * h.dilek / 4, z: cz + (c & 2 ? 1 : -1) * h.dilek / 4, detail: meze[c][0], konec: meze[c][1], celkem: x.length };
     });
     let y = 0; for (let i = 1; i < body.length; i += 3) y += body[i] / body.length * 3 / 100;      // průměrná výška země
     this.dlazdice.push({
@@ -135,7 +137,11 @@ export class Mesto {
         const w = Math.hypot(Math.max(0, Math.abs(kam.x - c.x) - pul / 2), Math.max(0, Math.abs(kam.z - c.z) - pul / 2)), od = w < this.drobnosti ? c.od : c.drobne; c.sit.geometry.setDrawRange(od, c.konec - od);
       }
       // Vzdálené silnice jsou ze země schované za domy, kreslí se proto jen při pohledu z kopce.
-      d.povrch.visible = v < Math.min(this.dohled * 0.6, 330 + 14 * Math.max(0, kam.y - d.y)) && d.celkem > 0 && v >= DETAIL; for (const o of d.povrchy) o.visible = v < DETAIL;
+      d.povrch.visible = v < Math.min(this.dohled * 0.6, 330 + 14 * Math.max(0, kam.y - d.y)) && d.celkem > 0 && v >= DETAIL; 
+      for (const c of d.povrchy) {
+        c.sit.visible = v < DETAIL; if (v >= DETAIL) continue; const w = Math.hypot(Math.max(0, Math.abs(kam.x - c.x) - pul / 2), Math.max(0, Math.abs(kam.z - c.z) - pul / 2));
+        if (w < DETAIL_CTVRTKY) c.sit.geometry.setDrawRange(0, c.celkem); else { c.sit.geometry.setDrawRange(c.detail, c.konec - c.detail); c.sit.visible = c.konec > c.detail; }
+      }
       const [od, pocet] = v < this.jemnyTeren ? d.jemne : v < STREDNI ? d.hrube : d.dalka;
       d.zaklad.geometry.setDrawRange(od, pocet);
       d.povrch.geometry.setDrawRange(d.detail, d.konec - d.detail);

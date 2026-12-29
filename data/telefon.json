@@ -104,7 +104,7 @@
     {"jmeno": "ELEKTRO ve žlutém domě", "x": 182.2, "z": 24.6, "d": "mesto", "v": 3},
     {"jmeno": "ŘEMESLNICKÉ POTŘEBY", "x": -53.1, "z": -72.5, "d": "mesto", "v": 3},
     {"jmeno": "TRUHLÁRNA", "x": 359.0, "z": 16.9, "d": "sluzby", "v": 3},
-    {"jmeno": "DÍLNY U BŘÍZ", "x": -976.5, "z": 803.8, "d": "sluzby", "v": 3},
+    {"jmeno": "DÍLNY U BŘÍZ", "x": -977.6, "z": 804.6, "d": "sluzby", "v": 3},
     {"jmeno": "Klubovna SPARŤÁKU", "x": 484.5, "z": 74.2, "d": "sport", "v": 3},
     {"jmeno": "STŘEDNÍ ŠKOLA", "x": 458.5, "z": 424.4, "d": "sluzby", "v": 3},
     {"jmeno": "LÉKÁRNA u školy", "x": -450.7, "z": -37.2, "d": "sluzby", "v": 3},
@@ -114,6 +114,14 @@
     {"jmeno": "PLECHÁRNA", "x": 606.0, "z": 584.8, "d": "sluzby", "v": 3},
     {"jmeno": "KRABIČÁRNA", "x": -496.8, "z": 215.1, "d": "mesto", "v": 3},
     {"jmeno": "KOVOŠROT", "x": -540.8, "z": 69.0, "d": "sluzby", "v": 3},
-    {"jmeno": "CESTÁŘI", "x": 733.4, "z": 663.7, "d": "sluzby", "v": 3}
+    {"jmeno": "CESTÁŘI", "x": 733.4, "z": 663.7, "d": "sluzby", "v": 3},
+    {"jmeno": "PIZZERIE POD STRÁNÍ", "x": -164.1, "z": -154.1, "d": "jidlo", "v": 3},
+    {"jmeno": "SMÍŠENÉ ZBOŽÍ", "x": -33.5, "z": 96.0, "d": "mesto", "v": 3},
+    {"jmeno": "NÁPOJE", "x": -882.0, "z": 981.0, "d": "mesto", "v": 3},
+    {"jmeno": "NOVINY", "x": -681.5, "z": 316.9, "d": "mesto", "v": 3},
+    {"jmeno": "AUTODÍLY", "x": -692.1, "z": 323.5, "d": "mesto", "v": 3},
+    {"jmeno": "PENZION POD PEŘINOU", "x": -114.8, "z": 30.0, "d": "sluzby", "v": 3},
+    {"jmeno": "MASÁŽE", "x": -208.8, "z": 76.6, "d": "sluzby", "v": 3},
+    {"jmeno": "Zahradní centrum KOPRETINA", "x": 1069.7, "z": 882.2, "d": "mesto", "v": 3}
   ]
 }

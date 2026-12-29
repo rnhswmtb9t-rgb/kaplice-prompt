@@ -1,0 +1,39 @@
+{
+  "popis": "NOVINY v Omlenické. Místo je z OpenStreetMap, jméno, vnitřek a lidé jsou vymyšlení. [OVĚŘIT]",
+  "jmeno": "NOVINY",
+  "dvere": {"x": -680.21, "z": 318.92, "u": 0.56},
+  "posun": [-3, 3],
+  "rozmer": [9.6, 8, 0],
+  "lista": "#b5352a",
+  "barvy": {"podlaha": "#c9b99a", "spara": "#a3947a", "stena": "#f4efe2", "pas": "#b5352a", "pozadi": "#140b0a"},
+  "nabytek": [
+    ["pult", 2.6, -1.6, 0, {"w": 2.8, "hex": "#b5352a", "hex2": "#f4e6c8"}], ["regal", 2.8, -3.65, 0, {"w": 3, "veci": "krabicky", "hex": "#8a6040", "n": 4}], ["regal", -1.2, -3.65, 0, {"w": 3, "veci": "knihy", "hex": "#8a6040", "n": 4}], ["novinyStojan", -1.1, 0.2, 20], ["novinyStojan", -3.6, -0.4, -30], ["kolo", 3.3, 2.4, 70, {"hex": "#e0a32f"}], ["krabice", -3.9, -3.3, 8], ["lavice", -4.1, 2, 90, {"w": 1.6}], ["kos", 4.2, 0.9, 0], ["hodiny", 0.8, -3.96, 0, {"y": 2.7}], ["lampa", 2.6, -1.4, 0], ["zarivka", -1.8, -0.4, 0, {"w": 3}]
+  ],
+  "napisy": [["NOVINY · ČASOPISY", -1.2, 2.75, -3.96, 2.8, 0.42, "#b5352a", "#ffffff"], ["DOBRÉ ZPRÁVY\nVLEVO DOLE", -4.76, 2.4, -1.2, 2.5, 0.7, "#fffaf0", "#b5352a", 90]],
+  "lide": [
+    {"id": "titulkova", "jmeno": "Paní Titulková", "hlas": 228, "x": 2.6, "z": -2.5, "u": 180, "obleceni": {"vrch": "#b5352a", "vlasy": "#8a8074", "strih": "mikado", "doplnky": ["brylky"]}, "hlasky": ["Všechno, co se stalo, vím od šesti ráno. Zbytek od půl sedmé.", "Křížovku nedávám. Tu si luštím sama.", "Počasí je na straně osm. Nebo za dveřmi."]},
+    {"id": "krizovkar", "jmeno": "Pan Tajenka", "hlas": 112, "x": -3.3, "z": 1.9, "u": 75, "obleceni": {"vrch": "#5a7a9a", "vlasy": "#c9c1b4", "vous": "knir", "doplnky": ["brylky"]}, "hlasky": ["Řeka na čtyři písmena? Malše má pět. Zase nic.", "Tužkou, zásadně tužkou. Život se gumuje."]}
+  ],
+  "pozdrav": ["Dobrý den! Čerstvé zprávy, ještě teplé.", "Vítejte v NOVINÁCH. Listovat jen čistýma rukama."],
+  "noc": "Noviny spí. Zprávy se dějí i bez nich.",
+  "reci": [
+    [["krizovkar", "Domácí zvíře na tři písmena?"], ["titulkova", "Muž."]],
+    [["titulkova", "Máme nový časopis o zahrádce."], ["krizovkar", "Ten už roste sám."]]
+  ],
+  "nabidka": [
+    {"id": "zvejkacka", "zbozi": "zvejkacka", "jmeno": "Žvýkačka", "cena": 2, "druh": "", "barva": "", "dousek": [], "konec": ""},
+    {"id": "bonbony", "zbozi": "bonbony", "jmeno": "Bonbony", "cena": 4, "druh": "", "barva": "", "dousek": [], "konec": ""},
+    {"id": "cokolada", "zbozi": "cokolada", "jmeno": "Čokoláda", "cena": 6, "druh": "", "barva": "", "dousek": [], "konec": ""},
+    {"id": "voda", "zbozi": "voda", "jmeno": "Voda MOKRÁ", "cena": 2, "druh": "", "barva": "", "dousek": [], "konec": ""},
+    {"id": "pytlikStesti", "zbozi": "pytlikStesti", "jmeno": "Pytlík štěstí", "cena": 12, "druh": "", "barva": "", "dousek": [], "konec": ""},
+    {"id": "slunBryle", "zbozi": "slunBryle", "jmeno": "Brýle FRAJER", "cena": 25, "druh": "", "barva": "", "dousek": [], "konec": ""}
+  ],
+  "objednat": {"x": 1.6, "z": -0.55, "w": 0.6},
+  "cinnosti": [
+    {"co": "hra", "x": 2.6, "z": -0.6, "r": 0.9, "text": "Roznést ranní noviny", "kdo": "titulkova", "komentare": ["Lidi dneska budou číst obaly od mouky.", "Půlka ulice ví, co se děje. Druhá si to vymyslí.", "Pěkná muška! I pes byl spokojený.", "Každá na rohožce! Jste rozený kolportér."], "popis": {"hra": "roznos", "nadpis": "Ranní roznáška", "barva": "#e6c9a5", "odmena": [6, 12, 20], "jak": "Jedeš na kole a červený terč ukazuje, kam noviny dopadnou. Hoď je klepnutím ve chvíli, kdy k terči dojíždí rohožka. Kdo má na dveřích NE, nechce nic.", "data": {"domu": 26, "prahy": [0.4, 0.7, 0.9], "konec": "Doručeno {kolik} z {z}. Ulice si vaří kafe a čte.", "rada": "Klepni těsně předtím, než je rohožka u terče.", "dobre": ["Na rohožce!", "Doručeno!", "Děkujeme!"], "presne": ["DOPROSTŘED!", "JAK POŠTA!", "MISTR ROZNÁŠKY!"], "vedle": ["Do růží!", "Na chodník.", "Vedle!"], "nechce": "Tady nic nechtějí!", "minul": "Tenhle bude bez novin."}}, "w": 1.6},
+    {"co": "kniha", "x": -1.1, "z": 1.1, "r": 0.85, "text": "Prolistovat noviny", "nadpis": "KAPLICKÝ VÝMYSL", "barva": "#b5352a", "strany": ["DNEŠNÍ TITULKY\nKoza na náměstí opět odmítla rozhovor.\nRedakce čeká na vyjádření rohlíku.", "Z REGIONU\nMalše tekla celý týden stejným směrem. Rybáři to vítají.", "POČASÍ\nRáno, potom poledne, večer tma. Místy lidé.", "SPORT\nMíč z hřiště se našel. Hledá se ten, kdo ho kopl.", "INZERCE\nVyměním budík za klid. Zn.: Spěchá to pomalu."]},
+    {"co": "drobnost", "x": -3.6, "z": 0.6, "r": 0.7, "text": "Zatočit stojanem", "zvuk": "svist", "vety": ["Vrr. Zahrádka, auta, vaření, zahrádka.", "Vypadl časopis o pořádku. Ironie.", "Stojan se točí dál. Zprávy taky."]},
+    {"co": "drobnost", "x": -3, "z": 3, "r": 0.8, "text": "Poradit s křížovkou", "zvuk": "tuk", "vety": ["Napsal jsi KOZA. Sedí to všude.", "Tajenka: KDO HLEDÁ, TEN MÁ BRÝLE NA ČELE.", "Pan Tajenka gumuje. Tvoji odpověď i stůl."], "kdo": "krizovkar"},
+    {"co": "rozhovor", "x": 3.6, "z": -0.5, "r": 0.7, "text": "Zeptat se, co je nového", "kdo": "titulkova", "uvod": ["Nového? Kde mám začít?"], "konec": "Tak zase někdy", "otazky": [["Stalo se něco?", "Ještě ne. Ale zítra to bude na titulní straně."], ["Kde jsou dobré zprávy?", "Vlevo dole. Malým písmem, aby se nelekly."], ["Kdo ty noviny píše?", "Já. Kdo jiný by to věděl?"]]}
+  ]
+}

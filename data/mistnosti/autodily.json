@@ -1,0 +1,30 @@
+{
+  "popis": "AUTODÍLY v Omlenické. Místo je z OpenStreetMap, jméno, vnitřek a lidé jsou vymyšlení. [OVĚŘIT]",
+  "jmeno": "AUTODÍLY",
+  "dvere": {"x": -690.82, "z": 325.51, "u": 0.56},
+  "posun": [-5, 3],
+  "rozmer": [10.6, 8.4, 0],
+  "lista": "#2b3a5a",
+  "barvy": {"podlaha": "#9a9c9e", "spara": "#7d8083", "stena": "#eef0f2", "pas": "#2b3a5a", "pozadi": "#0a0e16"},
+  "nabytek": [
+    ["pult", 2.8, -1.8, 0, {"w": 2.8, "hex": "#2b3a5a", "hex2": "#e8c23f"}], ["regal", 3, -3.85, 0, {"w": 3.2, "veci": "krabice", "hex": "#6a7078", "n": 4}], ["regal", -0.6, -3.85, 0, {"w": 3, "veci": "plechovky", "hex": "#6a7078", "n": 4}], ["naradiZed", -3.7, -4.13, 0], ["ponk", -3.7, -3.55, 0, {"w": 2.6}], ["pneumatiky", -4.5, -0.8, 0, {"n": 4}], ["pneumatiky", -4.5, 0.4, 0, {"n": 3}], ["pneumatiky", 4.4, 2.9, 0, {"n": 4}], ["krabice", -4.3, 3, 10], ["sud", 4.7, -0.3, 0], ["bedna", -0.6, 1.2, 14], ["pocitac", 3.7, -1.8, 0], ["lampa", 2.8, -1.6, 0], ["zarivka", -2, -0.6, 0, {"w": 3}]
+  ],
+  "napisy": [["AUTODÍLY", 0.8, 2.76, -4.16, 2.6, 0.44, "#2b3a5a", "#e8c23f"], ["CO SKŘÍPE,\nTO MÁME", -5.26, 2.45, -1.6, 2.4, 0.7, "#fffaf0", "#2b3a5a", 90]],
+  "lide": [
+    {"id": "svicka", "jmeno": "Pan Svíčka", "hlas": 118, "x": 2.6, "z": -2.7, "u": 180, "obleceni": {"vrch": "#2b3a5a", "vlasy": "#3a2a22", "vous": "knir", "pokryvka": "ksiltovka", "barva2": "#e8c23f"}, "hlasky": ["Klepe to vlevo, nebo vpravo? A nejsou to sousedi?", "Stěrače mám. I na ty dny, kdy se chce plakat.", "Tenhle díl pasuje na všechno. Jen ne na vaše auto."]},
+    {"id": "blatnik", "jmeno": "Paní Blatníková", "hlas": 240, "x": -3.4, "z": -2.6, "u": 180, "obleceni": {"vrch": "#c8693f", "vlasy": "#b5703a", "strih": "culik", "doplnky": ["zastera"]}, "hlasky": ["To není rez, to je patina.", "Auto se má poslouchat. Hlavně když mlčí."]}
+  ],
+  "pozdrav": ["Dobrý den! Co vám upadlo?", "Vítejte v AUTODÍLECH. Vlevo pravé, vpravo levé."],
+  "noc": "Díly spí ve svých krabičkách.",
+  "reci": [
+    [["svicka", "Co je to za zvuk?"], ["blatnik", "Radio."], ["svicka", "A to klepání?"], ["blatnik", "Bubeník."]],
+    [["blatnik", "Kam patří ten šroubek?"], ["svicka", "Navíc."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": -3.7, "z": -1.7, "r": 0.9, "text": "Vyklepat blatník", "kdo": "blatnik", "komentare": ["Teď je tam promáčklin víc. Říkejme tomu vzor.", "Z dálky dobré. Z velké dálky.", "Hladké! Skoro jako z fabriky.", "Zrcadlo! Učešu se v něm."], "popis": {"hra": "rytmus", "nadpis": "Vyklepat blatník", "barva": "#c9b0a0", "odmena": [5, 10, 16], "jak": "Bílý kruh se stahuje k promáčklině. Klepni kladívkem přesně, když se jí dotkne.", "data": {"opakovani": 13, "prahy": [0.35, 0.6, 0.82], "konec": "Body: {kolik} z {z}. Plech se narovnal, soused taky.", "super": ["CINK!", "ROVNÉ!", "JAK NOVÉ!", "TO JE RÁNA!"], "dobre": "Dobrý", "vedle": "Au, plech!"}}, "w": 1.6},
+    {"co": "drobnost", "x": -3.6, "z": 0.4, "r": 0.8, "text": "Kopnout do pneumatiky", "zvuk": "tuk", "vety": ["Drží. Noha taky. Víceméně.", "Duní jako buben. Paní Blatníková přidala basu.", "Pravidlo znalce: kopnout a vážně pokývat."], "w": 0.8, "otoc": 90},
+    {"co": "drobnost", "x": -0.6, "z": 2.1, "r": 0.8, "text": "Hrábnout do bedny s díly", "zvuk": "cink", "vety": ["Pružina, pružina, vidlička. Vidlička?", "Díl neznámý. Určitě důležitý.", "Našel se šroubek, který všem chybí. Schoval se zpátky."]},
+    {"co": "drobnost", "x": -0.6, "z": -2.8, "r": 0.8, "text": "Přečíst návod na oleji", "zvuk": "tuk", "vety": ["„Nalít tam, kde to chybí.“ Stručné.", "5W-40. To je buď olej, nebo šachy.", "Nalepka radí: neochutnávat. Díky."], "w": 1.6},
+    {"co": "rozhovor", "x": 3.6, "z": -0.7, "r": 0.8, "text": "Popsat, co auto dělá", "kdo": "svicka", "uvod": ["Tak povídejte. A klidně ten zvuk napodobte."], "konec": "Tak zase někdy", "otazky": [["Dělá to vrr-klep-vrr", "Klasické vrr-klep-vrr. To je buď řemen, nebo kaštan."], ["Svítí mi kontrolka", "Která? Oranžová? Tu máme rádi, ta jen upozorňuje."], ["Nejede to", "A palivo? No vidíte. To bude sto za radu. Žertuju."]]}
+  ]
+}
