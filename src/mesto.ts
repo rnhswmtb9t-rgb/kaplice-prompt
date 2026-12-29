@@ -7,10 +7,13 @@ import { ocaruj } from './svetlo';
 const CTVRTKY = 40;       // dlaždice do téhle vzdálenosti se kreslí po čtvrtkách, ať se nepočítá i to, co je hráči za zády
 const STREDNI = 280;      // dál se nekreslí balkony, měly by jen pár bodů
 const DETAIL = 130;       // do téhle vzdálenosti se kreslí i chodníky a bílé čáry
+const VELKA_DALKA = 330;   // dál se vynechají i římsy, komíny a ostatní kousky užší než UZKE (v centimetrech)
+const UZKE = 50;
+const OBZOR = 480, MALE = 125;       // a na obzoru i okna, měla by už jen jeden bod
 const DETAIL_CTVRTKY = 105;       // totéž, ale měřeno ke čtvrtce dlaždice
 
 interface Ctvrtka { x: number; z: number; sit: THREE.Mesh; od: number; drobne: number; konec: number }
-interface Dlazdice { y: number; x: number; z: number; zaklad: THREE.Mesh; povrch: THREE.Mesh; povrchy: { sit: THREE.Mesh; x: number; z: number; detail: number; konec: number; celkem: number }[]; ctvrtky: Ctvrtka[]; jemne: [number, number]; hrube: [number, number]; dalka: [number, number]; detail: number; konec: number; celkem: number }
+interface Dlazdice { y: number; x: number; z: number; zaklad: THREE.Mesh; povrch: THREE.Mesh; povrchy: { sit: THREE.Mesh; x: number; z: number; detail: number; konec: number; celkem: number }[]; ctvrtky: Ctvrtka[]; jemne: [number, number]; hrube: [number, number]; velka: [number, number]; obzor: [number, number]; dalka: [number, number]; detail: number; konec: number; celkem: number }
 
 export class Mesto {
   drobnosti = 25;   // do téhle vzdálenosti od kraje dlaždice se kreslí i hrany říms, parapetů a prken
@@ -67,11 +70,19 @@ export class Mesto {
     // Pořadí: drobnosti domů, jemný terén, domy (nejdřív balkony), hrubý terén. Každá podrobnost je tak jeden souvislý kus.
     const D = zapis.domy.n, H = domy.indexy.length - D, dJ = D + jemny.length;
     for (let i = 0; i < D; i++) I[i] = domy.indexy[i] + posun; I.set(jemny, D); for (let i = 0; i < H; i++) I[dJ + i] = domy.indexy[D + i] + posun; I.set(hruby, dJ + H);
-    // Totéž ještě jednou roztříděné do čtyř čtvrtek (každá: drobnosti, terén, domy), pro dlaždice těsně u hráče.
-    const Q = new Uint32Array(dJ + H), kusy: { drobne: number; teren: number; konec: number; od: number }[] = []; let q = 0;
+    // Z velké dálky stačí jen velké plochy domů. Římsy, komíny a jiné úzké kousky se proto přesunou dopředu, aby se daly přeskočit.
+    const daleko = dJ + zapis.domy.m, uzke: number[] = [], male: number[] = [], siroke: number[] = [];
+    for (let i = daleko; i < dJ + H; i += 3) {
+      const [a, b, c] = [I[i] * 3, I[i + 1] * 3, I[i + 2] * 3], ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], wx = P[c] - P[a], wy = P[c + 1] - P[a + 1], wz = P[c + 2] - P[a + 2];
+      const plocha = Math.hypot(uy * wz - uz * wy, uz * wx - ux * wz, ux * wy - uy * wx), hrana = Math.max(Math.hypot(ux, uy, uz), Math.hypot(wx, wy, wz), Math.hypot(wx - ux, wy - uy, wz - uz));
+      const sirka = plocha / (hrana || 1); (sirka < UZKE ? uzke : sirka < MALE ? male : siroke).push(I[i], I[i + 1], I[i + 2]);
+    }
+    I.set(uzke, daleko); I.set(male, daleko + uzke.length); I.set(siroke, daleko + uzke.length + male.length);
+    // Totéž ještě jednou roztříděné do čtyř čtvrtek (každá: drobnosti, terén, okna a římsy, zdi se střechami, balkony), pro dlaždice těsně u hráče. Stín vrhají jen poslední dvě části.
+    const Q = new Uint32Array(dJ + H), kusy: { drobne: number; teren: number; stin: number; konec: number; od: number }[] = []; let q = 0;
     const patri = (i: number) => (P[I[i] * 3] + P[I[i + 1] * 3] + P[I[i + 2] * 3] > 0 ? 1 : 0) + (P[I[i] * 3 + 2] + P[I[i + 1] * 3 + 2] + P[I[i + 2] * 3 + 2] > 0 ? 2 : 0);
     const kam = new Uint8Array((dJ + H) / 3); for (let i = 0; i < dJ + H; i += 3) kam[i / 3] = patri(i);
-    for (let c = 0; c < 4; c++) { const k = { od: q, drobne: 0, teren: 0, konec: 0 }, dej = (a: number, b: number) => { for (let i = a; i < b; i += 3) if (kam[i / 3] === c) { Q[q++] = I[i]; Q[q++] = I[i + 1]; Q[q++] = I[i + 2]; } }; dej(0, D); k.drobne = q; dej(D, dJ); k.teren = q; dej(dJ, dJ + H); k.konec = q; kusy.push(k); }
+    for (let c = 0; c < 4; c++) { const k = { od: q, drobne: 0, teren: 0, stin: 0, konec: 0 }, dej = (a: number, b: number) => { for (let i = a; i < b; i += 3) if (kam[i / 3] === c) { Q[q++] = I[i]; Q[q++] = I[i + 1]; Q[q++] = I[i + 2]; } }; dej(0, D); k.drobne = q; dej(D, dJ); k.teren = q; dej(daleko, daleko + uzke.length + male.length); k.stin = q; dej(daleko + uzke.length + male.length, dJ + H); dej(dJ, daleko); k.konec = q; kusy.push(k); }
 
     const sit = (poloha: Int16Array, barva: Uint8Array, index: Uint16Array | Uint32Array, m: THREE.Material) => {
       const g = new THREE.BufferGeometry();
@@ -98,7 +109,7 @@ export class Mesto {
       const g = new THREE.BufferGeometry(); for (const [n, a] of Object.entries(zaklad.geometry.attributes)) g.setAttribute(n, a); g.setIndex(this.ctvrtkovy(zaklad, Q));
       const kvadr = new THREE.Box3(), v = new THREE.Vector3(); for (let i = k.od; i < k.konec; i++) kvadr.expandByPoint(v.fromArray(P, Q[i] * 3)); g.boundingSphere = kvadr.getBoundingSphere(new THREE.Sphere());
       const o = new THREE.Mesh(g, pevny); o.position.copy(zaklad.position); o.scale.copy(zaklad.scale); o.updateMatrixWorld(); o.matrixAutoUpdate = false; o.castShadow = o.receiveShadow = true; o.visible = false; o.userData.ctvrtka = true; this.skupina.add(o); let r = { start: 0, count: 0 };
-      o.onBeforeShadow = () => { r = { ...g.drawRange }; g.setDrawRange(k.teren, k.konec - k.teren); }; o.onAfterShadow = () => g.setDrawRange(r.start, r.count);
+      o.onBeforeShadow = () => { r = { ...g.drawRange }; g.setDrawRange(k.stin, k.konec - k.stin); }; o.onAfterShadow = () => g.setDrawRange(r.start, r.count);
       return { x: cx + (c & 1 ? 1 : -1) * h.dilek / 4, z: cz + (c & 2 ? 1 : -1) * h.dilek / 4, sit: o, od: k.od, drobne: k.drobne, konec: k.konec };
     });
     const pov = sit(povrch.body, povrch.barvy, povrch.indexy, naZemi);
@@ -115,7 +126,7 @@ export class Mesto {
     let y = 0; for (let i = 1; i < body.length; i += 3) y += body[i] / body.length * 3 / 100;      // průměrná výška země
     this.dlazdice.push({
       y, x: cx, z: cz, zaklad, povrch: pov, povrchy, ctvrtky, detail: zapis.detail, konec: zapis.konec, celkem: povrch.indexy.length,
-      jemne: [D, jemny.length + H], hrube: [dJ, H + hruby.length], dalka: [dJ + zapis.domy.m, H - zapis.domy.m + hruby.length],
+      jemne: [D, jemny.length + H], hrube: [dJ, H + hruby.length], dalka: [daleko, dJ + H - daleko + hruby.length], velka: [daleko + uzke.length, dJ + H - daleko - uzke.length + hruby.length], obzor: [daleko + uzke.length + male.length, siroke.length + hruby.length],
     });
 
     const metry = new Float32Array(P.length);
@@ -142,7 +153,7 @@ export class Mesto {
         c.sit.visible = v < DETAIL; if (v >= DETAIL) continue; const w = Math.hypot(Math.max(0, Math.abs(kam.x - c.x) - pul / 2), Math.max(0, Math.abs(kam.z - c.z) - pul / 2));
         if (w < DETAIL_CTVRTKY) c.sit.geometry.setDrawRange(0, c.celkem); else { c.sit.geometry.setDrawRange(c.detail, c.konec - c.detail); c.sit.visible = c.konec > c.detail; }
       }
-      const [od, pocet] = v < this.jemnyTeren ? d.jemne : v < STREDNI ? d.hrube : d.dalka;
+      const [od, pocet] = v < this.jemnyTeren ? d.jemne : v < STREDNI ? d.hrube : v < VELKA_DALKA ? d.dalka : v < OBZOR ? d.velka : d.obzor;
       d.zaklad.geometry.setDrawRange(od, pocet);
       d.povrch.geometry.setDrawRange(d.detail, d.konec - d.detail);
     }

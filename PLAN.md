@@ -313,7 +313,7 @@ Všechno uvnitř (lidé, nápisy, názvy, činnosti) je vymyšlené, není podle
 - iPhone obvykle neumí vibrace z webové stránky; tam budou vibrace vypnuté.
 - Okna, dveře, barvy omítek a typy střech jsou vymyšlené podle druhu a velikosti domu, nejsou podle skutečnosti.
 - Stromy jsou z výškového modelu (2009–2013), druh a tvar je náhodný. Lampy jsou až na 16 odhadnuté podél ulic, lavičky a přechody z OSM.
-- Na Vysokou kvalitu může být na náměstí a v proletu víc než 300 tisíc trojúhelníků (až asi 400 tisíc); automatika na ni přejde jen na rychlém telefonu.
+- Na náměstí naležato a v proletu může být víc než 300 tisíc trojúhelníků (až asi 400 tisíc i se stíny); automatika na pomalejším telefonu podrobnosti ubere.
 - Popelnice a skokánky jsou vymyšlené, stojí na volných místech. Tři skokánky jsou v motokrosovém areálu podle OSM.
 - Mince se vydělávají misemi, ale zatím je není za co utratit (obchod přijde v etapě 6). Hráč začíná se stem a pokuta nikdy nejde do mínusu.
 - Stánek s pizzou na náměstí je vymyšlený.
