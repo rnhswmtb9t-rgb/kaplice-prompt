@@ -1,0 +1,29 @@
+{
+  "popis": "HRAČKY v Novohradské. Vnitřek a lidé jsou vymyšlení.",
+  "jmeno": "HRAČKY v Novohradské",
+  "dvere": {"x": 72.39, "z": -42.54, "u": -2.93},
+  "posun": [6, 0],
+  "rozmer": [10.5, 8.2, 0],
+  "lista": "#d2582e",
+  "barvy": {"podlaha": "#c98f5a", "spara": "#a67243", "stena": "#fdf3dc", "pas": "#5aa0c8", "pozadi": "#1a0f08"},
+  "nabytek": [
+    ["pult", 3, -1.7, 0, {"w": 2.6, "hex": "#d2582e", "hex2": "#fff3df"}], ["vlacek", -3.2, -0.4, 0], ["regal", 3, -3.75, 0, {"w": 3.2, "veci": "krabice", "hex": "#e8c24a", "n": 4, "barvy": ["#d8483a", "#5a9cc4", "#6fae4a", "#e8b83a"]}], ["regal", -0.4, -3.75, 0, {"w": 2.8, "veci": "mice", "hex": "#e8c24a", "n": 3}], ["regal", -3.6, -3.75, 0, {"w": 2.8, "veci": "krabice", "hex": "#e8c24a", "n": 4, "barvy": ["#a86fc0", "#e8b83a", "#5a9cc4", "#e07aa0"]}], ["medved", 4.5, 2.6, -40], ["houpaciKun", 1.6, 1.8, 20], ["kostky", -0.6, 1.7, 0], ["ponk", -4.7, 1.7, 90, {"bez": 1, "w": 2}], ["lampion", -2.6, 0.2, 0, {"hex": "#d8483a"}], ["lampion", 0.6, 0.4, 0, {"hex": "#e8c23f"}], ["lampion", 3.4, 0.2, 0, {"hex": "#5a9cc4"}], ["hodiny", 2.3, -4.07, 0, {"y": 2.6}]
+  ],
+  "napisy": [["OPRAVUJEME I MEDVĚDY", -0.4, 2.72, -4.06, 3.4, 0.4, "#d2582e", "#fff3df"], ["HRÁT SI SMÍ\nI DOSPĚLÍ", 5.21, 2.4, -0.2, 2.2, 0.7, "#fffaf0", "#d2582e", -90]],
+  "lide": [
+    {"id": "klicek", "jmeno": "Hračkář Klíček", "hlas": 130, "x": 3, "z": -2.6, "u": 180, "obleceni": {"vrch": "#5aa0c8", "vlasy": "#d9d3c6", "strih": "plesata", "vous": "knir", "doplnky": ["brylky", "zastera"]}, "hlasky": ["Natáhnout, pustit, radovat se. Víc v tom není.", "Tenhle medvěd přežil tři generace a jednu pračku.", "Baterky? U nás jezdí věci na klíček."]},
+    {"id": "dedazvrh", "jmeno": "Děda Kolejnička", "hlas": 110, "x": -3.2, "z": 1, "u": 0, "obleceni": {"vrch": "#8a6a4a", "vlasy": "#c9c1b4", "vous": "plnovous", "pokryvka": "ksiltovka", "barva2": "#2f3b54"}, "hlasky": ["Vláček je pro vnuka. Vnukovi je třicet. A pořád nejde koupit.", "Tůůů! Pardon. To ze mě občas vyjede."], "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den! Pozor na vláček, má přednost.", "Vítejte v krámku, kde nikdo nevyrostl."],
+  "noc": "V noci hračky chodí. Já dělám, že nevím.",
+  "reci": [
+    [["dedazvrh", "Kolik stojí ta lokomotiva?"], ["klicek", "Tolik, co minule."], ["dedazvrh", "Tak se ještě podívám."]],
+    [["klicek", "Kdo pískal?"], ["dedazvrh", "Medvěd."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": -3.5, "z": 1.7, "r": 0.9, "text": "Opravit vláček", "kdo": "klicek", "komentare": ["Jede! Pozadu a jen když se nikdo nedívá.", "Svítí mu jedno oko. Je z něj pirát.", "Pěkná práce! Píšťala píská do rytmu.", "Jede líp než nový! Děda Kolejnička pláče."], "popis": {"hra": "obvod", "nadpis": "Vláček nejede", "barva": "#e0b08a", "odmena": [5, 10, 16], "jak": "Klepnutím otočíš spoj. Propoj zdroj se všemi světýlky, ať nikde nezůstane volný konec.", "data": {"pole": [[4, 4], [4, 5]], "prahy": [160, 90, 55], "konec": "Opraveno za {cas}. Vláček zahoukal na pozdrav.", "rada": ["Začni od zdroje uprostřed.", "Teď lokomotiva. Ta má víc drátků."]}}, "w": 0.9},
+    {"co": "drobnost", "x": 3.9, "z": 1.8, "r": 0.7, "text": "Obejmout medvěda", "zvuk": "tuk", "vety": ["Medvěd objal zpátky. Snad to byl medvěd.", "Měkký, tichý, chápavý. Nejlepší posluchač ve městě.", "Zabručel. Hračkář říká, že tam žádné bručidlo není."]},
+    {"co": "drobnost", "x": 1.4, "z": 2.7, "r": 0.7, "text": "Zhoupnout koně", "zvuk": "svist", "vety": ["Hyjé! Dvacet metrů ujeto, nula metrů daleko.", "Kůň zaržál. Tedy zavrzal.", "Závod skončil remízou. Kůň, ty i koberec."], "kdo": "klicek"},
+    {"co": "nabidka", "x": 2.6, "z": -0.65, "r": 1, "text": "Koupit drobnost pro radost", "nadpis": "HRAČKY", "polozky": [{"id": "pytlikStesti", "zbozi": "pytlikStesti", "jmeno": "Pytlík štěstí", "cena": 12, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "bonbony", "zbozi": "bonbony", "jmeno": "Bonbony", "cena": 4, "druh": "", "barva": "", "dousek": [], "konec": ""}], "w": 1}
+  ]
+}

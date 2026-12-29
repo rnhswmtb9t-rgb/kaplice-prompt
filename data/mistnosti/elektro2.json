@@ -1,0 +1,28 @@
+{
+  "popis": "ELEKTRO ve žlutém domě. Vnitřek a lidé jsou vymyšlení.",
+  "jmeno": "ELEKTRO ve žlutém domě",
+  "dvere": {"x": 184.38, "z": 23.69, "u": 1.95},
+  "rozmer": [10.5, 8.2, 0],
+  "lista": "#2f5f8a",
+  "barvy": {"podlaha": "#a9aeb0", "spara": "#8b9194", "stena": "#f3eedc", "pas": "#8a2f34", "pozadi": "#0f1318"},
+  "nabytek": [
+    ["pult", 3, -1.7, 0, {"w": 2.6, "hex": "#2f5f8a", "hex2": "#e2e6e9"}], ["pracka", -4.4, -3.6, 0], ["pracka", -3.5, -3.6, 0], ["televize", -1.2, -3.9, 0], ["regal", 1.4, -3.75, 0, {"w": 2.4, "veci": "radia", "hex": "#6a5a4a", "n": 4}], ["regal", 3.9, -3.75, 0, {"w": 2, "veci": "radia", "hex": "#6a5a4a", "n": 4}], ["ponk", -4.7, 0.6, 90, {"w": 2.2}], ["stolek", -0.2, 1, 0], ["krabice", 4.4, 2.8, 8], ["krabice", 4.5, 1.7, -8], ["lampa", -1.6, -0.6, 0], ["lampa", -0.2, 1, 0, {"hex": "#d8483a"}], ["lampa", 1.2, -0.4, 0, {"hex": "#5a9cc4"}], ["lampa", 3.2, 0, 0], ["hodiny", 0, -4.07, 0, {"y": 2.6}]
+  ],
+  "napisy": [["ELEKTRO", 2.6, 2.72, -4.06, 2.2, 0.46, "#2f5f8a", "#ffffff"], ["ZÁSUVKU MÁ KAŽDÝ.\nPROUD JEN PLATÍCÍ.", -5.21, 2.5, 2.6, 2.4, 0.7, "#fffaf0", "#2f5f8a", 90]],
+  "lide": [
+    {"id": "pojistkova", "jmeno": "Paní Pojistková", "hlas": 230, "x": 3, "z": -2.6, "u": 180, "obleceni": {"vrch": "#8a2f34", "vlasy": "#4a3226", "strih": "mikado", "doplnky": ["brylky"]}, "hlasky": ["Zkoušeli jste to vypnout a zapnout? Mě to ráno taky pomáhá.", "Tahle pračka umí osmnáct programů. Používá se jeden.", "Žárovka bliká? Mrká na vás."]},
+    {"id": "pracka", "jmeno": "Pan Ždímal", "hlas": 125, "x": -3.2, "z": -2.2, "u": 190, "obleceni": {"vrch": "#6f8a5a", "vlasy": "#8a6a4a", "vous": "strniste"}, "hlasky": ["Ta stará tancovala po koupelně. Budu na ni vzpomínat.", "Hledám něco tichého. A to nemyslím manželku."], "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den! Co přestalo dělat to, co mělo?", "Vítejte. Na nic neklepejte, ono by to mohlo začít fungovat."],
+  "noc": "V noci svítí jen kontrolky. Je jich padesát dva.",
+  "reci": [
+    [["pracka", "Kolik má otáček?"], ["pojistkova", "Víc než vy."]],
+    [["pojistkova", "Reklamace?"], ["pracka", "Ne, jen stýskání."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": -3.6, "z": 0.6, "r": 0.9, "text": "Roztřídit reklamace", "kdo": "pojistkova", "komentare": ["Pračka na baterky. To by jela až do garáže.", "Něco sedí, něco jiskří. V přeneseném smyslu.", "Pěkně! Žádný kabel nezůstal sám.", "Paráda! Chcete klíče od skladu?"], "popis": {"hra": "trideni", "nadpis": "Co to pohání?", "barva": "#b5c5d8", "odmena": [4, 9, 16], "jak": "Do zásuvky, na baterky, nebo na sílu paže? Přečti lístek a klepni správně. Za chybu mizí dvě vteřiny.", "data": {"cas": 45, "prahy": [8, 16, 24], "konec": "Správně roztříděno: {kolik}. Pojistky drží.", "kose": [{"jmeno": "Zásuvka", "barva": "#2f5f8a"}, {"jmeno": "Baterky", "barva": "#b5782a"}, {"jmeno": "Ruka", "barva": "#3f7a4a"}], "veci": [["Lednička", 0], ["Pračka", 0], ["Trouba", 0], ["Vysavač na kabel", 0], ["Žehlička", 0], ["Rychlovarná konvice", 0], ["Lustr", 0], ["Baterka do lesa", 1], ["Ovladač k televizi", 1], ["Nástěnné hodiny", 1], ["Dálkové autíčko", 1], ["Počítačová myš bez drátu", 1], ["Čelovka", 1], ["Budík na nočním stolku", 1], ["Mlýnek s klikou", 2], ["Vařečka", 2], ["Šroubovák", 2], ["Struhadlo", 2], ["Smeták", 2], ["Ruční metla", 2], ["Otvírák na konzervy", 2]]}}, "w": 0.9},
+    {"co": "drobnost", "x": -3.9, "z": -2.55, "r": 0.7, "text": "Kouknout do pračky", "zvuk": "svist", "vety": ["Uvnitř je ponožka. Ta, co se doma ztratila!", "Točí se to. Hlava taky.", "Kukátko. Vidíš sebe, jen naruby."]},
+    {"co": "drobnost", "x": -1.2, "z": -2.7, "r": 0.8, "text": "Přepnout program", "zvuk": "tuk", "vety": ["Kanál jedna: počasí. Kanál dvě: počasí jinde.", "Běží film o koze. Druhý díl.", "Zrní. Uklidňující. Dalo by se na to koukat hodinu."], "kdo": "pracka"},
+    {"co": "rozhovor", "x": 3, "z": -0.65, "r": 0.8, "text": "Poradit se o spotřebiči", "kdo": "pojistkova", "uvod": ["Povídejte. Nejiskří to?"], "konec": "Tak zase někdy", "otazky": [["Něco pípá", "Lednička. Nebo svědomí. Zavřete obojí."], ["Vypadly pojistky", "Tak je nahoďte. A nepečte, když perete."], ["Chci ušetřit proud", "Zhasnout. Funguje to od vynálezu žárovky."]]}
+  ]
+}

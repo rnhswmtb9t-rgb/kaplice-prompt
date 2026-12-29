@@ -1,0 +1,28 @@
+{
+  "popis": "TERMOSKA: továrna na termosky. Jméno i termosky jsou vymyšlené. Vnitřek a lidé jsou vymyšlení.",
+  "jmeno": "TERMOSKA, vzorkovna",
+  "dvere": {"x": -894.88, "z": 764.96, "u": 2.57},
+  "rozmer": [12.5, 9.2, 0],
+  "lista": "#2458b0",
+  "barvy": {"podlaha": "#d3d7da", "spara": "#b0b6bb", "stena": "#f1f4f6", "pas": "#2458b0", "pozadi": "#0b1220"},
+  "nabytek": [
+    ["pult", -3.8, -2, 0, {"w": 3, "hex": "#2458b0", "hex2": "#f4f6f7"}], ["pocitac", -4.4, -2, 0, {"y": 0.98}], ["regal", -3.8, -4.3, 0, {"w": 3.4, "veci": "lahve", "hex": "#e2e6e9", "n": 4}], ["regal", 0.2, -4.3, 0, {"w": 3, "veci": "lahve", "hex": "#e2e6e9", "n": 4}], ["ponk", 3.6, -4, 0, {"bez": 1, "w": 3.2}], ["potrubi", 3.8, -4.4, 0, {"w": 4, "y": 2.7}], ["sud", 5.4, -1.6, 0], ["stul", 2.6, 0.6, 0, {"w": 2, "d": 0.9}], ["zidle", 2.1, 1.45, 180], ["zidle", 3.1, 1.45, 180], ["pohovka", -5.6, 1.6, 90], ["stolek", -4.3, 1.6, 0, {"r": 0.4}], ["kytka", -5.6, 3.6, 0, {"v": 1.4}], ["kytka", 5.5, 3.8, 0, {"v": 1.2}], ["zarivka", -2.6, -0.4, 0, {"w": 3.2}], ["zarivka", 3, -0.6, 0, {"w": 3.2}]
+  ],
+  "napisy": [["TERMOSKA", -1.8, 2.85, -4.56, 3, 0.5, "#2458b0", "#ffffff"], ["HŘEJEME OD RÁNA\nDO VEČERA", 6.21, 2.5, -0.4, 2.8, 0.7, "#fffaf0", "#2458b0", -90]],
+  "lide": [
+    {"id": "spuntova", "jmeno": "Paní Špuntová", "hlas": 235, "x": -3.4, "z": -2.9, "u": 180, "obleceni": {"vrch": "#2458b0", "vlasy": "#b0703a", "strih": "mikado", "doplnky": ["brylky"]}, "hlasky": ["Ráno nalít, večer se spálit. To je záruka.", "Víčko se nešroubuje silou, ale citem.", "Exkurze začíná vždycky, když někdo přijde."]},
+    {"id": "vakuum", "jmeno": "Inženýr Vakuum", "hlas": 120, "x": 3.4, "z": -3, "u": 175, "obleceni": {"vrch": "#eef2f4", "vlasy": "#8a8074", "vous": "bradka", "doplnky": ["brylky"]}, "hlasky": ["Mezi stěnami není nic. A na to nic jsme pyšní.", "Měřím, jak dlouho vydrží čaj. Zatím vydržel déle než já."]}
+  ],
+  "pozdrav": ["Dobrý den! Opatrně, zkušební čaj je pořád horký. Od středy.", "Vítejte ve vzorkovně. Všechno tu drží teplo, i židle."],
+  "noc": "V noci čaj hlídá sám sebe.",
+  "reci": [
+    [["vakuum", "Co je uvnitř stěny?"], ["spuntova", "Nic."], ["vakuum", "Správně! Nejlepší nic ve městě."]],
+    [["spuntova", "Kdo vypil zkušební vzorek?"], ["vakuum", "Vzorek splnil účel."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": 3.4, "z": -1.7, "r": 1, "text": "Zkusit termosku na zkušebně", "kdo": "vakuum", "komentare": ["Z čaje je zmrzlina. Zajímavé, ale ne.", "Vlažné. Jako úterní pozdrav.", "Hřeje! Vezmeme to do katalogu.", "Drží jako přibité! Kde jste celou dobu byli?"], "popis": {"hra": "teplota", "nadpis": "Zkouška tepla", "barva": "#b5cbe6", "odmena": [5, 10, 16], "jak": "Drž prst a teplota stoupá, pusť a klesá. Udrž ji v zeleném poli, dokud zkouška neskončí.", "data": {"cas": 13, "prahy": [0.35, 0.55, 0.74], "konec": "Teplota seděla na {kolik} %. Razítko, další kus!", "faze": [{"jmeno": "Čaj", "stred": 0.7, "sirka": 0.2, "rada": "Čaj má rád horko."}, {"jmeno": "Polévka", "stred": 0.52, "sirka": 0.19, "rada": "Polévka stačí tak akorát."}, {"jmeno": "Kakao", "stred": 0.36, "sirka": 0.18, "rada": "Kakao jemně, ať nemá škraloup."}]}}, "w": 0.8},
+    {"co": "hra", "x": 2.6, "z": 2.2, "r": 0.8, "text": "Napsat test zaměstnance", "kdo": "spuntova", "komentare": ["Děkujeme, ozveme se. Možná.", "Na zkušební hodinu to stačí.", "Výborně! Kávovar je támhle.", "Šéf vám nabízí svoji židli!"], "popis": {"hra": "kviz", "nadpis": "Test do TERMOSKY", "barva": "#b9cce0", "odmena": [4, 9, 15], "jak": "Šest otázek o teple a chladu. Vyber správnou odpověď.", "data": {"kolik": 6, "prahy": [3, 5, 6], "konec": "Správně {kolik} z {z}. Podpis tady, čaj támhle.", "dobre": "Hřeje!", "spatne": "Chladno. Správně je: {co}", "otazky": [["Kdy vře voda?", "Při 100 stupních", "Při 40 stupních", "V pátek"], ["Kdy voda mrzne?", "Při 0 stupních", "Při 20 stupních", "Když se lekne"], ["Co drží teplo v termosce?", "Prázdno mezi stěnami", "Kouzlo", "Barva víčka"], ["Čím se měří teplota?", "Teploměrem", "Pravítkem", "Budíkem"], ["Co se v horku roztáhne?", "Kov", "Pondělí", "Stín"], ["Kam stoupá teplý vzduch?", "Nahoru", "Dolů", "Do kapsy"], ["Udrží termoska i studené pití?", "Ano", "Ne", "Jen v sobotu"], ["Co je pára?", "Voda jako plyn", "Druh mlhoviny", "Hudba"]]}}},
+    {"co": "drobnost", "x": 0.2, "z": -3.1, "r": 0.9, "text": "Otevřít zkušební termosku", "zvuk": "svist", "vety": ["Fšššš. Pára! Čaj z minulého týdne se má výborně.", "Uvnitř je ještě teplo a vzkaz: „Zavřete, táhne sem.“", "Zacinkalo to. Na dně je zapomenutá lžička."], "odpovi": "spuntova", "odpoved": "Špunt zpátky, prosím!", "w": 1.2},
+    {"co": "nabidka", "x": -3.4, "z": -0.95, "r": 1, "text": "Koupit něco teplého", "nadpis": "TERMOSKA", "polozky": [{"id": "caj", "zbozi": "caj", "jmeno": "Čaj do termosky", "cena": 4, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "hrnekLevak", "zbozi": "hrnekLevak", "jmeno": "Hrnek pro leváky", "cena": 9, "druh": "", "barva": "", "dousek": [], "konec": ""}], "w": 1}
+  ]
+}

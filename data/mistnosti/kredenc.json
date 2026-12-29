@@ -1,0 +1,28 @@
+{
+  "popis": "KREDENC: sklad a prodejna nábytku. Jméno je vymyšlené. Vnitřek a lidé jsou vymyšlení.",
+  "jmeno": "KREDENC",
+  "dvere": {"x": -870.87, "z": 997.28, "u": 2.05},
+  "rozmer": [13, 9.6, 0],
+  "lista": "#8a2f22",
+  "barvy": {"podlaha": "#b08a5e", "spara": "#8e6c46", "stena": "#f2e8cf", "pas": "#8a2f22", "pozadi": "#170c08"},
+  "nabytek": [
+    ["pult", 4.4, -2, 0, {"w": 2.6, "hex": "#8a2f22", "hex2": "#e0c23f"}], ["skrin", -5.4, -4.3, 0], ["skrin", -4.2, -4.3, 0], ["regal", -1.4, -4.45, 0, {"w": 3, "veci": "hrnce", "hex": "#8a5a34", "n": 4}], ["regal", 2, -4.45, 0, {"w": 3, "veci": "knihy", "hex": "#8a5a34", "n": 4}], ["stul", -3.4, 0, 0, {"w": 2, "d": 1}], ["zidle", -3.9, -0.9, 0], ["zidle", -2.9, -0.9, 0], ["zidle", -3.9, 0.9, 180], ["zidle", -2.9, 0.9, 180], ["pohovka", 3.6, 1.2, -90], ["koberec", 2.2, 1.2, 0, {"w": 2.2, "d": 1.8, "hex": "#8a2f22"}], ["kreslo", 1, 1.2, 90], ["krabice", 5.7, 3.8, 10], ["krabice", -5.6, 3.6, -12], ["lampa", 2.2, 1.2, 0], ["lampa", -3.4, 0, 0], ["kytka", 5.8, -4.2, 0, {"v": 1.3}], ["zarivka", 0, -2.4, 0, {"w": 3}]
+  ],
+  "napisy": [["KREDENC", 0.3, 2.95, -4.76, 3, 0.5, "#8a2f22", "#ffe9b0"], ["VRŽE JEN NOVÝ.\nPAK SI ZVYKNETE.", -6.46, 2.5, 0.4, 2.8, 0.7, "#fffaf0", "#8a2f22", 90]],
+  "lide": [
+    {"id": "suplik", "jmeno": "Truhlář Šuplík", "hlas": 115, "x": 4.4, "z": -2.95, "u": 180, "obleceni": {"vrch": "#8a6a3a", "vlasy": "#6a4a30", "vous": "plnovous", "doplnky": ["zastera"]}, "hlasky": ["Dub je dub. Bříza je bříza. Dřevotříska je důvěra.", "Návod? Obrázek šroubu a otazník. Zbytek je dobrodružství.", "Kredenc po babičce uneseš čtyři lidi a jednu hádku."]},
+    {"id": "sestaval", "jmeno": "Pan Návod", "hlas": 140, "x": -1.8, "z": -2.6, "u": 170, "obleceni": {"vrch": "#5a7a8a", "vlasy": "#c98f4a", "doplnky": ["brylky"]}, "hlasky": ["Zbyly mi tři šroubky. A jedna police.", "Mám to sestavené. Jen dvířka jsou zezadu."], "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den! Sednout si smíte, usnout až po zaplacení.", "Vítejte v KREDENCI. Šuplíky prosím zavírat, tahají do průvanu."],
+  "noc": "V noci tady skříně vzdychají.",
+  "reci": [
+    [["sestaval", "Který šroub je áčko?"], ["suplik", "Ten, co chybí."]],
+    [["suplik", "Drží to?"], ["sestaval", "Když se nedívám, tak ano."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": -2, "z": -3.3, "r": 0.9, "text": "Uklidit do kredence", "kdo": "suplik", "komentare": ["Lžíce v peřinách, polštář v příborníku. Odvážné.", "Půlka sedí. Druhá půlka vypadne při otevření.", "Pěkně! Dvířka jdou i zavřít.", "Babička by plakala dojetím!"], "popis": {"hra": "trideni", "nadpis": "Kam to patří?", "barva": "#d9b58a", "odmena": [4, 9, 16], "jak": "Do příborníku, do šatníku, nebo do knihovny? Přečti lístek a klepni na správný nábytek. Za chybu mizí dvě vteřiny.", "data": {"cas": 45, "prahy": [8, 16, 24], "konec": "Správně uloženo: {kolik}. Kredenc spokojeně zavrzal.", "kose": [{"jmeno": "Příborník", "barva": "#8a2f22"}, {"jmeno": "Šatník", "barva": "#4a5f8a"}, {"jmeno": "Knihovna", "barva": "#3f6a3a"}], "veci": [["Lžičky po tetě", 0], ["Sváteční talíře", 0], ["Slánka", 0], ["Naběračka", 0], ["Hrnek bez ouška", 0], ["Cukřenka", 0], ["Ubrousky", 0], ["Svetr od babičky", 1], ["Kravata s kapry", 1], ["Ponožky do páru", 1], ["Zimní kabát", 1], ["Čepice s bambulí", 1], ["Šála", 1], ["Montérky", 1], ["Atlas hub", 2], ["Kuchařka", 2], ["Detektivka bez konce", 2], ["Slovník", 2], ["Pohádky", 2], ["Album známek", 2], ["Kronika města", 2]]}}, "w": 1},
+    {"co": "drobnost", "x": -5, "z": -3.2, "r": 0.8, "text": "Otevřít skříň", "zvuk": "tuk", "vety": ["Vržžž. Uvnitř je další skříň. Menší.", "Kabát ti podal rukáv. Slušně vychovaný.", "Voní to levandulí a tajemstvím."], "w": 0.8},
+    {"co": "drobnost", "x": 2.3, "z": 2.4, "r": 0.7, "text": "Vyzkoušet měkkost koberce", "zvuk": "svist", "vety": ["Měkký. Prsty zmizely do kotníků.", "Pod kobercem je knoflík, koruna a pondělí.", "Koberec létací není. Zkouší to každý."]},
+    {"co": "rozhovor", "x": 4.4, "z": -0.95, "r": 0.8, "text": "Poradit se s truhlářem", "kdo": "suplik", "uvod": ["Co to bude? Stůl, nebo radost?"], "konec": "Tak zase někdy", "otazky": [["Skříň do malého bytu", "Tak radši menší věci. Nebo větší byt."], ["Něco, co nevrže", "Kámen."], ["Jen tak koukám", "To je nejlevnější nábytek. Berte."]]}
+  ]
+}

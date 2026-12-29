@@ -1,0 +1,29 @@
+{
+  "popis": "Skříňky a půjčovna u koupaliště. Vnitřek a lidé jsou vymyšlení.",
+  "jmeno": "Skříňky na koupališti",
+  "dvere": {"x": 725.59, "z": 138.04, "u": -1.45},
+  "posun": [0, -6],
+  "rozmer": [11, 8.4, -1],
+  "lista": "#3f88b8",
+  "barvy": {"podlaha": "#d9e4e6", "spara": "#b5c5c9", "stena": "#f6f8f4", "pas": "#3f88b8", "pozadi": "#0b1519"},
+  "nabytek": [
+    ["pult", 3.4, -1.8, 0, {"w": 2.6, "hex": "#3f88b8", "hex2": "#f4f6f4"}], ["regal", 3.6, -3.9, 0, {"w": 2.8, "veci": "hadry", "hex": "#f2f5f4", "n": 4}], ["skrinky", -4.4, -3.9, 0], ["skrinky", -2.6, -3.9, 0], ["skrinky", -0.8, -3.9, 0], ["skrinky", -5.15, -0.8, 90], ["lavice", -2.4, -0.4, 0, {"w": 2.2}], ["lavice", -2.4, 1.8, 0, {"w": 2.2}], ["kouleStojan", 4.6, 1.2, 0], ["zrcadloZed", 5.46, 2.8, -90, {"w": 1.6}], ["kos", -4.9, 3.5, 0], ["hodiny", 1.2, -4.17, 0, {"y": 2.5}], ["zarivka", -1.4, 0.2, 0, {"w": 3.4}]
+  ],
+  "napisy": [["SKŘÍŇKY", -2.6, 2.72, -4.16, 2.2, 0.46, "#3f88b8", "#ffffff"], ["NEBĚHAT!\nPODLAHA JE KLUZKÁ", -5.46, 2.5, 2.2, 2.5, 0.7, "#f0c23f", "#1d2a3a", 90]],
+  "lide": [
+    {"id": "cenka", "jmeno": "Paní Čeňka", "hlas": 215, "x": 3.4, "z": -2.7, "u": 180, "obleceni": {"vrch": "#7fc0d0", "vlasy": "#c9c1b4", "strih": "drdol", "doplnky": ["brylky"]}, "hlasky": ["Klíček na krk, šátek na hlavu, dítě do kruhu.", "Ztratily se tři ponožky. Všechny levé.", "Skříňka třináct? Ta se otevírá sama. Z principu."]},
+    {"id": "rucnikar", "jmeno": "Pan Ručník", "hlas": 125, "x": -2.6, "z": 0.5, "u": 185, "obleceni": {"vrch": "#e8b05a", "vlasy": "#8a6a4a", "strih": "plesata", "vous": "knir", "pokryvka": "slamak"}, "hlasky": ["Zapomněl jsem kód. Je to rok narození. Ale čí?", "Už hodinu se chystám do vody."], "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den! Skříňku velkou, malou, nebo tu, co vrže?", "Vítejte. Pomalu, je tu mokro."],
+  "noc": "Koupaliště je zavřené. Skříňky počítám na dobrou noc.",
+  "reci": [
+    [["rucnikar", "Který klíček je můj?"], ["cenka", "Ten, co drží v ruce támhle kačer."]],
+    [["cenka", "Kdo tu nechal ploutve?"], ["rucnikar", "To jsou moje boty."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": -3.5, "z": -2.75, "r": 1, "text": "Otevřít skříňku pana Ručníka", "kdo": "cenka", "komentare": ["Skříňka se směje. Zámek taky.", "Otevřeno! Uvnitř byla svačina. Včerejší.", "Šikovné ruce! Pan Ručník má zpátky ručník.", "To byla rychlost! Zámek ani nepípl."], "popis": {"hra": "trezor", "nadpis": "Zapomenutý kód", "barva": "#a9c9d4", "odmena": [5, 10, 16], "jak": "Otáčej kolečkem, a když cvakne a zachvěje se, chvilku drž. Tři cvaknutí a skříňka povolí.", "data": {"cas": 75, "prahy": [70, 42, 24], "konec": "Otevřeno za {cas}. Pan Ručník tleská oběma ploutvemi.", "pozde": "Zámek odolal. Paní Čeňka jde pro velký klíč.", "rady": ["Pomalu otáčej. Žluté kapky nahoře ukazují číslo. Poslouchej cvaknutí.", "První povolilo! Teď druhé.", "Poslední. Nedýchej na to."]}}, "w": 1},
+    {"co": "drobnost", "x": -0.8, "z": -2.8, "r": 0.7, "text": "Zaklepat na skříňku", "zvuk": "tuk", "vety": ["Něco uvnitř zaklepalo zpátky. Dvakrát.", "Skříňka vydala písek. Celé minulé léto.", "Otevřela se. Uvnitř visí cedulka „Hned jsem zpět“."]},
+    {"co": "drobnost", "x": 4, "z": 2.3, "r": 0.7, "text": "Půjčit si míč", "zvuk": "tuk", "vety": ["Pink! Míč skáče jak kapr na suchu.", "Míč pískl. Potřebuje dofouknout, nebo pohladit.", "Točí se na prstu! Dvě vteřiny. Skoro tři."], "kdo": "cenka"},
+    {"co": "nabidka", "x": 3.4, "z": -0.7, "r": 1, "text": "Koupit k vodě", "nadpis": "SKŘÍŇKY", "polozky": [{"id": "mydlo", "zbozi": "mydlo", "jmeno": "Mýdlo s vůní louky", "cena": 4, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "naplast", "zbozi": "naplast", "jmeno": "Náplast voděodolná, prý", "cena": 3, "druh": "", "barva": "", "dousek": [], "konec": ""}], "w": 1}
+  ]
+}

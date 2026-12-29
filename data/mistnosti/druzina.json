@@ -1,0 +1,29 @@
+{
+  "popis": "DRUŽINA v ZŠ Školní. Vnitřek a lidé jsou vymyšlení.",
+  "jmeno": "DRUŽINA",
+  "dvere": {"x": -600.08, "z": -68.85, "u": -0.99, "plus": 1.36},
+  "rozmer": [11.5, 8.8, 0],
+  "lista": "#4d9a4a",
+  "barvy": {"podlaha": "#d9b477", "spara": "#b8955c", "stena": "#fbf4df", "pas": "#8fc46a", "pozadi": "#10160c"},
+  "nabytek": [
+    ["koberec", -2.6, 0.4, 0, {"w": 3.4, "d": 2.6, "hex": "#5a9cc4"}], ["kostky", -3, 0.6, 0], ["vlacek", -4.4, -2.6, 0], ["detskyStul", 2, -0.6, 0], ["detskyStul", 3.8, 1.6, 0], ["regal", -1.4, -4.05, 0, {"w": 3, "veci": "mice", "hex": "#e8c24a", "n": 3}], ["regal", 2, -4.05, 0, {"w": 3, "veci": "knihy", "hex": "#e8c24a", "n": 3}], ["medved", 5, -3.6, -30], ["kytka", -5.2, -3.9, 0, {"v": 1.2}], ["okno", 5.72, 0.6, -90], ["okno", -5.72, 1.6, 90], ["houpaciKun", -4.6, 2.9, 40], ["vesak", 4.9, 3.7, 0], ["zarivka", -1.4, 0, 0, {"w": 3}], ["zarivka", 2.8, 0, 0, {"w": 3}]
+  ],
+  "napisy": [["DRUŽINA", 0.3, 2.75, -4.36, 2.2, 0.46, "#4d9a4a", "#ffffff"], ["DOMŮ AŽ PO SVAČINĚ", 5.71, 2.55, -2, 2.6, 0.42, "#e8c24a", "#3a2a14", -90]],
+  "lide": [
+    {"id": "svacinkova", "jmeno": "Vychovatelka Svačinková", "hlas": 245, "x": 1.6, "z": -2.6, "u": 180, "obleceni": {"vrch": "#8fc46a", "vlasy": "#b5662a", "strih": "kudrny", "doplnky": ["zastera"]}, "hlasky": ["Kdo má dojezeno, může stavět. Kdo staví, uklízí.", "Ticho v družině znamená, že se něco děje.", "Pexeso bez jedné karty je větší legrace."]},
+    {"id": "kostka", "jmeno": "Vendelín", "hlas": 290, "x": -3.4, "z": -0.5, "u": 0, "obleceni": {"vrch": "#d8483a", "vlasy": "#7a5236", "vyska": 0.68}, "hlasky": ["Stavím věž. Větší, než je kostel. A měkčí.", "Máma přijde ve čtyři. Věž bude ve tři padesát."], "dal": 1},
+    {"id": "pastelka", "jmeno": "Pastelka", "hlas": 310, "x": 2, "z": 0.35, "u": 180, "obleceni": {"vrch": "#a86fc0", "vlasy": "#d9a24a", "strih": "culiky", "vyska": 0.66}, "hlasky": ["Tohle je koza. Tohle je taky koza. Tohle jsi ty.", "Zelená došla. Tráva bude fialová."], "dal": 1}
+  ],
+  "pozdrav": ["Ahoj! Boty sem, svačinu tam a hrát si všude.", "Vítej v družině. Hlasitost: střední až velká."],
+  "noc": "Děti jsou doma. Kostky odpočívají.",
+  "reci": [
+    [["kostka", "Nesahej na tu věž!"], ["pastelka", "Nesahám. Já na ni foukám."]],
+    [["svacinkova", "Kdo rozlil čaj?"], ["pastelka", "Rozlil se sám."], ["kostka", "Já ho viděl."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": 2, "z": 0.95, "r": 0.8, "text": "Zahrát si pexeso", "kdo": "pastelka", "komentare": ["To nevadí. Já taky vždycky zapomenu.", "Dobrý! Ještě se podívej pod stůl.", "Páni, ty máš hlavu!", "Vyhráváš nálepku. Tu s kozou!"], "popis": {"hra": "pexeso", "nadpis": "Družinové pexeso", "barva": "#c5e0a5", "odmena": [4, 8, 14], "jak": "Otoč dvě kartičky a hledej stejné. Čím míň pokusů, tím víc hvězd.", "data": {"veci": ["jablko", "slamak", "rohlik", "mrkev", "mleko", "kolac", "kulich", "bonbony"], "paru": 8, "prahy": [30, 20, 14], "konec": "Všechno nalezeno na {kolik} pokusů. Pastelka ti nakreslila diplom.", "rada": "Klepni na dvě kartičky.", "shoda": ["Mám!", "Dvojčata!", "Ty jo!"], "vedle": ["Těsně vedle.", "Ne-e.", "To jsou jen kamarádi."]}}, "w": 0.8},
+    {"co": "drobnost", "x": -2.4, "z": 1.5, "r": 0.8, "text": "Přidat kostku na věž", "zvuk": "tuk", "vety": ["Drží! Vendelín přestal dýchat.", "Bum. Věž je teď silnice.", "Kostka sedí. Nahoře už fouká vítr."], "kdo": "kostka"},
+    {"co": "drobnost", "x": -4.4, "z": -1.6, "r": 0.8, "text": "Rozjet vláček", "zvuk": "zvonek", "vety": ["Šššš! Stanice Koberec, vystupovat.", "Vláček jede do Lince. Přes polštář.", "Vykolejil. Cestující jsou medvědi, nevadí jim to."]},
+    {"co": "rozhovor", "x": 0.4, "z": -1.7, "r": 0.7, "text": "Zeptat se vychovatelky", "kdo": "svacinkova", "uvod": ["Copak potřebuješ?"], "konec": "Tak zase někdy", "otazky": [["Kdy je svačina?", "Byla, je a bude. Rohlík?"], ["Můžu si taky hrát?", "Můžeš. Pravidlo jedno: neplakat, když spadne věž."], ["Kdo tu uklízí?", "Kouzlo. Jmenuje se „kdo první, ten má bonbon“."]]}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "popis": "SBĚRNÝ DVŮR: hala na třídění. Vnitřek a lidé jsou vymyšlení.",
+  "jmeno": "SBĚRNÝ DVŮR",
+  "dvere": {"x": -644.08, "z": 360.21, "u": -3.67},
+  "rozmer": [14, 10, 0],
+  "lista": "#3f7a4a",
+  "barvy": {"podlaha": "#8f8c86", "spara": "#736f69", "stena": "#d9d5c8", "pas": "#3f7a4a", "pozadi": "#0d120e"},
+  "nabytek": [
+    ["bedna", -5.6, -3.8, 0], ["bedna", -4.3, -3.8, 5], ["hromadaHadru", -5.6, -1.6, 0], ["pneumatiky", -6, 0.8, 0], ["pneumatiky", -5.9, 2.2, 0], ["pracka", -2.6, -4.3, 0], ["pracka", -1.6, -4.3, -8], ["televize", 0.2, -4.4, 0], ["sud", 5.9, -3.9, 0], ["sud", 5.9, -2.9, 0], ["sud", 5, -4, 0], ["psaci", 3.2, -3, 0, {"w": 1.8}], ["krabice", 2.4, 2.8, 12], ["krabice", 3.6, 3, -8], ["krabice", 3, 2.2, 30], ["kolo", 5.6, 1.4, 20], ["zebrik", 6.6, -0.6, -90], ["kocarek", -3.2, 2.6, 30], ["zarivka", -3, -0.6, 0, {"w": 3.6}], ["zarivka", 3, -0.6, 0, {"w": 3.6}]
+  ],
+  "napisy": [["CO JE PRO TEBE ODPAD,\nJE PRO NÁS ÚTERÝ", 0, 2.75, -4.96, 4, 0.72, "#3f7a4a", "#ffffff"], ["KOZY NEPŘIJÍMÁME", 6.96, 2.6, 2, 2.6, 0.42, "#e8c24a", "#2b2a1a", -90]],
+  "lide": [
+    {"id": "kontejnerova", "jmeno": "Paní Kontejnerová", "hlas": 220, "x": 3.2, "z": -3.9, "u": 180, "obleceni": {"vrch": "#e8c24a", "vlasy": "#7a5236", "strih": "culik", "doplnky": ["brylky"]}, "hlasky": ["Plast žlutá, papír modrá, sklo zelená. A trpělivost zdarma.", "Lidi vyhazujou věci a pak je u nás hledají.", "Pohovku nahlásit předem, gauč může přijít sám."]},
+    {"id": "sberatel", "jmeno": "Pan Hodísek", "hlas": 115, "x": -3.4, "z": -1, "u": 150, "obleceni": {"vrch": "#7a6a4a", "vlasy": "#a7a39b", "vous": "plnovous", "pokryvka": "baret", "barva2": "#4a5a3a"}, "hlasky": ["Tohle se ještě bude hodit. A tohle taky. A tenhle šroubek!", "Přivezl jsem jednu bednu. Odvážím tři."], "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den! Co vezete? A odvezete si něco zpátky?", "Vítejte ve sběrném dvoře. Rukavice jsou támhle, poklady všude."],
+  "noc": "Dvůr je zavřený. Ježci mají otevřeno.",
+  "reci": [
+    [["sberatel", "Ta lampa ještě svítí!"], ["kontejnerova", "Protože jste ji přivezl minulý týden vy."]],
+    [["kontejnerova", "Kam s tím kočárkem?"], ["sberatel", "Ke mně."], ["kontejnerova", "Vždycky k vám."]]
+  ],
+  "cinnosti": [
+    {"co": "hra", "x": -3.4, "z": -2.7, "r": 1.1, "text": "Třídit na lince", "kdo": "kontejnerova", "komentare": ["Všechno je v papíru. I ta lednice.", "Něco sedí. Zbytek přeberou ježci.", "Pěkně! Popeláři vám zatroubí na pozdrav.", "Bezchybné! Příroda tleská listím."], "popis": {"hra": "trideni", "nadpis": "Žlutá, modrá, zelená", "barva": "#b9d3a8", "odmena": [4, 9, 16], "jak": "Plast, papír, nebo sklo? Přečti lístek a klepni na správnou popelnici. Za chybu mizí dvě vteřiny.", "data": {"cas": 45, "prahy": [8, 16, 24], "konec": "Správně vytříděno: {kolik}. Zeměkoule si oddechla.", "kose": [{"jmeno": "Plast", "barva": "#c99a14"}, {"jmeno": "Papír", "barva": "#2f5fa8"}, {"jmeno": "Sklo", "barva": "#3f7a4a"}], "veci": [["Láhev od limonády z plastu", 0], ["Kelímek od jogurtu", 0], ["Igelitový pytlík", 0], ["Láhev od šamponu", 0], ["Bublinková fólie", 0], ["Víčko od mléka", 0], ["Sáček od rohlíků, igelitový", 0], ["Noviny", 1], ["Krabice od bot", 1], ["Sešit z matematiky", 1], ["Letáky", 1], ["Obálka", 1], ["Rulička od papíru", 1], ["Starý kalendář", 1], ["Sklenice od okurek", 2], ["Láhev od malinovky ze skla", 2], ["Sklenička od hořčice", 2], ["Tabulka z okna", 2], ["Láhev od oleje ze skla", 2], ["Zavařovačka", 2], ["Skleněná váza, prasklá", 2]]}}, "w": 1.4},
+    {"co": "drobnost", "x": -4.6, "z": 1.5, "r": 0.9, "text": "Přebírat poklady", "zvuk": "tuk", "vety": ["Budík, který jde pozpátku. Doma by mládlo.", "Půlka šachů. Druhou půlku má pan Hodísek.", "Rukavice bez páru zdraví ponožku bez páru."], "kdo": "sberatel"},
+    {"co": "drobnost", "x": 5.2, "z": 0.5, "r": 0.8, "text": "Zazvonit na staré kolo", "zvuk": "zvonek", "vety": ["Crrr! Zvonek je jediné, co na něm drží.", "Kolo se pohnulo. Asi z radosti.", "Pan Hodísek si ho zamluvil. Už potřetí."]},
+    {"co": "rozhovor", "x": 3.2, "z": -1.9, "r": 0.9, "text": "Zeptat se, kam s čím", "kdo": "kontejnerova", "uvod": ["Co to máte v ruce?"], "konec": "Tak zase někdy", "otazky": [["Baterky", "Do krabičky u okna. Nikdy ne do koše!"], ["Starý olej", "Do láhve a k nám. Do dřezu ani kapku."], ["Výmluvu", "Tu si nechte. Bude se hodit doma."]]}
+  ]
+}

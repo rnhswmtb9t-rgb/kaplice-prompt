@@ -1,0 +1,33 @@
+{
+  "popis": "OBČERSTVENÍ na koupališti. Vnitřek a lidé jsou vymyšlení.",
+  "jmeno": "OBČERSTVENÍ na koupališti",
+  "dvere": {"x": 719.36, "z": 143.17, "u": -3.03},
+  "rozmer": [11, 8.4, 1],
+  "lista": "#2f8a9a",
+  "barvy": {"podlaha": "#e3d6b8", "spara": "#c4b592", "stena": "#fbf3df", "pas": "#2f8a9a", "pozadi": "#0c1a1e"},
+  "nabytek": [
+    ["pult", 0.8, -1.8, 0, {"w": 3.4, "hex": "#2f8a9a", "hex2": "#fff3df"}], ["sporak", -0.2, -3.9, 0], ["ponk", 2, -3.8, 0, {"bez": 1, "w": 2}], ["lednice", 4.2, -3.85, 0, {"w": 1.6, "veci": "lahve"}], ["regal", -3.2, -3.9, 0, {"w": 2.6, "veci": "kelimky", "hex": "#f2efe2", "n": 4}], ["fotbalek", 3.4, 1.6, 0], ["stul", -3.4, 0.8, 0, {"w": 1.8, "d": 0.9}], ["lavice", -3.4, -0.1, 0, {"w": 1.7}], ["lavice", -3.4, 1.7, 180, {"w": 1.7}], ["lampion", -2, 0, 0], ["lampion", 0.6, 0.6, 0, {"hex": "#e8c23f"}], ["lampion", 3.2, -0.2, 0, {"hex": "#5a9cc4"}], ["okno", -5.47, 0.6, 90], ["kos", -4.9, 3.5, 0], ["kytka", 4.9, 3.5, 0, {"v": 1.3}]
+  ],
+  "napisy": [["LANGOŠE", 0.8, 2.72, -4.16, 2.4, 0.48, "#d8483a", "#ffffff"], ["MOKRÉ BANKOVKY\nSUŠÍME ZDARMA", 5.46, 2.4, 0.4, 2.6, 0.7, "#fffaf0", "#2f8a9a", -90]],
+  "lide": [
+    {"id": "langosova", "jmeno": "Teta Langošová", "hlas": 230, "x": 0.8, "z": -2.8, "u": 180, "obleceni": {"vrch": "#f6d35a", "vlasy": "#b5562a", "strih": "kudrny", "doplnky": ["zastera"]}, "hlasky": ["Česnek? Ten je povinný. Pak máš na dece místo.", "Léto se počítá na langoše. Letos bude dlouhé.", "Do vody až po půl hodině. Já to nevymyslela, já to jen smažím."]},
+    {"id": "plavcik", "jmeno": "Plavčík Bójka", "hlas": 145, "x": 3.4, "z": 0.5, "u": 180, "obleceni": {"vrch": "#d8483a", "vlasy": "#e0b45a", "pokryvka": "ksiltovka", "barva2": "#ffffff"}, "hlasky": ["Neběhat! Tedy… venku. Tady běžte, hoří mi langoš.", "Voda má čtyřiadvacet. Já taky."], "dal": 1}
+  ],
+  "pozdrav": ["Ahoj! Osuš se a řekni, jestli s česnekem.", "Vítej! Fronta je krátká, sýr dlouhý."],
+  "noc": "Koupaliště spí. Fritéza chladne.",
+  "reci": [
+    [["plavcik", "Jeden bez česneku."], ["langosova", "Takový neumím."]],
+    [["langosova", "Kdo je na bazénu?"], ["plavcik", "Kačer. Plave předpisově."]]
+  ],
+  "nabidka": [
+    {"id": "langos", "jmeno": "Langoš s česnekem", "cena": 6, "druh": "talir", "barva": "#d9a24a", "dousek": ["Křup! A sýr se táhne až k toboganu.", "Kečup na bradě. Povinně.", "Česnek slyší i na druhém břehu."], "konec": "Snědeno. Do vody až za půl hodiny!", "barva2": "#f4e2a0", "teply": true},
+    {"id": "hranolky", "jmeno": "Hranolky v kornoutu", "cena": 5, "druh": "toast", "barva": "#e8b83a", "dousek": ["Horké, horké, ale nejde přestat."], "konec": "Zbyla jen sůl na prstech."},
+    {"id": "tristovka", "jmeno": "Ledová tříšť modrá", "cena": 4, "druh": "pullitr", "barva": "#5ab4e0", "dousek": ["Jazyk je modrý. A mozek studený."], "konec": "Brr! Osvěženo až na kost."}
+  ],
+  "objednat": {"x": 0, "z": -0.7, "w": 1.2},
+  "cinnosti": [
+    {"co": "hra", "x": 3.4, "z": 2.7, "r": 0.95, "text": "Fotbálek s plavčíkem", "kdo": "plavcik", "komentare": ["Pískám konec! Já vyhrál, já můžu.", "Slušný zápas. Jen ten míč byl suchý.", "Dobrá hra! Dostaneš půlku mojí stříšky.", "Ty jsi žralok! Čestné místo na mole je tvoje."], "popis": {"hra": "fotbalek", "nadpis": "Fotbálek s Bójkou", "barva": "#a9d5dc", "odmena": [5, 10, 16], "jak": "Tahem posouváš všechny svoje červené hráče naráz. Míč se od nich odráží do brány soupeře. Vyhrává pět gólů, nebo kdo jich má víc po 75 vteřinách.", "data": {"souper": "Bójka", "do": 5, "cas": 75, "remiza": "Remíza {ja}:{on}. Oba na led.", "vyhra": "Vyhráno {ja}:{on}! Bójka salutoval píšťalkou.", "prohra": "Prohra {ja}:{on}. Plavčík se vznášel."}}, "w": 1},
+    {"co": "drobnost", "x": -3.2, "z": -2.8, "r": 0.8, "text": "Přivonět k česneku", "zvuk": "svist", "vety": ["Upíři odešli. Sousedi taky.", "Slzíš štěstím. Říká se tomu tak.", "Teta ti dala stroužek do kapsy. Pro jistotu."], "kdo": "langosova", "w": 0.9},
+    {"co": "rozhovor", "x": 1.9, "z": -0.7, "r": 0.6, "text": "Zeptat se na vodu", "kdo": "langosova", "uvod": ["Copak, zlato?"], "konec": "Tak zase někdy", "otazky": [["Je dneska teplá?", "Zkus palec. Když se vrátí celý, tak jo."], ["Kde jsou skříňky?", "Vedle, za rohem. Klíčky má Čeňka."], ["Kolik langošů je moc?", "To ještě nikdo nezjistil."]]}
+  ]
+}

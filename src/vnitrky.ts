@@ -111,7 +111,8 @@ export class Vnitrky {
   odejdi() { const zpet = this.uvnitr?.zpet; if (zpet) { this.pres(() => this.vejdiHned(zpet.kam)); return; } if (this.uvnitr?.smiVen(() => this.pres(() => this.venHned()))) this.pres(() => this.venHned()); }
   venHned() {
     const { h, postava, kamera, scena, ovladani, fyzika } = this.s, d = this.kde; this.vyhled = null; $('skok').hidden = false; if (!d || !this.uvnitr) return; this.uvnitr.ven(); this.uvnitr = null; rozsvit(null); this.kde = null; postava.naradi = null; postava.pridejDo(scena); document.documentElement.classList.remove('uvnitr', 'sedi'); $('vstat-tl').hidden = $('dvere-tl').hidden = true; ovladani.pust();
-    h.presun(d.x, d.z); if (!fyzika.jeVolno(h.poloha.x, h.poloha.y + 0.1, h.poloha.z)) h.naUlici(); h.natoceni = d.u;
+    h.presun(d.x, d.z); const plus = (d as { plus?: number }).plus ?? 0; if (plus > 0.5) h.postav(d.x, h.poloha.y + plus, d.z);   // dveře nahoře na schodech
+    if (!fyzika.jeVolno(h.poloha.x, h.poloha.y + 0.1, h.poloha.z)) h.naUlici(); h.natoceni = d.u;
     // Kamera přímo za zády by byla ve zdi domu, tak se natočí stranou tam, kde je za hráčem volno.
     let nej = 0; kamera.uhel = d.u; for (const o of [0, 0.7, -0.7, 1.1, -1.1, 1.45, -1.45]) { const u = d.u + o, v = fyzika.volno({ x: h.poloha.x, y: h.poloha.y + 1.5, z: h.poloha.z }, { x: Math.sin(u), y: 0.2, z: Math.cos(u) }, 5); if (v > nej + 0.5) { nej = v; kamera.uhel = u; } } kamera.skoc(h.poloha);
   }

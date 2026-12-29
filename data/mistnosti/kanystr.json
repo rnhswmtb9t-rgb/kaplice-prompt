@@ -1,0 +1,34 @@
+{
+  "popis": "Občerstvení na čerpací stanici KANYSTR. Jméno stanice je vymyšlené. Vnitřek a lidé jsou vymyšlení.",
+  "jmeno": "KANYSTR občerstvení",
+  "dvere": {"x": -926.58, "z": 1032.55, "u": 3.05},
+  "rozmer": [11.5, 8.6, -1],
+  "lista": "#1d3f73",
+  "barvy": {"podlaha": "#cfd3d6", "spara": "#aab0b5", "stena": "#f3f1e8", "pas": "#1d3f73", "pozadi": "#0c1220"},
+  "nabytek": [
+    ["pult", 2.6, -1.8, 0, {"w": 3.2, "hex": "#1d3f73", "hex2": "#f0c23f"}], ["regal", 3.6, -4, 0, {"w": 3.4, "veci": "kelimky", "hex": "#d5d9dc", "n": 4}], ["lednice", 0.4, -3.95, 0, {"w": 1.4, "veci": "lahve"}], ["lednice", -1.2, -3.95, 0, {"w": 1.4, "veci": "lahve"}], ["regal", -3.8, -4, 0, {"w": 2.8, "veci": "casopisy", "hex": "#d5d9dc", "n": 4}], ["regal", -5.35, -0.8, 90, {"w": 2.6, "veci": "lahve", "hex": "#d5d9dc", "n": 4}], ["stolek", -2.6, 1.4, 0, {"r": 0.4}], ["barStolicka", -3.4, 1.4, 0], ["barStolicka", -1.8, 1.4, 0], ["stolek", 3.6, 1.9, 0, {"r": 0.4}], ["barStolicka", 4.4, 1.9, 0], ["kos", 5, 3.6, 0], ["zarivka", 0, 0.2, 0, {"w": 3.6}]
+  ],
+  "napisy": [["KÁVA. PALIVO PRO LIDI.", 3.4, 2.75, -4.26, 3.6, 0.42, "#1d3f73", "#ffffff"], ["NATANKUJ SEBE.\nAUTO POČKÁ.", 5.71, 2.5, -0.6, 2.5, 0.7, "#f0c23f", "#1d2a3a", -90]],
+  "lide": [
+    {"id": "spricova", "jmeno": "Paní Tryskovská", "hlas": 225, "x": 2.6, "z": -2.7, "u": 180, "obleceni": {"vrch": "#f0c23f", "vlasy": "#6a3a24", "strih": "culik", "pokryvka": "ksiltovka", "barva2": "#1d3f73"}, "hlasky": ["Trojka, káva a párek. Říkáš tomu oběd, já tomu říkám úterý.", "Účtenku? Dám dvě, jedna se vždycky ztratí v autě.", "Kdo jede daleko, bere velkou. Kdo jede domů, bere větší."]},
+    {"id": "dalkar", "jmeno": "Řidič Dálka", "hlas": 112, "x": -3.4, "z": 2.2, "u": 150, "obleceni": {"vrch": "#5d6f7f", "vlasy": "#7a7468", "vous": "strniste", "pokryvka": "ksiltovka", "barva2": "#8a3a2a"}, "hlasky": ["Objíždím kruháč podruhé. Hledám výjezd na kafe.", "Kamion spí. Já taky, jen mám otevřené oči."], "dal": 1}
+  ],
+  "pozdrav": ["Dobrý den! Stojan, káva, nebo jen záchod? Ten je zdarma s úsměvem.", "Vítejte v KANYSTRU. Doplňujeme i dobrou náladu."],
+  "noc": "V noci tu svítím jen já a kávovar.",
+  "reci": [
+    [["dalkar", "Máte něco, co mě udrží vzhůru?"], ["spricova", "Účet za naftu."]],
+    [["spricova", "Komu patří ten kamion přes tři místa?"], ["dalkar", "Kterému kamionu?"]]
+  ],
+  "nabidka": [
+    {"id": "kafeK", "jmeno": "Káva do kelímku", "cena": 4, "druh": "hrnek", "barva": "#5a3422", "dousek": ["Silná jako tahač.", "Oči se otevřely o číslo víc."], "konec": "Vypito. Cesta ubíhá.", "teply": true},
+    {"id": "parekK", "jmeno": "Párek v rohlíku", "cena": 5, "druh": "toast", "barva": "#c8703a", "dousek": ["Hořčice na rohlíku, na tričku i na mapě."], "konec": "Zmizel dřív než fronta."},
+    {"id": "limoK", "jmeno": "Limonáda BUBLINA", "cena": 3, "druh": "pullitr", "barva": "#e0a03a", "dousek": ["Bublinky až do nosu."], "konec": "Řidič může jet dál."}
+  ],
+  "objednat": {"x": 2.9, "z": -0.7, "w": 1},
+  "cinnosti": [
+    {"co": "hra", "x": 1.2, "z": -0.7, "r": 0.9, "text": "Uvařit řidičům kávu", "kdo": "spricova", "komentare": ["To není káva, to je teplá představa.", "Dá se to pít. Vestoje.", "Dobrá! Řidič otevřel druhé oko.", "Dokonalé espreso! Kamion se nastartoval sám."], "popis": {"hra": "teplota", "nadpis": "Espreso pro kamion", "barva": "#c9a582", "odmena": [5, 10, 16], "jak": "Drž prst a tlak v kávovaru roste, pusť a klesá. Udržuj ho v zeleném poli.", "data": {"cas": 12, "prahy": [0.35, 0.55, 0.74], "konec": "Tlak seděl na {kolik} %. Voní to až k obchvatu.", "faze": [{"jmeno": "Nahřát", "stred": 0.46, "sirka": 0.22, "rada": "Nejdřív zahřát, pomalu."}, {"jmeno": "Espreso", "stred": 0.76, "sirka": 0.18, "rada": "Teď tlak, ať to teče jako med!"}, {"jmeno": "Pěna", "stred": 0.55, "sirka": 0.18, "rada": "A mléko jen pohladit párou."}]}}, "w": 0.6},
+    {"co": "drobnost", "x": -3.8, "z": -2.9, "r": 0.8, "text": "Listovat časopisy", "zvuk": "svist", "vety": ["Titulek: „Koza na radnici?“ Strana dvě: „Ne.“", "Křížovka je vyluštěná. Celá. Slovem PÁREK.", "Příloha: mapa obchvatu ve skutečné velikosti."], "w": 1.2},
+    {"co": "rozhovor", "x": 3.4, "z": -0.7, "r": 0.6, "text": "Zeptat se na cestu", "kdo": "spricova", "uvod": ["Kampak máte namířeno?"], "konec": "Tak zase někdy", "otazky": [["Na náměstí", "Pořád dolů a pak za vůní pizzy."], ["K moři", "Tak to jste sjeli z E55 trochu brzo."], ["Nikam, jen koukám", "To dělá půlka zákazníků. Vítejte v klubu."]]},
+    {"co": "nabidka", "x": 0.4, "z": -2.8, "r": 1, "text": "Koupit na cestu", "nadpis": "KANYSTR", "polozky": [{"id": "cokolada", "zbozi": "cokolada", "jmeno": "Čokoláda POLEDNÍ", "cena": 6, "druh": "", "barva": "", "dousek": [], "konec": ""}, {"id": "naplast", "zbozi": "naplast", "jmeno": "Náplast do auta", "cena": 3, "druh": "", "barva": "", "dousek": [], "konec": ""}], "w": 1.2}
+  ]
+}
