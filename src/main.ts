@@ -101,7 +101,7 @@ async function spust() {
   const fyzika = new Fyzika(mapa, mesto.tvary); await fyzika.spust();
   const h = new Hrac(mapa, fyzika), kamera = new Kamera(fyzika, mapa), postava = new Postava(), prolet = new Prolet(); postava.pridejDo(scena);
   const graf = new Graf(mapa), chodci = new Chodci(mapa, fyzika, chodniky), predmety = new Predmety(mapa, rozsev), prusvih = new Prusvih(mapa, fyzika, graf, scena);
-  const kasna = new Kasna(mapa, fyzika), pruceli = new Pruceli(mapa), mista = new Mista(mapa, fyzika), potrubi = new Potrubi(mapa, fyzika), jerab = new Jerab(mapa, fyzika), hrbitov = new Hrbitov(mapa, fyzika); scena.add(potrubi.sit, hrbitov.skupina, jerab.skupina, kasna.skupina, mista.skupina, pruceli.skupina, postavNamesti(mapa, fyzika));
+  const kasna = new Kasna(mapa, fyzika), pruceli = new Pruceli(mapa), mista = new Mista(mapa, fyzika), potrubi = new Potrubi(mapa, fyzika), jerab = new Jerab(mapa, fyzika), hrbitov = new Hrbitov(mapa, fyzika); scena.add(kasna.dlazba); scena.add(potrubi.sit, hrbitov.skupina, jerab.skupina, kasna.skupina, mista.skupina, pruceli.skupina, postavNamesti(mapa, fyzika));
   scena.add(parkoviste.skupina, chodci.sit, predmety.skupina, postavSkokanky(mapa, fyzika));
   const rekord = new RekordPlacu(mapa), bistro = new Bistro(mapa, fyzika), lazne = new Lazne(mapa), vedeni = new Vedeni(mapa, fyzika); scena.add(vedeni.skupina, rekord.skupina, bistro.skupina, lazne.skupina);
   const kotlina = new Kotlina(mapa, fyzika, ui, () => volby.zvuky); scena.add(kotlina.skupina); const helma = dil(tvarHelmy('#f07f1a')); postava.naHlavu(helma);
