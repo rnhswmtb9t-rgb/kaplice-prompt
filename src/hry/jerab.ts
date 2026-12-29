@@ -27,7 +27,7 @@ export const jerab: Vyrob = (api) => {
     dole(px: number) { cil = mez(px, r, W0 - r); chce = false; }, tah(px: number) { if (faze === 'volno') cil = mez(px, r, W0 - r); }, nahoru() { if (faze === 'volno') chce = true; },
     kresli(g, W, H, dt) {
       if (W !== W0 || H !== H0) rozloz(W, H); cas -= dt; hl -= dt; api.stav(`${hotovo}/${d.kusu} · ${Math.max(0, Math.ceil(cas))} s`);
-      if (cas <= 0 || !kusy.length) { api.konec(hvezdPodle(hotovo, d.prahy), d.konec.replace('{kolik}', String(hotovo)).replace('{z}', String(d.kusu))); return; }
+      if (cas <= 0 || !kusy.length) { api.konec(hvezdPodle(hotovo, d.prahy), d.konec.replace('{kolik}', String(hotovo)).replace('{z}', String(d.kusu)), undefined, hotovo); return; }
       // Vozík jede za prstem, drapák se za ním houpe.
       const a = (cil - x) * 60 - vx * 13; vx += a * dt; if (faze === 'volno') x += vx * dt; else vx = 0; lano += ((-vx * 0.0011) - lano) * Math.min(1, dt * 6);
       const hore = 44, kx = x + Math.sin(lano) * delka, ky = () => hore + delka, vrchol = 38;

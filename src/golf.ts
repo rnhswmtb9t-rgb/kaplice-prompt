@@ -8,6 +8,7 @@ import type { Prusvih } from './prusvih';
 import { tabule } from './rekord';
 import { barva, dil, kvadr, slep, tyc } from './tvary';
 import { cink, fanfara, tuk, zblunk } from './zvuky';
+import { sklad } from './sklad';
 
 const T = data.texty, JAMKY = data.jamky as unknown as Jamka[], PAR = JAMKY.reduce((s, j) => s + j.par, 0), ULOZENI = 'kaplice-golf', $ = (id: string) => document.getElementById(id)!;
 interface Svet { mapa: Mapa; fyzika: Fyzika; prusvih: Prusvih; scena: THREE.Scene; zvuky: () => boolean; vibruj: (ms: number) => void; zavreno: () => void }
@@ -16,7 +17,7 @@ export class Golf {
   otevreny = false; ktera = 0; udery: number[] = []; nej = 0; k!: Kulicka; readonly skupina = new THREE.Group(); private platno = $('golf-platno') as HTMLCanvasElement; private c = this.platno.getContext('2d')!; private tah: { x: number; y: number; dx: number; dy: number } | null = null; private ceka = 0; private cas = 0; private otoc = false; private m = 1; private sx = 0; private sy = 0; private krouzky: { x: number; y: number; t: number }[] = [];
 
   constructor(private s: Svet) {
-    try { const n = Number(localStorage.getItem(ULOZENI) ?? 0); if (Number.isFinite(n) && n >= JAMKY.length) this.nej = n; } catch { /* soukromý režim */ }
+    try { const n = Number(sklad.getItem(ULOZENI) ?? 0); if (Number.isFinite(n) && n >= JAMKY.length) this.nej = n; } catch { /* soukromý režim */ }
     this.postavVParku(); const p = this.platno, bod = (e: PointerEvent) => ({ x: e.clientX, y: e.clientY });
     p.addEventListener('pointerdown', (e) => { e.preventDefault(); if (this.k.stav !== 'stoji' || this.ceka > 0 || !$('golf-vysledek').hidden) return; p.setPointerCapture?.(e.pointerId); this.tah = { ...bod(e), dx: 0, dy: 0 }; });
     p.addEventListener('pointermove', (e) => { if (this.tah) { const q = bod(e); this.tah.dx = q.x - this.tah.x; this.tah.dy = q.y - this.tah.y; } });
@@ -54,7 +55,7 @@ export class Golf {
     radky.push(`${T.uder.replace('{kolik}', String(u))}, ${T.par.replace('{par}', String(j.par))}`);
     if (posledni) {
       const { prusvih } = this.s, celkem = this.udery.reduce((a, b) => a + b, 0), poprve = !this.nej, rekord = poprve || celkem < this.nej, mince = (poprve ? data.odmena.poprve : data.odmena.znovu) + (celkem <= PAR && (poprve || this.nej > PAR) ? data.odmena.podPar : 0); nadpis = T.vysledky; radky.unshift(...JAMKY.map((q, i) => `${q.jmeno}: ${this.udery[i]} (${T.par.replace('{par}', String(q.par))})`)); radky.pop();
-      radky.push(T.celkem.replace('{kolik}', String(celkem)).replace('{par}', String(PAR))); if (rekord) { this.nej = celkem; radky.push(T.rekord); try { localStorage.setItem(ULOZENI, String(celkem)); } catch { /* soukromý režim */ } } else radky.push(T.nej.replace('{kolik}', String(this.nej))); prusvih.vydelej(mince); radky.push(T.mince.replace('{kolik}', String(mince))); if (this.s.zvuky()) fanfara();
+      radky.push(T.celkem.replace('{kolik}', String(celkem)).replace('{par}', String(PAR))); if (rekord) { this.nej = celkem; radky.push(T.rekord); try { sklad.setItem(ULOZENI, String(celkem)); } catch { /* soukromý režim */ } } else radky.push(T.nej.replace('{kolik}', String(this.nej))); prusvih.vydelej(mince); radky.push(T.mince.replace('{kolik}', String(mince))); if (this.s.zvuky()) fanfara();
     }
     $('golf-nadpis').textContent = nadpis; $('golf-radky').replaceChildren(...radky.map((t) => { const e = document.createElement('p'); e.textContent = t; return e; })); $('golf-dal').textContent = posledni ? T.znovu : T.dal; $('golf-vysledek').hidden = false;
   }

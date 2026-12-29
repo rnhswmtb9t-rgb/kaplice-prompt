@@ -1,7 +1,7 @@
 {
   "popis": "Mobil ve hře: texty a místa na mapě. x = na východ od kašny, z = na JIH od kašny (metry). d = druh (barva tečky), v = důležitost: 1 je vidět i z dálky, 3 až po přiblížení. Místo přidáš novým řádkem, musí být na chodníku nebo ulici.",
   "texty": {
-    "aplikace": { "mapa": "Mapa", "lide": "Lidi", "album": "Album", "denik": "Mise", "batoh": "Batoh", "odvoz": "Odvoz", "nastaveni": "Nastavení", "navod": "Návod", "ohre": "O hře" },
+    "aplikace": { "mapa": "Mapa", "lide": "Lidi", "album": "Album", "denik": "Mise", "batoh": "Batoh", "odvoz": "Odvoz", "hraci": "Hráči", "zebricek": "Žebříček", "nastaveni": "Nastavení", "navod": "Návod", "ohre": "O hře" },
     "ukaz": "Ukázat cestu", "zrus": "Zrušit cestu", "privolej": "Přivolat ke mně", "tady": "Jsi na místě: {co}", "ty": "Tady jsi ty", "kolo": "Tvoje kolo", "motorka": "Volná motorka", "auto": "Tvoje auto", "vjem": "Právě v něm sedíš", "nakole": "Právě na něm jedeš",
     "vydej": "Sleduj žluté šipky. Cíl: {co}", "mise": "Během mise vedou šipky k jejímu cíli.", "okraj": "Tam už hra končí.", "nedojdes": "Tam se nedá dojít.", "bod": "Vybrané místo", "terenem": ", pak {kolik} rovně terénem", "cestou": "{kolik} po ulicích",
     "nenactena": "Mapu se nepovedlo načíst. Zavři ji a zkus to znovu.", "mince": "Mince: {kolik}", "rekord": "Nejdelší skok na plácku za poštou: {kolik} m", "bezRekordu": "Nejdelší skok na plácku za poštou: zatím žádný",

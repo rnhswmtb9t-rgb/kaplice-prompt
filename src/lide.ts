@@ -17,6 +17,7 @@ import { Prosba, type Kdo } from './prosba';
 import type { Odpoved } from './rozhovor';
 import { stinyLidi } from './postava';
 import { barva, slep } from './tvary';
+import { sklad } from './sklad';
 
 const T = data.texty, ULOZENI = 'kaplice-lide', $ = (id: string) => document.getElementById(id)!, vyber = <X>(a: X[]) => a[Math.floor(Math.random() * a.length)];
 // Matěj a Michal mají místo podle bistra, ostatní rovnou v metrech.
@@ -31,7 +32,7 @@ export class Lide {
 
   constructor(private s: Svet & { mise: Mise; chodci: Chodci; obloha: Obloha; naHrbitove: (x: number, z: number) => boolean }) {
     try {      // poškozené nebo cizí uložení se přeskočí, bere se jen to, co dává smysl
-      const u = JSON.parse(localStorage.getItem(ULOZENI) ?? '{}'), cislo = (v: unknown) => (Number.isFinite(v) && (v as number) > 0 ? (v as number) : 0);
+      const u = JSON.parse(sklad.getItem(ULOZENI) ?? '{}'), cislo = (v: unknown) => (Number.isFinite(v) && (v as number) > 0 ? (v as number) : 0);
       for (const co of ['potkal', 'prosby', 'nej'] as const) for (const { id } of LIDE) { const v = cislo(u?.[co]?.[id]); if (v) this.pamet[co][id] = v; } this.pamet.placaky = cislo(u?.placaky); this.pamet.pokecy = cislo(u?.pokecy);
     } catch { /* začne se od nuly */ }
     this.osoby = LIDE.filter((d) => !(d as Doma).uvnitr).map((d) => ({ d, f: new Figurka(s.scena, s.mapa, this.misto(d), d.obleceni as object, 85), rec: 0, rikal: new Set<string>() }));
@@ -42,7 +43,7 @@ export class Lide {
     s.mise.jinak = () => this.promluv(); s.mise.predMisi = () => this.zrusProsbu(false); s.mise.naLidi = () => LIDE.filter((d) => this.pamet.potkal[d.id]).map((d) => ({ jmeno: d.jmeno, ...this.misto(d) }));
     s.ui.priOtevreni.lide = () => this.seznam();
   }
-  private uloz() { try { localStorage.setItem(ULOZENI, JSON.stringify(this.pamet)); } catch { /* soukromý režim */ } }
+  private uloz() { try { sklad.setItem(ULOZENI, JSON.stringify(this.pamet)); } catch { /* soukromý režim */ } }
   // Kde má postava být podle hodin. Rozmezí může jít přes půlnoc.
   misto(d: Kdo) { const h = this.s.obloha.hodina, m = (d as { mista?: { od: number; do: number; x: number; z: number; u: number }[] }).mista?.find((q) => (q.od < q.do ? h >= q.od && h < q.do : h >= q.od || h < q.do)); return m ? { x: m.x, z: m.z, u: m.u } : { x: d.x, z: d.z, u: d.u }; }
   private doba() { const h = this.s.obloha.hodina; return h < 5 || h >= 22 ? 'noc' : h < 10 ? 'rano' : h < 18 ? 'den' : 'vecer'; }

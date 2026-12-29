@@ -42,7 +42,7 @@ export const roznos: Vyrob = (api) => {
         if (o < 0.42 && !q.chce) { body = Math.max(0, body - 1); rekni(d.nechce, true); api.hraj(() => tuk(0.9)); api.vibruj(50); } else if (o < 0.42 && !q.dostal) { q.dostal = true; body++; rekni(vyber(o < 0.12 ? d.presne : d.dobre), false); api.hraj(cink); api.vibruj(15); } else { rekni(vyber(d.vedle), true); api.hraj(() => tuk(0.6)); }
       }
       for (const q of domy) if (!q.hotovo && q.x < ujeto - 0.4) { q.hotovo = true; if (q.chce && !q.dostal) rekni(d.minul, true); }
-      api.stav(`${body} z ${chtelo}`); if (ujeto > x + 1.2) { api.konec(hvezdPodle(body / chtelo, d.prahy), d.konec.replace('{kolik}', String(body)).replace('{z}', String(chtelo))); return; }
+      api.stav(`${body} z ${chtelo}`); if (ujeto > x + 1.2) { api.konec(hvezdPodle(body / chtelo, d.prahy), d.konec.replace('{kolik}', String(body)).replace('{z}', String(chtelo)), undefined, body); return; }
       g.fillStyle = '#c9e6f2'; g.fillRect(0, 0, W, y); g.fillStyle = '#a9cf8f'; for (let i = -1; i < 7; i++) { const kx = ((i * 1.7 - ujeto * 0.25) % 8.5 + 8.5) % 8.5 * M - M; g.beginPath(); g.ellipse(kx, y - M * 0.6, M * 1.3, M * 1.05, 0, 0, 7); g.fill(); }
       g.fillStyle = '#d9d0bd'; g.fillRect(0, y - 1, W, M * 0.42); g.fillStyle = '#9aa0a5'; g.fillRect(0, y + M * 0.42, W, 7); g.fillStyle = '#6f747b'; g.fillRect(0, y + M * 0.42 + 7, W, H); g.fillStyle = PAPIR; for (let i = -1; i < W / M + 2; i++) g.fillRect((i - ((ujeto * 1) % 1)) * M, H - 16, M * 0.5, 5);
       for (const q of domy) if (Math.abs(sx(q.x) - W / 2) < W / 2 + M * 1.2) kresliDum(g, q, sx(q.x), y, M, t);

@@ -23,7 +23,7 @@ export const kuzelky: Vyrob = (api) => {
     kresli(g, W, H, dt) {
       doba -= dt; if (!koule) { t += dt; if (!faze) x = Math.sin(t * 1.9) * (KX - 0.25); else u = Math.sin(t * 2.3) * 0.17; } else {
         for (let i = 0; i < 6; i++) if (krok(koule, kuz, dt / 6)) { api.hraj(bouch); api.vibruj(35); } for (const k of kuz) if (k.lezi) k.pad = Math.min(1, k.pad + dt * 2.6); if (Math.abs(koule.x) > KX && koule.y < D - 0.4) { koule.x = Math.sign(koule.x) * (KX + 0.12); koule.vx = 0; }
-        if ((cas += dt) > 2.5) { const n = padlo() - pred, vse = padlo() === 9; body += n; hl = vse ? vyber(d.vse) : n ? d.kus.replace('{kolik}', String(n)) : vyber(d.nic); doba = 1.5; if (vse) { api.hraj(cink); if (!hodu) body += 2; } koule = null; t = 0; hodu++; if (vse || hodu > 1) { hodu = 0; kolo++; kuz = POSTAV(); } else for (const k of kuz) if (k.lezi) k.pad = 1; if (kolo >= d.kol) { api.konec(hvezdPodle(body, d.prahy), d.konec.replace('{kolik}', String(body))); return; } api.rada(d.rada[0]); }
+        if ((cas += dt) > 2.5) { const n = padlo() - pred, vse = padlo() === 9; body += n; hl = vse ? vyber(d.vse) : n ? d.kus.replace('{kolik}', String(n)) : vyber(d.nic); doba = 1.5; if (vse) { api.hraj(cink); if (!hodu) body += 2; } koule = null; t = 0; hodu++; if (vse || hodu > 1) { hodu = 0; kolo++; kuz = POSTAV(); } else for (const k of kuz) if (k.lezi) k.pad = 1; if (kolo >= d.kol) { api.konec(hvezdPodle(body, d.prahy), d.konec.replace('{kolik}', String(body)), undefined, body); return; } api.rada(d.rada[0]); }
       }
       api.stav(`kolo ${Math.min(kolo + 1, d.kol)}/${d.kol} · ${body} b.`);
       // Pohled od hráče do dálky: čím dál, tím menší

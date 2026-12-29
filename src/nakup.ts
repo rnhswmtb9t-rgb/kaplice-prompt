@@ -4,15 +4,16 @@ import type { Hrac } from './hrac';
 import type { Rozhrani } from './rozhrani';
 import { ZBOZI } from './zbozi';
 import { krup } from './zvuky';
+import { sklad } from './sklad';
 
 const ULOZENI = 'kaplice-nakup', T = data.texty, vyber = (a: string[]) => a[Math.floor(Math.random() * a.length)];
 export class Nakup {
   veci: Record<string, number> = {}; private uzivano: { id: string; text: string } | null = null;
   constructor(private s: { h: Hrac; ui: Rozhrani; zvuky: () => boolean }, private obrazek: (id: string) => string) {
-    try { const u = JSON.parse(localStorage.getItem(ULOZENI) ?? '{}'); for (const id of Object.keys(ZBOZI)) if (Number.isInteger(u?.[id]) && u[id] > 0) this.veci[id] = Math.min(99, u[id]); } catch { /* poškozené uložení */ }
+    try { const u = JSON.parse(sklad.getItem(ULOZENI) ?? '{}'); for (const id of Object.keys(ZBOZI)) if (Number.isInteger(u?.[id]) && u[id] > 0) this.veci[id] = Math.min(99, u[id]); } catch { /* poškozené uložení */ }
   }
   ma(id: string) { return (this.veci[id] ?? 0) > 0; }
-  private uloz() { try { localStorage.setItem(ULOZENI, JSON.stringify(this.veci)); } catch { /* soukromý režim */ } }
+  private uloz() { try { sklad.setItem(ULOZENI, JSON.stringify(this.veci)); } catch { /* soukromý režim */ } }
   pridej(id: string, kolik = 1) { this.veci[id] = Math.min(99, (this.veci[id] ?? 0) + kolik); this.uloz(); }
   uber(id: string) { if (!this.ma(id)) return false; if (!--this.veci[id]) delete this.veci[id]; this.uloz(); return true; }
 

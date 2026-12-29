@@ -14,6 +14,7 @@ Webová low-poly 3D hra z města Kaplice, hlavně pro mobil, otevře se odkazem.
 
 ## Kód
 - TypeScript, Vite, Three.js, fyzika Rapier. Statický web bez vlastního serveru, postup hráče v `localStorage`.
+- Ukládá se vždy přes `sklad` (`src/sklad.ts`), nikdy přímo do `localStorage`: každý hráč na telefonu má svoje uložení. Výjimka je společné Nastavení.
 - Malé soubory, české komentáře u důležitých míst.
 - Obsah (postavy, dialogy, úkoly, předměty) patří do JSON souborů, ne do kódu.
 - Hra za běhu nevolá mapové servery; data se stáhnou jednou skriptem.

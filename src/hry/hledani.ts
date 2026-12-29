@@ -15,7 +15,7 @@ export const hledani: Vyrob = (api) => {
     },
     kresli(g, W, H, dt) {
       if (W !== W0 || H !== H0) rozloz(W, H); cas -= dt; chyba = Math.max(0, chyba - dt * 2); api.stav(`${kolo}/${d.kol} · ${Math.max(0, Math.ceil(cas))} s`);
-      if (kolo >= d.kol) { api.konec(hvezdPodle(cas / d.cas, [0, 0.3, 0.5]), d.konec.replace('{kolik}', String(d.kol)).replace('{cas}', String(Math.ceil(d.cas - cas)))); return; } if (cas <= 0) { api.konec(kolo >= d.kol / 2 ? 1 : 0, d.pozde.replace('{kolik}', String(kolo))); return; }
+      if (kolo >= d.kol) { api.konec(hvezdPodle(cas / d.cas, [0, 0.3, 0.5]), d.konec.replace('{kolik}', String(d.kol)).replace('{cas}', String(Math.ceil(d.cas - cas))), undefined, d.cas - cas); return; } if (cas <= 0) { api.konec(kolo >= d.kol / 2 ? 1 : 0, d.pozde.replace('{kolik}', String(kolo))); return; }
       box(g, 8, 86, W - 16, H - 90, 18, 'rgb(0 0 0 / .16)'); for (const q of hromada) if (q.je || q.pryc > 0) { q.pryc -= dt * 3; const m = q.je ? 1 : 1 + (1 - q.pryc) * 0.8; g.save(); g.globalAlpha = q.je ? 1 : Math.max(0, q.pryc); g.translate(q.x, q.y); g.rotate(q.u); g.scale(m, m); const o = api.obrazek(q.id); if (o.complete && o.naturalWidth) g.drawImage(o, -r, -r, r * 2, r * 2); g.restore(); }
       const c = poradi[kolo]; box(g, 10, 4, W - 20, 76, 14, chyba > 0 ? '#f6d3cb' : PAPIR, chyba > 0 ? CERVENA : INK); const o = api.obrazek(c.id); if (o.complete && o.naturalWidth) g.drawImage(o, 16, 8, 68, 68); psat(g, c.jmeno, 92, kdo ? 54 : 42, 22, INK, 'left', W - 120); if (kdo) psat(g, kdo, 92, 26, 15, '#6b5a34', 'left', W - 120);
     },

@@ -1,5 +1,6 @@
 // Album: fotky se ukládají jen v telefonu hráče (IndexedDB, větší úložiště prohlížeče) a nikam se neposílají.
 import data from '../data/nastroje.json';
+import { hraci } from './sklad';
 import type { Rozhrani } from './rozhrani';
 
 const $ = (id: string) => document.getElementById(id)!, T = data.fotak, NEJVIC = 60;
@@ -8,7 +9,7 @@ export interface Fotka { id: number; obraz: Blob; kde: string; cas: string }
 // Úložiště fotek. Když ho prohlížeč nedovolí, drží se fotky jen v paměti.
 class Uloziste {
   private db: Promise<IDBDatabase | null> = new Promise((hotovo) => {
-    try { const z = indexedDB.open('kaplice-album', 1); z.onupgradeneeded = () => z.result.createObjectStore('fotky', { keyPath: 'id' }); z.onsuccess = () => hotovo(z.result); z.onerror = z.onblocked = () => hotovo(null); } catch { hotovo(null); }
+    try { const z = indexedDB.open(hraci.album, 1); z.onupgradeneeded = () => z.result.createObjectStore('fotky', { keyPath: 'id' }); z.onsuccess = () => hotovo(z.result); z.onerror = z.onblocked = () => hotovo(null); } catch { hotovo(null); }
   });
   private async delej<V>(rezim: IDBTransactionMode, co: (s: IDBObjectStore) => IDBRequest<V>): Promise<V | null> {
     const db = await this.db; if (!db) return null;

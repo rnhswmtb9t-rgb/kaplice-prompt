@@ -172,7 +172,7 @@ Všechno uvnitř (lidé, nápisy, názvy, činnosti) je vymyšlené, není podle
 - [x] Postavy s klouby, mrkáním a novou chůzí, 20 účesů a 5 druhů vousů z pramenů, chodci
 - [x] Auta: pět typů, zaparkovaná stojí i ve svahu
 - [x] Voda: vlnky, odraz oblohy, kruhy a cákání, plavání kraulem
-- [x] Vchody: zelený rám a cedulka se jménem, návod v mobilu a na úvodní obrazovce
+- [x] Vchody: návod v mobilu a na úvodní obrazovce
 - [x] Automatická kvalita má pět stupňů, poslední vypne nové povrchy
 - [x] Jízda autem, na motorce a na kole: houpání na pérách, naklánění, prach, hezčí motorka a kolo (`nastroje/blender/kola.py`)
 - [x] Vnitřky v novém vzhledu: lampy, stíny pod nábytkem, omítka a dlažba (`src/vnitrni.ts`)
@@ -187,6 +187,15 @@ Všechno uvnitř (lidé, nápisy, názvy, činnosti) je vymyšlené, není podle
 - [x] Úzké kouty mezi nábytkem se samy zacpou, aby se v nich hráč nezasekl (`src/zatky.ts`)
 - [ ] Průčelí provozoven bez autorovy fotky ověřit (v datech označeno [OVĚŘIT])
 - [ ] 🛑 Nový vzhled: schválení autora
+
+### Vchody, hráči, žebříček a uvítání (zadal autor 29. 12. 2026)
+- [x] Vchody: tenký bílý obrys přesně podle dveří na domě (`src/vchody.ts`, tvary píše `nastroje/mapa/vchody.mjs` do `data/vchody.json`), zelený rám a plovoucí cedulky pryč
+- [x] Hráči: až 12 na jednom telefonu, každý má svoje uložení, dosavadní postup patří prvnímu (`src/sklad.ts`, `src/ucty.ts`)
+- [x] Žebříček v mobilu: stovka, Kotlina, skok, koše, minigolf, šipky, hvězdy, požáry a hry v budovách (`src/zebricek.ts`, `data/zebricky.json`)
+- [x] Uvítání při prvním spuštění: co je to za hru, co se dá dělat, přezdívka, odkaz na Návod a kino (`src/vitej.ts`)
+- [x] Společný žebříček přes internet je připravený a vypnutý (`src/online.ts`, pravidla `nastroje/firestore.rules`, vyzkoušeno proti emulátoru)
+- [ ] 🛑 Autor založí bezplatný projekt Firebase podle `ZEBRICEK.md` a pošle dvě hodnoty do `data/online.json`
+- [ ] Autor řekne, jestli bílý obrys sedí, nebo ho ještě zjemnit
 
 ### Mise vybrané autorem
 | Mise | O co jde |
@@ -211,7 +220,7 @@ Všechno uvnitř (lidé, nápisy, názvy, činnosti) je vymyšlené, není podle
 - [ ] 🛑 Seznam 30 místních vtípků, autor vybere aspoň 15
 - [ ] 🛑 Kamarádi: přezdívky, vzhled, schválené hlášky a souhlas
 - [ ] Počasí, roční období, hudba a zvuky, hlasitosti v nastavení
-- [ ] Sdílený žebříček; při výpadku hra běží dál
+- [ ] Sdílený žebříček; při výpadku hra běží dál (hotový kód, čeká na projekt Firebase, viz `ZEBRICEK.md`)
 
 ## Etapa 8: Velké finále
 - [ ] 🛑 Fotky míst druhé priority

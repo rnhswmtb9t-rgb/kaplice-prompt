@@ -11,6 +11,7 @@ import type { Rozhrani } from './rozhrani';
 import { barva, dil, kvadr, slep, tyc, vJednom } from './tvary';
 import type { Vozidlo } from './vozidlo';
 import { cink, motor } from './zvuky';
+import { sklad } from './sklad';
 
 const ULOZENI = 'kaplice-kotlina', T = data.texty, CIL = data.cil, USEKU = 8, DOHLED = 430;
 type G = THREE.BufferGeometry;
@@ -23,7 +24,7 @@ export class Kotlina {
     const pevne: G[] = []; this.hlina(pevne); this.areal(pevne);
     for (const g of pevne) { const o = g.index ? g.toNonIndexed() : g, b = o.getAttribute('position').array as Float32Array; fyzika.pridejTvar(b, Uint32Array.from({ length: b.length / 3 }, (_, i) => i)); }
     this.jezdci = new Jezdci(); this.skupina.add(this.jezdci.skupina);
-    try { const n = Number(localStorage.getItem(ULOZENI)); if (n > 20) this.nej = n; } catch { /* soukromý režim */ }
+    try { const n = Number(sklad.getItem(ULOZENI)); if (n > 20) this.nej = n; } catch { /* soukromý režim */ }
   }
 
   // Hliněný pás po kouscích: uprostřed vyjeté koleje, na krajích valy, okraje zapuštěné do země.
@@ -92,7 +93,7 @@ export class Kotlina {
     const r = (kde.s - CIL + DELKA) % DELKA, usek = Math.floor(r / DELKA * USEKU); if (usek === this.dalsi) this.dalsi++;
     if (this.minule > DELKA * 0.9 && r < DELKA * 0.1) {
       if (this.cas > 20 && this.dalsi >= USEKU) {
-        const rekord = !this.nej || this.cas < this.nej, J = this.jezdci.nejKolo(); if (rekord) { this.nej = this.cas; try { localStorage.setItem(ULOZENI, this.cas.toFixed(2)); } catch { /* soukromý režim */ } if (this.zvuky()) cink(); }
+        const rekord = !this.nej || this.cas < this.nej, J = this.jezdci.nejKolo(); if (rekord) { this.nej = this.cas; try { sklad.setItem(ULOZENI, this.cas.toFixed(2)); } catch { /* soukromý režim */ } if (this.zvuky()) cink(); }
         this.ui.hlaska(`${(rekord ? T.rekord : T.kolo).replace('{cas}', casKola(this.cas)).replace('{nej}', casKola(this.nej))} ${J ? (this.cas < J.cas ? T.porazen : T.rychlejsi).replace('{kdo}', J.jmeno).replace('{cas}', casKola(J.cas)) : ''}`, 6);
       } else this.ui.hlaska(T.start, 3);
       this.cas = 0; this.dalsi = 1;

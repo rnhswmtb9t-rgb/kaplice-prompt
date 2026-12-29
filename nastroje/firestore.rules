@@ -1,0 +1,23 @@
+rules_version = '2';
+// Vytvořil nastroje/pravidla-zebricku.mjs, neupravovat ručně.
+// Číst žebříček smí každý. Zapisovat jen telefon s anonymním číslem, jen svoje řádky, jen možné výsledky a jen když se zlepší.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // nejmenší výsledek, největší výsledek, 1 = víc je líp a -1 = míň je líp, 1 = pevná disciplína a 0 = hry v budovách (za názvem druhu mají pomlčku a jméno)
+    function meze() { return { 'stovka': [9.6, 60, -1, 1], 'kotlina': [30, 900, -1, 1], 'skok': [1, 60, 1, 1], 'kose': [1, 300, 1, 1], 'golf': [5, 60, -1, 1], 'sipky': [1, 180, 1, 1], 'mise': [1, 60, 1, 1], 'hry': [1, 600, 1, 1], 'pozary': [1, 5000, 1, 1], 'fotbalek': [1, 30, 1, 0], 'hledani': [2, 600, -1, 0], 'jerab': [1, 200, 1, 0], 'klavir': [1, 100, 1, 0], 'krajeni': [1, 200, 1, 0], 'kuzelky': [1, 300, 1, 0], 'kviz': [1, 100, 1, 0], 'michani': [1, 200, 1, 0], 'oblekani': [2, 600, -1, 0], 'obvod': [1, 900, -1, 0], 'pas': [1, 300, 1, 0], 'pexeso': [3, 300, -1, 0], 'pizza': [1, 100, 1, 0], 'pokladna': [1, 100, 1, 0], 'roznos': [1, 300, 1, 0], 'ryby': [1, 250, 1, 0], 'rytmus': [1, 400, 1, 0], 'skokan': [1, 5000, 1, 0], 'srouby': [2, 600, -1, 0], 'teplota': [1, 100, 1, 0], 'trezor': [1, 600, -1, 0], 'trideni': [1, 200, 1, 0], 'vez': [1, 100, 1, 0], 'zalevani': [1, 100, 1, 0], 'zrak': [1, 100, 1, 0] }; }
+    function moje(h) { return request.auth != null && h.matches('^' + request.auth.uid + '-[0-9]{1,2}$'); }
+    function jmeno(j) { return j is string && j.size() >= 2 && j.size() <= 14 && j.matches('^[^<>&"\\\\/@:]+$') && !j.lower().matches('.*(kurv|kurev|pica|pico|pici|picu|kokot|mrd|jeban|vyjeb|zajeb|hajzl|curak|buzer|buzna|debil|kreten|negr|nacist|nacek|hitler|prdel|sracka|sracko|hovno|devka|coura|fuck|shit|bitch|nigg|penis|vagin|porn|sex).*'); }
+    // Služba dovolí nejvýš 1000 kroků na jedno ověření, proto se tabulka mezí čte jen jednou.
+    function platne(d) {
+      let n = request.resource.data; let druh = d.split('-')[0]; let m = meze()[druh];
+      return (m[3] == 1 ? d == druh : d.matches('^[a-z]+(-[a-z0-9]+)+$') && d.size() <= 80) && n.keys().hasOnly(['jmeno', 'hodnota']) && jmeno(n.jmeno)
+        && n.hodnota is number && n.hodnota >= m[0] && n.hodnota <= m[1] && (resource == null || n.hodnota * m[2] >= resource.data.hodnota * m[2]);
+    }
+    match /zebricky/{d}/hraci/{h} {
+      allow get: if true;
+      allow list: if request.query.limit <= 50;
+      allow create, update: if moje(h) && platne(d);
+      allow delete: if moje(h);
+    }
+  }
+}

@@ -3,6 +3,7 @@ import data from '../data/sipky.json';
 import { Mirak, kresliSipku, kresliZed, type Pohled } from './sipky-obraz';
 import { TERC, Zapas, cesta, hodSoupere, nahodne, nazev, stredPole, vychyleni, zasah, ZELENA, type Bod, type Ulozeno, type Zasah } from './sipky-pravidla';
 import { cink, fanfara, plesk, potlesk, svist, tuk } from './zvuky';
+import { sklad } from './sklad';
 
 const T = data.texty, ULOZENI = 'kaplice-sipky', TY = '#ffc928', DRUHY = '#4fa3d8', $ = (id: string) => document.getElementById(id)!, vyber = <X>(a: X[]) => a[Math.floor(Math.random() * a.length)], dosad = (t: string, co: Record<string, string | number>) => Object.entries(co).reduce((s, [k, v]) => s.replace(`{${k}}`, String(v)), t);
 type Stav = 'start' | 'miri' | 'sila' | 'leti' | 'mezi' | 'souper' | 'konec';
@@ -18,7 +19,7 @@ export class Sipky {
   private vTerci: Sipka[] = []; private leti: { od: Bod; kam: Bod; t: number; barva: string } | null = null; private ceka = 0; private napis = { text: '', t: 9, hex: '#fff', maly: '' }; private otres = 0; private faze = 0; private hodu = 0; private rychle = false; private pakRada = 0; private klavesy = new Set<string>();
 
   constructor(private s: Svet) {
-    try { const u = JSON.parse(localStorage.getItem(ULOZENI) ?? 'null') as Partial<Pamet> | null; if (u && typeof u === 'object') { this.p = { ...this.p, ...u }; if (!this.p.vyhry || typeof this.p.vyhry !== 'object') this.p.vyhry = {}; if (!Number.isFinite(this.p.nej)) this.p.nej = 0; if (!Array.isArray(this.p.hra?.zapas?.hraci) || !this.p.hra!.zapas.hraci.length) this.p.hra = null; } } catch { /* soukromý režim nebo poškozený zápis */ }
+    try { const u = JSON.parse(sklad.getItem(ULOZENI) ?? 'null') as Partial<Pamet> | null; if (u && typeof u === 'object') { this.p = { ...this.p, ...u }; if (!this.p.vyhry || typeof this.p.vyhry !== 'object') this.p.vyhry = {}; if (!Number.isFinite(this.p.nej)) this.p.nej = 0; if (!Array.isArray(this.p.hra?.zapas?.hraci) || !this.p.hra!.zapas.hraci.length) this.p.hra = null; } } catch { /* soukromý režim nebo poškozený zápis */ }
     const p = this.platno; p.addEventListener('pointerdown', (e) => { e.preventDefault(); this.dolu(e); }); p.addEventListener('pointermove', (e) => this.tahni(e)); for (const k of ['pointerup', 'pointercancel'] as const) p.addEventListener(k, (e) => { const t = this.tah; if (!t || t.id !== e.pointerId) return; this.tah = null; if (k === 'pointerup' && t.posun < 8 && this.stav === 'miri') this.zamer = this.naTerc(e.clientX, e.clientY); });
     $('sipky-tl').addEventListener('pointerdown', (e) => { e.preventDefault(); this.stisk(); }); $('sipky-konec').textContent = T.zpet; $('sipky-konec').onclick = () => this.zavri();
     addEventListener('keydown', (e) => { if (!this.otevreny) return; if (e.code === 'Escape') this.zavri(); else if (e.code === 'Space' && this.stav !== 'start' && this.stav !== 'konec') { e.preventDefault(); if (!e.repeat) this.stisk(); } else if (e.code.startsWith('Arrow') && this.stav === 'miri') { e.preventDefault(); this.klavesy.add(e.code); } }); addEventListener('keyup', (e) => this.klavesy.delete(e.code));
@@ -27,7 +28,7 @@ export class Sipky {
   // --- okno a výběr hry ---
   otevri() { this.otevreny = true; $('sipky').hidden = false; document.documentElement.classList.add('zavod'); this.uvod(); }
   zavri() { if (!this.otevreny) return; this.otevreny = false; this.tah = null; this.klavesy.clear(); $('sipky').hidden = true; document.documentElement.classList.remove('zavod'); this.s.zavreno(); }
-  private uloz() { try { localStorage.setItem(ULOZENI, JSON.stringify(this.p)); } catch { /* soukromý režim */ } }
+  private uloz() { try { sklad.setItem(ULOZENI, JSON.stringify(this.p)); } catch { /* soukromý režim */ } }
   private souper(id = this.p.rezim) { return data.souperi.find((q) => q.id === id); }
   private uvod() {
     this.stav = 'start'; this.vTerci = []; this.leti = null; this.rada(''); this.tlacitko(null); $('sipky-tabule').hidden = true; const k = $('sipky-karta'), tl = (text: string, tridy: string, co: () => void) => { const b = document.createElement('button'); b.className = tridy; b.textContent = text; b.onclick = co; return b; }, odst = (text: string, trida = '') => { const e = document.createElement('p'); e.textContent = text; e.className = trida; return e; }, nadpis = document.createElement('h2'), volby = document.createElement('div'), konec = document.createElement('label'), zatrh = document.createElement('input');

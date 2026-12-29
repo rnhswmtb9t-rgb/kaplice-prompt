@@ -5,7 +5,7 @@ import type { Vyrob } from './panel';
 
 export const rytmus: Vyrob = (api) => {
   const d = api.data as { opakovani: number; prahy: number[]; konec: string; super: string[]; dobre: string; vedle: string }, N = d.opakovani; let i = 0, t = 0, body = 0, hotovo = false, napis = '', barva = INK, ukaz = 0, zved = 0, cil = 0;
-  const doba = () => 1.35 - i / N * 0.55, dalsi = () => { i++; t = 0; hotovo = false; if (i >= N) api.konec(hvezdPodle(body / (N * 2), d.prahy), d.konec.replace('{kolik}', String(body)).replace('{z}', String(N * 2))); };
+  const doba = () => 1.35 - i / N * 0.55, dalsi = () => { i++; t = 0; hotovo = false; if (i >= N) api.konec(hvezdPodle(body / (N * 2), d.prahy), d.konec.replace('{kolik}', String(body)).replace('{z}', String(N * 2)), undefined, body); };
   const zhodnot = (e: number) => { hotovo = true; ukaz = 0.6; if (e < 0.09) { body += 2; napis = d.super[i % d.super.length]; barva = ZELENA; api.hraj(cink); api.vibruj(25); cil = 1; } else if (e < 0.2) { body++; napis = d.dobre; barva = '#a86a10'; api.hraj(() => tuk(1)); api.vibruj(12); cil = 0.7; } else { napis = d.vedle; barva = CERVENA; cil = 0.12; } };
   return {
     get chyba() { return Math.abs(t - doba()); }, get ceka() { return !hotovo; },

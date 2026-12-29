@@ -9,6 +9,7 @@ import { PATRO, Pokoj, type Nekdo } from './pokoj';
 import { barva, kvadr, slep, tyc } from './tvary';
 import type { SvetUvnitr } from './vnitrky';
 import { fanfara, srk, sum, zblunk } from './zvuky';
+import { sklad } from './sklad';
 
 const T = data.texty, vyber = <X>(a: X[]) => a[Math.floor(Math.random() * a.length)], ULOZENI = 'kaplice-lazne';
 const TYRKYS = '#2f8f8a', KREM = '#f6eedb', DREVO = '#b98a55', TMAVE = '#7d5534', KOV = '#8b9498', KAMEN = '#cfc7b6', SEDA = '#6d7376';
@@ -24,7 +25,7 @@ export class LazneUvnitr extends Podnik {
   readonly pokoj: Pokoj; razitka = new Set<string>(); teplota = 45; prohraty = 0; masiruje = 0; private kde: 'lehatko' | 'virivka' | 'sauna' = 'lehatko'; private bubliny = 0; private plaval = 0; private poradi = 0; private lidi: Record<'recepce' | 'maser', Nekdo>; private vody: THREE.Mesh[] = []; private pary: Para[]; private hlas = 0; private horkaPara = 0;
   constructor(s: SvetUvnitr, fyzika: Fyzika) {
     super(s, T, data.nabidka as Polozka[]); this.lista = TYRKYS;
-    try { for (const r of JSON.parse(localStorage.getItem(ULOZENI) ?? '[]')) if (r in data.razitka) this.razitka.add(r); } catch { /* soukromý režim */ }
+    try { for (const r of JSON.parse(sklad.getItem(ULOZENI) ?? '[]')) if (r in data.razitka) this.razitka.add(r); } catch { /* soukromý režim */ }
     const p = this.pokoj = new Pokoj(data.dvere, 24, 14, -7.4, { podlaha: '#e6ddca', spara: '#c9bda3', stena: '#f4efe2', pas: '#8fcfc9', pozadi: '#1b2d2e' }, { vyska: 3.6, odstup: 11, okraj: 2.2, svetla: ['#fff1dc', 1.35, '#eefcff', '#b7c9bd', 2.1] });
     const voda = (g: THREE.BufferGeometry, x: number, y: number, z: number) => { const m = new THREE.Mesh(g.rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ color: '#43bccb', transparent: true, opacity: 0.68 })); m.position.set(x, y, z); p.skupina.add(m); this.vody.push(m); };
     // Bazén: zvýšená vana, po schůdcích se jde přes okraj dovnitř i ven
@@ -61,7 +62,7 @@ export class LazneUvnitr extends Podnik {
 
   // --- lázeňská karta ---
   private razitko(co: Procedura) {
-    if (this.razitka.has(co)) return; this.razitka.add(co); const { ui, prusvih, zvuky, vibruj } = this.s, celkem = Object.keys(data.razitka).length; try { localStorage.setItem(ULOZENI, JSON.stringify([...this.razitka])); } catch { /* soukromý režim */ }
+    if (this.razitka.has(co)) return; this.razitka.add(co); const { ui, prusvih, zvuky, vibruj } = this.s, celkem = Object.keys(data.razitka).length; try { sklad.setItem(ULOZENI, JSON.stringify([...this.razitka])); } catch { /* soukromý režim */ }
     if (this.razitka.size === celkem) { prusvih.vydelej(data.odmena); ui.hlaska(T.karta.replace('{mince}', String(data.odmena)), 6); if (zvuky()) fanfara(); vibruj(60); } else ui.hlaska(T.razitko.replace('{kolik}', String(this.razitka.size)).replace('{celkem}', String(celkem)).replace('{co}', data.razitka[co]), 3.5);
   }
   // --- procedury ---

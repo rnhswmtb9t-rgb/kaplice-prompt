@@ -8,6 +8,7 @@ import type { Mapa } from './mapa';
 import { Postava, OBLEK } from './postava';
 import { modelKola } from './stroje';
 import { Vozidlo } from './vozidlo';
+import { sklad } from './sklad';
 
 const HONI_OD = 40, MINCE = 'kaplice-mince';
 const vyber = <T>(p: T[]) => p[Math.floor(Math.random() * p.length)];
@@ -21,12 +22,12 @@ export class Prusvih {
 
   constructor(private mapa: Mapa, fyzika: Fyzika, private graf: Graf, scena: THREE.Scene) {
     this.jezdec = new Vozidlo('kolo', mapa, fyzika); this.jezdec.p.max = 18; this.postava.pridejDo(scena); scena.add(this.kolo.skupina); this.ukaz(false);
-    try { const m = Number(localStorage.getItem(MINCE) ?? 100); if (Number.isFinite(m) && m >= 0) this.mince = Math.floor(m); } catch { /* soukromý režim */ }
+    try { const m = Number(sklad.getItem(MINCE) ?? 100); if (Number.isFinite(m) && m >= 0) this.mince = Math.floor(m); } catch { /* soukromý režim */ }
   }
   private ukaz(ano: boolean) { this.postava.ukaz(ano); this.kolo.skupina.visible = ano; }
   // hluk = průšvih kvůli megafonu, strážník pak mluví o něm
   pridej(o: number, hluk = false) { this.hluk = hluk; if (this.imunita > 0) return; this.kolik = Math.min(100, this.kolik + o); this.klid = 4; }
-  private ulozMince() { try { localStorage.setItem(MINCE, String(this.mince)); } catch { /* soukromý režim */ } }
+  private ulozMince() { try { sklad.setItem(MINCE, String(this.mince)); } catch { /* soukromý režim */ } }
   vydelej(kolik: number) { this.mince += kolik; this.ulozMince(); }
   // Pokuta zaplacená předem: na chvíli má hráč od strážníka klid.
   odpust(s: number) { this.imunita = s; this.kolik = 0; }

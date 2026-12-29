@@ -8,6 +8,7 @@ import type { Sedatko } from './podnik';
 import { barva, dil, kvadr, slep, tyc } from './tvary';
 import type { SvetUvnitr, Vnitrek } from './vnitrky';
 import { gol, svist, tuk } from './zvuky';
+import { sklad } from './sklad';
 
 const T = data.texty, S = 30, H = 19, VYSKA = 7.4, KOSE: Kos[] = [{ x: -12.1, z: -1.8, ven: -1 }, { x: 12.1, z: -1.8, ven: 1 }], STRED = -1.8, POLE = [13.6, 7], TROJKA = 6.6, ULOZENI = 'kaplice-basket', DVERE = -12.6, TRAMPOLINA = { x: 9.9, z: -1.8 };
 const vyber = <X>(a: X[]) => a[Math.floor(Math.random() * a.length)], $ = (id: string) => document.getElementById(id)!, ORANZ = '#ec9440', MODRA = '#1f4f9f', BILA = '#fbf7ee';
@@ -42,7 +43,7 @@ export class Telocvicna implements Vnitrek {
     p.dej(slep(...Array.from({ length: 9 }, (_, i) => slep(kvadr(2.7, 1.5, 0.04, -12 + i * 3, 5.7, 0, '#e9e9e4'), kvadr(2.54, 1.34, 0.05, -12 + i * 3, 5.7, 0.005, '#bfe0ea'), kvadr(0.05, 1.34, 0.06, -12 + i * 3, 5.7, 0.01, '#e9e9e4')))), 0, -9.46); p.napis('KAPLICE HÁZÍ', 0, 4.35, -9.44, 6.4, 0.75, ORANZ, '#ffffff');
     KOSE.forEach((k) => p.misto(k.x - k.ven * 2, k.z, 0, () => null, () => {})); p.misto(TRAMPOLINA.x, TRAMPOLINA.z, 0.9, () => (this.drzi && !this.smec ? T.smec : null), () => this.smecuj());
     this.lide.push(p.clovek({ ...data.lide[0], dal: 1 }, -4.4, -7.9, Math.PI)); for (const [r, x, o, hlasky] of data.divaci as unknown as [number, number, object, string[]][]) { const n = p.clovek({ jmeno: 'Fanoušek', hlas: 190, hlasky, obleceni: o, dal: 1 }, this.sedadlo(x), RADY[r][0], 0); n.f.sedi = true; const kde = n.f.kde, y = PATRO + RADY[r][1] - 0.06; Object.defineProperty(kde, 'y', { get: () => y, set: () => {} }); this.lide.push(n); }
-    p.hotovo(fyzika); this.mic = new Mic(S, H, KOSE, (sila) => { if (s.zvuky()) tuk(sila * 0.7); }); this.mic.p.set(2.5, R_MIC, 0.5); this.M = dil(tvarMice()); p.skupina.add(this.M); try { this.rekord = Number(localStorage.getItem(ULOZENI)) || 0; } catch { /* soukromý režim */ } this.ukazSkore();
+    p.hotovo(fyzika); this.mic = new Mic(S, H, KOSE, (sila) => { if (s.zvuky()) tuk(sila * 0.7); }); this.mic.p.set(2.5, R_MIC, 0.5); this.M = dil(tvarMice()); p.skupina.add(this.M); try { this.rekord = Number(sklad.getItem(ULOZENI)) || 0; } catch { /* soukromý režim */ } this.ukazSkore();
   }
   private sedadlo(x: number) { const zac = DVERE + 1.5 + 0.36; return zac + Math.floor((Math.max(zac, Math.min(S / 2 - 0.7, x)) - zac) / 0.62) * 0.62; }
   private ukazSkore() { const t = cedulka(T.skore.replace('{body}', String(this.body)).replace('{serie}', String(this.serie)), 4.6, 0.62, '#17181c', '#ffce6b'); t.position.set(0, 3.55, -9.43); if (this.tabule) { const l = this.tabule.material as THREE.MeshLambertMaterial; l.map?.dispose(); l.dispose(); this.tabule.geometry.dispose(); this.tabule.removeFromParent(); } this.tabule = t; this.pokoj.skupina.add(t); }
@@ -65,7 +66,7 @@ export class Telocvicna implements Vnitrek {
   }
   private smecuj() { this.smec = 0.001; this.miri = false; const q = this.pokoj.uvnitr(this.s.h.poloha); this.odKud = q.x; if (this.s.zvuky()) svist(); }
   private trefa(kolik: number, texty: string[], k: Kos) {
-    this.body += kolik; this.serie++; this.site[KOSE.indexOf(k)].userData.t = 0.7; const { ui, zvuky, vibruj } = this.s, novy = this.serie > this.rekord && this.serie > 2; if (this.serie > this.rekord) { this.rekord = this.serie; try { localStorage.setItem(ULOZENI, String(this.serie)); } catch { /* soukromý režim */ } }
+    this.body += kolik; this.serie++; this.site[KOSE.indexOf(k)].userData.t = 0.7; const { ui, zvuky, vibruj } = this.s, novy = this.serie > this.rekord && this.serie > 2; if (this.serie > this.rekord) { this.rekord = this.serie; try { sklad.setItem(ULOZENI, String(this.serie)); } catch { /* soukromý režim */ } }
     ui.hlaska(novy ? T.rekord.replace('{serie}', String(this.serie)) : vyber(texty), 3); if (zvuky()) gol(); vibruj(40); this.hozeno = null; this.ukazSkore(); for (const n of this.lide) if (!n.f.sedi) n.f.zahraj({ typ: 'tanec', t: -0.2 });
   }
   akce() {

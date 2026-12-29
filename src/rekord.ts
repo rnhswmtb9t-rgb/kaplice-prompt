@@ -4,6 +4,7 @@ import data from '../data/plac.json';
 import type { Mapa } from './mapa';
 import { spolecne } from './svetlo';
 import { barva, slep } from './tvary';
+import { sklad } from './sklad';
 
 const KLIC = 'kaplice-rekord-plac';
 const cislo = (m: number) => m.toFixed(1).replace('.', ',');
@@ -17,7 +18,7 @@ export function tabule(w: number, v: number, kresli: (c: CanvasRenderingContext2
 export class RekordPlacu {
   readonly skupina = new THREE.Group(); nej = 0; private krida: () => void; private plamen: THREE.Mesh; private stred: THREE.Vector3;
   constructor(mapa: Mapa) {
-    try { this.nej = Math.max(0, Math.min(99, Number(localStorage.getItem(KLIC)) || 0)); } catch { /* soukromý režim */ }
+    try { this.nej = Math.max(0, Math.min(99, Number(sklad.getItem(KLIC)) || 0)); } catch { /* soukromý režim */ }
     const pis = (c: CanvasRenderingContext2D, W: number, V: number, pozadi: string, barva: string, radky: string[]) => {
       c.fillStyle = pozadi; c.fillRect(0, 0, W, V); c.fillStyle = barva; c.textAlign = 'center'; c.textBaseline = 'middle';
       radky.forEach((r, i) => { let v = V / radky.length * 0.72; do c.font = `bold ${v}px "Comic Sans MS", "Chalkboard SE", sans-serif`; while (c.measureText(r).width > W * 0.92 && (v -= 2) > 8); c.fillText(r, W / 2, V * (i + 0.5) / radky.length); });
@@ -33,7 +34,7 @@ export class RekordPlacu {
   // Skok na plácku skončil. Vrátí text hlášky.
   skok(metru: number): { text: string; rekord: boolean } {
     const m = Math.round(metru * 10) / 10, rekord = m > this.nej;
-    if (rekord) { this.nej = m; this.krida(); try { localStorage.setItem(KLIC, String(m)); } catch { /* soukromý režim */ } }
+    if (rekord) { this.nej = m; this.krida(); try { sklad.setItem(KLIC, String(m)); } catch { /* soukromý režim */ } }
     return { rekord, text: (rekord ? data.novyRekord : data.skok).replace('{kolik}', cislo(m)).replace('{nej}', cislo(this.nej)) };
   }
   obnov(oko: THREE.Vector3) {

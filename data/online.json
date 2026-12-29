@@ -1,0 +1,4 @@
+{
+  "popis": "Společný žebříček přes internet (služba Firebase, zdarma). Dokud je projekt prázdný, žebříček funguje jen v telefonu. projekt = Project ID, klic = Web API key. Klíč webu není tajný, přístup hlídají pravidla v nastroje/firestore.rules. Postup je v ZEBRICEK.md.",
+  "projekt": "", "klic": ""
+}

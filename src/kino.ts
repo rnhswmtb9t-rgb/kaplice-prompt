@@ -11,6 +11,7 @@ import { Pokoj, type Nekdo } from './pokoj';
 import { barva, kvadr, slep } from './tvary';
 import type { SvetUvnitr } from './vnitrky';
 import { potlesk, tonKlaviru } from './zvuky';
+import { sklad } from './sklad';
 
 const data = bistro.kino, T = data.texty, ULOZENI = 'kaplice-film', RUDA = '#8f2638', TMAVA = '#2a1a26', SIRKA = 7.2, VYSKA = 4.05, STRED = 2.85, ZED = -5.5, $ = (id: string) => document.getElementById(id)!;
 const RADY = [-0.9, 0.5, 1.9, 3.3], SEDADLA = [-3.2, -2.4, -1.6, -0.8, 0, 0.8, 1.6, 2.4, 3.2];
@@ -21,7 +22,7 @@ const sedacka = () => slep(kvadr(0.6, 0.14, 0.52, 0, 0.42, -0.02, '#a8304a'), kv
 export class Kino extends Podnik {
   readonly pokoj: Pokoj; readonly jmeno = data.jmeno; readonly zpet = { kam: 'bistro', text: T.zpet }; readonly film = new Film(SIRKA, VYSKA); private opona: THREE.Group[] = []; private otevrena = 0; private zare: THREE.PointLight; private nebe: THREE.HemisphereLight; private slunce: THREE.DirectionalLight; private nota = -1; private videno = false; private divaci: Nekdo[];
   constructor(s: SvetUvnitr, fyzika: Fyzika) {
-    super(s, { ...T, bezKavy: undefined }, data.nabidka as Polozka[]); this.lista = RUDA; try { this.videno = !!localStorage.getItem(ULOZENI); } catch { /* soukromý režim */ }
+    super(s, { ...T, bezKavy: undefined }, data.nabidka as Polozka[]); this.lista = RUDA; try { this.videno = !!sklad.getItem(ULOZENI); } catch { /* soukromý režim */ }
     const p = this.pokoj = new Pokoj({ x: bistro.dvere.x + 40, z: bistro.dvere.z }, 12, 11, 4.8, { podlaha: '#4a2c3a', spara: '#33202a', stena: '#4d3140', pas: '#2f1e2a', pozadi: '#0c080c' }, { vyska: 5.4, odstup: 9.4, dlazdice: 1, svetla: ['#ffd9b0', 0.8, '#cfa9b4', '#3a2230', 1.5] });
     this.nebe = p.scena.children.find((o) => o instanceof THREE.HemisphereLight) as THREE.HemisphereLight; this.slunce = p.scena.children.find((o) => o instanceof THREE.DirectionalLight) as THREE.DirectionalLight;
     // Plátno v černém rámu, pódium a opona ze dvou půlek
@@ -55,6 +56,6 @@ export class Kino extends Podnik {
   }
   private dokoukano() {
     const { ui, prusvih, zvuky } = this.s; if (zvuky()) potlesk(); for (const d of this.divaci) if (!d.f.gesto) this.s.bublina(d, d.hlasky[1], 3.5);
-    if (this.videno) { ui.hlaska(T.konec, 5); return; } this.videno = true; try { localStorage.setItem(ULOZENI, '1'); } catch { /* soukromý režim */ } prusvih.vydelej(dataFilmu.odmena); ui.hlaska(T.odmena.replace('{kolik}', String(dataFilmu.odmena)), 6);
+    if (this.videno) { ui.hlaska(T.konec, 5); return; } this.videno = true; try { sklad.setItem(ULOZENI, '1'); } catch { /* soukromý režim */ } prusvih.vydelej(dataFilmu.odmena); ui.hlaska(T.odmena.replace('{kolik}', String(dataFilmu.odmena)), 6);
   }
 }

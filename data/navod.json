@@ -29,7 +29,7 @@
       "Mince získáš za mise, drobné zakázky a hry po městě. Utratíš je v obchodech, hospodách a u holiče.",
       "Peníze jsou jen ve hře, doopravdy se nic neplatí."
     ] },
-    { "ikona": "pomoc", "nadpis": "Když něco nejde", "body": [
+    {"ikona": "pohar", "nadpis": "Hráči a žebříček", "body": ["Na jednom telefonu může hrát víc lidí. V mobilu klepni na Hráči a přidej dalšího.", "Každý hráč má svoje mince, mise, oblečení, album i rekordy.", "V mobilu pod Žebříčkem uvidíš, kdo je v čem nejlepší. Počítá se stovka, Kotlina, minigolf, šipky i hry v budovách."]}, {"ikona": "pomoc", "nadpis": "Když něco nejde", "body": [
       "Nemůžeš se hnout? V mobilu pod Odvozem je „Zasekl jsem se“.",
       "Trhá se obraz? V Nastavení přepni kvalitu na Nízkou."
     ] }

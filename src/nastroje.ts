@@ -16,6 +16,7 @@ import type { Obloha } from './obloha';
 import type { Naradi, Postava } from './postava';
 import type { Prusvih } from './prusvih';
 import type { Rozhrani } from './rozhrani';
+import { sklad } from './sklad';
 
 export interface SvetNastroju { mapa: Mapa; fyzika: Fyzika; h: Hrac; jizda: Jizda; prusvih: Prusvih; ui: Rozhrani; scena: THREE.Scene; postava: Postava; kamera: Kamera; chodci: Chodci; lide: Lide; obloha: Obloha; naHrbitove: (x: number, z: number) => boolean; vibruj: (ms: number) => void; zvuky: () => boolean }
 export const DRUHY = ['fotak', 'florbalka', 'baterka', 'megafon'] as const; export type Druh = (typeof DRUHY)[number]; type VRuce = Exclude<Druh, 'fotak'>;
@@ -33,7 +34,7 @@ export class Nastroje {
 
   constructor(private s: SvetNastroju) {
     try {      // poškozené uložení se přeskočí
-      const u = JSON.parse(localStorage.getItem(ULOZENI) ?? '{}'), jen = (a: unknown, b: string[]) => (Array.isArray(a) ? b.filter((q) => a.includes(q)) : []), cislo = (v: unknown) => (Number.isFinite(v) && (v as number) > 0 ? (v as number) : 0);
+      const u = JSON.parse(sklad.getItem(ULOZENI) ?? '{}'), jen = (a: unknown, b: string[]) => (Array.isArray(a) ? b.filter((q) => a.includes(q)) : []), cislo = (v: unknown) => (Number.isFinite(v) && (v as number) > 0 ? (v as number) : 0);
       this.pamet = { ukoly: jen(u?.ukoly, data.fotak.seznam.map((q) => q.id)), kocky: jen(u?.kocky, KOCKY.map((q) => q.jmeno)), micek: { goly: cislo(u?.micek?.goly), nejGol: cislo(u?.micek?.nejGol) } };
     } catch { /* začne se od nuly */ }
     const uloz = () => this.uloz(); this.fotak = new Fotak(s, this.pamet.ukoly, uloz); this.micek = new Micek(s, this.pamet.micek, uloz); this.baterka = new Baterka(s, this.pamet.kocky, uloz); this.megafon = new Megafon(s);
@@ -42,7 +43,7 @@ export class Nastroje {
     const tl = $('akce-tl'); tl.addEventListener('pointerdown', (e) => { e.preventDefault(); tl.setPointerCapture(e.pointerId); this.stiskni(); }); for (const u of ['pointerup', 'pointercancel'] as const) tl.addEventListener(u, () => this.pust());
     addEventListener('keydown', (e) => { if (e.repeat) return; const d = ({ Digit4: 'fotak', Digit5: 'florbalka', Digit6: 'baterka', Digit7: 'megafon' } as Record<string, Druh>)[e.code]; if (d && this.smi) this.vezmi(d); if (e.code === 'KeyR') this.stiskni(); }); addEventListener('keyup', (e) => { if (e.code === 'KeyR') this.pust(); });
   }
-  private uloz() { try { localStorage.setItem(ULOZENI, JSON.stringify(this.pamet)); } catch { /* soukromý režim */ } }
+  private uloz() { try { sklad.setItem(ULOZENI, JSON.stringify(this.pamet)); } catch { /* soukromý režim */ } }
   static ikona = ikona;
 
   // Vezme nástroj do ruky; stejný nástroj podruhé schová.

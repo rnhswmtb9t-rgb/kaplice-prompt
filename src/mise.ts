@@ -28,6 +28,7 @@ import { barva, dil, slep } from './tvary';
 import { Zahradka } from './zahradka';
 import { Majak } from './talir';
 import { Sloupy, Trasa, Vykricnik, type Cil } from './znacky';
+import { sklad } from './sklad';
 
 export interface Svet { mapa: Mapa; fyzika: Fyzika; graf: Graf; h: Hrac; jizda: Jizda; prusvih: Prusvih; ui: Rozhrani; scena: THREE.Scene; postava: Postava; kamera: Kamera; vibruj: (ms: number) => void; zvuky: () => boolean; vic: Vic }
 // Co mise potřebují navíc a co vzniká až po nich.
@@ -62,7 +63,7 @@ export class Mise {
   jinak = () => {}; predMisi = () => {}; naLidi: () => { jmeno: string; x: number; z: number }[] = () => []; prosba: Prosba | null = null;
 
   constructor(private s: Svet) {
-    try { const u = JSON.parse(localStorage.getItem(ULOZENI) ?? '{}'); for (const m of MISE) { const p = u?.postup?.[m.id]; if (p && [p.hvezd, p.cas].every(Number.isFinite)) this.postup[m.id] = { hvezd: Math.min(3, p.hvezd), cas: p.cas }; } this.maCepici = !!u?.cepice; this.nosi = this.maCepici && !!u?.nosi; } catch { /* poškozené uložení */ }
+    try { const u = JSON.parse(sklad.getItem(ULOZENI) ?? '{}'); for (const m of MISE) { const p = u?.postup?.[m.id]; if (p && [p.hvezd, p.cas].every(Number.isFinite)) this.postup[m.id] = { hvezd: Math.min(3, p.hvezd), cas: p.cas }; } this.maCepici = !!u?.cepice; this.nosi = this.maCepici && !!u?.nosi; } catch { /* poškozené uložení */ }
     this.rozhovor = new Rozhovor(s.zvuky, (o) => { s.ui.otevreno = o; document.documentElement.classList.toggle('mluvi-se', o); if (!o) this.otoc = null; });
     this.trasa = new Trasa(s.mapa, s.fyzika, s.graf); this.lide = MISE.filter((m) => !m.postava.osoba).map((zadani) => { const p = zadani.postava, f = new Figurka(s.scena, s.mapa, p, p.obleceni!), znacka = new Vykricnik(); if (p.kuchar) f.postava.naHlavu(cepice()); s.scena.add(znacka.sit); return { zadani, f, znacka }; });
     for (const m of MISE) if (m.postava.osoba) { const v = new Vykricnik(); s.scena.add(v.sit); this.jini.push({ zadani: m, znacka: v }); } this.zahradka = new Zahradka(s.mapa, s.fyzika); this.majak = new Majak(s.mapa); s.scena.add(this.zahradka.skupina, this.majak.skupina); this.zahradka.bydli = !!this.postup.koza;
@@ -70,7 +71,7 @@ export class Mise {
     $('mluv').textContent = T.mluv; $('mluv').addEventListener('pointerdown', (e) => { e.preventDefault(); this.promluv(); });
     s.ui.priOtevreni.denik = () => this.denik();
   }
-  private uloz() { try { localStorage.setItem(ULOZENI, JSON.stringify({ postup: this.postup, cepice: this.maCepici, nosi: this.nosi })); } catch { /* soukromý režim */ } }
+  private uloz() { try { sklad.setItem(ULOZENI, JSON.stringify({ postup: this.postup, cepice: this.maCepici, nosi: this.nosi })); } catch { /* soukromý režim */ } }
 
   // --- rozhovor ---
   promluv() {

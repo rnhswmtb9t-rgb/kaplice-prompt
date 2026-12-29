@@ -9,7 +9,7 @@ export const fotbalek: Vyrob = (api) => {
   const d = api.data as { souper: string; do: number; cas: number; vyhra: string; prohra: string; remiza: string }; let cas = d.cas; let ja = 0, on = 0, posun = 0, cil = 0, sou = 0, m = { x: 0.5, y: 0.75, vx: 0.2, vy: 0.5 }, stoji = 1.2, blesk = 0, K = { x: 0, y: 0, k: 1, sirka: false }, marne = 0;
   const vhod = (k: number) => { m = { x: 0.3 + Math.random() * 0.4, y: 0.75, vx: (Math.random() - 0.5) * 0.5, vy: k * 0.5 }; stoji = 1; marne = 0; }, naX = (x: number, y: number) => (K.sirka ? (y - K.y) / K.k : (x - K.x) / K.k);
   // Končí se pátým gólem, nebo když dojde čas.
-  const dohrano = () => { cas = -1; const r = ja - on; api.konec(r >= 3 ? 3 : r > 0 ? 2 : r > -2 ? 1 : 0, (r > 0 ? d.vyhra : r ? d.prohra : d.remiza).replace('{ja}', String(ja)).replace('{on}', String(on))); };
+  const dohrano = () => { cas = -1; const r = ja - on; api.konec(r >= 3 ? 3 : r > 0 ? 2 : r > -2 ? 1 : 0, (r > 0 ? d.vyhra : r ? d.prohra : d.remiza).replace('{ja}', String(ja)).replace('{on}', String(on)), undefined, ja - on); };
   const krok = (dt: number) => {
     posun += mez(cil - posun, -dt * 2.6, dt * 2.6); const chce = mez(m.x - 0.5, -0.2, 0.2) + Math.sin(marne * 1.7) * 0.05; sou += mez(chce - sou, -dt * (0.18 + ja * 0.03), dt * (0.18 + ja * 0.03)); m.x += m.vx * dt; m.y += m.vy * dt; marne += dt;
     if (m.x < R || m.x > 1 - R) { m.x = mez(m.x, R, 1 - R); m.vx *= -0.92; api.hraj(() => tuk(0.3)); }

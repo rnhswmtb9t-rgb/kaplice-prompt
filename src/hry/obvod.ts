@@ -20,7 +20,7 @@ export const obvod: Vyrob = (api) => {
     get dilky() { return dilky; }, kdeJe: (i: number) => ({ x: x0 + (i % S + 0.5) * c, y: y0 + (Math.floor(i / S) + 0.5) * c }), spatne: () => dilky.findIndex((q) => q.cile.some((_, s) => q.cile[s] !== ma(q, s))), get volno() { return !hotovo; },
     dole(x, y) { const a = Math.floor((x - x0) / c), b = Math.floor((y - y0) / c); if (hotovo || a < 0 || b < 0 || a >= S || b >= R) return; dilky[b * S + a].o++; api.hraj(cvak); api.vibruj(12); if (proud()) { hotovo = 1.3; api.hraj(cink); api.vibruj(40); } },
     kresli(g, W, H, dt) {
-      blik += dt; if (!hotovo) cas += dt; else if ((hotovo -= dt) <= 0) { if (++kolo >= d.pole.length) { api.konec(hvezdPodle(-cas, d.prahy.map((p) => -p)), d.konec.replace('{cas}', sekund(cas))); return; } hotovo = 0; novy(); }
+      blik += dt; if (!hotovo) cas += dt; else if ((hotovo -= dt) <= 0) { if (++kolo >= d.pole.length) { api.konec(hvezdPodle(-cas, d.prahy.map((p) => -p)), d.konec.replace('{cas}', sekund(cas)), undefined, cas); return; } hotovo = 0; novy(); }
       api.stav(`${kolo + 1}/${d.pole.length} · ${Math.floor(cas)} s`); c = Math.min((W - 20) / S, (H - 16) / R, 116); x0 = (W - c * S) / 2; y0 = (H - c * R) / 2; box(g, x0 - 8, y0 - 8, c * S + 16, c * R + 16, 16, '#2f3b46', INK, 3);
       dilky.forEach((q, i) => {
         const x = x0 + (i % S + 0.5) * c, y = y0 + (Math.floor(i / S) + 0.5) * c, r = c / 2, cesty = q.cile.filter(Boolean).length; q.vid += (q.o - q.vid) * Math.min(1, dt * 18); box(g, x - r + 3, y - r + 3, c - 6, c - 6, 9, q.proud ? '#4a5a66' : '#3d4a55'); g.save(); g.translate(x, y); g.rotate(q.vid * Math.PI / 2);

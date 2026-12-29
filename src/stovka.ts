@@ -12,6 +12,7 @@ import { tabule } from './rekord';
 import type { Rozhrani } from './rozhrani';
 import { barva, dil, kvadr, slep } from './tvary';
 import { cink, fanfara, pip, pistalka, startPip } from './zvuky';
+import { sklad } from './sklad';
 
 const T = data.texty, ULOZENI = 'kaplice-stovka', $ = (id: string) => document.getElementById(id)!, D = data.smer, B = [D[1], -D[0]];      // B = do boku, od dráhy 1 k dráze 6
 const nahoda = ([a, b]: number[]) => a + Math.random() * (b - a), cas2 = (s: number) => s.toFixed(2).replace('.', ',');
@@ -28,7 +29,7 @@ export class Stovka {
 
   constructor(private sv: Svet) {
     const { mapa, scena, fyzika } = sv;
-    try { const u = JSON.parse(localStorage.getItem(ULOZENI) ?? '{}'); if (Number.isFinite(u?.nej) && u.nej > 5) this.nej = u.nej; if (Array.isArray(u?.medaile)) this.medaile = data.medaile.map((m) => m.id).filter((id) => u.medaile.includes(id)); } catch { /* poškozené uložení */ }
+    try { const u = JSON.parse(sklad.getItem(ULOZENI) ?? '{}'); if (Number.isFinite(u?.nej) && u.nej > 5) this.nej = u.nej; if (Array.isArray(u?.medaile)) this.medaile = data.medaile.map((m) => m.id).filter((id) => u.medaile.includes(id)); } catch { /* poškozené uložení */ }
     this.souperi = data.souperi.map((d) => { const holub = d.holub ? dil(tvarHolub()) : null, p = holub ? null : new Postava({ ...OBLEK, ...d.obleceni } as typeof OBLEK); if (holub) { holub.visible = false; scena.add(holub); } if (p) { p.pridejDo(scena); p.ukaz(false); } return { d, p, holub, s: 0, v: 0, T: 12, reakce: 0.2, zobe: 0, cil: 0, faze: 0 }; });
     // Cíl: kostkovaný pruh a brána s nápisem. Vedle startu tabule s rekordem.
     const c = this.bod(data.delka, 0), y = mapa.vyska(c.x, c.z), kusy: THREE.BufferGeometry[] = []; for (let i = 0; i < 24; i++) for (let j = 0; j < 2; j++) { const q = this.bod(data.delka + (j - 0.5) * 0.3, (i - 11.5) * 0.305); kusy.push(barva(new THREE.PlaneGeometry(0.305, 0.3).rotateX(-Math.PI / 2).rotateY(UHEL).translate(q.x - c.x, mapa.vyska(q.x, q.z) - y + 0.075, q.z - c.z), (i + j) % 2 ? '#1d1f22' : '#f7f5ef')); }
@@ -102,7 +103,7 @@ export class Stovka {
       const holub = this.souperi.find((s) => s.holub); if (holub?.cil && this.souperi.every((s) => s === holub || !s.cil || s.cil > holub.cil) && holub.cil < this.cas) dej(T.holub);
       const m = data.medaile.find((q) => cas <= q.do), nova = m && !this.medaile.includes(m.id); if (nova) { this.medaile.push(...data.medaile.slice(data.medaile.indexOf(m)).map((q) => q.id).filter((id) => !this.medaile.includes(id))); prusvih.vydelej(m.mince); dej(T.medaile.replace('{jmeno}', m.jmeno).replace('{mince}', String(m.mince))); } else { prusvih.vydelej(data.zaUcast); dej(T.ucast.replace('{mince}', String(data.zaUcast))); }
       if (!this.nej || cas < this.nej) { this.nej = cas; dej(T.rekord); this.krida(); if (this.sv.zvuky()) fanfara(); } else dej(T.nej.replace('{cas}', cas2(this.nej)));
-      try { localStorage.setItem(ULOZENI, JSON.stringify({ nej: this.nej, medaile: this.medaile })); } catch { /* soukromý režim */ }
+      try { sklad.setItem(ULOZENI, JSON.stringify({ nej: this.nej, medaile: this.medaile })); } catch { /* soukromý režim */ }
     }
     $('stovka-velke').textContent = ''; $('stovka-klep').hidden = true; $('stovka-nadpis').textContent = nadpis; $('stovka-radky').replaceChildren(...radky.map((t) => { const e = document.createElement('p'); e.textContent = t; return e; })); $('stovka-vysledek').hidden = false;
   }

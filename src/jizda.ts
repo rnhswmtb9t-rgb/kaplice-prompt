@@ -9,6 +9,7 @@ import { spolecne } from './svetlo';
 import { modelKola, modelMotorky } from './stroje';
 import { modelAuta, type Model } from './tvary';
 import { Vozidlo, type Povely, type Typ } from './vozidlo';
+import { sklad } from './sklad';
 
 const START: Record<Typ, [number, number, number]> = { kolo: [1.5, 20.2, -1.4], auto: [-13, 22.2, -1.4], motorka: [858.6, -429.5, -1.2] };      // na náměstí podél ulice, motorka v Kotlině u tribuny
 const ULOZENI = 'kaplice-vozy', DOSAH = { kolo: 2.4, motorka: 2.6, auto: 3.4 }, MODELY = { kolo: modelKola, auto: modelAuta, motorka: modelMotorky };
@@ -22,7 +23,7 @@ export class Jizda {
   constructor(private mapa: Mapa, private fyzika: Fyzika, private h: Hrac, scena: THREE.Scene) {
     this.vozy = (['kolo', 'auto', 'motorka'] as const).map((typ) => ({ typ, v: new Vozidlo(typ, mapa, fyzika), model: MODELY[typ](), rid: 0 }));
     for (const v of this.vozy) scena.add(v.model.skupina); this.stin.renderOrder = 2; this.vozy.find((v) => v.typ === 'auto')!.model.skupina.add(this.stin);
-    let u: Record<string, number[]> = {}; try { u = JSON.parse(localStorage.getItem(ULOZENI) ?? '{}') ?? {}; } catch { /* poškozené uložení */ }
+    let u: Record<string, number[]> = {}; try { u = JSON.parse(sklad.getItem(ULOZENI) ?? '{}') ?? {}; } catch { /* poškozené uložení */ }
     for (const v of this.vozy) {
       const m = u[v.typ];
       if (Array.isArray(m) && m.length === 4 && m.every(Number.isFinite) && mapa.zaOkrajem(m[0], m[1]).kolik === 0 && !naHrbitove(m[0], m[1])) { fyzika.nactiOkoli(m[0], m[1], true); v.v.presun(m[0], m[1], m[2], m[3]); }
@@ -31,7 +32,7 @@ export class Jizda {
     }
     fyzika.nactiOkoli(h.poloha.x, h.poloha.z, true);
   }
-  uloz() { try { localStorage.setItem(ULOZENI, JSON.stringify(Object.fromEntries(this.vozy.map(({ typ, v }) => [typ, [v.poloha.x, v.poloha.z, v.uhel, v.poloha.y].map((n) => +n.toFixed(2))])))); } catch { /* soukromý režim */ } }
+  uloz() { try { sklad.setItem(ULOZENI, JSON.stringify(Object.fromEntries(this.vozy.map(({ typ, v }) => [typ, [v.poloha.x, v.poloha.z, v.uhel, v.poloha.y].map((n) => +n.toFixed(2))])))); } catch { /* soukromý režim */ } }
 
   // Auto stojící na místě je pro chodce pevná překážka, kolo ne (o to by se jen zakopávalo).
   private prekazka(v: Vuz) { if (v.typ === 'auto') this.fyzika.zaparkuj('auto', v === this.aktivni ? undefined : { ...v.v.poloha, x: v.v.poloha.x, y: v.v.poloha.y, z: v.v.poloha.z, uhel: v.v.uhel, sirka: 1.7, vyska: 1.4, delka: 4 }); }

@@ -61,6 +61,7 @@ import { Rybareni } from './rybareni';
 import { Satnik } from './satnik';
 import { spolecne, upecSvetloLamp } from './svetlo';
 import { Telefon } from './telefon';
+import { Ucty } from './ucty';
 import { nactiModely } from './modely';
 import { nastavAuta, parkoviste } from './auta';
 import { nastavStroje } from './stroje';
@@ -73,6 +74,7 @@ import { Zrcadlo } from './zrcadlo';
 import { Zvirata } from './zvirata';
 import { Lavicky } from './lavicky';
 import { motor } from './zvuky';
+import { sklad } from './sklad';
 
 const ULOZENI = 'kaplice-poloha', KROK = 1 / 60;
 const $ = (id: string) => document.getElementById(id)!;
@@ -116,7 +118,7 @@ async function spust() {
   h.presun(START.x, START.z);
   let poprve = true;
   try {
-    const u = JSON.parse(localStorage.getItem(ULOZENI) ?? 'null');
+    const u = JSON.parse(sklad.getItem(ULOZENI) ?? 'null');
     if (u && [u.x, u.z, u.uhel].every(Number.isFinite) && mapa.zaOkrajem(u.x, u.z).kolik === 0) {
       h.presun(u.x, u.z); h.natoceni = kamera.uhel = u.uhel; poprve = false;
       if (Number.isFinite(u.hodina)) obloha.hodina = u.hodina % 24;
@@ -125,7 +127,7 @@ async function spust() {
   } catch { /* nevadí, začneme na náměstí */ }
   const jizda = new Jizda(mapa, fyzika, h, scena);
   if (!fyzika.jeVolno(h.poloha.x, h.poloha.y + 0.1, h.poloha.z)) h.naUlici();      // třeba uprostřed zaparkovaného auta
-  const uloz = () => { try { localStorage.setItem(ULOZENI, JSON.stringify({ x: h.poloha.x, z: h.poloha.z, uhel: kamera.uhel, ...(vnitrky.venku && { x: vnitrky.venku.x, z: vnitrky.venku.z, uhel: vnitrky.venku.u }), hodina: obloha.hodina })); jizda.uloz(); } catch { /* soukromý režim */ } };
+  const uloz = () => { try { sklad.setItem(ULOZENI, JSON.stringify({ x: h.poloha.x, z: h.poloha.z, uhel: kamera.uhel, ...(vnitrky.venku && { x: vnitrky.venku.x, z: vnitrky.venku.z, uhel: vnitrky.venku.u }), hodina: obloha.hodina })); jizda.uloz(); } catch { /* soukromý režim */ } };
   setInterval(() => { if (!ui.otevreno) uloz(); }, 4000); addEventListener('pagehide', () => { if (hraje) uloz(); });
 
   // --- kvalita: automatika začne na střední a podle plynulosti ji upraví ---
@@ -185,6 +187,7 @@ async function spust() {
   const rybareni = new Rybareni({ mapa, nabidka, nakup: vnitrky.nakup, pamet: vnitrky.pamet, hry: vnitrky.hry, ui }); scena.add(rybareni.skupina);
   const satnik = new Satnik({ prusvih, zvuky: () => volby.zvuky, postava, nakup: vnitrky.nakup, mise, ui, kreslic, hlaska: (t) => ui.hlaska(t, 3) }); vnitrky.holic = () => satnik; $('postava-tl').onclick = () => { ui.zavriMobil(); ovladani.pust(); satnik.otevri(); };
   const telefon = new Telefon({ satnik: () => { ui.zavriMobil(); satnik.otevri(); }, nakup: vnitrky.nakup, nastroje, ui, mise, h, jizda, graf, mapa, obloha, prusvih, rekord, privolej: (t) => akce.privolej(t) });
+  const ucty = new Ucty({ ulozVse: uloz, hlaska: (t) => ui.hlaska(t) }); ui.priOtevreni.hraci = () => ucty.otevriHrace(); ui.priOtevreni.zebricek = () => ucty.otevriZebricek();
   mise.rozhovor.priOtevreni = () => ovladani.pust();
   prusvih.onHlaska = (t, kde) => ui.bublina(t, kde); prusvih.onChycen = (kazani, pokuta, slib) => { ovladani.pust(); ui.kazani(kazani, pokuta, slib); vibruj(40); };
   const sipky = new Sipky({ prusvih, pivo: () => h.pivo, zvuky: () => volby.zvuky, vibruj, zavreno: () => ovladani.pust() }); vnitrky.sipky = () => { ovladani.pust(); sipky.otevri(); };

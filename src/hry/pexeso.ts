@@ -14,7 +14,7 @@ export const pexeso: Vyrob = (api) => {
       pokusu++; const [a, b] = vzate; if (a.id === b.id) { a.hotova = b.hotova = true; vzate = []; api.hraj(cink); api.vibruj(30); api.rada(vyber(d.shoda)); if (karty.every((q) => q.hotova)) konec = 0.9; } else { ceka = 0.95; api.hraj(() => tuk(1)); api.rada(vyber(d.vedle)); }
     },
     kresli(g, W, H, dt) {
-      if (ceka > 0 && (ceka -= dt) <= 0) { for (const k of vzate) k.lic = false; vzate = []; } if (konec && (konec -= dt) <= 0) { api.konec(hvezdPodle(-pokusu, d.prahy.map((p) => -p)), d.konec.replace('{kolik}', String(pokusu))); return; }
+      if (ceka > 0 && (ceka -= dt) <= 0) { for (const k of vzate) k.lic = false; vzate = []; } if (konec && (konec -= dt) <= 0) { api.konec(hvezdPodle(-pokusu, d.prahy.map((p) => -p)), d.konec.replace('{kolik}', String(pokusu)), undefined, pokusu); return; }
       const m = karty.length, S = Array.from({ length: m }, (_, i) => i + 1).filter((s) => m % s === 0).sort((a, b) => Math.min(W / b, H / (m / b)) - Math.min(W / a, H / (m / a)))[0], R = m / S, c = Math.min((W - 16) / S, (H - 12) / R, 128), x0 = (W - c * S) / 2, y0 = (H - c * R) / 2; api.stav(`pokusů: ${pokusu}`);
       karty.forEach((k, i) => {
         k.w = k.h = c - 8; k.x = x0 + (i % S) * c + 4; k.y = y0 + Math.floor(i / S) * c + 4; k.otoc += ((k.lic ? 1 : 0) - k.otoc) * Math.min(1, dt * 12); const u = Math.abs(k.otoc * 2 - 1), sx = k.x + k.w / 2, w = Math.max(3, k.w * u); g.globalAlpha = k.hotova ? 0.62 : 1;

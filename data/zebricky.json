@@ -1,0 +1,42 @@
+{
+  "popis": "Žebříčky. hlavni = pevné disciplíny, mini = co se měří v hrách v budovách (podle druhu hry). mene = lepší je menší číslo. od a do = možné výsledky, všechno mimo ně se nepočítá. Stejná čísla hlídají i pravidla online žebříčku (nastroje/pravidla-zebricku.mjs).",
+  "hlavni": [
+    { "id": "stovka", "jmeno": "Stovka na ovále", "druh": "cas", "mene": true, "od": 9.6, "do": 60 },
+    { "id": "kotlina", "jmeno": "Kolo v Kotlině", "druh": "kolo", "mene": true, "od": 30, "do": 900 },
+    { "id": "skok", "jmeno": "Skok na plácku za poštou", "druh": "metry", "od": 1, "do": 60 },
+    { "id": "kose", "jmeno": "Koše v řadě", "druh": "kosu", "od": 1, "do": 300 },
+    { "id": "golf", "jmeno": "Minigolf", "druh": "uderu", "mene": true, "od": 5, "do": 60 },
+    { "id": "sipky", "jmeno": "Šipky: nejlepší tři hody", "druh": "bodu", "od": 1, "do": 180 },
+    { "id": "mise", "jmeno": "Hvězdy z misí", "druh": "hvezd", "od": 1, "do": 60 },
+    { "id": "hry", "jmeno": "Hvězdy z her v budovách", "druh": "hvezd", "od": 1, "do": 600 },
+    { "id": "pozary", "jmeno": "Uhašené požáry", "druh": "krat", "od": 1, "do": 5000 }
+  ],
+  "mini": {
+    "fotbalek": { "druh": "golu", "od": 1, "do": 30 }, "hledani": { "druh": "cas", "mene": true, "od": 2, "do": 600 }, "jerab": { "druh": "kusu", "od": 1, "do": 200 }, "klavir": { "druh": "procent", "od": 1, "do": 100 },
+    "krajeni": { "druh": "bodu", "od": 1, "do": 200 }, "kuzelky": { "druh": "bodu", "od": 1, "do": 300 }, "kviz": { "druh": "spravne", "od": 1, "do": 100 }, "michani": { "druh": "bodu", "od": 1, "do": 200 },
+    "oblekani": { "druh": "cas", "mene": true, "od": 2, "do": 600 }, "obvod": { "druh": "cas", "mene": true, "od": 1, "do": 900 }, "pas": { "druh": "bodu", "od": 1, "do": 300 }, "pexeso": { "druh": "pokusu", "mene": true, "od": 3, "do": 300 },
+    "pizza": { "druh": "spravne", "od": 1, "do": 100 }, "pokladna": { "druh": "spravne", "od": 1, "do": 100 }, "roznos": { "druh": "kusu", "od": 1, "do": 300 }, "ryby": { "druh": "cm", "od": 1, "do": 250 },
+    "rytmus": { "druh": "bodu", "od": 1, "do": 400 }, "skokan": { "druh": "bodu", "od": 1, "do": 5000 }, "srouby": { "druh": "cas", "mene": true, "od": 2, "do": 600 }, "teplota": { "druh": "procent", "od": 1, "do": 100 },
+    "trezor": { "druh": "cas", "mene": true, "od": 1, "do": 600 }, "trideni": { "druh": "spravne", "od": 1, "do": 200 }, "vez": { "druh": "kusu", "od": 1, "do": 100 }, "zalevani": { "druh": "kusu", "od": 1, "do": 100 }, "zrak": { "druh": "spravne", "od": 1, "do": 100 }
+  },
+  "druhy": {
+    "cas": ["{} s", 2], "kolo": ["{}", 2], "metry": ["{} m", 1], "kosu": ["{}×", 0], "uderu": ["údery: {}", 0], "bodu": ["body: {}", 0], "hvezd": ["{} ★", 0], "krat": ["{}×", 0], "golu": ["náskok {}", 0],
+    "kusu": ["{}×", 0], "procent": ["{} %", 0], "spravne": ["správně {}", 0], "pokusu": ["pokusy: {}", 0], "cm": ["{} cm", 0]
+  },
+  "zakazane": ["kurv", "kurev", "pica", "pico", "pici", "picu", "kokot", "mrd", "jeban", "vyjeb", "zajeb", "hajzl", "curak", "buzer", "buzna", "debil", "kreten", "negr", "nacist", "nacek", "hitler", "^kund", "^sukat", "^sukej", "prdel", "sracka", "sracko", "hovno", "devka", "coura", "fuck", "shit", "bitch", "nigg", "penis", "vagin", "porn", "sex"],
+  "texty": {
+    "hraju": "Hraje {kdo}", "bezJmena": "zatím bez přezdívky", "sport": "Sport a město", "budovy": "Hry v budovách", "zadneHry": "Zatím žádné. Zahraj si nějakou hru uvnitř budov a objeví se tady.", "nikdo": "Zatím tu nikdo není. Buď první!", "tvuj": "Tvůj výkon: {kolik}", "nic": "zatím nic",
+    "telefon": "Tenhle telefon", "vsichni": "Všichni", "nacitam": "Načítám…", "vypadek": "Společný žebříček teď neodpovídá. Výsledky v telefonu zůstaly.", "jenTady": "Žebříček porovnává hráče na tomhle telefonu. Dalšího hráče přidáš v mobilu pod ikonou Hráči.", "sam": "Zatím hraješ na tomhle telefonu bez soupeře. Další hráče přidáš v mobilu pod ikonou Hráči.",
+    "rekord": "Tvůj rekord!", "nejlepsi": "Tvůj nejlepší výkon: {kolik}", "vede": "Vede {kdo}: {kolik}", "vedes": "V žebříčku vedeš!"
+  },
+  "hraci": {
+    "uvod": "Každý hráč má svoje mince, mise, oblečení, album i rekordy. Všechno je uložené v tomhle telefonu.", "ty": "Právě hraje", "hrat": "Přepnout", "smazat": "Smazat", "opravdu": "Opravdu smazat? Postup se nedá vrátit.", "ano": "Ano, smazat", "ne": "Nechat",
+    "prezdivka": "Tvoje přezdívka", "ulozit": "Uložit", "ulozeno": "Přezdívka uložená.", "novy": "Další hráč", "pridat": "Přidat a hrát", "napoveda": "Přezdívka má 2 až 14 znaků. Příjmení sem nepiš.", "plno": "Na jednom telefonu může být nejvýš 12 hráčů.",
+    "kratka": "Přezdívka musí mít aspoň 2 znaky.", "znaky": "Použij jen písmena, číslice, mezery, tečku a pomlčku.", "sprosta": "Tuhle přezdívku ne. Vymysli jinou.", "obsazena": "Tuhle přezdívku už tady někdo má.", "stav": "{hvezd} ★ · {minci} mincí", "nova": "nová hra", "bez": "Hráč {n}", "kdo": "Hraje: {kdo}", "kdoNikdo": "Kdo hraje?"
+  },
+  "vitej": {
+    "nadpis": "Vítej v Kaplici!", "uvod": "Volné toulání po městě, které znáš. Nic nemusíš a za každým rohem na tebe něco čeká.",
+    "body": [["volant", "Jezdi na kole, autem i na motorce. Přivoláš si je mobilem."], ["lide", "Kdo má nad hlavou žlutý vykřičník, má pro tebe misi."], ["dvere", "Dveře s bílým obrysem se dají otevřít. Je jich přes sto."], ["mince", "Hraj o mince a rekordy: šipky, minigolf, stovka, Kotlina."]],
+    "jmeno": "Jak ti máme říkat?", "pole": "Přezdívka", "poznamka": "Stačí přezdívka. Můžeš to i přeskočit.", "online": "Přezdívku a výsledky uvidí ostatní hráči v žebříčku.", "vic": "Víc najdeš v mobilu vpravo nahoře pod Návodem. A v kině na Linecké běží film o tom, jak hra vznikla.", "tlacitko": "Jdeme na to"
+  }
+}

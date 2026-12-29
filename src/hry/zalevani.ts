@@ -35,7 +35,7 @@ export const zalevani: Vyrob = (api) => {
         if (k.voda > OD && k.voda < DO) k.rust += 0.1 * dt;
         if (k.rust >= 1) { k.rust = 1; k.kvete = 0.001; kvetu++; hlaska = vyber(d.vykvetla); hl = 1; api.hraj(cink); api.vibruj(15); } else if (k.voda <= 0 || k.voda > 1.06) { k.zle = 0.001; hlaska = d.zvadla; hl = 1; api.vibruj(50); }
       });
-      api.stav(`${kvetu} · ${Math.ceil(Math.max(0, cas))} s`); if (cas <= 0) { api.konec(hvezdPodle(kvetu, d.prahy), d.konec.replace('{kolik}', String(kvetu))); return; }
+      api.stav(`${kvetu} · ${Math.ceil(Math.max(0, cas))} s`); if (cas <= 0) { api.konec(hvezdPodle(kvetu, d.prahy), d.konec.replace('{kolik}', String(kvetu)), undefined, kvetu); return; }
       const { sl, h } = rozlozeni(); for (let r = 0; r < 6 / sl; r++) box(g, 4, 4 + (r + 1) * h - 16, W - 8, 12, 4, '#b98a55', INK, 2);
       K.forEach((k, i) => {
         const m = misto(i), v = Math.min(m.h * 0.62, m.w * 1.1), s = v * 0.36, konec = k.kvete || k.zle, x = m.x - m.w * 0.08; g.save(); g.globalAlpha = konec ? mez((0.9 - konec) * 4, 0, 1) : 1; g.translate(x, m.y);

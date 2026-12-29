@@ -14,6 +14,7 @@ import type { Postava } from './postava';
 import type { Prusvih } from './prusvih';
 import type { Rozhrani } from './rozhrani';
 import { cink, fanfara, motor, pip, sum } from './zvuky';
+import { sklad } from './sklad';
 
 const T = data.texty, ULOZENI = 'kaplice-pozary', $ = (id: string) => document.getElementById(id)!;
 const vyber = <X>(p: X[]) => p[Math.floor(Math.random() * p.length)];
@@ -26,7 +27,7 @@ export class Pozar {
 
   constructor(private s: Svet) {
     this.auto = new HasicskeAuto(s.mapa, s.fyzika); this.ceta = new Ceta(s.mapa); this.ohen = new Ohen(s.mapa); s.scena.add(this.proudnice, this.auto.skupina, this.ceta.skupina, this.ohen.skupina);
-    try { const n = Number(localStorage.getItem(ULOZENI) ?? 0); if (Number.isFinite(n) && n > 0) this.uhaseno = Math.floor(n); } catch { /* soukromý režim */ }
+    try { const n = Number(sklad.getItem(ULOZENI) ?? 0); if (Number.isFinite(n) && n > 0) this.uhaseno = Math.floor(n); } catch { /* soukromý režim */ }
     $('pozar-tl').addEventListener('pointerdown', (e) => { e.preventDefault(); this.stisk(); });
   }
   // Před čím mají chodci uskočit
@@ -73,7 +74,7 @@ export class Pozar {
   private vezmi() { this.drzi = true; this.s.nastroje.schovej(); this.s.ui.hlaska(T.mas, 4); this.s.vibruj(25); }
   pust(text = '') { if (!this.drzi) return; this.drzi = false; this.tryska = null; this.ohen.polozHadice(1, []); if (text) this.s.ui.hlaska(text, 3); }
   private uhas() {
-    const { prusvih, ui, zvuky } = this.s; this.stav = 'hotovo'; this.cas = 0; this.ohen.zar = 0; this.uhaseno++; try { localStorage.setItem(ULOZENI, String(this.uhaseno)); } catch { /* soukromý režim */ }
+    const { prusvih, ui, zvuky } = this.s; this.stav = 'hotovo'; this.cas = 0; this.ohen.zar = 0; this.uhaseno++; try { sklad.setItem(ULOZENI, String(this.uhaseno)); } catch { /* soukromý režim */ }
     this.pust(); this.ohen.polozHadice(0, []); this.ceta.vsichni('mava'); this.zrusCil(); if (this.d(this.ohen.stred) > 60) return;
     if (this.pomohl > 2) { prusvih.vydelej(data.odmena.pomoc); ui.hlaska(T.uhasenoPomoc.replace('{mince}', String(data.odmena.pomoc)).replace('{kolik}', String(this.uhaseno)), 5); if (zvuky()) fanfara(); } else { ui.hlaska(T.uhaseno, 4); if (zvuky()) cink(); } this.rekni(vyber(data.velitel.konec));
   }

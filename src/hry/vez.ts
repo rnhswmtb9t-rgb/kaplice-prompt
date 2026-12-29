@@ -16,7 +16,7 @@ export const vez: Vyrob = (api) => {
     kresli(g, W, H, dt) {
       if (!pad && !spad && !hotovo) t += dt; hl -= dt; chvej = Math.max(0, chvej - dt * 3); api.stav(`${kolik()}/${d.vrstvy.length}`);
       if (pad) { pad.vy += 16 * dt; pad.y -= pad.vy * dt; if (!spad && pad.y <= zem) { const e = Math.abs(pad.x - vrch().x), sum = Math.abs(pad.x); if (e > 0.62 || sum > 1.05) { spad = 1.3; pad.vy = 1; api.hraj(() => tuk(1)); api.vibruj(60); hlaska = d.spadlo; hl = 2; } else { if (e < 0.09) pad.x = vrch().x; polozene.push({ v: pad.v, x: pad.x, y: zem }); zem += VRSTVY[pad.v][0]; pad = null; chvej = 1; hlaska = vyber(e < 0.09 ? d.presne : d.dobre); hl = 0.9; api.hraj(e < 0.09 ? cink : () => tuk(1)); api.vibruj(20); if (kolik() >= d.vrstvy.length) hotovo = 1.4; } } }
-      if ((spad && (spad -= dt) <= 0) || (hotovo && (hotovo -= dt) <= 0)) { api.konec(hvezdPodle(kolik(), d.prahy), d.konec.replace('{kolik}', String(kolik())).replace('{z}', String(d.vrstvy.length))); return; }
+      if ((spad && (spad -= dt) <= 0) || (hotovo && (hotovo -= dt) <= 0)) { api.konec(hvezdPodle(kolik(), d.prahy), d.konec.replace('{kolik}', String(kolik())).replace('{z}', String(d.vrstvy.length)), undefined, kolik()); return; }
       const M = Math.min(W / 4.6, H / 4.4, 130), cy = H - 46; posun += (Math.max(0, zem - 1.55) - posun) * Math.min(1, dt * 4); const Y = (y: number) => cy - (y - posun) * M, X = (q: number) => W / 2 + q * M;
       box(g, X(-1.5), Y(0), 3 * M, 20, 8, '#b98a55', INK, 3); box(g, X(-1), Y(0) - 7, 2 * M, 9, 4, PAPIR, INK, 2);
       const kus = (v: string, qx: number, qy: number, nahnuto = 0) => {

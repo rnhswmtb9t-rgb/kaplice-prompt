@@ -13,6 +13,7 @@ import { barva, kvadr, slep } from './tvary';
 import { holicstvi } from './strih-pokojik';
 import { fotkaTvaru, ZBOZI } from './zbozi';
 import { cink } from './zvuky';
+import { sklad } from './sklad';
 
 interface Radek { klic: string; jmeno: string; barvy?: string; bez?: boolean; obrazky?: string; volby?: [string | number | boolean, string, string?][] }
 interface Zalozka { id: string; jmeno: string; pohled: string; radky: Radek[] }
@@ -37,8 +38,8 @@ export class Satnik {
   // Návštěva holiče: puvodni = vzhled před stříháním, konec = co udělat po výběru
   private holic: { puvodni: Vzhled; konec: (ostrihat: boolean) => void } | null = null; private holicstvi: Pokoj | null = null; private stary: Vzhled | null = null; strihu = 0; private odemceno = new Set<string>();
   constructor(private s: { prusvih: Prusvih; zvuky: () => boolean; postava: Postava; nakup: Nakup; mise: Mise; ui: Rozhrani; kreslic: THREE.WebGLRenderer; hlaska: (t: string) => void }) {
-    try { const u = JSON.parse(localStorage.getItem(ULOZENI_HOLIC) ?? 'null'); if (u) { this.strihu = Number(u.strihu) || 0; this.odemceno = new Set(u.umi); } } catch { /* poškozené uložení */ }
-    try { const u = JSON.parse(localStorage.getItem(ULOZENI) ?? 'null'); if (u) for (const r of RADKY) { const v = u[r.klic], ok = r.barvy ? BARVY[r.barvy].includes(v) || (r.bez && v === null) || v === (OBLEK as unknown as Record<string, unknown>)[r.klic] : r.volby!.some((q) => q[0] === v && this.smi(q[2])); if (ok) (this.vzhled as unknown as Record<string, unknown>)[r.klic] = v; } } catch { /* poškozené uložení */ }
+    try { const u = JSON.parse(sklad.getItem(ULOZENI_HOLIC) ?? 'null'); if (u) { this.strihu = Number(u.strihu) || 0; this.odemceno = new Set(u.umi); } } catch { /* poškozené uložení */ }
+    try { const u = JSON.parse(sklad.getItem(ULOZENI) ?? 'null'); if (u) for (const r of RADKY) { const v = u[r.klic], ok = r.barvy ? BARVY[r.barvy].includes(v) || (r.bez && v === null) || v === (OBLEK as unknown as Record<string, unknown>)[r.klic] : r.volby!.some((q) => q[0] === v && this.smi(q[2])); if (ok) (this.vzhled as unknown as Record<string, unknown>)[r.klic] = v; } } catch { /* poškozené uložení */ }
     this.obleceni(); s.mise.zmenaCepice = () => this.obleceni(); const p = $('satnik-pohled');
     p.addEventListener('pointerdown', (e) => { this.prst = e.pointerId; this.drive = e.clientX; p.setPointerCapture(e.pointerId); }); p.addEventListener('pointermove', (e) => { if (e.pointerId !== this.prst) return; this.cilUhel += (e.clientX - this.drive) * 0.012; this.drive = e.clientX; }); for (const u of ['pointerup', 'pointercancel'] as const) p.addEventListener(u, () => { this.prst = null; });
     $('satnik-nahoda').onclick = () => (this.holic ? this.prekvap() : this.nahoda()); $('satnik-hotovo').onclick = () => (this.holic ? this.ostrihat() : this.zavri()); this.lista();
@@ -53,7 +54,7 @@ export class Satnik {
   private smi(klic?: string) { return !klic || (klic.startsWith('holic:') ? !!this.holic || this.odemceno.has(klic.slice(6)) : klic.startsWith('mise:') ? this.s.mise.postup[klic.slice(5)]?.hvezd === 3 : klic === 'kuchar' ? this.s.mise.maCepici : this.s.nakup.ma(klic)); }
   // Kuchařská čepice patří misi. Když ji má hráč na hlavě, jiná pokrývka se schová.
   private obleceni(): Vzhled { if (this.holic) return { ...this.vzhled, ...HOLE }; const o = this.kuchar ? { ...this.vzhled, pokryvka: 'zadna', strih: VYSOKE.includes(this.vzhled.strih) ? 'kratke' : this.vzhled.strih } : this.vzhled; this.s.postava.oblec(o); return o; }
-  private uloz() { try { localStorage.setItem(ULOZENI, JSON.stringify(Object.fromEntries(RADKY.map((r) => [r.klic, (this.vzhled as unknown as Record<string, unknown>)[r.klic]])))); } catch { /* soukromý režim */ } }
+  private uloz() { try { sklad.setItem(ULOZENI, JSON.stringify(Object.fromEntries(RADKY.map((r) => [r.klic, (this.vzhled as unknown as Record<string, unknown>)[r.klic]])))); } catch { /* soukromý režim */ } }
 
   otevri() {
     this.pokoj ??= pokojicek(); this.figura.pridejDo(this.pokoj.scena); this.zobraz();
@@ -87,7 +88,7 @@ export class Satnik {
   private ostrihat() {
     const { prusvih } = this.s, cena = this.cena; if (!this.zmeneno) return; if (prusvih.mince < cena) { this.rada(T.holic.chudy.replace('{kolik}', String(cena))); return; }
     if (cena) { prusvih.vydelej(-cena); if (this.s.zvuky()) cink(); } this.strihu++; for (const r of U_HOLICE.radky) for (const [h, , klic] of r.volby ?? []) if (klic?.startsWith('holic:') && (this.vzhled as unknown as Record<string, unknown>)[r.klic] === h) this.odemceno.add(klic.slice(6));
-    try { localStorage.setItem(ULOZENI_HOLIC, JSON.stringify({ strihu: this.strihu, umi: [...this.odemceno] })); } catch { /* soukromý režim */ } this.odHolice(true);
+    try { sklad.setItem(ULOZENI_HOLIC, JSON.stringify({ strihu: this.strihu, umi: [...this.odemceno] })); } catch { /* soukromý režim */ } this.odHolice(true);
   }
   private odHolice(ano: boolean) {
     const { puvodni, konec } = this.holic!; this.holic = null; if (ano) { this.vzhled.pokryvka = 'zadna'; if (this.kuchar) this.s.mise.prevlecCepici(); this.uloz(); this.plast(); } else { this.vzhled = puvodni; this.hotovo(); }
