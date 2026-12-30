@@ -34,9 +34,13 @@
     "prezdivka": "Tvoje přezdívka", "ulozit": "Uložit", "ulozeno": "Přezdívka uložená.", "novy": "Další hráč", "pridat": "Přidat a hrát", "napoveda": "Přezdívka má 2 až 14 znaků. Příjmení sem nepiš.", "plno": "Na jednom telefonu může být nejvýš 12 hráčů.",
     "kratka": "Přezdívka musí mít aspoň 2 znaky.", "znaky": "Použij jen písmena, číslice, mezery, tečku a pomlčku.", "sprosta": "Tuhle přezdívku ne. Vymysli jinou.", "obsazena": "Tuhle přezdívku už tady někdo má.", "stav": "{hvezd} ★ · {minci} mincí", "nova": "nová hra", "bez": "Hráč {n}", "kdo": "Hraje: {kdo}", "kdoNikdo": "Kdo hraje?"
   },
+  "kdo": {
+    "nadpis": "Kdo hraje?", "uvod": "Napiš, jak se ti říká. Pod tímhle jménem se ti bude ukládat postup a počítat rekordy.", "vyber": "Klepni na svoje jméno.", "pole": "Tvoje jméno", "dalsi": "Hraje někdo jiný?", "dal": "Pokračovat", "rada": "Stačí přezdívka nebo křestní jméno. Příjmení nepiš.",
+    "online": "Jméno a výsledky uvidí ostatní hráči v žebříčku.", "prazdne": "Bez jména to nepůjde. Napiš aspoň přezdívku."
+  },
   "vitej": {
-    "nadpis": "Vítej v Kaplici!", "uvod": "Volné toulání po městě, které znáš. Nic nemusíš a za každým rohem na tebe něco čeká.",
+    "nadpis": "Vítej v Kaplici!", "nadpisJmeno": "{kdo}, vítej v Kaplici!", "uvod": "Volné toulání po městě, které znáš. Nic nemusíš a za každým rohem na tebe něco čeká.",
     "body": [["volant", "Jezdi na kole, autem i na motorce. Přivoláš si je mobilem."], ["lide", "Kdo má nad hlavou žlutý vykřičník, má pro tebe misi."], ["dvere", "Dveře s bílým obrysem se dají otevřít. Je jich přes sto."], ["mince", "Hraj o mince a rekordy: šipky, minigolf, stovka, Kotlina."]],
-    "jmeno": "Jak ti máme říkat?", "pole": "Přezdívka", "poznamka": "Stačí přezdívka. Můžeš to i přeskočit.", "online": "Přezdívku a výsledky uvidí ostatní hráči v žebříčku.", "vic": "Víc najdeš v mobilu vpravo nahoře pod Návodem. A v kině na Linecké běží film o tom, jak hra vznikla.", "tlacitko": "Jdeme na to"
+    "vic": "Víc najdeš v mobilu vpravo nahoře pod Návodem. A v kině na Linecké běží film o tom, jak hra vznikla.", "tlacitko": "Jdeme na to"
   }
 }

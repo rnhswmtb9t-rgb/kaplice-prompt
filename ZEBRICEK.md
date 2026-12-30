@@ -4,10 +4,10 @@ Bez tohohle nastavení má každý telefon svůj žebříček. Aby se spolu srov
 
 Založit ji musíš ty, pod svým účtem Google. Trvá to asi 10 minut. Názvy tlačítek se můžou časem trochu změnit.
 
-1. Otevři https://console.firebase.google.com a přihlas se. Klepni na **Create a project**, pojmenuj ho třeba `kaplice-muj-hood`. Google Analytics **vypni**, není potřeba.
-2. Vlevo v nabídce najdi **Firestore Database** a klepni na **Create database**. Umístění vyber v Evropě (`eur3`), režim **Production mode**.
+1. Otevři https://console.firebase.google.com a přihlas se. Založ nový projekt (**Create a project**), pojmenuj ho třeba `kaplice-muj-hood`. Google Analytics **vypni**, není potřeba.
+2. Vlevo otevři **Databases & Storage** → **Firestore** → založ databázi. Vyber **Standard edition**, název databáze nech `(default)`, umístění v Evropě (třeba `eur3`) a režim **Production mode**.
 3. Ve Firestore otevři záložku **Rules**, všechno smaž a vlož celý obsah souboru `nastroje/firestore.rules`. Klepni na **Publish**.
-4. Vlevo najdi **Authentication**, klepni na **Get started**, v **Sign-in method** vyber **Anonymous** a zapni ho. Hráči se nikde neregistrují, telefon jen dostane náhodné číslo.
+4. Vlevo otevři **Security** → **Authentication** → **Get started**. V záložce **Sign-in method** vyber **Anonymous**, zapni ho a ulož. Hráči se nikde neregistrují, telefon jen dostane náhodné číslo.
 5. Klepni na ozubené kolečko → **Project settings** → dole **Your apps** → ikona **</>** (web). Název libovolný, Hosting nezapínej. Ukáže se kousek kódu, ve kterém je `apiKey` a `projectId`.
 6. Tyhle dvě hodnoty pošli Claudovi. Zapíše je do `data/online.json` a společný žebříček se zapne. Klíč webu (`apiKey`) **není tajný**, je vidět v každé stránce, která Firebase používá. Přístup hlídají pravidla z kroku 3.
 

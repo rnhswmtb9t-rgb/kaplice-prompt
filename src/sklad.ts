@@ -29,13 +29,14 @@ export const sklad = {
 export const hraci = {
   get vsichni(): readonly Hrac[] { return stav.hraci; }, get ja(): Hrac { return stav.hraci.find((h) => h.id === TED) ?? stav.hraci[0]; },
   album: `kaplice-album${TED ? `-${TED}` : ''}`,
-  prejmenuj(jmeno: string) { this.ja.jmeno = jmeno; uloz(); },
+  praveVybrany: (() => { try { const a = sessionStorage.getItem('kaplice-vybrano') === '1'; sessionStorage.removeItem('kaplice-vybrano'); return a; } catch { return false; } })(),      // stránka se načetla znovu kvůli přepnutí hráče
+  prejmenuj(jmeno: string, id = TED) { const h = stav.hraci.find((q) => q.id === id); if (h) h.jmeno = jmeno; uloz(); },
   pridej(jmeno: string): Hrac | null {
     if (stav.hraci.length >= MAX_HRACU) return null; let n = 1; while (stav.hraci.some((h) => h.id === String(n))) n++;
     const h = { id: String(n), jmeno }; hraci.vycisti(h.id); stav.hraci.push(h); uloz(); return h;
   },
   // Před přepnutím se musí postup uložit. Pak už tahle stránka nic nezapíše a znovu se načte s novým hráčem.
-  prepni(id: string) { zamceno = true; stav.aktivni = id; uloz(); location.reload(); },
+  prepni(id: string) { zamceno = true; stav.aktivni = id; uloz(); try { sessionStorage.setItem('kaplice-vybrano', '1'); } catch { /* soukromý režim */ } location.reload(); },
   vycisti(id: string) {
     try {
       const klice = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i)!).filter((k) => (id ? k.startsWith(predpona(id)) : k.startsWith('kaplice-') && !k.startsWith('kaplice-hrac:') && !SPOLECNE.includes(k)));

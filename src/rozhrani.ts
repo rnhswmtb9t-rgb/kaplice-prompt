@@ -7,6 +7,7 @@ import { Vector3, type PerspectiveCamera } from 'three';
 import { ulozVolby, type Volby } from './nastaveni';
 const $ = (id: string) => document.getElementById(id)!;
 import { postavNavod } from './navod';
+import { ptejSe } from './kdo';
 import { chceVitat, ukazVitani } from './vitej';
 const APLIKACE = ['mapa', 'lide', 'album', 'denik', 'batoh', 'odvoz', 'hraci', 'zebricek', 'nastaveni', 'navod', 'ohre'] as const; type Aplikace = (typeof APLIKACE)[number];
 
@@ -23,6 +24,7 @@ export class Rozhrani {
       a.textContent = z.text; a.href = z.odkaz; a.target = '_blank'; a.rel = 'noopener'; li.append(a); $('ohre-zdroje').append(li);
     }
     const doHry = () => { $('uvod').hidden = true; akce.start(); }; $('hrat').onclick = () => { if (chceVitat()) ukazVitani(doHry); else doHry(); };
+    ptejSe(() => { this.poVyberu(); $('hrat').focus(); });
     $('uvod-hrac').onclick = () => { $('hraci').hidden = false; this.priOtevreni.hraci?.(); };
     // --- mobil: plocha s ikonami a aplikace, které se otevírají přes ni ---
     $('pauza').onclick = () => this.otevriMobil(); $('mapa-hud').onclick = () => this.otevriMobil('mapa'); $('pokracovat').onclick = () => this.zavriMobil();
@@ -46,12 +48,13 @@ export class Rozhrani {
     }
     addEventListener('keydown', (e) => {
       if (e.code === 'KeyM' && !e.repeat && $('uvod').hidden && $('preskocit').hidden) { if (!$('mapa').hidden) this.zavriMobil(); else if (!this.otevreno || !$('menu').hidden) this.otevriMobil('mapa'); return; }
-      if (e.code !== 'Escape' || !$('vitej').hidden) return;
+      if (e.code !== 'Escape' || !$('vitej').hidden || !$('kdo').hidden) return;
       if (!$('preskocit').hidden) return akce.preskocit();
       if (!$('uvod').hidden && $('ohre').hidden && $('navod').hidden && $('hraci').hidden) return;
       this.prepniPauzu();
     });
   }
+  poVyberu = () => {};      // co se má obnovit, když hráč řekne, kdo hraje
   zpet: () => boolean = () => false;      // foťák: Escape nejdřív zavře jeho
   prepniPauzu() { if (this.zpet()) return; if (!$('rozhovor').hidden) return; const a = APLIKACE.find((q) => !$(q).hidden); if (a) { $(a).hidden = true; return; } if (!$('straznik').hidden) $('straznik-slib').click(); else if (!$('uvod').hidden) { if (!$('hrat').hidden) $('hrat').click(); } else if ($('preskocit').hidden) (this.otevreno ? $('pokracovat') : $('pauza')).click(); }
   priMobilu = () => {}; priOtevreni: Partial<Record<Aplikace, () => void>> = {};      // co se má obnovit, když se mobil nebo aplikace otevře

@@ -192,9 +192,10 @@ Všechno uvnitř (lidé, nápisy, názvy, činnosti) je vymyšlené, není podle
 - [x] Vchody: tenký bílý obrys přesně podle dveří na domě (`src/vchody.ts`, tvary píše `nastroje/mapa/vchody.mjs` do `data/vchody.json`), zelený rám a plovoucí cedulky pryč
 - [x] Hráči: až 12 na jednom telefonu, každý má svoje uložení, dosavadní postup patří prvnímu (`src/sklad.ts`, `src/ucty.ts`)
 - [x] Žebříček v mobilu: stovka, Kotlina, skok, koše, minigolf, šipky, hvězdy, požáry a hry v budovách (`src/zebricek.ts`, `data/zebricky.json`)
-- [x] Uvítání při prvním spuštění: co je to za hru, co se dá dělat, přezdívka, odkaz na Návod a kino (`src/vitej.ts`)
+- [x] Obrazovka „Kdo hraje?“ při každém otevření, bez jména se dál nedá, pak teprve „Jdu ven“ (`src/kdo.ts`, zadal autor 30. 12. 2026)
+- [x] Uvítání při prvním spuštění: co je to za hru, co se dá dělat, odkaz na Návod a kino (`src/vitej.ts`)
 - [x] Společný žebříček přes internet je připravený a vypnutý (`src/online.ts`, pravidla `nastroje/firestore.rules`, vyzkoušeno proti emulátoru)
-- [ ] 🛑 Autor založí bezplatný projekt Firebase podle `ZEBRICEK.md` a pošle dvě hodnoty do `data/online.json`
+- [ ] 🛑 Autor společný žebříček chce. Založí bezplatný projekt Firebase podle `ZEBRICEK.md` a pošle dvě hodnoty do `data/online.json`
 - [ ] Autor řekne, jestli bílý obrys sedí, nebo ho ještě zjemnit
 
 ### Mise vybrané autorem

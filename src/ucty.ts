@@ -17,7 +17,7 @@ export class Ucty {
   constructor(private s: { ulozVse: () => void; hlaska: (t: string) => void }) {
     this.uvod(); if (online.zapnuto) { const posli = () => { if (!document.hidden) void online.posli(hraci.ja.id, hraci.ja.jmeno, vsechnyVykony(hraci.ja.id)); }; setTimeout(posli, 5000); setInterval(posli, 15_000); }
   }
-  private uvod() { $('uvod-hrac').textContent = hraci.ja.jmeno ? TH.kdo.replace('{kdo}', hraci.ja.jmeno) : TH.kdoNikdo; }
+  uvod() { $('uvod-hrac').textContent = hraci.ja.jmeno ? TH.kdo.replace('{kdo}', hraci.ja.jmeno) : TH.kdoNikdo; }
   private prepni(id: string) { this.s.ulozVse(); hraci.prepni(id); }
 
   // Formulář s přezdívkou: buď přejmenuje, nebo přidá hráče

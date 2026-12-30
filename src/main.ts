@@ -187,7 +187,7 @@ async function spust() {
   const rybareni = new Rybareni({ mapa, nabidka, nakup: vnitrky.nakup, pamet: vnitrky.pamet, hry: vnitrky.hry, ui }); scena.add(rybareni.skupina);
   const satnik = new Satnik({ prusvih, zvuky: () => volby.zvuky, postava, nakup: vnitrky.nakup, mise, ui, kreslic, hlaska: (t) => ui.hlaska(t, 3) }); vnitrky.holic = () => satnik; $('postava-tl').onclick = () => { ui.zavriMobil(); ovladani.pust(); satnik.otevri(); };
   const telefon = new Telefon({ satnik: () => { ui.zavriMobil(); satnik.otevri(); }, nakup: vnitrky.nakup, nastroje, ui, mise, h, jizda, graf, mapa, obloha, prusvih, rekord, privolej: (t) => akce.privolej(t) });
-  const ucty = new Ucty({ ulozVse: uloz, hlaska: (t) => ui.hlaska(t) }); ui.priOtevreni.hraci = () => ucty.otevriHrace(); ui.priOtevreni.zebricek = () => ucty.otevriZebricek();
+  const ucty = new Ucty({ ulozVse: uloz, hlaska: (t) => ui.hlaska(t) }); ui.poVyberu = () => ucty.uvod(); ui.priOtevreni.hraci = () => ucty.otevriHrace(); ui.priOtevreni.zebricek = () => ucty.otevriZebricek();
   mise.rozhovor.priOtevreni = () => ovladani.pust();
   prusvih.onHlaska = (t, kde) => ui.bublina(t, kde); prusvih.onChycen = (kazani, pokuta, slib) => { ovladani.pust(); ui.kazani(kazani, pokuta, slib); vibruj(40); };
   const sipky = new Sipky({ prusvih, pivo: () => h.pivo, zvuky: () => volby.zvuky, vibruj, zavreno: () => ovladani.pust() }); vnitrky.sipky = () => { ovladani.pust(); sipky.otevri(); };
