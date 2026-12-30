@@ -30,7 +30,7 @@
     "rekord": "Tvůj rekord!", "nejlepsi": "Tvůj nejlepší výkon: {kolik}", "vede": "Vede {kdo}: {kolik}", "vedes": "V žebříčku vedeš!"
   },
   "hraci": {
-    "uvod": "Každý hráč má svoje mince, mise, oblečení, album i rekordy. Všechno je uložené v tomhle telefonu.", "ty": "Právě hraje", "hrat": "Přepnout", "smazat": "Smazat", "opravdu": "Opravdu smazat? Postup se nedá vrátit.", "ano": "Ano, smazat", "ne": "Nechat",
+    "uvod": "Každý hráč má svoje mince, mise, oblečení, album i rekordy. Všechno je uložené v tomhle telefonu.", "uvodOnline": "Do společného žebříčku se posílá jen jméno a výsledky.", "ty": "Právě hraje", "hrat": "Přepnout", "smazat": "Smazat", "opravdu": "Opravdu smazat? Postup se nedá vrátit.", "ano": "Ano, smazat", "ne": "Nechat",
     "prezdivka": "Tvoje přezdívka", "ulozit": "Uložit", "ulozeno": "Přezdívka uložená.", "novy": "Další hráč", "pridat": "Přidat a hrát", "napoveda": "Přezdívka má 2 až 14 znaků. Příjmení sem nepiš.", "plno": "Na jednom telefonu může být nejvýš 12 hráčů.",
     "kratka": "Přezdívka musí mít aspoň 2 znaky.", "znaky": "Použij jen písmena, číslice, mezery, tečku a pomlčku.", "sprosta": "Tuhle přezdívku ne. Vymysli jinou.", "obsazena": "Tuhle přezdívku už tady někdo má.", "stav": "{hvezd} ★ · {minci} mincí", "nova": "nová hra", "bez": "Hráč {n}", "kdo": "Hraje: {kdo}", "kdoNikdo": "Kdo hraje?"
   },

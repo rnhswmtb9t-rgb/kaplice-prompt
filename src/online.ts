@@ -6,8 +6,8 @@ import { sklad } from './sklad';
 export interface Radek { jmeno: string; hodnota: number; ja: boolean }
 interface Ucet { uid: string; obnova: string; poslano: Record<string, string> }
 const ULOZENI = 'kaplice-online', ladi = new URLSearchParams(location.search).has('ladeni');
-// Zkoušky si můžou podstrčit vlastní adresu, jinak platí data/online.json
-const cfg = { projekt: nastaveni.projekt, klic: nastaveni.klic, data: 'https://firestore.googleapis.com/v1', ucet: 'https://identitytoolkit.googleapis.com/v1', obnova: 'https://securetoken.googleapis.com/v1' };
+// Ve zkušebním režimu (?ladeni) je společný žebříček vypnutý, aby do něj zkoušky nepsaly. Můžou si podstrčit vlastní adresu.
+const cfg = { projekt: ladi ? '' : nastaveni.projekt, klic: ladi ? '' : nastaveni.klic, data: 'https://firestore.googleapis.com/v1', ucet: 'https://identitytoolkit.googleapis.com/v1', obnova: 'https://securetoken.googleapis.com/v1' };
 if (ladi) try { Object.assign(cfg, JSON.parse(sklad.cizi('', 'kaplice-zkouska-online') ?? '{}')); } catch { /* bez zkušební adresy */ }
 
 const zeptej = async (url: string, telo?: unknown, hlavicky: Record<string, string> = {}, metoda = 'POST') => {

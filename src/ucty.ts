@@ -34,7 +34,7 @@ export class Ucty {
       else c.append(tl(TH.hrat, () => this.prepni(h.id), 'hlavni'), tl(TH.smazat, () => { this.maze = h.id; this.otevriHrace(); })); return c;
     };
     const novy = hraci.vsichni.length < MAX_HRACU ? this.formular(TH.novy, '', TH.pridat, undefined, (j) => { const h = hraci.pridej(j); if (h) this.prepni(h.id); }) : el('p', '', TH.plno);
-    kam.replaceChildren(el('p', '', TH.uvod), ...hraci.vsichni.map(karta), this.formular(TH.prezdivka, ja.jmeno, TH.ulozit, ja.id, (j) => { hraci.prejmenuj(j); this.otevriHrace(); this.s.hlaska(TH.ulozeno); }), novy);
+    kam.replaceChildren(el('p', '', online.zapnuto ? `${TH.uvod} ${TH.uvodOnline}` : TH.uvod), ...hraci.vsichni.map(karta), this.formular(TH.prezdivka, ja.jmeno, TH.ulozit, ja.id, (j) => { hraci.prejmenuj(j); this.otevriHrace(); this.s.hlaska(TH.ulozeno); }), novy);
   }
 
   otevriZebricek() {
