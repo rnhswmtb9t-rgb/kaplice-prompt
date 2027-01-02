@@ -194,8 +194,8 @@ Všechno uvnitř (lidé, nápisy, názvy, činnosti) je vymyšlené, není podle
 - [x] Žebříček v mobilu: stovka, Kotlina, skok, koše, minigolf, šipky, hvězdy, požáry a hry v budovách (`src/zebricek.ts`, `data/zebricky.json`)
 - [x] Obrazovka „Kdo hraje?“ při každém otevření, bez jména se dál nedá, pak teprve „Jdu ven“ (`src/kdo.ts`, zadal autor 30. 12. 2026)
 - [x] Uvítání při prvním spuštění: co je to za hru, co se dá dělat, odkaz na Návod a kino (`src/vitej.ts`)
-- [x] Společný žebříček přes internet je připravený a vypnutý (`src/online.ts`, pravidla `nastroje/firestore.rules`, vyzkoušeno proti emulátoru)
-- [ ] 🛑 Autor společný žebříček chce. Založí bezplatný projekt Firebase podle `ZEBRICEK.md` a pošle dvě hodnoty do `data/online.json`
+- [x] Společný žebříček přes internet je zapnutý (`src/online.ts`, pravidla `nastroje/firestore.rules`, vyzkoušeno proti emulátoru)
+- [x] Společný žebříček běží: projekt Firebase `kaplice-muj-hood`, ověřuje ho `nastroje/zkouska-online.mjs`
 - [ ] Autor řekne, jestli bílý obrys sedí, nebo ho ještě zjemnit
 
 ### Mise vybrané autorem
@@ -221,7 +221,7 @@ Všechno uvnitř (lidé, nápisy, názvy, činnosti) je vymyšlené, není podle
 - [ ] 🛑 Seznam 30 místních vtípků, autor vybere aspoň 15
 - [ ] 🛑 Kamarádi: přezdívky, vzhled, schválené hlášky a souhlas
 - [ ] Počasí, roční období, hudba a zvuky, hlasitosti v nastavení
-- [ ] Sdílený žebříček; při výpadku hra běží dál (hotový kód, čeká na projekt Firebase, viz `ZEBRICEK.md`)
+- [x] Sdílený žebříček; při výpadku hra běží dál (viz `ZEBRICEK.md`)
 
 ## Etapa 8: Velké finále
 - [ ] 🛑 Fotky míst druhé priority
